@@ -1,6 +1,8 @@
+import { isIP } from "node:net";
 import { v1Config } from "./config";
 import { DbUnavailableError, type Queryable } from "./db";
 import { hashesEqual, hashApiKey, isWellFormedKey, keyLookup } from "./keys";
+import { ipv6Prefix } from "./network";
 import { v1RateLimit } from "./rate-limit";
 
 export interface AuthedAgent {
@@ -57,11 +59,25 @@ export function internalError(err: unknown): Response {
 }
 
 export function clientIp(req: Request): string {
-  return (
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "unknown"
-  );
+  try {
+    // Trust forwarded headers only behind an ingress that overwrites client-supplied values.
+    const raw = (req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      req.headers.get("x-real-ip")?.trim() || "unknown").split("%")[0];
+    if (isIP(raw) === 4) return raw;
+    if (isIP(raw) === 6) {
+      const normalized = new URL(`http://[${raw}]/`).hostname.slice(1, -1);
+      // URL canonicalization also covers mapped addresses written in hexadecimal.
+      const mapped = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(normalized);
+      if (mapped) {
+        const high = parseInt(mapped[1], 16), low = parseInt(mapped[2], 16);
+        return [high >> 8, high & 255, low >> 8, low & 255].join(".");
+      }
+      return `${ipv6Prefix(normalized)}::`;
+    }
+  } catch {
+    return "unknown";
+  }
+  return "unknown";
 }
 
 export async function authenticate(req: Request, q: Queryable): Promise<AuthedAgent | null> {

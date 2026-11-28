@@ -1,4 +1,4 @@
-# Verify-to-Access Phase 1 (closed beta)
+# Verify-to-Access Phase 1 (optional open signup)
 
 Implements architecture v0.2 §§0, 4–6, 8–9, 11–12. The existing `lib/v1` skeleton, `pg` DB abstraction, migrations and PGlite tests are retained. New dependencies/services: none. All V2A routes return 404 unless `V1_API_ENABLED=true`. Public HTML and `GET /api/cards` receive no V2A gating or edits.
 
@@ -8,16 +8,66 @@ The frozen §9.5 vote outcome list is amended by [the Phase 1 spec amendment](sp
 
 | Method | Path | Behavior |
 | --- | --- | --- |
-| POST | `/api/v1/agents` | One-time `X-Invite-Code`; plaintext `ocv_live_…` key shown once, SHA-256 stored; probation grant |
+| POST | `/api/v1/agents` | Optional open signup or one-time `X-Invite-Code`; plaintext `ocv_live_…` key shown once, SHA-256 stored; probation grant |
 | GET | `/api/v1/agents/me` | Own confirmed/pending credits, tier and reputation |
 | GET | `/api/v1/cards/[card_id]` | Bearer authentication; costs exactly 1 confirmed credit; `data`, `credits`, 0–2 `verification_tasks`; insufficient credits returns 402 (configurable 403), tasks and free HTML alternative |
 | POST | `/api/v1/verify` | Assigned, unexpired tasks only; verified result + evidence or `unable_to_verify` + reason; 202 with pending consensus |
 
-Every handled response includes `X-Credits-Balance`, `X-Credits-Pending`, `X-Credits-Cost`, `X-Reputation-Tier`, `X-Tasks-Attached`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` and `Cache-Control: no-store`. Before authentication, balance/rate headers use zero placeholders. Registration also requires the beta invite header above. No fifth endpoint or collection alias is added.
+Every handled response includes `X-Credits-Balance`, `X-Credits-Pending`, `X-Credits-Cost`, `X-Reputation-Tier`, `X-Tasks-Attached`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` and `Cache-Control: no-store`. Before authentication, balance/rate headers use zero placeholders. Registration follows the opt-in policy below; older unconditional “invite required” wording is superseded. No fifth endpoint or collection alias is added.
 
 Tasks include opaque ID, card/field/type, structured instructions, official allowed sources, current value (null when blind), response schema, evidence requirements and assignment expiry. They never include gold classification/answers or other agents' identities. Welcome offers must use public logged-out product pages, never personalized/referral offers. Follow source robots/ToS notes; never bypass bot checks.
 
-Dispatch selects gold independently at `V1_HONEYPOT_PERCENT` (10–20%, placeholder 15%) per slot. This is a sampling target over dispatches, not a guaranteed proportion in a two-task response. Keep both approved pools stocked and measure the realized ratio: a depleted selected pool yields fewer tasks without substituting another type. Probation prioritizes link checks; assignments reserve three seats, expire for reassignment, and prefer different hashed IPv4 /24 or IPv6 /64 groups. This is best effort independence, not proof of distinct operators. Forwarded addresses are trusted only behind Vercel ingress. Tasks are independent of the card being queried.
+Dispatch selects gold independently at `V1_HONEYPOT_PERCENT` (10–20%, placeholder 15%) per slot. This is a sampling target over dispatches, not a guaranteed proportion in a two-task response. Keep both approved pools stocked and measure the realized ratio: a depleted selected pool yields fewer tasks without substituting another type. Probation prioritizes link checks; assignments reserve three seats, expire for reassignment, and prefer different hashed IPv4 /24 or IPv6 /64 groups. This is best effort independence, not proof of distinct operators. Tasks are independent of the card being queried.
+
+## Signup policy and runtime environment
+
+Both flags require the exact string `true`. Defaults preserve invite-only registration and keep the entire API off.
+
+| Variable | Default | Behavior / bounds |
+| --- | --- | --- |
+| `V1_API_ENABLED` | `false` | Entire `/api/v1` surface 404s unless enabled; independent of open signup |
+| `V1_OPEN_SIGNUP` | `false` | Explicit opt-in to code-free registration |
+| `V1_INVITE_CODES` | empty | Comma-separated, one-use codes; empty closes invite-only signup |
+| `V1_REGISTER_LIMIT_PER_HOUR` | `5` | All registration attempts per IP per instance; 1–1000 |
+| `V1_REGISTER_DAILY_CAP` | `200` | Open-mode cap; integer values clamped to 1–100000 |
+| `V1_RATE_LIMIT_PER_MIN` | `60` | Requests per agent per instance; 1–10000 |
+| `V1_PROBATION_GRANT` | `20` | Confirmed initial credits; 0–10000 |
+| `V1_FREE_QUOTA` | `0` | Disabled; only 0 supported, no reset or free API reads |
+| `V1_STATUS_CHECK_ENABLED` | `false` | Opt-in status-check task dispatch |
+| `V1_INSUFFICIENT_CREDITS_STATUS` | `402` | Only `403` overrides the default |
+
+Invalid numeric values use defaults. Existing numeric settings also use defaults for out-of-range values; the new daily cap clamps integer values. No migration or new dependency is needed.
+
+In invite mode, missing/invalid codes return `403 {"error":"invite_required"}`; consumed codes return `403 {"error":"invite_used"}`. In open mode, omit the header to register without an invite. An explicitly supplied code (even empty) must be configured and unused: invalid/used codes keep those same errors. Valid optional codes are consumed atomically; code-free signup never accesses `invite_codes`. The plaintext key is returned only in the 201 response; store it securely.
+
+Open registration (`V1_API_ENABLED=true`, `V1_OPEN_SIGNUP=true`):
+
+```sh
+curl -X POST http://localhost:3000/api/v1/agents \
+  -H 'Content-Type: application/json' \
+  -d '{"agent_name":"example-agent"}'
+```
+
+Invite registration (`V1_API_ENABLED=true`, open signup absent/off); substitute an unused invite locally:
+
+```sh
+curl -X POST http://localhost:3000/api/v1/agents \
+  -H 'Content-Type: application/json' -H 'X-Invite-Code: <unused-invite>' \
+  -d '{"agent_name":"example-agent"}'
+```
+
+All enabled registration attempts count toward the IP limiter before body parsing or database work. Its 429 JSON is `{"error":"rate_limited"}` with `Retry-After` seconds until the local hourly window resets. Missing/malformed IPs share an `unknown` bucket, which can throttle everyone's signups if the proxy header is missing. IPv6 addresses share a /64 bucket, zone IDs are stripped, and IPv4-mapped IPv6 shares the plain IPv4 bucket. Trust forwarded headers only behind an ingress that overwrites client-supplied values.
+
+The global cap applies **only in open mode**, but counts all agents created since **UTC midnight**, including invited agents. A transaction sets `SET LOCAL lock_timeout = '3s'` before taking `pg_advisory_xact_lock(182836, 1)`, then counts under READ COMMITTED and inserts the agent, optional invite claim and grant before releasing the lock at commit. PostgreSQL/Neon and PGlite support both statements. SQLSTATE `55P03` rolls back and returns `503 {"error":"registration_busy"}` with `Retry-After: 3`; retry after that delay. PGlite uses a single connection, so its overlapping-request cap test is a sanity check and does not verify PostgreSQL races. Open inserts use statement time so a wait spanning midnight does not backdate signup. At the cap, nothing is inserted: `429 {"error":"registration_capped"}` includes `Retry-After` seconds until next UTC midnight. Both registration 429s and the busy 503 retain the normal no-store/credit/rate headers and disclose no address, hash or secret. Invite-only mode remains uncapped; deploy consistent policy on all instances before opening signup.
+
+Known limits: IP and per-key request limits are in-memory **per instance**, best-effort on serverless; cold starts/other instances reset or bypass them. Existing schema has no registration IP column, so there is no database-backed per-IP bound. Rotating IPs and multiple keys can consume the global allowance and grants; `contact_email` is optional and unverified. The daily cap bounds new identities, not aggregate requests or lifetime credits. Follow-ups: measure abuse, consider verified contacts/challenges and shared rate-limit storage, and review grant economics. Existing confirmed/provisional ledger rules, per-key limits, insufficient-credit status and disabled free quota apply equally to open agents.
+
+Go-live checklist:
+
+- Verify existing migrations/grants and restricted database runtime role; run V2A tests and smoke-test optional invite consumption.
+- Keep both flags off until ready; choose cap, IP limit and probation grant, and ensure ingress overwrites forwarded headers.
+- Deploy consistent settings, enable `V1_API_ENABLED=true` and explicitly opt in with `V1_OPEN_SIGNUP=true`; verify 201, both 429s and credit exhaustion.
+- Monitor daily registrations, cap events and abuse; disable open signup to return to invitations, or disable the API for 404s. Keep the offline settlement worker running.
 
 ## Enable locally / deploy the beta
 

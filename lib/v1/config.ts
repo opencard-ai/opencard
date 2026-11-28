@@ -1,17 +1,21 @@
 /** TODO(beta): all policy defaults below are PLACEHOLDERS, not measured statistics.
  * Resolve spec §§0/12 TBDs after closed-beta observation. This is the single policy module. */
-function intEnv(name: string, def: number, min: number, max: number): number {
+function intEnv(name: string, def: number, min: number, max: number, clamp = false): number {
   const raw = process.env[name];
   if (raw === undefined || raw === "") return def;
   const n = Number(raw);
-  if (!Number.isInteger(n) || n < min || n > max) return def;
+  if (!Number.isInteger(n)) return def;
+  if (clamp) return Math.max(min, Math.min(max, n));
+  if (n < min || n > max) return def;
   return n;
 }
 
 export const v1Config = {
   /** Closed beta: the whole /api/v1 surface 404s unless explicitly enabled. */
   enabled: () => process.env.V1_API_ENABLED === "true",
-  /** Comma-separated invite codes required by POST /api/v1/agents. Empty = registration closed. */
+  /** Explicit opt-in; the API surface must separately be enabled. */
+  openSignup: () => process.env.V1_OPEN_SIGNUP === "true",
+  /** Comma-separated one-time codes. Empty = closed unless open signup is enabled. */
   inviteCodes: () =>
     (process.env.V1_INVITE_CODES || "").split(",").map((s) => s.trim()).filter(Boolean),
   probationGrant: () => intEnv("V1_PROBATION_GRANT", 20, 0, 10000),
@@ -20,6 +24,7 @@ export const v1Config = {
   maxTasksAttached: () => intEnv("V1_MAX_TASKS_ATTACHED", 2, 0, 2),
   rateLimitPerMinute: () => intEnv("V1_RATE_LIMIT_PER_MIN", 60, 1, 10000),
   registerRateLimitPerHour: () => intEnv("V1_REGISTER_LIMIT_PER_HOUR", 5, 1, 1000),
+  registerDailyCap: () => intEnv("V1_REGISTER_DAILY_CAP", 200, 1, 100000, true),
   maxExcerptChars: () => intEnv("V1_MAX_EXCERPT_CHARS", 300, 50, 20000),
   honeypotPercent: () => intEnv("V1_HONEYPOT_PERCENT", 15, 10, 20),
   numericTolerance: () => intEnv("V1_NUMERIC_TOLERANCE", 0, 0, 10000),
