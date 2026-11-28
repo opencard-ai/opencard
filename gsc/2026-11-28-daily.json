@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-28",
+  "period": {
+    "startDate": "2026-11-20",
+    "endDate": "2026-11-26"
+  },
+  "previousPeriod": {
+    "startDate": "2026-11-13",
+    "endDate": "2026-11-19",
+    "clicks": 8,
+    "impressions": 20974,
+    "ctr": 0.03814246209592829,
+    "position": 12.847573185849146
+  },
+  "clicks": 2,
+  "impressions": 21601,
+  "ctr": 0.009258830609693996,
+  "position": 13.673348456089997,
+  "sitemap": {
+    "submitted": 359,
+    "indexed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "lastDownloaded": "2026-11-26T23:45:35.220Z"
+  },
+  "cohortBaseline": "2026-09-15T02:54:38.789Z",
+  "cohorts": {
+    "retained": {
+      "current": {
+        "clicks": 0,
+        "impressions": 669,
+        "ctr": 0,
+        "position": 18.001494768310913,
+        "pages": 21
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 1364,
+        "ctr": 0,
+        "position": 12.5791788856305,
+        "pages": 22
+      }
+    },
+    "excluded": {
+      "current": {
+        "clicks": 0,
+        "impressions": 166,
+        "ctr": 0,
+        "position": 14.674698795180722,
+        "pages": 3
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 183,
+        "ctr": 0,
+        "position": 11.081967213114755,
+        "pages": 4
+      }
+    },
+    "new": {
+      "current": {
+        "clicks": 2,
+        "impressions": 21947,
+        "ctr": 0.009112862805850457,
+        "position": 13.563174921401558,
+        "pages": 123
+      },
+      "previous": {
+        "clicks": 9,
+        "impressions": 19488,
+        "ctr": 0.046182266009852216,
+        "position": 12.976857553366173,
+        "pages": 119
+      }
+    },
+    "unknown": {
+      "current": {
+        "clicks": 0,
+        "impressions": 458,
+        "ctr": 0,
+        "position": 15.441048034934498,
+        "pages": 11
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 548,
+        "ctr": 0,
+        "position": 15.841240875912408,
+        "pages": 12
+      }
+    }
+  },
+  "pageCoverage": {
+    "current": 158,
+    "previous": 157,
+    "rowLimit": 25000
+  },
+  "topPages": [
+    {
+      "url": "https://opencardai.com/en/cards/comenity-ulta-beauty-mastercard",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 5791,
+      "ctr": 0,
+      "position": 4.456570540493869
+    },
+    {
+      "url": "https://opencardai.com/en/cards/barclays-old-navy-navyist-rewards-mastercard",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 2774,
+      "ctr": 0,
+      "position": 12.383561643835616
+    },
+    {
+      "url": "https://opencardai.com/en/guides/old-navy-vs-banana-republic-credit-card",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 1758,
+      "ctr": 0,
+      "position": 10.285551763367463
+    },
+    {
+      "url": "https://opencardai.com/en/cards/capital-one-quicksilver",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 766,
+      "ctr": 0,
+      "position": 11.962140992167102
+    },
+    {
+      "url": "https://opencardai.com/en/cards/chase-ink-biz-unlimited",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 669,
+      "ctr": 0,
+      "position": 23.307922272047833
+    }
+  ],
+  "opportunities": [
+    {
+      "query": "capital 1 cash card",
+      "url": "https://opencardai.com/en/cards/capital-one-quicksilver",
+      "clicks": 0,
+      "impressions": 174,
+      "ctr": 0,
+      "position": 9.03448275862069
+    },
+    {
+      "query": "bank of america cash rewards business card",
+      "url": "https://opencardai.com/en/cards/boa-biz-advantage-customized-cash",
+      "clicks": 0,
+      "impressions": 55,
+      "ctr": 0,
+      "position": 9.709090909090909
+    },
+    {
+      "query": "bank of america business travel rewards",
+      "url": "https://opencardai.com/en/cards/boa-biz-advantage-travel",
+      "clicks": 0,
+      "impressions": 54,
+      "ctr": 0,
+      "position": 4.111111111111111
+    },
+    {
+      "query": "bank of america business travel card",
+      "url": "https://opencardai.com/en/cards/boa-biz-advantage-travel",
+      "clicks": 0,
+      "impressions": 54,
+      "ctr": 0,
+      "position": 5.185185185185185
+    },
+    {
+      "query": "bank of america business travel rewards",
+      "url": "https://opencardai.com/en/guides/boa-business-advantage-travel-vs-unlimited-cash",
+      "clicks": 0,
+      "impressions": 51,
+      "ctr": 0,
+      "position": 6.098039215686274
+    }
+  ],
+  "alerts": []
+}
