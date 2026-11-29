@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { NextRequest } from "next/server";
-import { middleware } from "../middleware";
+import { proxy } from "../proxy";
+
+const middleware = (request: NextRequest) => proxy(request, { waitUntil() {} });
 
 const origin = "http://localhost:3410";
 
