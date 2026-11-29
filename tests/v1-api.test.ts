@@ -27,6 +27,38 @@ const origConsole = { log: console.log, error: console.error, warn: console.warn
 // Every response body + headers observed during the suite.
 const seen: string[] = [];
 
+function assertNoGoldLeaks(all: string): void {
+  // Check known leaks before redaction so a token cannot hide a fixture value or field.
+  assert.ok(!all.includes(GOLD_SENTINEL), "gold sentinel found in API capture");
+  assert.ok(!all.includes("777123"), "gold answer value found in API capture");
+  assert.ok(!/gold_answer|task_gold_answers|is_gold/i.test(all), "gold marker found in API capture");
+
+  // Random API key suffixes can contain 'gold' in any case. Never print the capture.
+  const sanitized = all.replace(/ocv_live_[A-Za-z0-9_-]{43}/g, "ocv_live_<REDACTED>");
+  // gold_accuracy (agent own aggregate score, spec 8) is the only allowed mention.
+  assert.ok(!/gold/i.test(sanitized.replaceAll('"gold_accuracy":', "")), "gold-related text found in API capture");
+}
+
+describe("gold leak checker regression", () => {
+  it("allows random API key suffixes containing gold in any case", () => {
+    for (const suffix of ["gold", "GoLD"]) {
+      const key = `ocv_live_${"a".repeat(39)}${suffix}`;
+      const capture = `${JSON.stringify({ api_key: key })}\nAuthorization: Bearer ${key}`;
+      assertNoGoldLeaks(capture);
+
+      for (const leak of [GOLD_SENTINEL, "777123", '"gold_answer":{}', "task_gold_answers", "is_gold", "unexpected GOLD marker"]) {
+        for (const entry of [JSON.stringify({ data: leak }), `X-Debug: ${leak}`, `log: ${leak}`]) {
+          assert.throws(() => assertNoGoldLeaks(`${capture}\n${entry}`), assert.AssertionError);
+        }
+      }
+    }
+  });
+
+  it("allows the gold_accuracy aggregate field", () => {
+    assertNoGoldLeaks('{"gold_accuracy":0.95}');
+  });
+});
+
 async function record(res: Response): Promise<{ status: number; body: Record<string, unknown>; headers: Headers }> {
   const text = await res.text();
   seen.push(text, JSON.stringify([...res.headers.entries()]));
@@ -286,11 +318,7 @@ describe("/api/v1 verify-to-access (Phase 0-1)", () => {
   it("gold_answer never appears in any response, header or log line", () => {
     const all = seen.join("\n") + "\n" + logged.join("\n");
     assert.ok(seen.length > 20, "suite exercised the API");
-    assert.ok(!all.includes(GOLD_SENTINEL));
-    assert.ok(!all.includes("777123"));
-    // gold_accuracy (agent own aggregate score, spec 8) is the only allowed mention.
-    const m = /.{0,40}gold.{0,40}/i.exec(all.replaceAll('"gold_accuracy":', "")); assert.ok(!m, `gold-related text found: ${m?.[0]}`);
-    assert.ok(!/is_gold/.test(all));
+    assertNoGoldLeaks(all);
   });
 
   it("no API key plaintext appears in logs", () => {
