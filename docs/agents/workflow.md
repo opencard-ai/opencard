@@ -4,6 +4,11 @@ Extracted from `docs/CLAUDE_KACEY_WORKFLOW.md`, sections 1–9. That document
 remains an unchanged proposal and historical rationale; current task directions
 and `AGENTS.md` take precedence over its older commit/push permissions.
 
+- When diagnosing GitHub Actions or other CI failures, never paste or dump raw
+  logs into chat: they may contain secrets. Save logs to a file, run `codex exec`
+  with a brief requesting a written summary that redacts connection strings,
+  tokens, gold answers and API keys, and read only that summary.
+
 At session start, inspect Git status and understand existing lane state before
 work. State the intended scope in one sentence. Track tasks with three or more
 steps in TodoWrite when available, or an equivalent task list.
