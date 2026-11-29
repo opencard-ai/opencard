@@ -99,6 +99,42 @@ test("OpenAPI, llms.txt and developer page", () => {
   }
 });
 
+test("V2A discovery describes open signup, auth, endpoints and default limits", () => {
+  const page = fs.readFileSync("app/[lang]/developers/page.tsx", "utf8");
+  const config = fs.readFileSync("lib/v1/config.ts", "utf8");
+  for (const src of [LLMS_TXT, page]) {
+    assert.match(src, /Verify-to-Access \(V2A/);
+    assert.match(src, /open signup/i);
+    assert.match(src, /no invite code required/i);
+    for (const endpoint of ["POST /api/v1/agents", "GET /api/v1/agents/me", "POST /api/v1/verify", "GET /api/v1/cards/{card_id}"]) {
+      assert.ok(src.includes(endpoint), endpoint);
+    }
+    // JSX entities and llms.txt both render the same Bearer placeholder.
+    assert.match(src, /Authorization: Bearer (?:<API_KEY>|&lt;API_KEY&gt;)/);
+    for (const [name, value] of [["V1_REGISTER_LIMIT_PER_HOUR", 5], ["V1_REGISTER_DAILY_CAP", 200], ["V1_RATE_LIMIT_PER_MIN", 60]] as const) {
+      assert.match(config, new RegExp(`intEnv\\("${name}", ${value},`));
+      assert.match(src, new RegExp(`${name}(?:</code>)? = ${value} `));
+    }
+    assert.match(src, /per-instance/);
+    assert.match(src, /best-effort on serverless/);
+    assert.match(src, /DB-enforced/);
+    assert.match(src, /UTC day/);
+    assert.match(src, /Retry-After/);
+    assert.match(src, /404/);
+    assert.match(src, /pending.*settlement/);
+  }
+  assert.match(LLMS_TXT, /https:\/\/opencardai\.com\/en\/developers/);
+  assert.match(LLMS_TXT, /5 registration attempts\/hour/);
+  assert.match(LLMS_TXT, /200 registrations\/day/);
+  for (const error of ["unauthorized", "invalid_request", "rate_limited", "registration_capped", "not_found"]) {
+    assert.ok(page.includes(`{"error":"${error}"`), error);
+  }
+  assert.match(page, /HTTP 401/);
+  assert.match(page, /HTTP 422/);
+  assert.match(page, /HTTP 429/);
+  assert.match(page, /does not grant rights to V2A credentials or task answers/);
+});
+
 test("relevance ranking: name, then issuer, then other; alphabetical within group", () => {
   const r = searchCards({ query: "sapphire", limit: 50 });
   assert.ok(r.cards.length > 0 && r.cards.every((c) => /sapphire/i.test(c.name + c.card_id)));
