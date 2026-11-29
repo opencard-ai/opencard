@@ -72,7 +72,7 @@ Go-live checklist:
 ## Enable locally / deploy the beta
 
 1. Provision the existing Neon/Postgres database. Create the non-owner `opencard_api` login separately with a generated password. Do not put credentials in commands, commits or logs.
-2. On the operator's machine only, create `~/.opencard-v1-private/admin.env` with mode **600**, containing `V1_ADMIN_DATABASE_URL=<owner URL>`. The owner URL is read **only** from this file, never from process/Vercel env. Never upload this file to Vercel or copy it into the repository.
+2. On the operator's machine (or the GitHub Actions runner as described below), create `~/.opencard-v1-private/admin.env` with mode **600**, containing `V1_ADMIN_DATABASE_URL=<owner URL>`. The owner URL is read **only** from this file, never from process/Vercel env. Never upload this file to Vercel or copy it into the repository.
 3. Run `npx tsx scripts/v1-migrate.ts`. Migrations 0001–0005 create the five frozen tables plus `consensus_suggestions`, isolated `task_gold_answers`, assignments, invites and historical scoring metadata. 0004 enforces exactly three votes, a unique suggestion per task, immutable ledger rows and network diversity metadata. Incompatible old quorum values abort migration for operator review. 0005 adds terminal disputed vote outcomes, repairs existing disputed votes, and restricts API task updates to open → quorum; the offline role retains settlement transitions.
 4. Apply `db/roles/opencard_api_grants.sql` as the owner using your local DB client (after every migration). The API role cannot read gold answers, scoring metadata, migration state or suggestions, and cannot delete/truncate tables. Do not use an owner URL for the runtime. Agent contact email is insert-only for the API; no `agents` UPDATE privilege is granted. `public.v1_lock_agent(text)` is an owner-created, fixed-search-path `SECURITY DEFINER` function that only locks the matching agent row and returns its public score/tier snapshot, preserving serialized spending and vote snapshots without profile writes. Its execution is revoked from PUBLIC and granted only to the API role.
 
@@ -100,7 +100,58 @@ Go-live checklist:
 
    Source must already be officially approved in the loaded whitelist. Non-null numeric/current values use the task's response schema; link current values may be the target URL. Blind tasks retain supplied current values privately for comparison but always expose null. `ingestTask` is also an importable privileged pipeline boundary. Existing production pipeline commands are unchanged; operators prepare field-level signals from their findings. Run one ingestion process at a time; duplicates of active card/field tasks are skipped. Rerun the gold loader after ingestion so both pools are populated.
 7. Set runtime `V1_DATABASE_URL` to the restricted role's pooled URL; set secret `V1_INVITE_CODES` (comma-separated one-use invitations), then explicitly set `V1_API_ENABLED=true`. Leave the flag absent/off on production until ready. No admin URL belongs in Vercel.
-8. Run `npx tsx scripts/v1-settle.ts` periodically **on the operator machine**. This is required for credits/reputation to settle; no privileged web route or Vercel cron is installed. Use the same policy configuration for API and operator commands. Operator scripts log counts and sanitized error classes/codes only.
+8. Run `npx tsx scripts/v1-settle.ts` periodically on the operator machine or use the GitHub Actions refresh below. This is required for credits/reputation to settle; no privileged web route or Vercel cron is installed. Use the same policy configuration for API and operator commands. Operator scripts log counts and sanitized error classes/codes only.
+
+## Daily refresh and settlement with GitHub Actions
+
+`.github/workflows/v2a-daily-refresh.yml` replaces the work performed by
+`opencard-v2a-daily-task-refresh-settle` after an approved cutover; this does not
+mean the Grok routine is already disabled. Operator-machine commands remain supported.
+KC must add these repository Actions secrets before live work can succeed:
+
+- `V1_ADMIN_DATABASE_URL`: owner/admin database URL (never the API runtime role).
+- `V1_GOLD_JSON`: complete private gold JSON document.
+- `V1_WHITELIST_JSON`: complete private production whitelist JSON document.
+
+The workflow cannot perform refresh/settle until all three secrets exist. **The
+first scheduled run after merge will fail until KC adds them.** Missing inputs
+fail explicitly without exposing their values; PR validation needs no secrets.
+Only schedule and manual dispatch are enabled, and the live job requires `main`.
+It has only `contents: read`, serializes runs without cancelling settlement, and
+fails the run on script failure or a smoke response other than 401. The existing
+email monitor catches failed runs; no notification integration is added here.
+
+The schedule is `30 13 * * *`: 13:30 UTC / 05:30 PST daily. GitHub cron is UTC-only
+and ignores timezone settings here; from 2027-03-14 this drifts to 06:30 PDT until
+2027-11-07. GitHub may delay scheduled jobs; the default regular/gold lifetimes
+are 24 hours, so this is not a continuous-availability guarantee.
+
+Secrets are scoped to the materialization step with shell tracing disabled.
+The runner writes the single `V1_ADMIN_DATABASE_URL=...` assignment to
+`$HOME/.opencard-v1-private/admin.env` with mode 600; the existing admin reader
+continues to ignore process env. Gold and whitelist become mode-600 files in
+`$RUNNER_TEMP/v2a-private`, in a mode-700 directory. Always-cleanup removes these
+files and generated signals; no private inputs are uploaded as artifacts or
+committed. Gold, whitelist and production signals stay out of git.
+
+`node --import tsx scripts/v1-build-signals.ts <gold.json> <whitelist.json> <out.json>`
+builds fresh signals offline from `data/cards/*.json`. Gold supplies only
+card/field/type metadata to prioritize covered cards and include supported fields.
+All source URLs come from the public catalog and pass the real `permittedSources`
+helper against the private whitelist. Signals use origin `weekly`, blind tasks and
+null current values, avoiding inferred catalog-to-response mappings. Unsupported
+status checks and invalid/missing source metadata are skipped. Logs contain counts
+only; no answers, IDs, provenance or bulk URLs are copied into signals or logs.
+No fourth secret or committed production signals file is needed.
+
+The job builds signals, loads gold/whitelist, ingests regular tasks, **loads gold
+again**, then settles. This extra load is necessary because the loader requires
+matching regular task templates: a fresh database's first load skips those gold
+entries. Loads are idempotent and ingestion skips duplicate active card/field tasks.
+The smoke check sends an unauthenticated GET to
+`https://opencardai.com/api/v1/agents/me` and requires 401; 404 means disabled.
+No migration or deployment runs in this workflow. Keep policy settings consistent
+with the API; this workflow uses the repository defaults unless explicitly configured.
 
 ## Consensus, scoring and accounting
 

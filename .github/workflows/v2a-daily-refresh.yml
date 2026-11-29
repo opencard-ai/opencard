@@ -1,0 +1,86 @@
+name: V2A daily refresh and settle
+on:
+  schedule:
+    # Explicit UTC: GitHub ignores timezone: in this repo (see gsc-cloud.yml).
+    # Schedules only fire from the default branch; takes effect after merge.
+    # 05:30 PST; from 2027-03-14 this drifts to 06:30 PDT until 2027-11-07.
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v2a-daily-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Materialize private inputs
+        shell: bash
+        env:
+          V1_ADMIN_DATABASE_URL: ${{ secrets.V1_ADMIN_DATABASE_URL }}
+          V1_GOLD_JSON: ${{ secrets.V1_GOLD_JSON }}
+          V1_WHITELIST_JSON: ${{ secrets.V1_WHITELIST_JSON }}
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          for name in V1_ADMIN_DATABASE_URL V1_GOLD_JSON V1_WHITELIST_JSON; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::required secret $name is not configured"
+              exit 1
+            fi
+          done
+          # Reject line/quote injection into the existing single-assignment parser.
+          if [[ "$V1_ADMIN_DATABASE_URL" =~ [[:space:]\"] ]]; then
+            echo '::error::invalid admin URL format'
+            exit 1
+          fi
+          mkdir -p "$HOME/.opencard-v1-private" "$RUNNER_TEMP/v2a-private"
+          chmod 700 "$HOME/.opencard-v1-private" "$RUNNER_TEMP/v2a-private"
+          printf 'V1_ADMIN_DATABASE_URL=%s\n' "$V1_ADMIN_DATABASE_URL" > "$HOME/.opencard-v1-private/admin.env"
+          printf '%s' "$V1_GOLD_JSON" > "$RUNNER_TEMP/v2a-private/gold.json"
+          printf '%s' "$V1_WHITELIST_JSON" > "$RUNNER_TEMP/v2a-private/whitelist.json"
+          chmod 600 "$HOME/.opencard-v1-private/admin.env" "$RUNNER_TEMP/v2a-private/"*.json
+      - name: Refresh tasks and settle
+        shell: bash
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          private_dir="$RUNNER_TEMP/v2a-private"
+          node --import tsx scripts/v1-build-signals.ts "$private_dir/gold.json" "$private_dir/whitelist.json" "$private_dir/signals.json"
+          node --import tsx scripts/v1-load-gold.ts "$private_dir/gold.json" "$private_dir/whitelist.json"
+          node --import tsx scripts/v1-ingest-tasks.ts "$private_dir/signals.json"
+          # Fresh regular templates are required for gold creation, including first boot.
+          node --import tsx scripts/v1-load-gold.ts "$private_dir/gold.json" "$private_dir/whitelist.json"
+          node --import tsx scripts/v1-settle.ts
+      - name: Require unauthenticated API response 401
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=$(curl --disable --silent --output /dev/null --write-out '%{http_code}' \
+            --connect-timeout 10 --max-time 30 https://opencardai.com/api/v1/agents/me)
+          if [[ "$status" != 401 ]]; then
+            echo "::error::unauthenticated API expected 401; got $status (404 means disabled)"
+            exit 1
+          fi
+      - name: Remove private inputs
+        if: always()
+        shell: bash
+        run: |
+          set +x
+          set -euo pipefail
+          rm -f "$HOME/.opencard-v1-private/admin.env"
+          rm -rf "$RUNNER_TEMP/v2a-private"
