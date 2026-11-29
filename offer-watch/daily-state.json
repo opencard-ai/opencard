@@ -1,6 +1,12 @@
 {
-  "updated": "2026-11-28T02:16:22.644Z",
+  "updated": "2026-11-29T00:57:02.731Z",
   "fetch_failures": {
+    "amex-gold": [
+      "issuer_error_or_block_page"
+    ],
+    "amex-platinum": [
+      "issuer_error_or_block_page"
+    ],
     "amex-blue-cash-preferred": [
       "issuer_error_or_block_page"
     ]
