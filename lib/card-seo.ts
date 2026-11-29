@@ -3,9 +3,11 @@
  * Search-snippet title + meta description for card detail pages.
  *
  * Built from the same card record the page renders, so the snippet never
- * claims anything the page doesn't show. Welcome-offer amounts are left out on
- * purpose: they change often and a stale number in a search result is worse
- * than none. "No foreign transaction fee" is only claimed via
+ * claims anything the page doesn't show. A current welcome offer may be used
+ * when supported by the record and not expired; otherwise use annual fees
+ * or ongoing rewards. The template uses fees; 2026 is a freshness hook, not
+ * an offer expiry promise. Limited-time earn rates never lead the snippet.
+ * "No foreign transaction fee" is only claimed via
  * knownNoForeignFee() (a 0 in the record alone is not evidence).
  */
 import { isClosedToNewApplicants } from "@/lib/cards";
@@ -64,8 +66,8 @@ const COPY: Record<Lang, {
   },
   es: {
     noFee: "Sin cuota anual",
-    introFee: (fee) => `Cuota anual $0 el primer año, luego $${fee}`,
-    fee: (fee) => `Cuota anual de $${fee}`,
+    introFee: (fee) => `$0 el primer año, luego $${fee}`,
+    fee: (fee) => `$${fee} al año`,
     upTo: (rate) => `hasta ${rate} en recompensas`,
     benefits: "recompensas y beneficios",
     earns: (top, _cat, base) => `Gana hasta ${top} y ${base} en otras compras.`,
@@ -147,18 +149,22 @@ function withoutPromoRates(card: CreditCard): CreditCard {
 }
 
 const OVERRIDES: Record<string, { title: string; description: string }> = {
+  "boa-biz-advantage-customized-cash": {
+    title: "BofA Business Customized Cash: No Annual Fee (2026)",
+    description: "Bank of America Business Advantage Customized Cash Rewards: $0 annual fee, 3% in your chosen category on up to $50,000 a year, then 1%; 2% on dining.",
+  },
   // CTR batch 3 (2026-11-02): GSC pages at position 8-30 with 0 clicks. DB + issuer facts only.
   "chase-ink-biz-unlimited": {
-    title: "Chase Ink Business Unlimited: No Annual Fee, 1.5% Cash Back | OpenCard",
-    description: "Chase Ink Business Unlimited has a $0 annual fee and pays unlimited 1.5% cash back on every business purchase, with no categories to track. Note the 3% foreign transaction fee.",
+    title: "Chase Ink Business Unlimited: No Annual Fee (2026)",
+    description: "Chase Ink Business Unlimited: $0 annual fee, unlimited 1.5% cash back on business purchases and a 3% foreign transaction fee.",
   },
   "capital-one-quicksilver": {
-    title: "Capital One Quicksilver: 1.5% Cash Back, No Annual or Foreign Fees | OpenCard",
-    description: "Capital One Quicksilver Cash Rewards: $0 annual fee, unlimited 1.5% cash back on every purchase and no foreign transaction fees. See how it stacks up against 2% flat-rate cards.",
+    title: "Capital One Quicksilver: No Annual Fee, 1.5% Back (2026)",
+    description: "Capital One Quicksilver: $0 annual fee, unlimited 1.5% cash back on every purchase and no foreign transaction fees. Compare flat-rate cards.",
   },
   "southwest-rapid-rewards-premier": {
-    title: "Southwest Rapid Rewards Premier Card: $149 Fee, No Foreign Fees | OpenCard",
-    description: "Chase's Southwest Rapid Rewards Premier card: $149 annual fee, no foreign transaction fees, 3x points on Southwest purchases, 2x at grocery stores and restaurants, 1x on everything else.",
+    title: "Southwest Rapid Rewards Premier: $149 Annual Fee (2026)",
+    description: "Southwest Rapid Rewards Premier: $149 annual fee, 3x on Southwest purchases, 2x at grocery stores and restaurants, and no foreign transaction fees.",
   },
   "amex-blue-cash-everyday": {
     title: "Amex Blue Cash Everyday: No Annual Fee, 3% at U.S. Supermarkets | OpenCard",
@@ -191,8 +197,8 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
     description: "Chase Sapphire Reserve: $795 annual fee, $300 annual Chase Travel credit, Priority Pass Select, 8x on Chase Travel / The Edit, 4x on flights and hotels booked direct, and 3x on dining. No foreign transaction fees.",
   },
   "capital-one-savor": {
-    title: "Capital One Savor: No Annual Fee, 3% Dining & Groceries | OpenCard",
-    description: "Looking for SavorOne rewards? Compare current $0-fee Savor with $39-fee SavorOne. Savor earns 3% on dining, eligible groceries, entertainment and popular streaming.",
+    title: "Capital One Savor: No Annual Fee, 3% Dining (2026)",
+    description: "Capital One Savor: $0 annual fee; 3% cash back on dining, eligible groceries, entertainment and select streaming. Groceries exclude Walmart and Target.",
   },
   "marriott-bonvoy-bold": {
     title: "Marriott Bonvoy Bold: No Annual Fee & Silver Elite Status | OpenCard",
@@ -207,8 +213,8 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
     description: "Citi / AAdvantage Executive World Legend Mastercard: $695 annual fee includes Admirals Club membership for you and up to two guests, plus AAdvantage miles on everyday spend.",
   },
   "chase-ink-biz-cash": {
-    title: "Chase Ink Business Cash: No Annual Fee, 5% on Office & Internet | OpenCard",
-    description: "Chase Ink Business Cash: $0 annual fee, 5% cash back on office supplies and internet/cable/phone (combined cap $25,000 per anniversary year), 2% on gas and restaurants (same combined cap), then 1%. 3% foreign transaction fee.",
+    title: "Chase Ink Business Cash: No Annual Fee (2026)",
+    description: "Chase Ink Business Cash: $0 annual fee; 5% on office supplies and internet/cable/phone, up to $25,000 combined per anniversary year, then 1%.",
   },
   "fidelity-rewards-visa-signature": {
     title: "Fidelity Rewards Visa Signature: 2% Cash Back, No Annual Fee | OpenCard",
@@ -237,24 +243,24 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
     description: "Business Advantage Travel Rewards (WorldPoints): no annual or international transaction fees, 1.5 points per $1 on everyday purchases and 3 points on travel through BofA Travel.",
   },
   "barclays-gap-good-rewards-mastercard": {
-    title: "Gap Encore Mastercard: No Annual Fee & 20% Off First Purchase | OpenCard",
-    description: "Barclays' Gap Encore Mastercard: no annual fee, points across Gap Inc. brands, and 20% off your first Gap purchase. Same rewards family as Old Navy, Banana Republic and Athleta.",
+    title: "Gap Credit Card: No Annual Fee, 20% Off First Buy (2026)",
+    description: "Gap Encore Mastercard: no annual fee, 20% off your first Gap purchase and rewards across Gap Inc. brands. Rewards are store credit.",
   },
   "barclays-banana-republic-rewards-mastercard": {
-    title: "Banana Republic Encore Mastercard: No Annual Fee & 20% Off First Purchase | OpenCard",
-    description: "Barclays' Banana Republic Encore Mastercard: no annual fee, points across Gap Inc. brands, and 20% off your first Banana Republic purchase. Same rewards as the Old Navy, Gap and Athleta Encore cards.",
+    title: "Banana Republic Credit Card: No Annual Fee (2026)",
+    description: "Banana Republic Encore Mastercard: no annual fee, 20% off your first Banana Republic purchase and Gap Inc. rewards redeemable as store credit.",
   },
   "boa-student-customized-cash-rewards": {
     title: "BofA Customized Cash Rewards for Students: Benefits & Rates | OpenCard",
     description: "Bank of America's student cash back card: no annual fee, 6% in a category you choose in year one and 2% at grocery stores and wholesale clubs (on up to $2,500 a quarter combined), plus a $200 bonus after $1,000 in 90 days.",
   },
   "barclays-old-navy-navyist-rewards-mastercard": {
-    title: "Old Navy Encore Mastercard: No Annual Fee & 30% Off First Purchase | OpenCard",
-    description: "Barclays' Old Navy Encore Mastercard can be used anywhere Mastercard is accepted. No annual fee, points at Old Navy and other Gap Inc. brands, and 30% off your first Old Navy purchase. See what the points are really worth.",
+    title: "Old Navy Credit Card: No Annual Fee (2026)",
+    description: "Old Navy Encore Mastercard: no annual fee, 30% off your first Old Navy purchase and Gap Inc. rewards redeemable as store credit.",
   },
   "barclays-athleta-rewards-mastercard": {
-    title: "Athleta Encore Mastercard: No Annual Fee, Gap Inc. Rewards | OpenCard",
-    description: "Barclays' Athleta Encore Mastercard: no annual fee and the same Gap Inc. family points as Old Navy, Gap and Banana Republic. Check Barclays' page for the current first-purchase discount before you apply.",
+    title: "Athleta Encore Credit Card: No Annual Fee (2026)",
+    description: "Athleta Encore Mastercard: no annual fee and Gap Inc. rewards shared with Old Navy, Gap and Banana Republic. Rewards are store credit.",
   },
   "amex-biz-platinum": {
     title: "American Express Business Platinum Card: $895 Fee & Benefits | OpenCard",
@@ -263,24 +269,24 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
   // CTR batch 5 (2026-11-16): Ulta + top-query pages. Facts re-checked on issuer pages 2026-11-16.
   // CTR test 2026-11-23: Ulta "ulta credit card" 0-click / high-impression page. Facts re-checked on ulta.com/rewards/credit-card 2026-11-23.
   "comenity-ulta-beauty-mastercard": {
-    title: "Ulta Credit Card: 20% Off First Purchase, 2 pts per $1 | OpenCard",
-    description: "Comenity Ulta Beauty Rewards Mastercard: 20% off your first Ulta purchase, $0 annual fee, 2 points per $1 at Ulta Beauty, 1 point per $3 elsewhere.",
+    title: "Ulta Credit Card: No Annual Fee, 20% Off First Buy (2026)",
+    description: "Ulta Beauty Rewards Mastercard: $0 annual fee, 20% off your first qualifying Ulta purchase, 2 points per $1 at Ulta and 1 point per $3 elsewhere.",
   },
   "capital-one-spark-cash-plus": {
     title: "Spark Cash Plus: 2% Cash Back, 2.99% Late Fee, Refundable $150 Fee | OpenCard",
     description: "Capital One Spark Cash Plus is a charge card: unlimited 2% cash back, a $150 annual fee refunded each year you spend at least $150,000, a 2.99% late fee and no foreign transaction fees.",
   },
   "capital-one-spark-cash": {
-    title: "Capital One Spark Cash: 2% Cash Back, $0 Intro Annual Fee, Then $95 | OpenCard",
-    description: "Capital One Spark Cash for Business: unlimited 2% cash back on every purchase, 5% on hotels and rental cars booked through Capital One Business Travel, and a $0 annual fee for the first year, then $95.",
+    title: "Capital One Spark Cash: $0 First-Year Fee, Then $95 (2026)",
+    description: "Capital One Spark Cash for Business: unlimited 2% cash back on every purchase. $0 annual fee for the first year, then $95. No foreign transaction fees.",
   },
   "citi-secured-mastercard": {
     title: "Citi Secured Mastercard: No Annual Fee, $200 Minimum Deposit | OpenCard",
     description: "Citi Secured Mastercard: no annual fee and no rewards. Your $200 to $2,500 security deposit sets your credit limit, you get FICO Score access, and responsible use may let you upgrade to the Citi Diamond Preferred card.",
   },
   "chase-united-club-infinite": {
-    title: "United Club Card: $695 Fee, United Club Membership, 2 Free Bags | OpenCard",
-    description: "Chase's United Club Card: $695 annual fee, United Club membership, free first and second checked bags for you and one companion, Premier Access, 5 miles total per $1 on United tickets and 2 miles per $1 on dining and travel.",
+    title: "United Club Card: $695 Annual Fee & Club Membership (2026)",
+    description: "Chase United Club Card: $695 annual fee, United Club membership and free first and second checked bags for you and one companion. Compare benefits.",
   },
 };
 
@@ -354,8 +360,27 @@ export function cardSeoMeta(card: CreditCard, lang: string, closed: boolean = is
       : c.flat(p.unit(p.baseRate));
   const sep = lang === "zh" || lang === "zh-cn" ? "：" : ": ";
   const end = lang === "zh" || lang === "zh-cn" ? "。" : ". ";
+  // Keep product identity for long names; abbreviate issuers and omit networks
+  // before falling back to the fee-only hook. Descriptions retain the full name.
+  const titleName = `${name}${sep}${feeText} (2026)`.length <= 60 ? name : name
+    .replace(/American Express/g, "Amex")
+    .replace(/Bank of America/g, "BofA")
+    .replace(/\s+(?:(?:World(?: Elite| Legend)?) )?Mastercard\b/g, "")
+    .replace(/\s+Visa Signature\b/g, "")
+    .replace(/\s+from Barclays$/g, "")
+    .replace(/Cash Rewards/g, "Cash")
+    .replace(/for Excellent Credit/g, "Excellent Credit");
+  const titleBase = `${titleName}${sep}${feeText}`;
+  const titleWithRate = `${titleBase}${lang === "zh" || lang === "zh-cn" ? "，" : ", "}${titleTail} (2026)`;
+  const descriptionBase = `${name}${sep}${feeText}${end}`.trim();
+  // Add whole sentences only: never truncate a rate's qualification or a fee.
+  let description = descriptionBase;
+  for (const sentence of [earning, knownNoForeignFee(card) ? c.noFx : "", c.tail]) {
+    const candidate = `${description} ${sentence}`.replace(/\s{2,}/g, " ").trim();
+    if (candidate.length <= 155) description = candidate;
+  }
   return {
-    title: `${name}${sep}${feeText}${lang === "zh" || lang === "zh-cn" ? "，" : ", "}${titleTail} | OpenCard`,
-    description: `${name}${sep}${feeText}${end}${earning}${knownNoForeignFee(card) ? c.noFx : ""}${c.tail}`.replace(/\s{2,}/g, " ").trim(),
+    title: titleWithRate.length <= 60 ? titleWithRate : `${titleBase} (2026)`,
+    description,
   };
 }

@@ -46,8 +46,8 @@ export interface CardLabels {
 
 const zh: Record<string, string> = {
   "site.title": "AI 幫你選對卡",
-  "site.metaTitle": "OpenCard 美國信用卡比較：回饋、年費、開卡禮一次看",
-  "site.metaDescription": "200 多張美國信用卡一次比較：年費、開卡禮、回饋比例和福利整理，資料對照發卡銀行官網。用 AI 幫你找出最適合你的那張卡。",
+  "site.metaTitle": "美國信用卡比較 2026：年費、回饋、開卡禮 | OpenCard",
+  "site.metaDescription": "比較 200 多張美國信用卡的年費、回饋和開卡禮，資料對照發卡銀行官網。依消費習慣篩選，或用 AI 找適合你的卡。",
   "site.subtitle": "先比較美國信用卡的年費、回饋和福利，再用 AI 依你的消費習慣推薦。",
   "card.name": "卡片名稱",
   "card.issuer": "發卡機構",
@@ -183,8 +183,8 @@ const zh: Record<string, string> = {
 
 const en: Record<string, string> = {
   "site.title": "AI-Powered Credit Card Selection",
-  "site.metaTitle": "Best Credit Cards to Compare (2026): Fees, Rewards & Welcome Offers | OpenCard",
-  "site.metaDescription": "Comparing credit cards? See 200+ US cards side by side — annual fees, rewards rates, welcome offers and benefits, with facts checked against issuer pages. Filter by how you spend or get an AI pick.",
+  "site.metaTitle": "Credit Cards 2026: Compare Fees & Rewards | OpenCard",
+  "site.metaDescription": "Compare 200+ US credit cards: annual fees, rewards and welcome offers, checked against issuer pages. Filter by spending or find a card with AI.",
   "site.subtitle": "Compare US credit cards by annual fee, rewards and benefits — then get an AI pick for the way you spend.",
   "card.name": "Card Name",
   "card.issuer": "Issuer",

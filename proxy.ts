@@ -1,16 +1,20 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextFetchEvent, NextRequest, NextResponse } from "next/server";
 import { locales, defaultLocale } from "@/lib/i18n";
 import { getRemovedCard } from "@/lib/removed-cards";
 
+import { trackAiRequest } from "@/lib/ai-referrers";
+
 const PUBLIC_FILE = /^\/.*\..*$/;
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest, event: Pick<NextFetchEvent, "waitUntil">) {
   const pathname = req.nextUrl.pathname;
 
   // Skip public files and API routes
   if (PUBLIC_FILE.test(pathname) || pathname.startsWith("/api/")) {
     return NextResponse.next();
   }
+
+  trackAiRequest(req, event);
 
   // Check if pathname starts with a locale
   const pathnameLocale = locales.find(
