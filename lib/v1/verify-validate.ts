@@ -100,7 +100,7 @@ export function patternToRegex(p: string): RegExp {
   return new RegExp("^" + re + "$");
 }
 
-/** Callers must pass dispatchable patterns only. Query and fragment are ignored. */
+/** Callers must pass dispatchable patterns only. Ignore query/fragment on both URLs and patterns. */
 export function urlMatchesWhitelist(url: string, patterns: string[]): boolean {
   let normalized: string;
   try {
@@ -110,7 +110,7 @@ export function urlMatchesWhitelist(url: string, patterns: string[]): boolean {
   } catch {
     return false;
   }
-  return patterns.some((p) => patternToRegex(p).test(normalized));
+  return patterns.some((p) => patternToRegex(p.split(/[?#]/, 1)[0]).test(normalized));
 }
 
 /** Amex evidence policy: excerpt capped at 200 chars (no snapshots). */

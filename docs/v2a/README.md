@@ -74,6 +74,8 @@ Go-live checklist:
 1. Provision the existing Neon/Postgres database. Create the non-owner `opencard_api` login separately with a generated password. Do not put credentials in commands, commits or logs.
 2. On the operator's machine (or the GitHub Actions runner as described below), create `~/.opencard-v1-private/admin.env` with mode **600**, containing `V1_ADMIN_DATABASE_URL=<owner URL>`. The owner URL is read **only** from this file, never from process/Vercel env. Never upload this file to Vercel or copy it into the repository.
 3. Run `npx tsx scripts/v1-migrate.ts`. Migrations 0001–0005 create the five frozen tables plus `consensus_suggestions`, isolated `task_gold_answers`, assignments, invites and historical scoring metadata. 0004 enforces exactly three votes, a unique suggestion per task, immutable ledger rows and network diversity metadata. Incompatible old quorum values abort migration for operator review. 0005 adds terminal disputed vote outcomes, repairs existing disputed votes, and restricts API task updates to open → quorum; the offline role retains settlement transitions.
+
+   Pending migration `0006_agents_created_at_index.sql` adds the daily signup-count index. Do not merge until KC approves via the OpenCard lead; do not apply it to production as part of this PR. The migration runner applies all pending files, so obtain separate application approval before running it. Migrations use forward SQL only; operator rollback is `DROP INDEX IF EXISTS agents_created_at_idx;`.
 4. Apply `db/roles/opencard_api_grants.sql` as the owner using your local DB client (after every migration). The API role cannot read gold answers, scoring metadata, migration state or suggestions, and cannot delete/truncate tables. Do not use an owner URL for the runtime. Agent contact email is insert-only for the API; no `agents` UPDATE privilege is granted. `public.v1_lock_agent(text)` is an owner-created, fixed-search-path `SECURITY DEFINER` function that only locks the matching agent row and returns its public score/tier snapshot, preserving serialized spending and vote snapshots without profile writes. Its execution is revoked from PUBLIC and granted only to the API role.
 
    The expected permission role is `opencard_api`. To use a differently named runtime login, create it as a non-owner with `INHERIT` and run `GRANT opencard_api TO runtime_login` as the owner, then use that login in `V1_DATABASE_URL`. The transition guard checks `pg_has_role(..., 'USAGE')`: the API role itself, logins that directly or indirectly inherit its privileges, and logins that issue `SET ROLE opencard_api` are limited to open → quorum. The settle/admin role used by `V1_ADMIN_DATABASE_URL` must not hold a USAGE grant of `opencard_api` (direct or inherited), and must not `SET ROLE` to it. On PostgreSQL 16+, a CREATEROLE owner's automatic ADMIN grant has INHERIT FALSE by default (`createrole_self_grant=''`), so it does not confer USAGE and does not block settlement. The grants script continues to target the permission role, so changing the login requires no migration edits.
@@ -85,7 +87,7 @@ Go-live checklist:
    npx tsx scripts/v1-load-gold.ts ../gold-v1.2.json ../sources-whitelist-v1.1.json
    ```
 
-   On the first load, this seeds the whitelist and skips gold entries without regular signals. Import regular pipeline signals in step 6, then rerun this loader to create matching gold tasks. The loader requires a matching regular task for the same card/field/type, copies its blind flag, current value and approved source list, and never derives public values from a gold answer. Entries without a matching presentation or whose reference URL is outside that source list are skipped (`gold_skipped_no_template`). Both loaders use `t_<24 hex>` IDs; reload rotates legacy UUIDs too. The loader respects official/dispatchable/field restrictions and logs counts only. Changed, closed or expired gold tasks get fresh IDs; historical answers are preserved. Source withdrawal retires the task. Refresh or withdraw gold immediately when official values change; a reload does not revalidate the reference file against live sources.
+   On the first load, this seeds the whitelist and skips gold entries without regular signals. Import regular pipeline signals in step 6, then rerun this loader to create matching gold tasks. The loader requires a matching regular task for the same card/field/type, copies its blind flag, current value and approved source list, and never derives public values from a gold answer. Source matching ignores query strings and fragments on both reference URLs and approved source patterns; stored/public source URLs remain unchanged. Entries without a matching presentation or whose reference URL is outside that source list are skipped (`gold_skipped_no_template`). Both loaders use `t_<24 hex>` IDs; reload rotates legacy UUIDs too. The loader respects official/dispatchable/field restrictions and logs counts only. Changed, closed or expired gold tasks get fresh IDs; historical answers are preserved. Source withdrawal retires the task. Refresh or withdraw gold immediately when official values change; a reload does not revalidate the reference file against live sources.
 6. Import regular task signals from existing audit/adaptor/scraper findings:
 
    ```sh
@@ -124,7 +126,13 @@ email monitor catches failed runs; no notification integration is added here.
 The schedule is `30 13 * * *`: 13:30 UTC / 05:30 PST daily. GitHub cron is UTC-only
 and ignores timezone settings here; from 2027-03-14 this drifts to 06:30 PDT until
 2027-11-07. GitHub may delay scheduled jobs; the default regular/gold lifetimes
-are 24 hours, so this is not a continuous-availability guarantee.
+are 24 hours, so this is not a continuous-availability guarantee. Ingestion creates
+fresh tasks after expiry; it skips active card/field tasks without extending their
+expiry. A refresh just before expiry can therefore skip a task that expires soon
+afterward, leaving it absent until the next successful refresh. Gold reload likewise
+preserves an unchanged open task's expiry. API dispatch and submission enforce
+expiry immediately; settlement later marks overdue open tasks expired and reverses
+pending rewards. Assignment expiry frees an abandoned seat but never renews the task.
 
 Secrets are scoped to the materialization step with shell tracing disabled.
 The runner writes the single `V1_ADMIN_DATABASE_URL=...` assignment to

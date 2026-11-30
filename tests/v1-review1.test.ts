@@ -90,6 +90,31 @@ describe("review 1 regression coverage", () => {
     assert.match(replacement, /^t_[a-f0-9]{24}$/);
   });
 
+  it("loads and accepts evidence for query/fragment catalog sources with identical regular/gold presentation", async () => {
+    for (const suffix of ["?ref=synthetic", "#details"]) {
+      const card = newId("card").replaceAll("_", "-");
+      const source = `https://issuer.example/cards/${card}${suffix}`;
+      assert.equal(await ingestTask(db, { card_id: card, field: "annual_fee", type: "fee_check",
+        origin: "weekly", blind: true, current_value: null, allowed_sources: [source] }), true);
+      const input = { rules: [], items: [{ gold_id: newId("gold"), card_id: card,
+        field: "annual_fee", type: "fee_check", gold_answer: answer, source_url: source }] };
+      assert.equal((await loadGold(db, input, wl)).gold_created, 1);
+      const rows = (await pg.query<{ task_id: string; allowed_sources: string[]; blind: boolean; current_value: unknown }>(
+        `SELECT task_id, allowed_sources, blind, current_value FROM tasks WHERE card_id = $1 ORDER BY is_gold`, [card])).rows;
+      assert.equal(rows.length, 2);
+      assert.deepEqual(rows.map(({ task_id, ...presentation }) => {
+        assert.match(task_id, /^t_[a-f0-9]{24}$/);
+        return presentation;
+      }), Array(2).fill({ allowed_sources: [source], blind: true, current_value: null }));
+      const a = await agent();
+      for (const row of rows) await submit(a.key, row.task_id, source);
+      assert.equal((await loadGold(db, input, wl)).gold_unchanged, 1);
+      const missing = { rules: [], items: [{ ...input.items[0], gold_id: newId("gold"),
+        source_url: `https://issuer.example/cards/${card}-other` }] };
+      assert.equal((await loadGold(db, missing, wl)).gold_skipped_no_template, 1);
+    }
+  });
+
   it("reload replaces a legacy gold UUID even when its presentation and answer are unchanged", async () => {
     const pair = await taskPair(true);
     const legacy = "12345678-1234-4234-8234-123456789abc";
