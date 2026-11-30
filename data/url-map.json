@@ -312,6 +312,7 @@
   "amex-blue-cash-preferred": {
     "issuer": "amex",
     "sources": {
+      "official": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/",
       "uscreditcardguide": "https://www.uscreditcardguide.com/blue-cash-preferred-credit-card/",
       "tpg": "https://thepointsguy.com/credit-cards/american-express-blue-cash-preferred/"
     }
