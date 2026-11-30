@@ -173,3 +173,16 @@ test("render body read failure uses fallback", async (t) => {
   assert.equal(response.status, 410);
   assert.ok((await response.text()).includes(removedCardCopy.en.heading));
 });
+
+test("transferred Royal Caribbean URL returns noindex 410 with Royal ONE first", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => { throw new Error("offline"); });
+  for (const locale of locales) {
+    const response = await GET(new NextRequest(`${origin}/${locale}/cards/barclays-royal-caribbean-visa-signature`));
+    assert.equal(response.status, 410);
+    assert.equal(response.headers.get("x-robots-tag"), "noindex");
+    const html = await response.text();
+    const links = [...html.matchAll(/href="([^"]*\/cards\/[^"]*)"/g)].map((match) => match[1]);
+    assert.equal(links[0], `/${locale}/cards/boa-royal-one`);
+    assert.doesNotMatch(html, /50,000|spending \$1,000/);
+  }
+});

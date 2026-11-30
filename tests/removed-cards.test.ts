@@ -86,3 +86,12 @@ test("clear renames use 301 for both URL variants; removed cards have no redirec
     assert.equal(redirect.permanent, true);
   }
 });
+
+// The transferred listing must keep its existing successor first.
+test("Royal Caribbean transferred listing points first to Royal ONE", () => {
+  const card = removedCards.find(({ id }) => id === "barclays-royal-caribbean-visa-signature");
+  assert.ok(card);
+  assert.match(card.name, /Transferred/);
+  assert.equal(card.alternatives[0], "boa-royal-one");
+  assert.ok(!card.alternatives.includes("boa-royal-one-plus"));
+});

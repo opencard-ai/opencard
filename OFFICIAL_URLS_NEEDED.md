@@ -337,7 +337,6 @@
 - Frontier Airlines World Mastercard® (ID: barclays-frontier-airlines-world-mastercard)
 - Gap Good Rewards Mastercard® (ID: barclays-gap-good-rewards-mastercard)
 - Old Navy Navyist Rewards Mastercard® (ID: barclays-old-navy-navyist-rewards-mastercard)
-- Royal Caribbean Visa Signature® Card (ID: barclays-royal-caribbean-visa-signature)
 - Capital One Journey Student Credit Card (ID: capital-one-journey-student)
 - American Airlines AAdvantage® Mastercard® (Citi) (ID: citi-american-airlines-mastercard)
 - Emirates Skywards Premium World Elite Mastercard® (ID: emirates-skywards-mastercard)
