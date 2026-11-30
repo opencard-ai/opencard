@@ -5,6 +5,10 @@ on:
     # Schedules only fire from the default branch; takes effect after merge.
     # 05:30 PST; from 2027-03-14 this drifts to 06:30 PDT until 2027-11-07.
     - cron: '30 13 * * *'
+    # Safety net for a dropped/late primary, not a second daily settle.
+    # Around noon PT: 12:00 PST now through 2027-03-14; then 13:00 PDT
+    # from 2027-03-14 until 2027-11-07.
+    - cron: '0 20 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,17 +20,68 @@ jobs:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
+      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check for a successful settle in this daily cycle
+        id: cycle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +x
+          set -euo pipefail
+          # Both schedule and manual dispatch use the latest reached 13:30 UTC.
+          # Compare run_started_at of completed successes, including late primaries
+          # and noon catch-ups. A rolling 20h window would skip the next morning
+          # after a noon backup (only 17.5h apart).
+          now=$(date -u +%s)
+          cutoff=$(date -u -d "$(date -u -d "@$now" +%F) 13:30:00" +%s)
+          if (( now < cutoff )); then
+            cutoff=$((cutoff - 86400))
+          fi
+          cutoff_iso=$(date -u -d "@$cutoff" +%Y-%m-%dT%H:%M:%SZ)
+          echo "Cycle cutoff: $cutoff_iso"
+          # Paginate so a busy dispatch history cannot hide a successful settle.
+          # Suppress API errors/response dumps; a failed lookup must fail closed.
+          if ! prior=$(gh api --paginate \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/v2a-daily-refresh.yml/runs?status=success&per_page=100" \
+            2>/dev/null | jq -sr --arg current "$GITHUB_RUN_ID" --argjson cutoff "$cutoff" '
+              if length == 0 or any(.[]; (.workflow_runs | type) != "array")
+              then error("Invalid workflow run response") else . end
+              | [.[] | .workflow_runs[]
+                | select((.id | tostring) != $current)
+                | select(.status == "completed" and .conclusion == "success")
+                | select((.run_started_at | fromdateiso8601) >= $cutoff)]
+              | sort_by(.run_started_at) | last
+              | if . == null then "" else [.id, .run_started_at] | @tsv end
+            ' 2>/dev/null); then
+            echo '::error::Cannot determine whether this cycle already succeeded'
+            exit 1
+          fi
+          if [[ -n "$prior" ]]; then
+            IFS=$'\t' read -r run_id started_at <<< "$prior"
+            echo 'should_run=false' >> "$GITHUB_OUTPUT"
+            message="Skipped: successful run $run_id started at $started_at"
+          else
+            echo 'should_run=true' >> "$GITHUB_OUTPUT"
+            message="Run: no successful run since $cutoff_iso"
+          fi
+          echo "$message"
+          echo "$message" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.cycle.outputs.should_run == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - if: steps.cycle.outputs.should_run == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - if: steps.cycle.outputs.should_run == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Materialize private inputs
+        if: steps.cycle.outputs.should_run == 'true'
         shell: bash
         env:
           V1_ADMIN_DATABASE_URL: ${{ secrets.V1_ADMIN_DATABASE_URL }}
@@ -54,6 +109,7 @@ jobs:
           printf '%s' "$V1_WHITELIST_JSON" > "$RUNNER_TEMP/v2a-private/whitelist.json"
           chmod 600 "$HOME/.opencard-v1-private/admin.env" "$RUNNER_TEMP/v2a-private/"*.json
       - name: Refresh tasks and settle
+        if: steps.cycle.outputs.should_run == 'true'
         shell: bash
         run: |
           set +x
@@ -67,6 +123,7 @@ jobs:
           node --import tsx scripts/v1-load-gold.ts "$private_dir/gold.json" "$private_dir/whitelist.json"
           node --import tsx scripts/v1-settle.ts
       - name: Require unauthenticated API response 401
+        if: steps.cycle.outputs.should_run == 'true'
         shell: bash
         run: |
           set -euo pipefail
