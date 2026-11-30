@@ -1583,12 +1583,6 @@
       "official": "https://www.barclays.us/credit-cards/old-navy-navyist"
     }
   },
-  "barclays-royal-caribbean-visa-signature": {
-    "issuer": "barclays",
-    "sources": {
-      "official": "https://www.barclays.us/credit-cards/royal-caribbean"
-    }
-  },
   "bilt-blue": {
     "issuer": "bilt",
     "sources": {

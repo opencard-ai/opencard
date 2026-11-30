@@ -38,6 +38,16 @@ export const removedCards: readonly {
       "chase-freedom-unlimited",
     ],
   },
+  {
+    id: "barclays-royal-caribbean-visa-signature",
+    name: "Royal Caribbean Visa Signature® Card (Transferred)",
+    removedOn: "2026-11-30",
+    alternatives: [
+      "boa-royal-one",
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+    ],
+  },
 ];
 
 export function getRemovedCard(id: string) {
