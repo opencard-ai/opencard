@@ -65,7 +65,7 @@
     {
       "url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/",
       "title": "Blue Cash Preferred® Card | American Express",
-      "notes": "Checked 2026-10-19: $0 intro annual fee first year, then $95; $250 after $3,000 in 6 months; only statement-credit benefit listed is the $120 Disney Streaming Credit (up to $10/month). | Official Amex page 2026-10-19: Earn $250 Cash Back after you spend $3,000 in purchases in the first 6 months; $0 intro annual fee first year, then $95."
+      "notes": "Checked 2026-10-19: $0 intro annual fee first year, then $95; $250 after $3,000 in 6 months; only statement-credit benefit listed is the $120 Disney Streaming Credit (up to $10/month). | Official Amex page 2026-10-19: Earn $250 Cash Back after you spend $3,000 in purchases in the first 6 months; $0 intro annual fee first year, then $95. | Welcome offer rechecked 2026-11-30 (rendered GET 200): As High As $300 Cash Back after $3,000 in the first 6 months; offers vary and eligibility is not guaranteed."
     },
     {
       "url": "https://thepointsguy.com/credit-cards/reviews/blue-cash-preferred-american-express-credit-card-review/"
@@ -78,7 +78,7 @@
       "notes": "DoC best current sign-up bonus list"
     }
   ],
-  "last_updated": "2026-11-10T12:00:00.000Z",
+  "last_updated": "2026-11-30",
   "hotel_program": null,
   "application_rules": {
     "rules": [],
@@ -96,24 +96,28 @@
     }
   ],
   "welcome_offer": {
-    "bonus_points": 250,
+    "bonus_points": 0,
     "spending_requirement": 3000,
     "time_period_months": 6,
-    "description": "Earn 250 Statement Credit bonus points after spending $3,000 on purchases in the first 6 months.",
+    "description": "Variable welcome offer: up to $300 cash back (\"As High As $300 Cash Back\") after you spend $3,000 in purchases on your new Card within the first 6 months of Card Membership. Welcome offers vary and you may not be eligible for an offer. Cash back is received as Reward Dollars; American Express shows the exact amount after you apply.",
     "point_program": "Statement Credit",
-    "estimated_value": 250,
     "notes": [
       "Official Amex page 2026-10-19 shows $250; referral/targeted offers up to $300 reported by third parties.",
       "2026-10-27 offer-watch auto-apply (two independent official fetches): bonus_points 250 -> 300. Sources: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/.",
       "2026-11-02 rendered official Amex page: \"Earn $250 Cash Back after you spend $3,000 in purchases on your new Card within the first 6 months\"; reverting 10/27 auto-apply of 300 (likely variant/targeted).",
       "2026-11-04 offer-watch auto-apply (two independent official fetches): bonus_points 250 -> 300. Sources: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/.",
-      "2026-11-10 offer-watch auto-apply (two independent official fetches): bonus_points 300 -> 250. Sources: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/."
+      "2026-11-10 offer-watch auto-apply (two independent official fetches): bonus_points 300 -> 250. Sources: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/.",
+      "2026-11-30 official Amex product page (rendered GET 200, 2:50:11 PM PST): \"Apply and find out your welcome offer As High As $300 Cash Back\" after $3,000 in purchases within the first 6 months. Welcome offers vary and you may not be eligible for an offer. Following the existing Amex variable-offer convention: bonus_points 0, bonus_value Varies, bonus_points_max 300; no fixed estimated value. Source: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/."
     ],
-    "last_verified": "2026-11-10"
+    "last_verified": "2026-11-30",
+    "bonus_points_max": 300,
+    "bonus_value": "Varies",
+    "offer_status": "as_high_as_ymmv",
+    "is_elevated": false
   },
   "last_scraped": "2026-04-24",
-  "last_verified": "2026-11-10",
-  "next_review": "2026-12-10T00:00:00.000Z",
+  "last_verified": "2026-11-30",
+  "next_review": "2026-12-30T00:00:00.000Z",
   "cfpb_source": "Q3_2025",
   "cash_advance_fee_flat": 5,
   "cash_advance_fee_pct": 3,
