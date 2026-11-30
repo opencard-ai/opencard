@@ -149,9 +149,14 @@ function withoutPromoRates(card: CreditCard): CreditCard {
 }
 
 const OVERRIDES: Record<string, { title: string; description: string }> = {
+  // Growth CTR 2026-11-30: issuer-checked base rewards; no welcome or tier boosts.
+  "boa-biz-advantage-unlimited-cash": {
+    title: "BofA Business Unlimited Cash: $0 Annual Fee (2026)",
+    description: "Bank of America Business Advantage Unlimited Cash Rewards: $0 annual fee and unlimited 1.5% cash back on all purchases. Compare business cash-back cards.",
+  },
   "boa-biz-advantage-customized-cash": {
-    title: "BofA Business Customized Cash: No Annual Fee (2026)",
-    description: "Bank of America Business Advantage Customized Cash Rewards: $0 annual fee, 3% in your chosen category on up to $50,000 a year, then 1%; 2% on dining.",
+    title: "BofA Business Customized Cash Rewards: No Annual Fee (2026)",
+    description: "Bank of America Business Customized Cash Rewards: $0 annual fee and your choice of cash-back category. Review spending caps and dining rewards.",
   },
   // CTR batch 3 (2026-11-02): GSC pages at position 8-30 with 0 clicks. DB + issuer facts only.
   "chase-ink-biz-unlimited": {
@@ -159,8 +164,8 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
     description: "Chase Ink Business Unlimited: $0 annual fee, unlimited 1.5% cash back on business purchases and a 3% foreign transaction fee.",
   },
   "capital-one-quicksilver": {
-    title: "Capital One Quicksilver: No Annual Fee, 1.5% Back (2026)",
-    description: "Capital One Quicksilver: $0 annual fee, unlimited 1.5% cash back on every purchase and no foreign transaction fees. Compare flat-rate cards.",
+    title: "Capital One Quicksilver Cash Rewards: $0 Annual Fee (2026)",
+    description: "Capital One Quicksilver cash-back card: $0 annual fee, unlimited 1.5% cash back on every purchase and no foreign transaction fees.",
   },
   "southwest-rapid-rewards-premier": {
     title: "Southwest Rapid Rewards Premier: $149 Annual Fee (2026)",
@@ -239,8 +244,8 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
     description: "American Express Blue Business Plus: $0 annual fee and 2x Membership Rewards points on the first $50,000 of purchases each year (1x after). Transferable points for a business that wants rewards it can use, not just cash back.",
   },
   "boa-biz-advantage-travel": {
-    title: "Bank of America Business Travel Rewards: Fees & Points | OpenCard",
-    description: "Business Advantage Travel Rewards (WorldPoints): no annual or international transaction fees, 1.5 points per $1 on everyday purchases and 3 points on travel through BofA Travel.",
+    title: "Bank of America Business Travel: No Annual Fee (2026)",
+    description: "Bank of America Business Travel Rewards: $0 annual fee, 1.5 points per $1 on everyday purchases; 3 points per $1 through BofA Travel.",
   },
   "barclays-gap-good-rewards-mastercard": {
     title: "Gap Credit Card: No Annual Fee, 20% Off First Buy (2026)",

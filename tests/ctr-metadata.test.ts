@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { cardSeoMeta } from "../lib/card-seo";
+import { knownNoForeignFee } from "../lib/foreign-fee";
 import { t } from "../lib/i18n";
 import { getAllCards, isClosedToNewApplicants, type CreditCard } from "../lib/cards";
 
-const ids = ["comenity-ulta-beauty-mastercard", "barclays-old-navy-navyist-rewards-mastercard", "chase-ink-biz-unlimited", "capital-one-quicksilver", "chase-ink-biz-cash", "capital-one-spark-cash", "chase-united-club-infinite", "barclays-banana-republic-rewards-mastercard", "capital-one-savor", "barclays-gap-good-rewards-mastercard", "southwest-rapid-rewards-premier", "boa-biz-advantage-customized-cash", "barclays-athleta-rewards-mastercard"];
+const ids = ["comenity-ulta-beauty-mastercard", "barclays-old-navy-navyist-rewards-mastercard", "chase-ink-biz-unlimited", "capital-one-quicksilver", "chase-ink-biz-cash", "capital-one-spark-cash", "chase-united-club-infinite", "barclays-banana-republic-rewards-mastercard", "capital-one-savor", "barclays-gap-good-rewards-mastercard", "southwest-rapid-rewards-premier", "boa-biz-advantage-customized-cash", "boa-biz-advantage-travel", "boa-biz-advantage-unlimited-cash", "barclays-athleta-rewards-mastercard"];
 function card(id: string): CreditCard { return JSON.parse(readFileSync(new URL(`../data/cards/${id}.json`, import.meta.url), "utf8")); }
 function check(meta: { title: string; description: string }) {
   assert.ok(meta.title.length <= 60, `${meta.title.length}: ${meta.title}`);
@@ -22,6 +23,31 @@ test("all CTR card targets fit the full rendered snippet budget", () => {
     assert.match(meta.description, /store credit/);
   }
 });
+test("Growth CTR snippets distinguish cash products and respect the no-FX evidence rule", () => {
+  const quicksilver = cardSeoMeta(card("capital-one-quicksilver"), "en");
+  assert.match(quicksilver.title, /Quicksilver Cash Rewards/);
+  assert.doesNotMatch(quicksilver.title, /capital 1/i);
+  assert.match(quicksilver.description, /cash-back card/);
+  const customized = cardSeoMeta(card("boa-biz-advantage-customized-cash"), "en");
+  assert.match(customized.title, /Business Customized Cash Rewards/);
+  // The record does not capture the issuer's combined choice/dining cap.
+  assert.doesNotMatch(customized.description, /3%|2%|50,000/);
+  const unlimited = cardSeoMeta(card("boa-biz-advantage-unlimited-cash"), "en");
+  assert.match(unlimited.title, /Business Unlimited Cash/);
+  assert.doesNotMatch(unlimited.title, /Cash Rewards/);
+  assert.match(unlimited.description, /unlimited 1\.5%/);
+  assert.doesNotMatch(unlimited.description, /1\.87|2\.62/);
+  for (const id of ["capital-one-quicksilver", "boa-biz-advantage-customized-cash", "boa-biz-advantage-travel", "boa-biz-advantage-unlimited-cash"]) {
+    const record = card(id);
+    const meta = cardSeoMeta(record, "en");
+    assert.match(meta.title, /No Annual Fee|\$0 Annual Fee/);
+    assert.doesNotMatch(meta.description, /bonus|welcome|best ever/i);
+    if (!knownNoForeignFee(record)) {
+      assert.doesNotMatch(meta.description, /no (?:foreign|international) transaction fees?/i);
+    }
+  }
+});
+
 test("default template keeps fee and year, with no invented or expired offer", () => {
   const base = card("citi-double-cash");
   for (const lang of ["en", "zh"] as const) {
