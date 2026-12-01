@@ -61,8 +61,14 @@ export async function incrementAiVisit(source: AiSource, path: string, getStore:
     if (!(AI_SOURCES as readonly string[]).includes(source) || normalizeLandingPath(path) !== path) return;
     const store = await getStore();
     await store?.hincrby(aiCounterKey(now.toISOString().slice(0, 10)), `${source}:${path}`, 1);
-  } catch {
-    // Fail open, with no error logging: client errors may contain credentials.
+  } catch (err) {
+    try {
+      // Client messages may contain credentials; log only source and error type.
+      const name = err instanceof Error && typeof err.name === "string" ? err.name : typeof err;
+      console.error(`[ai-referrers] increment failed: source=${source} errorType=${name}`);
+    } catch {
+      // Logging must also fail open.
+    }
   }
 }
 
