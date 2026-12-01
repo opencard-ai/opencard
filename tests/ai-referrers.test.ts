@@ -51,15 +51,51 @@ test("daily UTC key and hash field contain only date, source and normalized path
   assert.equal(calls.length, 1);
   for (const date of ["bad", "2026-02-30", "2026-13-01"]) assert.throws(() => aiCounterKey(date));
 });
-test("counter fails open on missing env, absent Redis, factory failures and write failures", async () => {
+test("counter fails open on missing env and absent Redis", async () => {
   assert.equal(await aiCounterStore({}), null);
   assert.equal(await aiCounterStore({ UPSTASH_KV_REST_API_URL: "mock-only" }), null);
   await incrementAiVisit("claude", "/zh", () => aiCounterStore({}));
   await incrementAiVisit("claude", "/zh", async () => null);
-  await incrementAiVisit("claude", "/zh", async () => { throw new Error("mock failure"); });
-  const { store } = mockStore();
-  store.hincrby = async () => { throw new Error("mock failure"); };
-  await incrementAiVisit("claude", "/zh", async () => store);
+});
+test("increment failures log only source and error type and still resolve", async (t) => {
+  const log = t.mock.method(console, "error", () => {});
+  t.after(() => log.mock.restore());
+  const path = "/en/cards/citi-double-cash";
+  const url = "https://example.upstash.io";
+  const token = "gQsecret";
+  const message = `${url} token=${token}`;
+  const failures: [unknown, string][] = [
+    [new Error(message), "Error"],
+    [new TypeError(message), "TypeError"],
+    [message, "string"],
+    [{ message }, "object"],
+    [null, "object"],
+    [undefined, "undefined"],
+  ];
+  for (const [failure, name] of failures) {
+    for (const stage of ["factory", "write"]) {
+      log.mock.resetCalls();
+      const { store } = mockStore();
+      store.hincrby = async () => { throw failure; };
+      const getStore = stage === "factory" ? async () => { throw failure; } : async () => store;
+      await assert.doesNotReject(() => incrementAiVisit("chatgpt", path, getStore));
+      assert.equal(log.mock.callCount(), 1);
+      const args = log.mock.calls[0].arguments;
+      assert.equal(args.length, 1);
+      assert.ok(typeof args[0] === "string", "log contains only text");
+      const text = args[0] as string;
+      for (const forbidden of [path, url, token, message, "https://", "token="]) {
+        assert.ok(!text.includes(forbidden), "log excludes sensitive failure and request data");
+      }
+      assert.ok(text === `[ai-referrers] increment failed: source=chatgpt errorType=${name}`,
+        "log contains only the static prefix, source and error type");
+    }
+  }
+});
+test("increment still resolves if error logging throws", async (t) => {
+  const log = t.mock.method(console, "error", () => { throw new Error("logger failure"); });
+  t.after(() => log.mock.restore());
+  await assert.doesNotReject(() => incrementAiVisit("claude", "/zh", async () => { throw new Error("store failure"); }));
 });
 test("request hook schedules once without waiting or forwarding PII; skips non-documents", async () => {
   const { store, calls } = mockStore();
