@@ -49,6 +49,17 @@ describe("v1 whitelist globs, evidence policy and offline settlement", () => {
     assert.ok(!urlMatchesWhitelist("https://evil.example/https://www.americanexpress.com/us/credit-cards/card/x", ["https://www.americanexpress.com/us/credit-cards/card/**"]));
   });
 
+  it("matches literal catalog sources with query/fragment without widening hosts or path boundaries", () => {
+    for (const suffix of ["?ref=synthetic", "#details", "?ref=synthetic#details"]) {
+      const pattern = `https://issuer.example/cards/fake${suffix}`;
+      assert.ok(urlMatchesWhitelist("https://issuer.example/cards/fake?other=1#other", [pattern]));
+      assert.ok(urlMatchesWhitelist("https://issuer.example/cards/fake/terms", [pattern]));
+      for (const target of ["https://issuer.example/cards/fake-other", "https://evil.example/cards/fake",
+        "https://issuer.example.evil/cards/fake", "http://issuer.example/cards/fake",
+        "https://user@issuer.example/cards/fake"]) assert.ok(!urlMatchesWhitelist(target, [pattern]));
+    }
+  });
+
   it("link_check normalisation: host+path, no query/fragment, trailing slash and scheme insensitive", () => {
     assert.equal(normalizeLinkUrl("https://A.example.com/p/?x=1#f"), normalizeLinkUrl("http://a.example.com/p"));
     assert.ok(matchesGold("link_check", { http_status: 200, final_url: "https://a.example.com/p/?utm=1", is_official_redirect: false },
