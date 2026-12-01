@@ -1,187 +1,5 @@
 [
   {
-    "date": "2026-10-31",
-    "period": {
-      "startDate": "2026-10-23",
-      "endDate": "2026-10-29"
-    },
-    "previousPeriod": {
-      "startDate": "2026-10-16",
-      "endDate": "2026-10-22",
-      "clicks": 4,
-      "impressions": 634,
-      "ctr": 0.6309148264984227,
-      "position": 18.394321766561514
-    },
-    "clicks": 7,
-    "impressions": 4796,
-    "ctr": 0.14595496246872394,
-    "position": 25.208090075062554,
-    "sitemap": {
-      "submitted": 346,
-      "indexed": 0,
-      "errors": 0,
-      "warnings": 0,
-      "lastDownloaded": "2026-10-31T06:46:52.049Z"
-    },
-    "cohortBaseline": "2026-09-15T02:54:38.789Z",
-    "cohorts": {
-      "retained": {
-        "current": {
-          "clicks": 2,
-          "impressions": 854,
-          "ctr": 0.234192037470726,
-          "position": 9.687353629976581,
-          "pages": 16
-        },
-        "previous": {
-          "clicks": 4,
-          "impressions": 390,
-          "ctr": 1.0256410256410255,
-          "position": 11.482051282051282,
-          "pages": 17
-        }
-      },
-      "excluded": {
-        "current": {
-          "clicks": 0,
-          "impressions": 119,
-          "ctr": 0,
-          "position": 26.57983193277311,
-          "pages": 19
-        },
-        "previous": {
-          "clicks": 0,
-          "impressions": 121,
-          "ctr": 0,
-          "position": 34.78512396694215,
-          "pages": 32
-        }
-      },
-      "new": {
-        "current": {
-          "clicks": 5,
-          "impressions": 3876,
-          "ctr": 0.12899896800825594,
-          "position": 28.476006191950464,
-          "pages": 107
-        },
-        "previous": {
-          "clicks": 0,
-          "impressions": 132,
-          "ctr": 0,
-          "position": 23.03787878787879,
-          "pages": 38
-        }
-      },
-      "unknown": {
-        "current": {
-          "clicks": 0,
-          "impressions": 32,
-          "ctr": 0,
-          "position": 38.96875,
-          "pages": 6
-        },
-        "previous": {
-          "clicks": 0,
-          "impressions": 1,
-          "ctr": 0,
-          "position": 3,
-          "pages": 1
-        }
-      }
-    },
-    "pageCoverage": {
-      "current": 148,
-      "previous": 88,
-      "rowLimit": 25000
-    },
-    "topPages": [
-      {
-        "url": "https://opencardai.com/en",
-        "policy": "indexable",
-        "clicks": 1,
-        "impressions": 747,
-        "ctr": 0.13386880856760375,
-        "position": 9.579651941097724
-      },
-      {
-        "url": "https://opencardai.com/en/cards/chase-ink-biz-unlimited",
-        "policy": "indexable",
-        "clicks": 0,
-        "impressions": 371,
-        "ctr": 0,
-        "position": 26.471698113207548
-      },
-      {
-        "url": "https://opencardai.com/en/cards/capital-one-quicksilver",
-        "policy": "indexable",
-        "clicks": 0,
-        "impressions": 262,
-        "ctr": 0,
-        "position": 20.362595419847327
-      },
-      {
-        "url": "https://opencardai.com/en/cards/southwest-rapid-rewards-premier",
-        "policy": "indexable",
-        "clicks": 0,
-        "impressions": 180,
-        "ctr": 0,
-        "position": 23.316666666666666
-      },
-      {
-        "url": "https://opencardai.com/en/cards/amex-blue-cash-everyday",
-        "policy": "indexable",
-        "clicks": 0,
-        "impressions": 168,
-        "ctr": 0,
-        "position": 14.672619047619047
-      }
-    ],
-    "opportunities": [
-      {
-        "query": "credit cards",
-        "url": "https://opencardai.com/en",
-        "clicks": 0,
-        "impressions": 651,
-        "ctr": 0,
-        "position": 7.185867895545315
-      },
-      {
-        "query": "roamingcactus.com alternatives",
-        "url": "https://opencardai.com/en/cards/chase-sapphire-reserve",
-        "clicks": 0,
-        "impressions": 26,
-        "ctr": 0,
-        "position": 8.73076923076923
-      },
-      {
-        "query": "credit union more rewards american express card",
-        "url": "https://opencardai.com/en/cards/navy-federal-more-rewards",
-        "clicks": 0,
-        "impressions": 11,
-        "ctr": 0,
-        "position": 15.454545454545455
-      },
-      {
-        "query": "american express blue card",
-        "url": "https://opencardai.com/en/cards/amex-blue-cash-everyday",
-        "clicks": 0,
-        "impressions": 11,
-        "ctr": 0,
-        "position": 17.727272727272727
-      },
-      {
-        "query": "business advantage unlimited cash rewards",
-        "url": "https://opencardai.com/en/cards/boa-biz-advantage-unlimited-cash",
-        "clicks": 0,
-        "impressions": 10,
-        "ctr": 0,
-        "position": 18.6
-      }
-    ]
-  },
-  {
     "date": "2026-11-01",
     "period": {
       "startDate": "2026-10-24",
@@ -5456,6 +5274,188 @@
         "impressions": 51,
         "ctr": 0,
         "position": 9.156862745098039
+      }
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "period": {
+      "startDate": "2026-11-23",
+      "endDate": "2026-11-29"
+    },
+    "previousPeriod": {
+      "startDate": "2026-11-16",
+      "endDate": "2026-11-22",
+      "clicks": 7,
+      "impressions": 24181,
+      "ctr": 0.02894834787643191,
+      "position": 12.728878044745874
+    },
+    "clicks": 1,
+    "impressions": 20208,
+    "ctr": 0.004948535233570863,
+    "position": 15.277266429136976,
+    "sitemap": {
+      "submitted": 358,
+      "indexed": 0,
+      "errors": 0,
+      "warnings": 0,
+      "lastDownloaded": "2026-12-01T02:55:58.934Z"
+    },
+    "cohortBaseline": "2026-09-15T02:54:38.789Z",
+    "cohorts": {
+      "retained": {
+        "current": {
+          "clicks": 1,
+          "impressions": 600,
+          "ctr": 0.16666666666666669,
+          "position": 19.578333333333333,
+          "pages": 20
+        },
+        "previous": {
+          "clicks": 0,
+          "impressions": 1256,
+          "ctr": 0,
+          "position": 14.122611464968152,
+          "pages": 24
+        }
+      },
+      "excluded": {
+        "current": {
+          "clicks": 0,
+          "impressions": 131,
+          "ctr": 0,
+          "position": 15.083969465648854,
+          "pages": 3
+        },
+        "previous": {
+          "clicks": 0,
+          "impressions": 187,
+          "ctr": 0,
+          "position": 13.262032085561497,
+          "pages": 4
+        }
+      },
+      "new": {
+        "current": {
+          "clicks": 0,
+          "impressions": 20684,
+          "ctr": 0,
+          "position": 14.811786888416167,
+          "pages": 130
+        },
+        "previous": {
+          "clicks": 8,
+          "impressions": 22874,
+          "ctr": 0.03497420652268952,
+          "position": 12.875273235988459,
+          "pages": 116
+        }
+      },
+      "unknown": {
+        "current": {
+          "clicks": 0,
+          "impressions": 501,
+          "ctr": 0,
+          "position": 17.914171656686626,
+          "pages": 13
+        },
+        "previous": {
+          "clicks": 0,
+          "impressions": 556,
+          "ctr": 0,
+          "position": 16.431654676258994,
+          "pages": 13
+        }
+      }
+    },
+    "pageCoverage": {
+      "current": 166,
+      "previous": 157,
+      "rowLimit": 25000
+    },
+    "topPages": [
+      {
+        "url": "https://opencardai.com/en/cards/comenity-ulta-beauty-mastercard",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 4114,
+        "ctr": 0,
+        "position": 5.187894992707827
+      },
+      {
+        "url": "https://opencardai.com/en/cards/barclays-old-navy-navyist-rewards-mastercard",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 2757,
+        "ctr": 0,
+        "position": 10.287268770402612
+      },
+      {
+        "url": "https://opencardai.com/en/guides/old-navy-vs-banana-republic-credit-card",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 1825,
+        "ctr": 0,
+        "position": 8.84
+      },
+      {
+        "url": "https://opencardai.com/en/cards/chase-ink-biz-unlimited",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 731,
+        "ctr": 0,
+        "position": 23.545827633378934
+      },
+      {
+        "url": "https://opencardai.com/en/cards/chase-ink-biz-cash",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 603,
+        "ctr": 0,
+        "position": 16.04809286898839
+      }
+    ],
+    "opportunities": [
+      {
+        "query": "capital 1 cash card",
+        "url": "https://opencardai.com/en/cards/capital-one-quicksilver",
+        "clicks": 0,
+        "impressions": 97,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "bank of america business travel card",
+        "url": "https://opencardai.com/en/cards/boa-biz-advantage-travel",
+        "clicks": 0,
+        "impressions": 55,
+        "ctr": 0,
+        "position": 5.927272727272728
+      },
+      {
+        "query": "bank of america cash rewards business",
+        "url": "https://opencardai.com/en/cards/boa-biz-advantage-customized-cash",
+        "clicks": 0,
+        "impressions": 51,
+        "ctr": 0,
+        "position": 8.607843137254902
+      },
+      {
+        "query": "bank of america business travel rewards",
+        "url": "https://opencardai.com/en/cards/boa-biz-advantage-travel",
+        "clicks": 0,
+        "impressions": 48,
+        "ctr": 0,
+        "position": 7.041666666666667
+      },
+      {
+        "query": "bank of america cash rewards business card",
+        "url": "https://opencardai.com/en/cards/boa-biz-advantage-customized-cash",
+        "clicks": 0,
+        "impressions": 47,
+        "ctr": 0,
+        "position": 9.127659574468085
       }
     ]
   }
