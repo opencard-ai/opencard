@@ -243,3 +243,9 @@
 {"ts":"2026-12-01T09:12:23.246Z","type":"expiry_review","card_id":"amex-delta-gold-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
 {"ts":"2026-12-01T09:12:23.246Z","type":"expiry_review","card_id":"amex-delta-skymiles-platinum-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
 {"ts":"2026-12-01T09:12:23.246Z","type":"expiry_review","card_id":"amex-delta-skymiles-reserve-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
+{"ts":"2026-12-02T15:54:34.244Z","type":"held","card_id":"amex-marriott-bevy","changes":[{"field":"welcome_offer.expiry","old_value":null,"new_value":"2027-01-13"}],"reasons":["source_conflicts"]}
+{"ts":"2026-12-02T15:54:34.244Z","type":"held","card_id":"amex-blue-cash-preferred","reasons":["not_marked_official"]}
+{"ts":"2026-12-02T15:54:34.244Z","type":"expiry_review","card_id":"amex-delta-reserve","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
+{"ts":"2026-12-02T15:54:34.244Z","type":"expiry_review","card_id":"amex-delta-gold-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
+{"ts":"2026-12-02T15:54:34.244Z","type":"expiry_review","card_id":"amex-delta-skymiles-platinum-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
+{"ts":"2026-12-02T15:54:34.244Z","type":"expiry_review","card_id":"amex-delta-skymiles-reserve-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
