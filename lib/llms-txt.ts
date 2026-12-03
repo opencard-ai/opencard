@@ -36,7 +36,8 @@ curl -s https://opencardai.com/api/v1/agents \\
 
 Published defaults (configurable, not a guarantee of current capacity): V1_REGISTER_LIMIT_PER_HOUR = 5 registration attempts/hour per IP (IPv6 grouped by /64); V1_REGISTER_DAILY_CAP = 200 registrations/day across open signup, DB-enforced per UTC day. V1_RATE_LIMIT_PER_MIN = 60 authenticated requests/minute per agent key across the three authenticated endpoints. Hourly and per-key limits are in-memory, per-instance and best-effort on serverless. Registration 429 errors rate_limited and registration_capped include Retry-After seconds; authenticated 429 rate_limited uses X-RateLimit-Reset (ISO timestamp), without Retry-After. V2A responses use Cache-Control: no-store. Disabled /api/v1 deployments return 404.
 
-- [V2A requests, responses and errors](${SITE_URL}/en/developers): /openapi.json currently describes public/MCP only.
+- [V2A requests, responses and errors](${SITE_URL}/en/developers)
+- [V2A OpenAPI 3.1 spec](${SITE_URL}/openapi.json): includes registration, bearer auth, task submissions and credit-gated card access alongside public/MCP endpoints.
 - Public card-data licensing does not grant rights to V2A credentials or task answers.
 
 ## Key pages
