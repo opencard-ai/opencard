@@ -812,7 +812,7 @@
   "capital-one-platinum": {
     "issuer": "capital",
     "sources": {
-      "official": "https://www.capitalone.com/credit-cards/platinum"
+      "official": "https://www.capitalone.com/credit-cards/platinum/"
     }
   },
   "capital-one-gold": {
