@@ -14235,81 +14235,62 @@
     "card_id": "discover-it-secured",
     "name": "Discover it® Secured Credit Card",
     "issuer": "Discover",
-    "network": "Discover",
+    "network": "discover",
     "annual_fee": 0,
-    "foreign_transaction_fee": 0,
-    "credit_required": "Fair to Poor",
+    "credit_required": "Unknown",
     "welcome_offer": {
-      "spending_requirement": 0,
       "time_period_months": 12,
-      "bonus_points": 0,
-      "estimated_value": 0,
       "point_program": "Discover Cashback Match",
-      "description": "Discover matches ALL cash back earned at the end of first year (unlimited dollar-for-dollar match)"
+      "description": "Unlimited dollar-for-dollar match of cash back earned in the first year, automatically, for new cardmembers. No fixed bonus value.",
+      "offer_status": "public",
+      "last_verified": "2026-12-02"
     },
     "earning_rates": [
       {
         "category": "Rotating Categories (activate quarterly)",
         "rate": 5,
-        "notes": "5% cash back on rotating categories (up to $1,500/quarter then 1%)"
+        "notes": "Quarterly maximum applies; activate each quarter. Maximum dollar amount was not confirmed on the retrieved official page."
       },
       {
         "category": "All Other Purchases",
         "rate": 1,
-        "notes": "1% unlimited cash back on all other purchases"
+        "notes": "Unlimited cash back on other purchases."
       }
     ],
     "annual_credits": [],
     "travel_benefits": {
-      "other_benefits": [
-        {
-          "name": "Free FICO score",
-          "description": "Free access to your FICO credit score"
-        },
-        {
-          "name": "No credit score required to apply",
-          "description": "Can apply with no credit history"
-        },
-        {
-          "name": "Fraud protection",
-          "description": "$0 fraud liability for unauthorized charges"
-        }
-      ]
-    },
-    "fhr_thc": {
-      "fhr_eligible": false,
-      "thc_eligible": false
+      "hotel_status": [],
+      "lounge_access": [],
+      "other_benefits": []
     },
     "insurance": {
-      "rental_insurance": "Secondary",
-      "trip_delay": false,
-      "trip_cancellation": false,
-      "purchase_protection": true,
-      "extended_warranty": false
+      "rental_insurance": null,
+      "trip_delay": null,
+      "trip_cancellation": null,
+      "purchase_protection": null,
+      "extended_warranty": null,
+      "return_protection": null
     },
     "tags": [
-      "secured",
       "cash-back",
-      "building-credit"
+      "secured",
+      "no-annual-fee"
     ],
     "sources": [
       {
         "url": "https://www.discover.com/credit-cards/secured-credit-card/",
-        "notes": "Official Discover page"
-      },
-      {
-        "url": "https://money.usnews.com/credit-cards/discover/discover-it-secured-credit-card",
-        "notes": "U.S. News review"
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “No annual fee” | “Earn 5% cash back on everyday purchases at different places you shop each quarter, up to the quarterly maximum when you activate. Plus, earn 1% cash back on all other purchases.” | “Get an unlimited dollar-for-dollar match of all the cash back you earn at the end of your first year, automatically.” | “Deposit amount will be $49, $99, or $200 based on creditworthiness.” | “No credit score required to apply”"
       }
     ],
-    "last_updated": "2026-04-16T13:41:49.981Z",
+    "last_updated": "2026-12-02",
+    "last_verified": "2026-12-02",
     "status": "active",
-    "notes": "Requires refundable security deposit ($200-$2,500). Deposit becomes credit limit. After 7 months, Discover may transition to unsecured. Rotating 5% categories include Amazon, Gas, Restaurants, etc. Cashback Match makes first year effectively 10%/2%.",
     "hotel_program": null,
     "application_rules": {
       "rules": [],
-      "notes": null
-    }
+      "notes": "Refundable security deposit of $49, $99 or $200 based on creditworthiness, for a minimum $200 credit line. No credit score required to apply. APR, foreign transaction fee and insurance were not confirmed on the retrieved official page."
+    },
+    "notes": "Refundable security deposit of $49, $99 or $200 based on creditworthiness, for a minimum $200 credit line. No credit score required to apply. APR, foreign transaction fee and insurance were not confirmed on the retrieved official page."
   },
   {
     "card_id": "discover-it-student-cash-back",
