@@ -2440,5 +2440,11 @@
     "sources": {
       "official": "https://www.capitalone.com/credit-cards/savor-student/"
     }
+  },
+  "capital-one-quicksilver-student": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/quicksilver-student/"
+    }
   }
 }
