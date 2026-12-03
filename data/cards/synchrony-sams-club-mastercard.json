@@ -5,87 +5,61 @@
   "network": "mastercard",
   "annual_fee": 0,
   "foreign_transaction_fee": 0,
-  "credit_required": "Good to Excellent",
-  "welcome_offer": {
-    "spending_requirement": null,
-    "bonus_value": null,
-    "description": "New cardholders may receive a welcome bonus (details vary)"
-  },
+  "credit_required": "Unknown",
+  "welcome_offer": null,
   "earning_rates": [
     {
       "category": "Sam's Club purchases (Plus members)",
-      "rate": 5,
-      "notes": "5% back on eligible Sam's Club purchases for Plus members"
+      "rate": 3,
+      "notes": "3% in Sam’s Cash from the card for Plus members; Club members earn 1%. This excludes the separate Plus membership reward."
     },
     {
-      "category": "Gas (up to $6,000/year)",
+      "category": "Gas and EV charging",
       "rate": 5,
-      "notes": "5% cash back on gas (up to $6,000 per year, then 1%)"
+      "notes": "First $6,000 per year, then 1%; eligibility restrictions apply."
     },
     {
       "category": "Dining and takeout",
       "rate": 3,
-      "notes": "3% back on dining and takeout"
+      "notes": "Earned in Sam’s Cash."
     },
     {
       "category": "All other purchases",
       "rate": 1,
-      "notes": "1% cash back on all other purchases"
+      "notes": "Earned in Sam’s Cash."
     }
   ],
   "annual_credits": [],
   "travel_benefits": {
-    "other_benefits": [
-      {
-        "name": "Sam's Club Mastercard dual use",
-        "description": "Also serves as Sam's Club membership card for scanning entry"
-      },
-      {
-        "name": "Mastercard benefits",
-        "description": "Standard Mastercard fraud protection"
-      }
-    ]
-  },
-  "fhr_thc": {
-    "fhr_eligible": false,
-    "thc_eligible": false
+    "hotel_status": [],
+    "lounge_access": [],
+    "other_benefits": []
   },
   "insurance": {
-    "rental_insurance": "Secondary",
-    "purchase_protection": true,
-    "extended_warranty": true,
-    "trip_cancellation": null,
+    "rental_insurance": null,
     "trip_delay": null,
+    "trip_cancellation": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
     "return_protection": null
   },
   "tags": [
-    "no-annual-fee"
+    "no-annual-fee",
+    "no-foreign-transaction-fee"
   ],
   "sources": [
     {
-      "url": "https://www.samsclub.com/credit",
-      "notes": "Official Sam's Club Credit page"
-    },
-    {
-      "url": "https://www.nerdwallet.com/credit-cards/learn/comparing-rewards-costco-visa-vs-sams-club-mastercard",
-      "notes": "NerdWallet comparison"
-    },
-    {
-      "url": "https://www.bankrate.com/credit-cards/reviews/sams-club-mastercard/",
-      "notes": "Bankrate"
+      "url": "https://www.synchrony.com/partner/sams-club",
+      "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “When you apply or see if you prequalify, you will first be considered for the Sam’s Club Mastercard.” | “No foreign transaction fees.” | “No annual fee.” | “5 % back On gas and EV charging* On first $6,000 per year, then 1% 3 % back On Sam's Club purchases for Plus Members* Club Members earn 1% 3 % back On dining and takeout* 1 % back On other purchases*”"
     }
   ],
-  "last_updated": "2026-04-27T04:16:50.948Z",
+  "last_updated": "2026-12-02",
+  "last_verified": "2026-12-02",
   "status": "active",
-  "notes": "Synchrony-issued Mastercard at Sam's Club. Requires Sam's Club membership (starts at $50). Best combined with Plus membership to get 5% at Sam's Club. Strong gas rewards. Can earn up to $5,000 cash back per calendar year. Alternative to Costco Visa (Citi).",
   "hotel_program": null,
   "application_rules": {
     "rules": [],
-    "notes": null
+    "notes": "Sam’s Club membership required. Card earns Sam’s Cash; the 3% Plus-member card reward is separate from membership rewards. APR and current welcome offer were not confirmed."
   },
-  "last_verified": "2026-04-16T13:41:49.994Z",
-  "next_review": "2026-07-15T13:41:49.994000+00:00",
-  "deprecated": true,
-  "deprecated_reason": "Store-card retail co-brand. Users searching OpenCard generally aren't shopping for retailer-specific cards. Excluded from main listings.",
-  "deprecated_bucket": "B_store_card"
+  "notes": "Sam’s Club membership required. Card earns Sam’s Cash; the 3% Plus-member card reward is separate from membership rewards. APR and current welcome offer were not confirmed."
 }

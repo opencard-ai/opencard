@@ -2264,7 +2264,7 @@
   "synchrony-sams-club-mastercard": {
     "issuer": "synchrony",
     "sources": {
-      "official": "https://www.synchrony.com/sams-club"
+      "official": "https://www.synchrony.com/partner/sams-club"
     }
   },
   "synchrony-sears-mastercard": {
