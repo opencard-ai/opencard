@@ -2470,5 +2470,11 @@
     "sources": {
       "official": "https://www.capitalone.com/credit-cards/rei/"
     }
+  },
+  "bjs-one-mastercard": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/bjs/"
+    }
   }
 }
