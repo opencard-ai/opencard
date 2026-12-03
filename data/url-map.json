@@ -2464,5 +2464,11 @@
     "sources": {
       "official": "https://help.chime.com/what-is-the-chime-card-8655725d"
     }
+  },
+  "rei-co-op-mastercard": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/rei/"
+    }
   }
 }
