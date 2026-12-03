@@ -2458,5 +2458,11 @@
     "sources": {
       "official": "https://www.becu.org/everyday-banking/credit-card/cash-back-credit-card"
     }
+  },
+  "chime-card": {
+    "issuer": "chime",
+    "sources": {
+      "official": "https://help.chime.com/what-is-the-chime-card-8655725d"
+    }
   }
 }
