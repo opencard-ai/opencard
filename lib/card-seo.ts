@@ -255,8 +255,8 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
     description: "Bank of America's student cash back card: no annual fee, 6% in a category you choose in year one and 2% at grocery stores and wholesale clubs (on up to $2,500 a quarter combined), plus a $200 bonus after $1,000 in 90 days.",
   },
   "barclays-old-navy-navyist-rewards-mastercard": {
-    title: "Old Navy Credit Card: No Annual Fee (2026)",
-    description: "Old Navy Encore Mastercard: no annual fee, 30% off your first Old Navy purchase and Gap Inc. rewards redeemable as store credit.",
+    title: "Old Navy Credit Card: 30% Off First Purchase (2026)",
+    description: "Old Navy Encore Mastercard: 30% off your first Old Navy purchase with your new card. No annual fee; Gap Inc. rewards redeemable as store credit.",
   },
   "barclays-athleta-rewards-mastercard": {
     title: "Athleta Encore Credit Card: No Annual Fee (2026)",
@@ -269,8 +269,8 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
   // CTR batch 5 (2026-11-16): Ulta + top-query pages. Facts re-checked on issuer pages 2026-11-16.
   // CTR test 2026-11-23: Ulta "ulta credit card" 0-click / high-impression page. Facts re-checked on ulta.com/rewards/credit-card 2026-11-23.
   "comenity-ulta-beauty-mastercard": {
-    title: "Ulta Credit Card: No Annual Fee, 20% Off First Buy (2026)",
-    description: "Ulta Beauty Rewards Mastercard: $0 annual fee, 20% off your first qualifying Ulta purchase, 2 points per $1 at Ulta and 1 point per $3 elsewhere.",
+    title: "Ulta Credit Card: Earn 2 Points per $1 at Ulta (2026)",
+    description: "Ulta Beauty Rewards Mastercard: earn 2 points per $1 at Ulta and 1 point per $3 elsewhere. Get 20% off your first qualifying Ulta purchase. Terms apply.",
   },
   "capital-one-spark-cash-plus": {
     title: "Spark Cash Plus: 2% Cash Back, 2.99% Late Fee, Refundable $150 Fee | OpenCard",

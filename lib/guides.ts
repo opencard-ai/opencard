@@ -108,16 +108,16 @@ export const GUIDES: GuideSummary[] = [
   },
   {
     slug: "old-navy-vs-banana-republic-credit-card",
-    title: "Old Navy vs. Banana Republic Credit Card: Is Either Worth It?",
-    summary: "Barclays' Old Navy, Banana Republic, Gap and Athleta Encore Mastercards earn the same rewards at every Gap Inc. brand: about 5% back, paid as store credit. What that's worth and when one makes sense.",
+    title: "Old Navy vs. Banana Republic: Same Rewards (2026)",
+    summary: "Compare Old Navy and Banana Republic credit cards: the same Gap Inc. rewards, redeemable as store credit. See how the Encore Mastercards differ.",
     published: "2026-10-19",
     updated: "2026-11-23",
     word_count: 2105,
     tags: ["store cards", "comparison", "no annual fee"],
     localized: {
       zh: {
-        title: "Old Navy 和 Banana Republic 信用卡差在哪？其實是同一張卡",
-        summary: "Barclays 的 Old Navy、Banana Republic、Gap、Athleta 聯名 Mastercard 回饋一模一樣，在 Gap 集團約 5%，但只能當購物金。實際值多少、什麼時候辦才划算。",
+        title: "Old Navy、Banana Republic 信用卡：回饋相同（2026）",
+        summary: "比較 Old Navy 與 Banana Republic Encore Mastercard：兩張卡的 Gap 集團回饋規則相同，點數可換購物金。了解首購折扣差異與兌換限制。",
         tags: ["商店卡", "比較", "免年費"],
       },
     },
