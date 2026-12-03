@@ -244,7 +244,7 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
   },
   "barclays-gap-good-rewards-mastercard": {
     title: "Gap Credit Card: No Annual Fee, 20% Off First Buy (2026)",
-    description: "Gap Encore Mastercard: no annual fee, 20% off your first Gap purchase and rewards across Gap Inc. brands. Rewards are store credit.",
+    description: "Gap Encore Mastercard: no annual fee and rewards across Gap Inc. brands, redeemable as store credit or in Encore Market. Terms apply.",
   },
   "barclays-banana-republic-rewards-mastercard": {
     title: "Banana Republic Credit Card: No Annual Fee (2026)",

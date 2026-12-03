@@ -4,97 +4,82 @@
   "issuer": "Barclays",
   "network": "mastercard",
   "annual_fee": 0,
-  "foreign_transaction_fee": 0,
-  "credit_required": "Good",
+  "foreign_transaction_fee": 3,
+  "credit_required": "Unknown",
   "welcome_offer": {
-    "spending_requirement": 0,
-    "time_period_months": 0,
-    "bonus_points": 0,
     "bonus_type": "percent_discount",
-    "discount_percent": 20,
-    "estimated_value": 0,
-    "point_program": "Points",
-    "description": "Receive 20% off your first purchase with your new card at Gap.",
-    "confidence": "high",
-    "notes": [
-      "Official Barclays page checked 2026-10-02; now marketed as the Gap Encore Mastercard (formerly Gap Rewards/Good Rewards).",
-      "Official Barclays page 2026-10-19: \"Receive 20% Off your first purchase with your new card at Gap\".",
-      "Official Barclays page 2026-11-16: \"Receive 25% off your first purchase with your new card at Gap\". Apply by 11:59 p.m. PT on 2026-11-19 for the 25% offer; applicants approved after the offer ends receive 20%. Discount code expires fourteen days after account opening.",
-      "Official Barclays page checked 2026-11-23: \"Receive 20% off your first purchase with your new card at Gap\". The previously recorded 25% offer required applying by 2026-11-19 and has ended."
-    ],
-    "last_verified": "2026-11-23"
+    "discount_percent": 25,
+    "description": "25% off the first qualifying purchase at Gap with the new card as sole payment type. Online discount code expires fourteen days after account opening. Apply by 11:59 p.m. PT on December 7, 2026; applicants approved after the offer ends receive 20%.",
+    "point_program": "Encore",
+    "offer_status": "public_limited_time",
+    "last_verified": "2026-12-02",
+    "expires_at": "2026-12-08T07:59:00Z"
   },
   "earning_rates": [
     {
-      "category": "Gap and Gap Inc. brands (Gap, Banana Republic, Athleta, Old Navy)",
+      "category": "Gap Inc. brands",
       "rate": 5,
-      "notes": "5x points per $1 at Gap and Gap Inc. family of brands"
+      "notes": "25 Encore points per $1 (marketed as 5X); 500 points = $1 reward, equivalent to 5% in restricted rewards."
     },
     {
       "category": "All eligible retail apparel brands",
       "rate": 3,
-      "notes": "3x points per $1 spent at all other eligible retail apparel brands"
+      "notes": "15 Encore points per $1 (marketed as 3X); equivalent to 3% in restricted rewards."
     },
     {
       "category": "All other purchases",
       "rate": 1,
-      "notes": "1x point per $1 on all other purchases"
+      "notes": "5 Encore points per $1 (marketed as 1X); equivalent to 1% in restricted rewards."
     }
   ],
   "annual_credits": [],
   "travel_benefits": {
-    "lounge_access": [],
     "hotel_status": [],
+    "lounge_access": [],
     "other_benefits": [
-      "Free shipping on Gap orders",
-      "Birthday bonus",
-      "No annual fee",
-      "No foreign transaction fees"
+      {
+        "name": "Free standard shipping",
+        "description": "Eligible All-Access members receive free standard shipping on orders of $35 or more paid with the card; sign-in and other program terms apply."
+      }
     ]
   },
-  "fhr_thc": {
-    "fhr_eligible": false,
-    "thc_eligible": false
-  },
   "insurance": {
-    "rental_insurance": "None",
-    "trip_delay": false,
-    "purchase_protection": false,
-    "extended_warranty": false,
+    "rental_insurance": null,
+    "trip_delay": null,
     "trip_cancellation": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
     "return_protection": null
   },
   "tags": [
-    "cash-back",
     "no-annual-fee"
   ],
   "sources": [
     {
       "url": "https://cards.barclaycardus.com/banking/cards/gap-encore-mastercard/",
-      "notes": "Official Barclays page checked 2026-10-02: 5X Gap Inc. family of brands, 3X eligible retail apparel brands, 1X everywhere else; no annual fee. | Official Barclays page 2026-10-19: 20% off first Gap purchase. | Official Barclays page 2026-11-16: \"Receive 25% off your first purchase with your new card at Gap\". Apply by 11:59 p.m. PT on 2026-11-19 for the 25% offer; applicants approved after the offer ends receive 20%. Discount code expires fourteen days after account opening. | Official Barclays page checked 2026-11-23: \"Receive 20% off your first purchase with your new card at Gap\"; current offer replaces the expired 25% offer."
+      "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Open a new Gap Encore Credit Card or Gap Encore Mastercard ® Account to receive a 25% discount on your first purchase.” | “The Gap Inc. Encore Mastercard is issued by Barclays Bank Delaware” | “Eligible All-Access program members receive free Standard shipping on orders of $35 or greater with use of a Gap Inc. credit card or an Encore Credit Card.” | “fourteen (14) days from date of Account opening.” | “12/07/26”"
     },
     {
-      "url": "maxrewards.com"
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47922",
+      "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Annual Percentage Rate (APR) for Purchases 33.49%” | “Annual Fee $0 $0” | “Foreign Transaction 3% of each transaction in U.S. dollars.” | “Balance Transfer Either $5 or 5% of the amount of each transfer, whichever is greater. Not Applicable Cash Advance Either $10 or 5% of the amount of each cash advance, whichever is greater.” | “Late Payment Up to $41”"
     },
     {
-      "url": "barclaycardus.com"
-    },
-    {
-      "url": "upgradedpoints.com"
+      "url": "https://www.gap.com/RewardProgramTerms",
+      "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Earn 25 points per $1* spent.” | “Earn 15 points per $1* spent.” | “Earn 5 points per $1* spent.” | “500 points = $1 reward.”"
     }
   ],
-  "last_updated": "2026-11-23",
+  "last_updated": "2026-12-02",
+  "last_verified": "2026-12-02",
+  "status": "active",
   "hotel_program": null,
   "application_rules": {
     "rules": [],
-    "notes": null
+    "notes": "Issued by Barclays Bank Delaware. Variable purchase, balance-transfer and cash-advance APR: 33.49%. Rewards redeem at Gap Inc. brands or in Encore Market; 500 points = $1 reward."
   },
-  "last_verified": "2026-11-16",
-  "next_review": "2026-07-15T13:41:49.983000+00:00",
-  "cash_advance_fee_flat": 5,
+  "notes": "Issued by Barclays Bank Delaware. Variable purchase, balance-transfer and cash-advance APR: 33.49%. Rewards redeem at Gap Inc. brands or in Encore Market; 500 points = $1 reward.",
   "cash_advance_fee_pct": 5,
-  "cfpb_source": "Q3_2025",
-  "deprecated": true,
-  "deprecated_reason": "Store-card retail co-brand. Users searching OpenCard generally aren't shopping for retailer-specific cards. Excluded from main listings.",
-  "deprecated_bucket": "B_store_card"
+  "cash_advance_fee_min": 10,
+  "balance_transfer_fee_pct": 5,
+  "balance_transfer_fee_min": 5,
+  "late_fee_max": 41
 }
