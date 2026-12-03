@@ -13838,85 +13838,77 @@
   },
   {
     "card_id": "comenity-ulta-beauty-mastercard",
-    "name": "Ulta Beauty Mastercard®",
-    "issuer": "Bread Financial / Comenity Bank",
-    "network": "Mastercard",
+    "name": "Ulta Beauty Rewards® Mastercard®",
+    "issuer": "Bread Financial",
+    "network": "mastercard",
     "annual_fee": 0,
-    "foreign_transaction_fee": 0,
-    "credit_required": "Fair to Good",
+    "foreign_transaction_fee": 3,
+    "credit_required": "Unknown",
     "welcome_offer": {
-      "spending_requirement": 0,
-      "time_period_months": 0,
-      "bonus_points": 0,
-      "bonus_value": 0,
-      "description": "Store card - no welcome offer"
+      "spending_requirement": 500,
+      "time_period_months": 3,
+      "bonus_points": 500,
+      "bonus_type": "points",
+      "discount_percent": 20,
+      "point_program": "Ulta Beauty Rewards",
+      "description": "20% off the first qualifying Ulta Beauty purchase when you open and use the card. Mastercard cardholders enrolled in Ulta Beauty Rewards also earn 500 bonus points after $500 outside Ulta Beauty in the first 90 days (normalized to 3 months); one time only. Online applicants must opt into Ulta Beauty emails to receive the discount coupon.",
+      "offer_status": "public",
+      "last_verified": "2026-12-02"
     },
     "earning_rates": [
       {
         "category": "Ulta Beauty Purchases",
-        "rate": 4,
-        "notes": "4x points per $1 on Ulta Beauty purchases"
-      },
-      {
-        "category": "Gas Stations",
         "rate": 2,
-        "notes": "2x points on gas station purchases"
-      },
-      {
-        "category": "Dining",
-        "rate": 2,
-        "notes": "2x points on dining purchases"
+        "notes": "Base member level: 1 membership point plus 1 card point per $1."
       },
       {
         "category": "All Other Purchases",
-        "rate": 1,
-        "notes": "1x point on all other purchases"
+        "rate": 0.33,
+        "notes": "1 point for every $3 spent outside Ulta Beauty; rate rounded to two decimals."
       }
     ],
     "annual_credits": [],
     "travel_benefits": {
-      "other_benefits": [
-        {
-          "name": "Free birthday gift",
-          "description": "Birthday gift from Ulta Beauty"
-        },
-        {
-          "name": "Ulta Beauty events",
-          "description": "Access to exclusive Ulta Beauty member events"
-        }
-      ]
-    },
-    "fhr_thc": {
-      "fhr_eligible": false,
-      "thc_eligible": false
+      "hotel_status": [],
+      "lounge_access": [],
+      "other_benefits": []
     },
     "insurance": {
-      "rental_insurance": "Secondary",
-      "trip_delay": false,
-      "trip_cancellation": false,
-      "purchase_protection": true,
-      "extended_warranty": true
+      "rental_insurance": null,
+      "trip_delay": null,
+      "trip_cancellation": null,
+      "purchase_protection": null,
+      "extended_warranty": null,
+      "return_protection": null
     },
     "tags": [
-      "bread-financial",
-      "ulta",
-      "beauty",
-      "rewards"
+      "no-annual-fee"
     ],
     "sources": [
       {
-        "url": "https://www.ulta.com/credit-card/",
-        "notes": "Ulta Beauty credit card page"
+        "url": "https://www.ulta.com/rewards/credit-card",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “No Annual Fee³” | “2 points per $1 spent at Ulta Beauty²” | “1 point for every $3 spent outside of Ulta Beauty⁴” | “Enjoy 500 Welcome Bonus Points when you spend $500 in the first 90 days outside of Ulta Beauty⁵” | “20% off your first qualifying purchase at Ulta Beauty when you open and use your card¹”"
+      },
+      {
+        "url": "https://d.comenity.net/legaldocs/ultabeautyrewards/legal-documents/schumerbox-cca",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Your Card is issued by Comenity Capital Bank.” | “Either $10 or 5% of the amount of each transfer, whichever is greater. Either $10.00 or 5.0% of the amount of each cash advance, whichever is greater. 3.0% of each transaction in U.S. dollars.” | “23.34% to 32.25% when you open your account, based upon your creditworthiness.” | “APR for Cash Advances 33.25%” | “which the fee appears. The fee is otherwise non-refundable. Late Fee: If you do not pay the Minimum Payment by the Due Date, we charge a Late Fee. The fee is $30.00 if you were not charged a Late Fee during the prior six billing periods. Otherwise, it is $41.00. This fee will not exceed the amount permitted by law. Returned Payment Fee: If you make a payment that is not honored, we charge a Returned Payment Fee even if the payment is honored on resubmission. The fee is $30.00 if you were not charged a Retu”"
       }
     ],
-    "last_updated": "2026-04-16T13:41:49.998Z",
+    "last_updated": "2026-12-02",
+    "last_verified": "2026-12-02",
     "status": "active",
-    "notes": "Co-branded Mastercard usable anywhere (unlike store-only cards). 4x at Ulta, 2x gas/dining, 1x elsewhere. Issued via Comenity Bank.",
     "hotel_program": null,
     "application_rules": {
       "rules": [],
-      "notes": null
-    }
+      "notes": "Issued by Comenity Capital Bank (Bread Financial). Variable purchase and balance-transfer APR: 23.34%–32.25%, based on creditworthiness. Cash advance APR: 33.25%. Terms printed December 2026; rates may change."
+    },
+    "notes": "Issued by Comenity Capital Bank (Bread Financial). Variable purchase and balance-transfer APR: 23.34%–32.25%, based on creditworthiness. Cash advance APR: 33.25%. Terms printed December 2026; rates may change.",
+    "cash_advance_fee_pct": 5,
+    "cash_advance_fee_min": 10,
+    "balance_transfer_fee_pct": 5,
+    "balance_transfer_fee_min": 10,
+    "late_fee": 30,
+    "late_fee_max": 41
   },
   {
     "card_id": "costco-anywhere-visa-business-citi",
