@@ -30,7 +30,7 @@ export default function CardAnalysisSection({
       {editorNote && (
         <div className="mt-4 rounded-lg border border-blue-100 bg-blue-50 p-4">
           <h3 className="text-sm font-semibold text-blue-900 mb-1">Editor&apos;s note</h3>
-          <p className="text-xs leading-relaxed text-blue-900">{editorNote.note}</p>
+          <p className="whitespace-pre-line text-xs leading-relaxed text-blue-900">{editorNote.note}</p>
           <p className="mt-2 text-[11px] text-blue-700">Checked against the issuer&apos;s page on {editorNote.reviewed}.</p>
         </div>
       )}
