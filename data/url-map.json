@@ -2488,5 +2488,11 @@
     "sources": {
       "official": "https://www.sofi.com/credit-card/essential/"
     }
+  },
+  "harbor-freight-credit-card": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/harborfreight"
+    }
   }
 }
