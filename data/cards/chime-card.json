@@ -1,0 +1,81 @@
+{
+  "card_id": "chime-card",
+  "name": "Chime Card®",
+  "issuer": "The Bancorp Bank, N.A. or Stride Bank, N.A.",
+  "network": "visa",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 0,
+  "credit_required": "No credit check",
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 0,
+    "point_program": "Cash Back",
+    "description": "No welcome offer confirmed on the accessible official product and terms pages.",
+    "last_verified": "2026-12-02"
+  },
+  "earning_rates": [
+    {
+      "category": "Selected category",
+      "rate": 5,
+      "notes": "Chime Prime tier only: On up to $1,500 of eligible purchases per month in the category selected that month. Prime requires $3,000+ in qualifying direct deposits in the preceding 34 days. Activation requirements apply for upgraded Credit Builder accounts."
+    },
+    {
+      "category": "Selected category",
+      "rate": 2,
+      "notes": "Chime Plus tier only: On up to $1,500 of eligible purchases per month in the category selected that month. Plus requires a single $200+ qualifying direct deposit or $400+ cumulative qualifying direct deposits in the preceding 34 days. Category selections do not carry over."
+    },
+    {
+      "category": "All other purchases",
+      "rate": 0,
+      "notes": "No category cash back outside the selected eligible category, before monthly selection, or after the $1,500 monthly eligible-purchase cap. Rewards require Chime Plus or Prime status. Separate merchant offers are not a base card reward."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "secured",
+    "cash-back",
+    "no-annual-fee",
+    "no-foreign-transaction-fee"
+  ],
+  "recurring_credits": [],
+  "sources": [
+    {
+      "url": "https://help.chime.com/what-is-the-chime-card-8655725d",
+      "notes": "Official source, Full HTTP GET; HTML and embedded JSON inspected: HTTP 200, 2026-12-02T18:05:38-08:00 (America/Los_Angeles). \"The Chime Visa® Credit Card is a secured credit card. When you add money to your Chime account, money is generally deposited into your Checking Account and automatically transferred to your Secured Deposit Account (SDA),\"; \"Chime Card has no interest 1 , no annual fee, and no credit check to apply. You must have a Chime Checking Account in good standing to use the Chime Card. On-time payments are reported to the major credit bureaus and may\"; \"rewards on eligible Chime Card purchases if you have Chime Plus or Chime Prime status and select your earnings category each month. Cash back rewards are earned on up to $1,500 in eligible purchases per month in your sel\"; \"To keep earning 5% cash back, activate your physical onyx Chime Card within 30 calendar days of the shipment date. If you don’t activate it within 30 calendar days of the onyx Chime Card shipment date, your cash back dro\"; \"The Chime Visa® Debit Card, the secured Chime Credit Builder Visa® Credit Card and the secured Chime Visa® Credit Card are issued by The Bancorp Bank, N.A. or Stride Bank, N.A., pursuant to licenses from Visa U.S.A. Inc.\""
+    },
+    {
+      "url": "https://help.chime.com/can-i-use-my-card-outside-of-the-united-states-bd7df069",
+      "notes": "Official source, Full HTTP GET; HTML and embedded JSON inspected: HTTP 200, 2026-12-02T18:08:45-08:00 (America/Los_Angeles). \"Chime does not charge foreign transaction fees. Countries where card t\""
+    },
+    {
+      "url": "https://help.chime.com/explore-products-ad7f967f/card-rewards-4257e5c4/what-is-the-cash-back-rewards-program-08ef1359",
+      "notes": "Official source, Full HTTP GET; HTML and embedded JSON inspected: HTTP 200, 2026-12-02T18:24:19-08:00 (America/Los_Angeles). \"Our cash back rewards program lets eligible members with Chime Prime™ or Chime Plus® status earn cash back on eligible secured Chime Visa® Credit Card (Chime Card®) purchases in a category they choose each month. Eligible members will be able to choose from six cash back categories, capped at $1,500 in eligible purchases for each month.\"; \"Prime\n5%\nUp to $75\nPlus\n2%\nUp to $30\"; \"You may not earn cash back rewards if:\nYou didn’t select your category for the calendar month.\nThe transaction category (MCC) didn’t match your chosen cash back category.\nYou reached the $1,500 monthly eligible purchases limit.\""
+    }
+  ],
+  "last_updated": "2026-12-02",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-02",
+  "selectable_rewards": {
+    "activation_required": true,
+    "selection_frequency": "monthly",
+    "cap": "$1,500 eligible purchases per month in the selected category",
+    "selection_type": "category"
+  },
+  "notes": "Current Chime secured Visa credit card, marketed as Chime Card; distinct from the Chime debit card. Chime Checking Account in good standing required; secured funds determine available spending. Issuing bank depends on the account (see back of card). Credit Builder is no longer available to new members. Rewards require Plus or Prime status and a monthly category selection; this is not an unconditional flat-rate rewards card."
+}

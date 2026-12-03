@@ -1,0 +1,60 @@
+{
+  "card_id": "harbor-freight-credit-card",
+  "name": "Harbor Freight Credit Card",
+  "issuer": "Synchrony Bank",
+  "network": "other",
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 0,
+    "point_program": "Cash Back",
+    "description": "No welcome offer confirmed on the accessible official product and terms pages.",
+    "last_verified": "2026-12-02"
+  },
+  "earning_rates": [
+    {
+      "category": "Harbor Freight",
+      "rate": 5,
+      "notes": "5 points per $1 in net purchases; 500 points yields $5 in Harbor Freight Money certificates. Promotional/equal-payment financing purchases do not earn points. Certificates are redeemable in store and expire after 90 days."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "no-annual-fee"
+  ],
+  "recurring_credits": [],
+  "sources": [
+    {
+      "url": "https://www.synchrony.com/partner/harborfreight",
+      "notes": "Official source, Full HTTP GET; HTML and embedded JSON inspected: HTTP 200, 2026-12-02T18:05:39-08:00 (America/Los_Angeles). \"Harbor Freight Credit Card Manage Account + FAQs HELP Contact us Find account Frequently a\"; \"Earn unlimited rewards with 5% back in Harbor Freight Money 2 every time you shop No. Interest. Ever. 0% interest on your purchas\"; \"How do I earn Harbor Freight Money? You earn 5 reward points for each $1 in net purchases (excluding equal pay purchases) charged to your Harbor Freight Credit Card, and receive $5 in Harbor Freight Money certificates fo\"; \"When does my Harbor Freight Money expire? Harbor Freight Money is good for 90 days from the date issued. The expiration date is printed on each certificate. Can I\"; \"Synchrony Bank. All Rights Reserved. Sig\""
+    },
+    {
+      "url": "https://apply.syf.com/cs/groups/public/documents/et_statusdoc/e096332.html",
+      "notes": "Official source, Full HTTP GET; HTML and embedded JSON inspected: HTTP 200, 2026-12-02T18:07:52-08:00 (America/Los_Angeles). \"For every dollar ($1) in net purchases (merchandise purchased minus returns and adjustments) charged to your Harbor Freight Tools Credit Card at any Harbor Freight Tools physical store location in the United States or at\"; \"For every 500 reward points in your rewards balance, you will receive $5 in Harbor Freight Money. You may see rewards or reward points advertised as percentage back on purchases (for example, 5% back in rewards) or as a \""
+    },
+    {
+      "url": "https://go.harborfreight.com/how-can-i-get-a-discount-at-harbor-freight/",
+      "notes": "Official source, Headless Chrome full GET: HTTP 200, 2026-12-02 18:24:54 America/Los_Angeles (America/Los_Angeles). \"With combined discounts, financing opportunities, and no annual fee our credit card unlocks even more savings potential when shopping at Harbor Freight.\""
+    }
+  ],
+  "last_updated": "2026-12-02",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-02",
+  "notes": "Store credit card for Harbor Freight purchases. Harbor Freight Money certificates cannot be redeemed online and expire 90 days after issuance. Promotional financing purchases do not earn reward points. No annual fee confirmed on the official retailer page using headless Chrome; Synchrony account agreement also reviewed. Foreign transaction fee, a recommended credit tier and any welcome offer remain unconfirmed and are omitted.",
+  "annual_fee": 0
+}

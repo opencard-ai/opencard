@@ -1,0 +1,74 @@
+{
+  "card_id": "target-circle-card",
+  "name": "Target Circle Credit Card / Target Mastercard",
+  "issuer": "TD Bank USA, N.A.",
+  "network": "mastercard",
+  "annual_fee": 0,
+  "welcome_offer": {
+    "bonus_points": 50,
+    "estimated_value": 50,
+    "point_program": "Target Circle Rewards",
+    "description": "Earn $50 in Target Circle Rewards after $50 in qualifying purchases within 60 days of approval. Excludes alcohol, Target GiftCards, prepaid/gift cards, CVS pharmacy, clinic and Target Optical. Not valid for debit cards or mail-in applications. Rewards are redeemable through Target Circle.",
+    "last_verified": "2026-12-02",
+    "bonus_type": "cash",
+    "spending_requirement": 50,
+    "time_period_months": 2
+  },
+  "earning_rates": [
+    {
+      "category": "Target",
+      "rate": 5,
+      "notes": "Both credit tiers: instant 5% checkout discount on eligible Target purchases; a purchase discount, not cash back. Exclusions apply."
+    },
+    {
+      "category": "Dining",
+      "rate": 2,
+      "notes": "Target Mastercard tier only: 2% rewards on eligible dining purchases outside Target. The Target Circle store credit card has no outside-Target rewards."
+    },
+    {
+      "category": "Gas",
+      "rate": 2,
+      "notes": "Target Mastercard tier only: 2% rewards on eligible gas purchases outside Target. The Target Circle store credit card has no outside-Target rewards."
+    },
+    {
+      "category": "All other purchases",
+      "rate": 1,
+      "notes": "Target Mastercard tier only: 1% rewards everywhere else outside Target. The Target Circle store credit card is usable only at Target and has no outside-Target rewards."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "no-annual-fee"
+  ],
+  "recurring_credits": [],
+  "sources": [
+    {
+      "url": "https://www.target.com/circlecard",
+      "notes": "Official source, Full HTTP GET; HTML and embedded JSON inspected: HTTP 200, 2026-12-02T18:05:38-08:00 (America/Los_Angeles). \"Credit card Flexible spending with no monthly or annual fees 2 . The Target Circle credit card and Target™️ Mastercard require credit approval 9 . Earn $50 in ◎ circle Rewards when you spend $50 on qualifying purchases w\"; \"Get 5% off your Target purchase instantly at checkout. Free, fast\"; \"Earn 2% on dining and gas purchases 6 and 1% everywhere else outside of Target 6 Exclusive to Target Mastercard Not available with debit Pay for your Target purchases directly from your existing check\"; \"Credit application You'll be considered for a Target Mastercard, based on your creditworthiness. If you don't qualify for it, you'll be considered for a Target Circle Credit Card. You’re applying for a Target credit card\"; \"*Earn $50 in Target Circle Rewards when you’re approved & spend $50 on your Target Circle credit card Earn $50 in Target Circle Rewards when you spend $50 or more on qualifying purchases in-store or at Target.com with yo\""
+    },
+    {
+      "url": "https://www.target.com/circlecard/credit-rates-and-fees",
+      "notes": "Official source, Headless Chrome full GET: HTTP 200, 2026-12-02 18:08:18 America/Los_Angeles (America/Los_Angeles). \"Annual Fee Annual Fee None Annual Fee None Transaction Fees Transaction FeesTarget Mastercard: Transaction FeesTarget Credit Card: ● Cash Advance Fee ●\"; \"TD Bank USA, N.A. and Target Corporation for their use, including marketing. By submitting this application for a Target Mastercard or Target Credit Card, I certify that all information is accurate and I agree to be boun\""
+    }
+  ],
+  "last_updated": "2026-12-02",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-02",
+  "notes": "One record for the Target Circle credit-card family, covering the Target Circle Credit Card (closed-loop store card) and Target Mastercard (Mastercard network); excludes the debit card. Network and outside-Target earning rows describe the Mastercard tier only. One record for the credit-card family; excludes the Target Circle Debit Card. Applicants are considered first for Target Mastercard and then for the Target Circle Credit Card based on creditworthiness. Only the Target Mastercard tier earns 2% on dining and gas and 1% on other purchases outside Target; the store credit card does not have these outside-Target rates. Both credit tiers have no annual fee. Foreign transaction fee and a recommended credit tier are not confirmed here."
+}

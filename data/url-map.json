@@ -921,7 +921,7 @@
   "alliant-cashback": {
     "issuer": "alliant",
     "sources": {
-      "official": "https://www.alliantcreditcard.com"
+      "official": "https://www.alliantcreditunion.org/credit-cards/visa-signature-card"
     }
   },
   "ally-spend": {
@@ -2416,6 +2416,84 @@
     "issuer": "wyndham",
     "sources": {
       "official": "https://www.barclays.us/credit-cards/wyndham-earner-plus"
+    }
+  },
+  "target-circle-card": {
+    "issuer": "target",
+    "sources": {
+      "official": "https://www.target.com/circlecard"
+    }
+  },
+  "onepay-cashrewards-mastercard": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.onepay.com/credit-card"
+    }
+  },
+  "onepay-walmart-spend": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.onepay.com/credit-card"
+    }
+  },
+  "capital-one-savor-student": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/savor-student/"
+    }
+  },
+  "capital-one-quicksilver-student": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/quicksilver-student/"
+    }
+  },
+  "us-bank-cash-plus-secured": {
+    "issuer": "us_bank",
+    "sources": {
+      "official": "https://www.usbank.com/credit-cards/cash-plus-secured-visa-credit-card.html"
+    }
+  },
+  "becu-rise": {
+    "issuer": "becu",
+    "sources": {
+      "official": "https://www.becu.org/everyday-banking/credit-card/cash-back-credit-card"
+    }
+  },
+  "chime-card": {
+    "issuer": "chime",
+    "sources": {
+      "official": "https://help.chime.com/what-is-the-chime-card-8655725d"
+    }
+  },
+  "rei-co-op-mastercard": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/rei/"
+    }
+  },
+  "bjs-one-mastercard": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/bjs/"
+    }
+  },
+  "t-mobile-visa": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/t-mobile/"
+    }
+  },
+  "sofi-essential": {
+    "issuer": "sofi",
+    "sources": {
+      "official": "https://www.sofi.com/credit-card/essential/"
+    }
+  },
+  "harbor-freight-credit-card": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/harborfreight"
     }
   },
   "capital-one-platinum-secured": {
