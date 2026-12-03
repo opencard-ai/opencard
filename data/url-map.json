@@ -1691,7 +1691,7 @@
   "capital-one-quicksilver-secured": {
     "issuer": "capital_one",
     "sources": {
-      "official": "https://www.capitalone.com/credit-cards/quicksilver-secured"
+      "official": "https://www.capitalone.com/credit-cards/quicksilver-secured/"
     }
   },
   "capital-one-savor-one": {

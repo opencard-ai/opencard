@@ -7177,71 +7177,69 @@
     "card_id": "capital-one-quicksilver-secured",
     "name": "Capital One Quicksilver Secured Cash Rewards Credit Card",
     "issuer": "Capital One",
-    "network": "Visa",
+    "network": "visa",
     "annual_fee": 0,
     "foreign_transaction_fee": 0,
-    "credit_required": "Poor",
-    "welcome_offer": {
-      "spending_requirement": 0,
-      "time_period_months": 0,
-      "bonus_points": 0,
-      "bonus_value": 0,
-      "description": "Secured card - no welcome offer"
-    },
+    "credit_required": "Fair",
+    "welcome_offer": null,
     "earning_rates": [
       {
-        "category": "All purchases",
+        "category": "Capital One Travel",
+        "rate": 5,
+        "notes": "Hotels, vacation rentals, rental cars and activities booked through Capital One Travel using this rewards card; net purchases only."
+      },
+      {
+        "category": "All other purchases",
         "rate": 1.5,
-        "notes": "Unlimited 1.5% cash back on every purchase, every day — rare for a secured card"
+        "notes": "Unlimited cash back on net purchases."
       }
     ],
     "annual_credits": [],
     "travel_benefits": {
       "hotel_status": [],
-      "other_benefits": [
-        "Card does not say 'secured' on it — looks like a regular Capital One card",
-        "Reports to all three major credit bureaus",
-        "No foreign transaction fees"
-      ]
-    },
-    "fhr_thc": {
-      "fhr_eligible": false,
-      "thc_eligible": false
+      "lounge_access": [],
+      "other_benefits": []
     },
     "insurance": {
-      "rental_insurance": "None",
-      "trip_delay": false,
-      "purchase_protection": false,
-      "extended_warranty": false
+      "rental_insurance": null,
+      "trip_delay": null,
+      "trip_cancellation": null,
+      "purchase_protection": null,
+      "extended_warranty": null,
+      "return_protection": null
     },
+    "tags": [
+      "cash-back",
+      "no-annual-fee",
+      "secured",
+      "no-foreign-transaction-fee"
+    ],
     "sources": [
       {
-        "url": "https://www.businessinsider.com/personal-finance/credit-cards/capital-one-quicksilver-secured-card-review",
-        "notes": "Business Insider: rare secured card offering decent rewards (1.5% cash back)"
+        "url": "https://disclosures.capitalone.com/disclosure.42151.en-US.html",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “You will earn 5% cash back on hotels, vacation rentals, rental cars, and activities booked through Capital One Travel using this Rewards card account, and 1.5% cash back on all other purchases.” | “Annual Fee None.” | “29.24% . This APR will vary with the market based on the Prime Rate.” | “Either $5 or 5% of the amount of each cash advance, whichever is greater.” | “Late Payment Penalty Fee: Up to $40”"
+      },
+      {
+        "url": "https://www.capitalone.com/learn-grow/money-management/quicksilver-vs-quicksilverone/",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “No foreign transaction fees”"
       },
       {
         "url": "https://www.capitalone.com/credit-cards/quicksilver-secured/",
-        "notes": "Capital One official page: 4.3/5 stars based on 866 reviews, 85% recommend"
-      },
-      {
-        "url": "https://wallethub.com/d/capital-one-quicksilver-secured-credit-card-2033c",
-        "notes": "WalletHub: $0 annual fee, available to those with poor credit, 1.5% cash back"
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “foreign transaction fees.” | “Apply Now” | “\"cardNetwork\":\"Visa\",\"creditLevel\":\"Fair\"” | “$200 minimum refundable deposit”"
       }
     ],
-    "notes": "Exceptional secured card: 1.5% unlimited cash back on everything with no annual fee — same earning rate as the unsecured Quicksilver. Security deposit required. Card doesn't display 'secured' label. Upgrade path available. One of the best secured cards available if you want rewards while rebuilding credit. Reviews note Capital One's system is automated with no human credit limit increases.",
-    "confidence": "high",
-    "last_updated": "2026-04-16T13:41:49.959Z",
-    "tags": [
-      "secured",
-      "cash-back",
-      "credit-builder",
-      "no-annual-fee"
-    ],
+    "last_updated": "2026-12-02",
+    "last_verified": "2026-12-02",
+    "status": "active",
     "hotel_program": null,
     "application_rules": {
       "rules": [],
-      "notes": null
-    }
+      "notes": "Variable purchase and transfer APR: 29.24%. Cash advance fee: greater of $5 or 5%. Promotional balance transfers have a 4% fee; no fee for transfers at the transfer APR. Late fee up to $40. Minimum refundable security deposit: $200."
+    },
+    "notes": "Variable purchase and transfer APR: 29.24%. Cash advance fee: greater of $5 or 5%. Promotional balance transfers have a 4% fee; no fee for transfers at the transfer APR. Late fee up to $40. Minimum refundable security deposit: $200.",
+    "cash_advance_fee_pct": 5,
+    "cash_advance_fee_min": 5,
+    "late_fee_max": 40
   },
   {
     "card_id": "capital-one-quicksilver",
