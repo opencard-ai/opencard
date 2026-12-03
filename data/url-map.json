@@ -2452,5 +2452,11 @@
     "sources": {
       "official": "https://www.usbank.com/credit-cards/cash-plus-secured-visa-credit-card.html"
     }
+  },
+  "becu-rise": {
+    "issuer": "becu",
+    "sources": {
+      "official": "https://www.becu.org/everyday-banking/credit-card/cash-back-credit-card"
+    }
   }
 }
