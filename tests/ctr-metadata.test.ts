@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { cardSeoMeta } from "../lib/card-seo";
 import { t } from "../lib/i18n";
+import { getGuide, getLocalizedGuide } from "../lib/guides";
 import { getAllCards, isClosedToNewApplicants, type CreditCard } from "../lib/cards";
 
 const ids = ["comenity-ulta-beauty-mastercard", "barclays-old-navy-navyist-rewards-mastercard", "chase-ink-biz-unlimited", "capital-one-quicksilver", "chase-ink-biz-cash", "capital-one-spark-cash", "chase-united-club-infinite", "barclays-banana-republic-rewards-mastercard", "capital-one-savor", "barclays-gap-good-rewards-mastercard", "southwest-rapid-rewards-premier", "boa-biz-advantage-customized-cash", "barclays-athleta-rewards-mastercard"];
@@ -42,6 +43,11 @@ test("homepage and guide budgets include their actual HTML title suffixes", () =
       const title = text.match(/title: "([^"]+)"/)![1] + " — OpenCard";
       const description = text.match(/summary: "([^"]+)"/)![1];
       check({ title, description });
+      if (slug === "old-navy-vs-banana-republic-credit-card") {
+        const rendered = getLocalizedGuide(getGuide(slug)!, lang);
+        assert.equal(`${rendered.title} — OpenCard`, title);
+        assert.equal(rendered.summary, description);
+      }
     }
   }
   assert.match(t("site.metaTitle", "en"), /^Credit Cards/);
