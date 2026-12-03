@@ -18402,100 +18402,84 @@
   {
     "card_id": "synchrony-verizon-visa",
     "name": "Verizon Visa® Card",
-    "issuer": "Synchrony Bank",
-    "network": "Visa",
+    "issuer": "Synchrony",
+    "network": "visa",
     "annual_fee": 0,
-    "foreign_transaction_fee": 0,
-    "credit_required": "Good to Excellent",
+    "credit_required": "Unknown",
     "welcome_offer": {
-      "spending_requirement": 500,
+      "bonus_value": 150,
+      "bonus_points": 150,
+      "bonus_type": "cash",
+      "statement_credit": 150,
+      "estimated_value": 150,
       "time_period_months": 3,
-      "bonus_points": 500,
-      "estimated_value": 500,
-      "point_program": "Verizon Dollars",
-      "description": "Up to $500 Verizon Dollars for new cardholders (varies by Verizon plan)"
+      "description": "Limited-time $150 statement credit after opening an account and making one purchase in the first 90 days (normalized to 3 months).",
+      "offer_status": "public",
+      "last_verified": "2026-12-02"
     },
     "earning_rates": [
       {
         "category": "Gas Stations",
         "rate": 4,
-        "notes": "4% back at gas stations (Verizon Dollars)"
+        "notes": "Gas and EV charging; earned in Verizon Dollars."
       },
       {
         "category": "Grocery Stores",
         "rate": 4,
-        "notes": "4% back at grocery stores (Verizon Dollars)"
+        "notes": "Earned in Verizon Dollars."
       },
       {
         "category": "Dining (restaurants, takeout, delivery)",
-        "rate": 3,
-        "notes": "3% back on dining (Verizon Dollars)"
+        "rate": 4,
+        "notes": "Earned in Verizon Dollars."
       },
       {
         "category": "Verizon Purchases (bill payments excluded)",
-        "rate": 2,
-        "notes": "2% back on Verizon purchases, excluding bill payment (Verizon Dollars)"
+        "rate": 4,
+        "notes": "Excludes bill payments and items charged to Verizon bills."
       },
       {
         "category": "All Other Purchases",
         "rate": 1,
-        "notes": "1% back on all other purchases (Verizon Dollars)"
+        "notes": "Includes Verizon Wireless and Fios bill payments; earned in Verizon Dollars."
       }
     ],
-    "annual_credits": [
-      {
-        "name": "TravelPass days",
-        "amount": 0,
-        "frequency": "Annual",
-        "description": "2 free TravelPass days per calendar year ($24 value for international calling)"
-      }
-    ],
+    "annual_credits": [],
     "travel_benefits": {
-      "other_benefits": [
-        {
-          "name": "Visa Luxury Hotel Collection",
-          "description": "Access to Visa Luxury Hotel Collection properties"
-        },
-        {
-          "name": "Verizon Up rewards",
-          "description": "Additional Verizon rewards through Verizon Up program"
-        }
-      ]
-    },
-    "fhr_thc": {
-      "fhr_eligible": false,
-      "thc_eligible": false
+      "hotel_status": [],
+      "lounge_access": [],
+      "other_benefits": []
     },
     "insurance": {
-      "rental_insurance": "Secondary",
-      "trip_delay": false,
-      "trip_cancellation": false,
-      "purchase_protection": true,
-      "extended_warranty": true
+      "rental_insurance": null,
+      "trip_delay": null,
+      "trip_cancellation": null,
+      "purchase_protection": null,
+      "extended_warranty": null,
+      "return_protection": null
     },
     "tags": [
-      "verizon",
-      "rewards",
-      "wireless"
+      "no-annual-fee"
     ],
     "sources": [
       {
-        "url": "https://www.verizon.com/financial-services/verizon-visa-card/",
-        "notes": "Official Verizon page"
+        "url": "https://www.synchrony.com/partner/verizon",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Not a cardholder? Apply now” | “4% on gas and grocery store purchases and gas or electric vehicle charging purchases” | “4% on dining purchases, including take-out and delivery” | “4% on Verizon purchases (excluding bill payments)” | “1% on Verizon Wireless Account bill or Verizon Fios Account bill payment” | “1% on all other purchases where Visa credit cards are accepted.” | “Verizon Business accounts and Prepaid accounts aren't eligible to apply for the Verizon Visa Card.”"
       },
       {
-        "url": "https://www.nerdwallet.com/credit-cards/reviews/verizon-credit-card",
-        "notes": "NerdWallet review"
+        "url": "https://www.verizon.com/financial-services/verizon-visa-card/",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “No Annual Fee” | “$150 statement credit When you open an account and make one purchase in the first 90 days. Limited-time offer.”"
       }
     ],
-    "last_updated": "2026-04-16T13:41:50.009Z",
+    "last_updated": "2026-12-02",
+    "last_verified": "2026-12-02",
     "status": "active",
-    "notes": "Rewards are Verizon Dollars, redeemable for Verizon bills, devices, and accessories. Strong 4% on gas and groceries. Requires Verizon service.",
     "hotel_program": null,
     "application_rules": {
       "rules": [],
-      "notes": null
-    }
+      "notes": "Synchrony-issued Verizon Visa. Eligible Verizon Wireless or Fios account required; business and prepaid accounts are ineligible. Rewards are Verizon Dollars. Foreign transaction fee, APR and insurance were not confirmed in the retrieved official pages."
+    },
+    "notes": "Synchrony-issued Verizon Visa. Eligible Verizon Wireless or Fios account required; business and prepaid accounts are ineligible. Rewards are Verizon Dollars. Foreign transaction fee, APR and insurance were not confirmed in the retrieved official pages."
   },
   {
     "card_id": "target-mastercard-redcard",
