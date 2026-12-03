@@ -1,0 +1,61 @@
+{
+  "card_id": "citi-simplicity",
+  "name": "Citi Simplicity® Card",
+  "issuer": "Citi",
+  "network": "mastercard",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 3,
+  "credit_required": "Unknown",
+  "welcome_offer": null,
+  "earning_rates": [
+    {
+      "category": "All Purchases",
+      "rate": 0,
+      "notes": "This card does not earn rewards."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "hotel_status": [],
+    "lounge_access": [],
+    "other_benefits": [
+      {
+        "name": "Introductory APR",
+        "description": "0% for 18 months on purchases and balance transfers from account opening, then variable 17.74%–28.49%. Complete transfers within 4 months. Introductory transfer fee 3% ($5 minimum), then 5% ($5 minimum)."
+      }
+    ]
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "trip_cancellation": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "return_protection": null
+  },
+  "tags": [
+    "balance-transfer",
+    "no-annual-fee",
+    "no-late-fee"
+  ],
+  "sources": [
+    {
+      "url": "https://www.citi.com/credit-cards/citi-simplicity-credit-card",
+      "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “No annual fee1 No late fee ever1 No penalty rate1” | “While the Citi Simplicity ® Credit Card does not earn rewards” | “The Citi Simplicity ® Credit Card is issued on the Mastercard ® network” | “Get a 0% Intro APR for 18 months on purchases from date of account opening; after that, the variable APR will be 17.74%- 28.49%” | “Fee for foreign purchases — 3% of the U.S. dollar amount of each purchase. Cash advance fee — either $10 or 5% of the amount of each cash advance, whichever is greater. Balance transfer fee — intro fee of 3% of each transfer ($5 minimum) completed within the first 4 months of account opening. After that, 5% of each transfer ($5 minimum).”"
+    }
+  ],
+  "last_updated": "2026-12-02",
+  "last_verified": "2026-12-02",
+  "status": "active",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": [],
+    "notes": "0% introductory APR on purchases and balance transfers for 18 months from account opening; then variable 17.74%–28.49% based on creditworthiness. Transfers must be completed within 4 months. Introductory transfer fee: 3% ($5 minimum) for transfers completed in the first 4 months; then 5% ($5 minimum). No penalty rate."
+  },
+  "late_fee_max": 0,
+  "balance_transfer_fee_pct": 5,
+  "balance_transfer_fee_min": 5,
+  "cash_advance_fee_pct": 5,
+  "cash_advance_fee_min": 10,
+  "notes": "0% introductory APR on purchases and balance transfers for 18 months from account opening; then variable 17.74%–28.49% based on creditworthiness. Transfers must be completed within 4 months. Introductory transfer fee: 3% ($5 minimum) for transfers completed in the first 4 months; then 5% ($5 minimum). No penalty rate."
+}

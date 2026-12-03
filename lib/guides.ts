@@ -66,6 +66,15 @@ export function getGuidesForLocale(lang: string): GuideSummary[] {
 
 export const GUIDES: GuideSummary[] = [
   {
+    slug: "secured-credit-card-guide",
+    title: "Secured Credit Cards: Deposits, Refunds and Upgrades",
+    summary: "Learn how secured credit cards work, compare verified Citi, Discover and Capital One examples, and understand deposits, refunds, utilization and upgrade limits.",
+    published: "2026-12-02",
+    updated: "2026-12-02",
+    word_count: 1422,
+    tags: ["secured cards", "beginner", "credit building", "security deposits"],
+  },
+  {
     slug: "amex-blue-business-cash-vs-chase-ink-business-unlimited",
     title: "Amex Blue Business Cash vs. Ink Business Unlimited: 2% or 1.5%?",
     summary: "Blue Business Cash pays 2% on the first $50,000 a year; Ink Business Unlimited pays 1.5% with no cap. See the $100,000 break-even, welcome offers, fees, and who should pick which.",
@@ -111,8 +120,8 @@ export const GUIDES: GuideSummary[] = [
     title: "Old Navy vs. Banana Republic: Same Rewards (2026)",
     summary: "Compare Old Navy and Banana Republic credit cards: the same Gap Inc. rewards, redeemable as store credit. See how the Encore Mastercards differ.",
     published: "2026-10-19",
-    updated: "2026-11-23",
-    word_count: 2105,
+    updated: "2026-12-02",
+    word_count: 2588,
     tags: ["store cards", "comparison", "no annual fee"],
     localized: {
       zh: {

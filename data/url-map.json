@@ -404,7 +404,8 @@
   "citi-simplicity": {
     "issuer": "citi",
     "sources": {
-      "uscreditcardguide": "https://www.uscreditcardguide.com/citi-simplicity-credit-card/"
+      "uscreditcardguide": "https://www.uscreditcardguide.com/citi-simplicity-credit-card/",
+      "official": "https://www.citi.com/credit-cards/citi-simplicity-credit-card"
     }
   },
   "us-bank-altitude-reserve": {
@@ -812,7 +813,7 @@
   "capital-one-platinum": {
     "issuer": "capital",
     "sources": {
-      "official": "https://www.capitalone.com/credit-cards/platinum"
+      "official": "https://www.capitalone.com/credit-cards/platinum/"
     }
   },
   "capital-one-gold": {
@@ -1544,13 +1545,13 @@
   "barclays-athleta-rewards-mastercard": {
     "issuer": "barclays",
     "sources": {
-      "official": "https://www.barclays.us/credit-cards/athleta-rewards"
+      "official": "https://cards.barclaycardus.com/banking/cards/athleta-encore-mastercard/"
     }
   },
   "barclays-banana-republic-rewards-mastercard": {
     "issuer": "barclays",
     "sources": {
-      "official": "https://www.barclays.us/credit-cards/banana-republic-rewards"
+      "official": "https://cards.barclaycardus.com/banking/cards/banana-republic-encore-mastercard/"
     }
   },
   "barclays-carnival-world-mastercard": {
@@ -1574,13 +1575,13 @@
   "barclays-gap-good-rewards-mastercard": {
     "issuer": "barclays",
     "sources": {
-      "official": "https://www.barclays.us/credit-cards/gap-good-rewards"
+      "official": "https://cards.barclaycardus.com/banking/cards/gap-encore-mastercard/"
     }
   },
   "barclays-old-navy-navyist-rewards-mastercard": {
     "issuer": "barclays",
     "sources": {
-      "official": "https://www.barclays.us/credit-cards/old-navy-navyist"
+      "official": "https://cards.barclaycardus.com/banking/cards/old-navy-encore-mastercard/"
     }
   },
   "bilt-blue": {
@@ -1685,13 +1686,13 @@
   "capital-one-quicksilver-one": {
     "issuer": "capital_one",
     "sources": {
-      "official": "https://www.capitalone.com/credit-cards/quicksilver-one"
+      "official": "https://www.capitalone.com/credit-cards/quicksilverone/"
     }
   },
   "capital-one-quicksilver-secured": {
     "issuer": "capital_one",
     "sources": {
-      "official": "https://www.capitalone.com/credit-cards/quicksilver-secured"
+      "official": "https://www.capitalone.com/credit-cards/quicksilver-secured/"
     }
   },
   "capital-one-savor-one": {
@@ -1745,7 +1746,7 @@
   "cathay-world-elite": {
     "issuer": "cathay",
     "sources": {
-      "official": "https://www.cathaybank.com/credit-card/world-elite"
+      "official": "https://www.synchrony.com/partner/cathay"
     }
   },
   "chase-aer-lingus-visa-signature": {
@@ -2000,7 +2001,7 @@
   "comenity-ulta-beauty-mastercard": {
     "issuer": "comenity",
     "sources": {
-      "official": "https://www.comenity.com/ultabeauty"
+      "official": "https://www.ulta.com/rewards/credit-card"
     }
   },
   "costco-anywhere-visa-business-citi": {
@@ -2018,7 +2019,7 @@
   "discover-it-secured": {
     "issuer": "discover",
     "sources": {
-      "official": "https://www.discover.com/credit-cards/secured"
+      "official": "https://www.discover.com/credit-cards/secured-credit-card/"
     }
   },
   "discover-it-student-cash-back": {
@@ -2264,7 +2265,7 @@
   "synchrony-sams-club-mastercard": {
     "issuer": "synchrony",
     "sources": {
-      "official": "https://www.synchrony.com/sams-club"
+      "official": "https://www.synchrony.com/partner/sams-club"
     }
   },
   "synchrony-sears-mastercard": {
@@ -2276,7 +2277,7 @@
   "synchrony-verizon-visa": {
     "issuer": "synchrony",
     "sources": {
-      "official": "https://www.synchrony.com/verizon"
+      "official": "https://www.synchrony.com/partner/verizon"
     }
   },
   "td-biz-solutions-credit": {
@@ -2312,7 +2313,7 @@
   "us-bank-altitude-go-secured": {
     "issuer": "us_bank",
     "sources": {
-      "official": "https://www.usbank.com/altitude-go-secured"
+      "official": "https://www.usbank.com/credit-cards/altitude-go-secured-visa-credit-card.html"
     }
   },
   "us-bank-amazon-business": {
@@ -2493,6 +2494,18 @@
     "issuer": "synchrony",
     "sources": {
       "official": "https://www.synchrony.com/partner/harborfreight"
+    }
+  },
+  "capital-one-platinum-secured": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/platinum-secured/"
+    }
+  },
+  "synchrony-carecredit-card": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.carecredit.com/howcarecreditworks/prospective/"
     }
   }
 }
