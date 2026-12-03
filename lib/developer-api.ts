@@ -181,6 +181,25 @@ export function getCard(p: { card_id?: unknown }) {
   return { card: toPublicCard(card), disclosure: DISCLOSURE, attribution: ATTRIBUTION, license: LICENSE };
 }
 
+/** Side-by-side summaries in caller order, using only the public catalog. */
+export function compareCards(p: { card_ids?: unknown }) {
+  if (!Array.isArray(p.card_ids) || p.card_ids.length < 2 || p.card_ids.length > 4) {
+    throw new InputError("card_ids must contain 2–4 card ids");
+  }
+  const cards = p.card_ids.map((id) => {
+    if (typeof id !== "string" || !ID_RE.test(id)) throw new InputError("card_ids must be lowercase letters, digits and hyphens");
+    const card = getCardById(id);
+    if (!card) throw new InputError(`No card with card_id '${id}'. Use search_cards to find ids.`);
+    const publicCard = toPublicCardRecord(card);
+    return { ...toSummary(card), key_benefits: {
+      travel_benefits: publicCard.travel_benefits,
+      recurring_credits: publicCard.recurring_credits,
+      insurance: publicCard.insurance,
+    } };
+  });
+  return { cards, disclosure: DISCLOSURE, attribution: ATTRIBUTION, license: LICENSE };
+}
+
 export function currentWelcomeOffers(p: { issuer?: unknown; min_estimated_value?: unknown; elevated_only?: unknown; limit?: unknown }) {
   const issuer = str(p.issuer, "issuer")?.toLowerCase();
   const minValue = num(p.min_estimated_value, "min_estimated_value", 0, 100000);
