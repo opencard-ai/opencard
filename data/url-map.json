@@ -2434,5 +2434,11 @@
     "sources": {
       "official": "https://www.onepay.com/credit-card"
     }
+  },
+  "capital-one-savor-student": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/savor-student/"
+    }
   }
 }
