@@ -105,6 +105,8 @@ test("V2A discovery describes open signup, auth, endpoints and default limits", 
   for (const src of [LLMS_TXT, page]) {
     assert.match(src, /Verify-to-Access \(V2A/);
     assert.match(src, /open signup/i);
+    assert.match(src, /V2A OpenAPI/);
+    assert.doesNotMatch(src, /public\/MCP only|excludes V2A/);
     assert.match(src, /no invite code required/i);
     for (const endpoint of ["POST /api/v1/agents", "GET /api/v1/agents/me", "POST /api/v1/verify", "GET /api/v1/cards/{card_id}"]) {
       assert.ok(src.includes(endpoint), endpoint);

@@ -1,3 +1,4 @@
+import { v2aDescription, v2aPaths, v2aSchemas, v2aSecuritySchemes } from "./openapi-v2a";
 import { PUBLIC_CARD_FIELDS, PUBLIC_WELCOME_OFFER_FIELDS } from "./public-card";
 import { API_VERSION, ATTRIBUTION, DISCLOSURE, LICENSE, MAX_LIMIT, SITE_URL } from "./developer-api";
 
@@ -38,13 +39,15 @@ export const openApiSpec = {
   info: {
     title: "OpenCard Card Data API",
     version: API_VERSION,
-    summary: "Read-only US credit card data from opencardai.com.",
-    description: `Public, read-only access to the card data shown on ${SITE_URL}. No key required. ${ATTRIBUTION} ${DISCLOSURE}`,
+    summary: "Public card data, read-only MCP and Verify-to-Access agent API.",
+    description: `Public, read-only access to the card data shown on ${SITE_URL} requires no key. V2A registration and authenticated verification and credit-gated access are also documented. ${ATTRIBUTION} ${DISCLOSURE}`,
     license: { name: LICENSE.name, url: LICENSE.url },
     contact: { name: "OpenCard", email: "data@opencardai.com", url: `${SITE_URL}/en/developers` },
   },
   servers: [{ url: SITE_URL }],
+  tags: [{ name: "V2A", description: v2aDescription }],
   paths: {
+    ...v2aPaths,
     "/api/public/cards": {
       get: {
         operationId: "searchCards",
@@ -104,7 +107,9 @@ export const openApiSpec = {
     },
   },
   components: {
+    securitySchemes: v2aSecuritySchemes,
     schemas: {
+      ...v2aSchemas,
       License: { type: "object", properties: { name: STR, url: { type: "string", format: "uri" } } },
       Card: { type: "object", additionalProperties: false, required: ["card_id", "name", "issuer", "url"], properties: cardSchemaProperties },
       WelcomeOffer: { type: "object", additionalProperties: false, properties: welcomeOfferSchemaProperties },

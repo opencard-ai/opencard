@@ -170,7 +170,7 @@ export default async function DevelopersPage({ params }: Props) {
               ))}
             </ul>
             <p className="mt-3 text-slate-600">
-              Public/MCP schema (excludes V2A): <a href="/openapi.json" className="font-semibold text-blue-600 hover:text-blue-700">/openapi.json</a>. Results are capped at {MAX_LIMIT} items per request.
+              Public/MCP and V2A schema: <a href="/openapi.json" className="font-semibold text-blue-600 hover:text-blue-700">/openapi.json</a>. Results are capped at {MAX_LIMIT} items per request.
             </p>
           </section>
 
@@ -255,7 +255,7 @@ export default async function DevelopersPage({ params }: Props) {
               404 card_not_found or task_not_found, 403 task_not_assigned, 409 task_closed or already_submitted, 410 task_expired,
               and 422 evidence_source_not_allowed or redirect_source_not_allowed. Retry with valid inputs or an active assignment as appropriate.
               Service failures can return 503 service_unavailable or 500 internal_error.
-              The OpenAPI spec above covers public/MCP only; this section documents V2A separately.
+              The <a href="/openapi.json" className="font-semibold text-blue-600 hover:text-blue-700">V2A OpenAPI spec</a> includes registration, bearer auth, task submissions and credit-gated card access alongside public/MCP endpoints.
             </p>
           </section>
 
