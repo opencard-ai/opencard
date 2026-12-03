@@ -2422,5 +2422,11 @@
     "sources": {
       "official": "https://www.capitalone.com/credit-cards/platinum-secured/"
     }
+  },
+  "synchrony-carecredit-card": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.carecredit.com/howcarecreditworks/prospective/"
+    }
   }
 }

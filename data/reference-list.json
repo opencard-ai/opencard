@@ -21457,5 +21457,63 @@
     "cash_advance_fee_pct": 5,
     "cash_advance_fee_min": 5,
     "late_fee_max": 40
+  },
+  {
+    "card_id": "synchrony-carecredit-card",
+    "name": "CareCredit Card",
+    "issuer": "Synchrony",
+    "network": "other",
+    "annual_fee": 0,
+    "credit_required": "Unknown",
+    "welcome_offer": null,
+    "earning_rates": [],
+    "annual_credits": [],
+    "travel_benefits": {
+      "hotel_status": [],
+      "lounge_access": [],
+      "other_benefits": [
+        {
+          "name": "Promotional financing",
+          "description": "Qualifying purchases may receive no interest if paid in full within 6, 12, 18 or 24 months, or reduced APR with fixed monthly payments. Provider and purchase determine available offers. Deferred-interest conditions apply."
+        }
+      ]
+    },
+    "insurance": {
+      "rental_insurance": null,
+      "trip_delay": null,
+      "trip_cancellation": null,
+      "purchase_protection": null,
+      "extended_warranty": null,
+      "return_protection": null
+    },
+    "tags": [
+      "healthcare",
+      "financing",
+      "no-annual-fee"
+    ],
+    "sources": [
+      {
+        "url": "https://www.carecredit.com/",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “No annual fee”"
+      },
+      {
+        "url": "https://www.carecredit.com/howcarecreditworks/prospective/",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “At this time, applications via a provider or by phone are only for the CareCredit credit card.” | “The CareCredit Rewards Mastercard can be used for purchases everywhere Mastercard is accepted and also earns points on qualifying purchases that can be redeemed for rewards.”"
+      },
+      {
+        "url": "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e073098.html",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Interest at the rate of 32.99% will be charged to your account from the date of purchase if the promotional purchase is not paid in full within the promotional period.” | “Late Payment Up to $41”"
+      }
+    ],
+    "last_updated": "2026-12-02",
+    "last_verified": "2026-12-02",
+    "status": "active",
+    "hotel_program": null,
+    "application_rules": {
+      "rules": [],
+      "notes": "Provider-network CareCredit Credit Card. Current linked account agreement (costs dated May 30, 2024) shows 32.99% purchase APR and up to 39.99% penalty APR. Promotional financing varies by provider and purchase. Deferred-interest offers charge interest from the purchase date if not paid in full within the promotional period. Foreign transactions are not applicable for this provider-network variant; rewards rates are not populated."
+    },
+    "late_fee_max": 41,
+    "notes": "Provider-network CareCredit Credit Card. Current linked account agreement (costs dated May 30, 2024) shows 32.99% purchase APR and up to 39.99% penalty APR. Promotional financing varies by provider and purchase. Deferred-interest offers charge interest from the purchase date if not paid in full within the promotional period. Foreign transactions are not applicable for this provider-network variant; rewards rates are not populated."
   }
 ]
