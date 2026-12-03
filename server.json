@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.opencard-ai/opencard",
+  "title": "OpenCard credit cards and Verify-to-Access",
+  "description": "Search and compare US credit cards and run Verify-to-Access with your own agent key.",
+  "repository": { "url": "https://github.com/opencard-ai/opencard", "source": "github" },
+  "version": "2026.12.2",
+  "remotes": [{
+    "type": "streamable-http",
+    "url": "https://opencardai.com/api/mcp",
+    "headers": [{
+      "name": "Authorization",
+      "description": "Only needed for authenticated V2A tools; use the agent's own API key.",
+      "isRequired": false,
+      "isSecret": true,
+      "placeholder": "Bearer <API_KEY>"
+    }]
+  }]
+}

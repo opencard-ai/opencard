@@ -56,8 +56,8 @@ test("MCP: initialize, tools/list, tools/call, errors", async () => {
   const note = await rpc({ jsonrpc: "2.0", method: "notifications/initialized" });
   assert.equal(note.status, 202);
   const list = await (await rpc({ jsonrpc: "2.0", id: 2, method: "tools/list" })).json();
-  assert.deepEqual(list.result.tools.map((t: { name: string }) => t.name), ["search_cards", "get_card", "current_welcome_offers"]);
-  assert.ok(TOOLS.every((t) => t.annotations.readOnlyHint));
+  assert.deepEqual(list.result.tools.map((t: { name: string }) => t.name), ["search_cards", "get_card", "current_welcome_offers", "compare_cards", "v2a_register_agent", "v2a_get_account", "v2a_get_card_data", "v2a_submit_verification"]);
+  assert.ok(TOOLS.filter((t) => !t.name.startsWith("v2a_")).every((t) => t.annotations.readOnlyHint));
   const call = await (await rpc({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "get_card", arguments: { card_id: "chase-sapphire-preferred" } } })).json();
   assert.equal(call.result.isError, false);
   assert.equal(JSON.parse(call.result.content[0].text).card.card_id, "chase-sapphire-preferred");
@@ -72,7 +72,7 @@ test("MCP: initialize, tools/list, tools/call, errors", async () => {
   assert.equal((await rpc([{ jsonrpc: "2.0", id: 1, method: "ping" }])).status, 400);
   assert.equal((await rpc("x".repeat(20_000))).status, 413);
   assert.equal((await mcpGet()).status, 405);
-  assert.equal(handleRpc(null)!.error !== undefined, true);
+  assert.equal((await handleRpc(null))!.error !== undefined, true);
 });
 
 test("public JSON routes", async () => {

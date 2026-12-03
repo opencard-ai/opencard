@@ -55,10 +55,10 @@ test("public data still keeps documented values", () => {
   assert.ok(!("_revert_history" in pub));
 });
 
-test("MCP tools and search/offers outputs are clean", () => {
+test("MCP tools and search/offers outputs are clean", async () => {
   const all = JSON.stringify(searchCards({ limit: 50, include_discontinued: true })) + JSON.stringify(currentWelcomeOffers({ limit: 50 }));
   for (const k of [...LISTED, "_revert_history", "cfpb_source", "deprecated_reason"]) assert.ok(!all.includes(`"${k}"`), k);
-  const res = handleRpc({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_card", arguments: { card_id: "amex-gold" } } }) as { result: { content: { text: string }[] } };
+  const res = await handleRpc({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_card", arguments: { card_id: "amex-gold" } } }) as { result: { content: { text: string }[] } };
   assertClean(JSON.parse(res.result.content[0].text).card, "mcp amex-gold");
 });
 

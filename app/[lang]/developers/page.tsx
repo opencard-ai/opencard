@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   return pageMetadata(lang, "/developers", {
     title: lang === "zh" ? "OpenCard 開發者資源：信用卡資料 API、MCP 與 V2A" : lang === "zh-cn" ? "OpenCard 开发者资源：信用卡数据 API、MCP 与 V2A" : lang === "es" ? "OpenCard para desarrolladores: API de tarjetas, MCP y V2A" : "OpenCard for Developers: Card Data API, MCP and V2A",
-    description: lang === "zh" ? "V2A 開放註冊與驗證存取；以唯讀方式存取 OpenCard 的美國信用卡資料：JSON API、OpenAPI 3.1 規格，以及提供信用卡搜尋、卡片查詢與目前開卡禮的 MCP 伺服器。" : lang === "zh-cn" ? "V2A 开放注册与验证访问；以只读方式访问 OpenCard 的美国信用卡数据：JSON API、OpenAPI 3.1 规范，以及提供信用卡搜索、卡片查询和当前开卡奖励的 MCP 服务器。" : lang === "es" ? "V2A con registro abierto y acceso mediante verificación. Accede en modo de solo lectura a los datos de tarjetas de EE. UU. de OpenCard: API JSON, especificación OpenAPI 3.1 y servidor MCP para buscar tarjetas, consultar sus datos y ver bonos de bienvenida actuales." : "V2A open signup and verification-based access, plus read-only access to OpenCard's US credit card data: JSON API, OpenAPI 3.1 spec, and an MCP server with search_cards, get_card and current_welcome_offers.",
+    description: lang === "zh" ? "V2A 開放註冊與驗證存取；以唯讀方式存取 OpenCard 的美國信用卡資料：JSON API、OpenAPI 3.1 規格，以及提供信用卡搜尋、卡片查詢與目前開卡禮的 MCP 伺服器。" : lang === "zh-cn" ? "V2A 开放注册与验证访问；以只读方式访问 OpenCard 的美国信用卡数据：JSON API、OpenAPI 3.1 规范，以及提供信用卡搜索、卡片查询和当前开卡奖励的 MCP 服务器。" : lang === "es" ? "V2A con registro abierto y acceso mediante verificación. Accede en modo de solo lectura a los datos de tarjetas de EE. UU. de OpenCard: API JSON, especificación OpenAPI 3.1 y servidor MCP para buscar tarjetas, consultar sus datos y ver bonos de bienvenida actuales." : "V2A open signup and verification-based access, plus read-only access to OpenCard's US credit card data: JSON API, OpenAPI 3.1 spec, and an MCP server for card search, comparison and Verify-to-Access.",
     alternates: localizedAlternates(lang, "/developers", ["en"]),
     // Developer docs are English-only; translated URLs stay out of the index.
     robots: lang === "en" ? undefined : { index: false, follow: true },
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const MCP_CONFIG = `{
   "mcpServers": {
     "opencard": {
-      "type": "http",
-      "url": "https://opencardai.com/api/mcp"
+      "url": "https://opencardai.com/api/mcp",
+      "headers": { "Authorization": "Bearer <API_KEY>" }
     }
   }
 }`;
@@ -144,15 +144,38 @@ export default async function DevelopersPage({ params }: Props) {
         <h1 className="text-3xl font-bold text-slate-900 mb-4">OpenCard for developers</h1>
         <p className="text-lg text-slate-600 leading-relaxed mb-10">
           Read-only access to the same US credit card data that powers opencardai.com: fees, welcome offers, earning rates and benefits.
-          The public JSON API and MCP need no API key and include card-page links and attribution. Verify-to-Access (V2A) is a separate, key-authenticated API under /api/v1.
+          The public JSON API and public MCP tools need no API key and include card-page links and attribution. MCP also supports the key-authenticated Verify-to-Access (V2A) API under /api/v1.
         </p>
 
         <div className="space-y-10">
           <section>
-            <h2 className="text-xl font-bold text-slate-800 mb-2">MCP server</h2>
+            <h2 className="text-xl font-bold text-slate-800 mb-2">MCP</h2>
             <p className="text-slate-600 leading-relaxed">
-              Connect an AI assistant or agent to <code className="rounded bg-slate-100 px-1">https://opencardai.com/api/mcp</code> (Streamable HTTP).
-              Tools: <code>search_cards</code>, <code>get_card</code>, <code>current_welcome_offers</code>. All tools are read-only.
+              Connect an AI assistant or agent to <code className="rounded bg-slate-100 px-1">https://opencardai.com/api/mcp</code> (Streamable HTTP, stateless, JSON responses; no sessions or SSE).
+              Public tools are keyless and read-only, with existing input, body-size and response-size caps and a maximum of 50 results; there are no per-IP public API/MCP rate limits.
+              Only V2A tools inherit the existing V2A limits below.
+            </p>
+            <ul className="mt-3 space-y-2 text-slate-600">
+              <li><code>search_cards</code>: search public card summaries, free.</li>
+              <li><code>get_card</code>: full public card record, free.</li>
+              <li><code>current_welcome_offers</code>: current public welcome offers, free.</li>
+              <li><code>compare_cards</code>: compare 2–4 public cards side by side, free.</li>
+              <li><code>v2a_register_agent</code>: open signup when enabled; creates an account and returns a key once, no credit cost.</li>
+              <li><code>v2a_get_account</code>: read your account, no credit cost.</li>
+              <li><code>v2a_get_card_data</code>: spends 1 confirmed credit; returns card data and verification tasks.</li>
+              <li><code>v2a_submit_verification</code>: submit assigned task evidence or an unable reason, no credit cost; rewards remain pending until settlement.</li>
+            </ul>
+            <h3 className="mt-6 font-bold text-slate-800">Claude Desktop / Claude Code</h3>
+            <p className="mt-2 text-slate-600">For Claude Code, use the command below; Claude Desktop can connect to the same HTTP endpoint using its remote connector settings.</p>
+            <Code>{`claude mcp add --transport http opencard https://opencardai.com/api/mcp
+
+claude mcp add --transport http opencard https://opencardai.com/api/mcp --header "Authorization: Bearer <API_KEY>"`}</Code>
+            <h3 className="mt-6 font-bold text-slate-800">Cursor / generic JSON configuration</h3>
+            <p className="mt-2 text-slate-600">
+              Omit headers for public tools. For V2A, use your own agent key in the HTTP Authorization header, never tool arguments.
+              Registration returns the key once: store it securely and configure your client header. Never log or share the registration response or key.
+              All examples use placeholders. V2A defaults off in code unless V1_API_ENABLED is exactly true; disabled handlers return 404.
+              Registration also requires V1_OPEN_SIGNUP=true for open signup.
             </p>
             <Code>{MCP_CONFIG}</Code>
             <Code>{CURL_LIST}</Code>

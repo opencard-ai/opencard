@@ -39,7 +39,7 @@ export const openApiSpec = {
   info: {
     title: "OpenCard Card Data API",
     version: API_VERSION,
-    summary: "Public card data, read-only MCP and Verify-to-Access agent API.",
+    summary: "Public card data, MCP and Verify-to-Access agent API.",
     description: `Public, read-only access to the card data shown on ${SITE_URL} requires no key. V2A registration and authenticated verification and credit-gated access are also documented. ${ATTRIBUTION} ${DISCLOSURE}`,
     license: { name: LICENSE.name, url: LICENSE.url },
     contact: { name: "OpenCard", email: "data@opencardai.com", url: `${SITE_URL}/en/developers` },
@@ -100,7 +100,7 @@ export const openApiSpec = {
       post: {
         operationId: "mcp",
         summary: "MCP server (Streamable HTTP, JSON-RPC 2.0)",
-        description: "Model Context Protocol endpoint. Tools: search_cards, get_card, current_welcome_offers. Stateless; JSON responses only.",
+        description: "Model Context Protocol endpoint. Tools: search_cards, get_card, current_welcome_offers, compare_cards, v2a_register_agent, v2a_get_account, v2a_get_card_data, v2a_submit_verification. Streamable HTTP, stateless; JSON responses only. Public tools are keyless; V2A tools use the agent’s own Authorization: Bearer header (except registration) and existing V2A limits. v2a_get_card_data spends 1 confirmed credit. V2A handlers return 404 when V1_API_ENABLED is not true.",
         requestBody: { required: true, content: { "application/json": { schema: { type: "object", required: ["jsonrpc", "method"], properties: { jsonrpc: { const: "2.0" }, id: { type: ["string", "integer"] }, method: { type: "string" }, params: { type: "object" } } } } } },
         responses: { "200": { description: "JSON-RPC response" }, "202": { description: "Notification accepted" }, "400": { description: "Parse error" } },
       },

@@ -1,9 +1,10 @@
 import { handleRpc, MAX_BODY_BYTES } from "@/lib/mcp-server";
 import { CORS_HEADERS, preflight } from "@/lib/developer-api";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const HEADERS = { ...CORS_HEADERS, "Access-Control-Allow-Methods": "POST, OPTIONS", "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
+const HEADERS = { ...CORS_HEADERS, "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Protocol-Version, Authorization", "Access-Control-Allow-Methods": "POST, OPTIONS", "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: HEADERS });
@@ -19,7 +20,14 @@ export async function POST(request: Request) {
     return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   }
   if (Array.isArray(body)) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Batch requests are not supported" } }, 400);
-  const res = handleRpc(body);
+  const clientIpHeaders: Record<string, string> = {};
+  for (const name of ["x-forwarded-for", "x-real-ip"]) {
+    const value = request.headers.get(name);
+    if (value) clientIpHeaders[name] = value;
+  }
+  const res = await handleRpc(body, {
+    authorization: request.headers.get("authorization") ?? undefined, clientIpHeaders,
+  });
   if (res === null) return new Response(null, { status: 202, headers: { ...CORS_HEADERS, "Cache-Control": "no-store" } });
   return json(res);
 }
@@ -31,5 +39,7 @@ export async function GET() {
 export const DELETE = GET;
 
 export function OPTIONS() {
-  return preflight("POST, OPTIONS");
+  const response = preflight("POST, OPTIONS");
+  response.headers.set("Access-Control-Allow-Headers", HEADERS["Access-Control-Allow-Headers"]);
+  return response;
 }
