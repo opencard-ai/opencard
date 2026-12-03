@@ -4244,17 +4244,17 @@
     "earning_rates": [
       {
         "category": "Gap Inc. brands",
-        "rate": 25,
+        "rate": 5,
         "notes": "25 Encore points per $1 (marketed as 5X); 500 points = $1 reward, equivalent to 5% in restricted rewards."
       },
       {
         "category": "All eligible retail apparel brands",
-        "rate": 15,
+        "rate": 3,
         "notes": "15 Encore points per $1 (marketed as 3X); equivalent to 3% in restricted rewards."
       },
       {
         "category": "All other purchases",
-        "rate": 5,
+        "rate": 1,
         "notes": "5 Encore points per $1 (marketed as 1X); equivalent to 1% in restricted rewards."
       }
     ],
