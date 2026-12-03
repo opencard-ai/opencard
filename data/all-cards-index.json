@@ -21427,5 +21427,58 @@
     "cash_advance_fee_pct": 5,
     "cash_advance_fee_min": 5,
     "late_fee_max": 40
+  },
+  {
+    "card_id": "capital-one-platinum-secured",
+    "name": "Capital One Platinum Secured Credit Card",
+    "issuer": "Capital One",
+    "network": "mastercard",
+    "annual_fee": 0,
+    "foreign_transaction_fee": 0,
+    "credit_required": "Rebuilding",
+    "welcome_offer": null,
+    "earning_rates": [],
+    "annual_credits": [],
+    "travel_benefits": {
+      "hotel_status": [],
+      "lounge_access": [],
+      "other_benefits": []
+    },
+    "insurance": {
+      "rental_insurance": null,
+      "trip_delay": null,
+      "trip_cancellation": null,
+      "purchase_protection": null,
+      "extended_warranty": null,
+      "return_protection": null
+    },
+    "tags": [
+      "credit-building",
+      "no-annual-fee",
+      "secured",
+      "no-foreign-transaction-fee"
+    ],
+    "sources": [
+      {
+        "url": "https://www.capitalone.com/credit-cards/platinum-secured/",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “\"rewards\":null” | “foreign transaction fees.” | “Apply Now” | “\"cardNetwork\":\"MasterCard\",\"creditLevel\":\"Rebuilding\"” | “A $49, $99 or $200 minimum refundable deposit opens your account.”"
+      },
+      {
+        "url": "https://disclosures.capitalone.com/disclosure.41706.en-US.html",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Annual Fee None.” | “29.24% . This APR will vary with the market based on the Prime Rate.” | “Either $5 or 5% of the amount of each cash advance, whichever is greater.” | “Late Payment Penalty Fee: Up to $40”"
+      }
+    ],
+    "last_updated": "2026-12-02",
+    "last_verified": "2026-12-02",
+    "status": "active",
+    "hotel_program": null,
+    "application_rules": {
+      "rules": [],
+      "notes": "Variable purchase and transfer APR: 29.24%. Cash advance fee: greater of $5 or 5%. Promotional balance transfers have a 4% fee; no fee for transfers at the transfer APR. Late fee up to $40. Minimum refundable security deposit: $49, $99 or $200 based on creditworthiness; minimum $200 credit line."
+    },
+    "notes": "Variable purchase and transfer APR: 29.24%. Cash advance fee: greater of $5 or 5%. Promotional balance transfers have a 4% fee; no fee for transfers at the transfer APR. Late fee up to $40. Minimum refundable security deposit: $49, $99 or $200 based on creditworthiness; minimum $200 credit line.",
+    "cash_advance_fee_pct": 5,
+    "cash_advance_fee_min": 5,
+    "late_fee_max": 40
   }
 ]

@@ -2416,5 +2416,11 @@
     "sources": {
       "official": "https://www.barclays.us/credit-cards/wyndham-earner-plus"
     }
+  },
+  "capital-one-platinum-secured": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/platinum-secured/"
+    }
   }
 }
