@@ -2422,5 +2422,11 @@
     "sources": {
       "official": "https://www.target.com/circlecard"
     }
+  },
+  "onepay-cashrewards-mastercard": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.onepay.com/credit-card"
+    }
   }
 }
