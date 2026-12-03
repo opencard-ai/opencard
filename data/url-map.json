@@ -2416,5 +2416,11 @@
     "sources": {
       "official": "https://www.barclays.us/credit-cards/wyndham-earner-plus"
     }
+  },
+  "target-circle-card": {
+    "issuer": "target",
+    "sources": {
+      "official": "https://www.target.com/circlecard"
+    }
   }
 }
