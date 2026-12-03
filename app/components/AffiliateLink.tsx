@@ -21,7 +21,7 @@ export default function AffiliateLink({ href, cardId, placement, lang, className
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
       <a
-        href={href}
+        href={`/api/apply/${cardId}`}
         target="_blank"
         rel="sponsored nofollow noopener noreferrer"
         data-affiliate-link=""

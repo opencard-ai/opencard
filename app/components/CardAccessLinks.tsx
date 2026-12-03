@@ -18,7 +18,7 @@ export default function CardAccessLinks({ card, lang, l }: {
 
   const lateFee = card.late_fee ?? card.late_fee_max;
   const officialLinks = [
-    ...(!isClosedToNewApplicants(card) && links.applyUrl ? [{ href: links.applyUrl, label: l("detail.applyOfficial") }] : []),
+    ...(!isClosedToNewApplicants(card) && links.applyUrl ? [{ href: `/api/apply/${card.card_id}`, label: l("detail.applyOfficial") }] : []),
     ...(links.loginUrl ? [{ href: links.loginUrl, label: l(links.payUrl ? "detail.loginAccount" : "detail.loginOrPay") }] : []),
     ...(links.payUrl ? [{ href: links.payUrl, label: l("detail.payBill") }] : []),
   ];
