@@ -1,0 +1,80 @@
+{
+  "card_id": "us-bank-cash-plus-secured",
+  "name": "U.S. Bank Cash+® Secured Visa® Card",
+  "issuer": "U.S. Bank",
+  "network": "visa",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 3,
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 0,
+    "point_program": "Cash Back",
+    "description": "No welcome offer confirmed on the accessible official product and terms pages.",
+    "last_verified": "2026-12-02"
+  },
+  "earning_rates": [
+    {
+      "category": "Cash+",
+      "rate": 5,
+      "notes": "Choose and activate two Cash+ categories quarterly; 5% on the first $2,000 in combined eligible purchases each quarter."
+    },
+    {
+      "category": "Travel",
+      "rate": 5,
+      "notes": "Prepaid air, hotel and car reservations booked directly in the U.S. Bank Travel Center using this card."
+    },
+    {
+      "category": "Grocery/Gas/Dining",
+      "rate": 2,
+      "notes": "Choose one everyday category each quarter: grocery stores/grocery delivery, restaurants, or gas stations/EV charging; excludes discount stores/supercenters and wholesale clubs."
+    },
+    {
+      "category": "All other eligible purchases",
+      "rate": 1,
+      "notes": "All other eligible net purchases."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "secured",
+    "cash-back",
+    "no-annual-fee"
+  ],
+  "recurring_credits": [],
+  "sources": [
+    {
+      "url": "https://www.usbank.com/credit-cards/cash-plus-secured-visa-credit-card.html",
+      "notes": "Official source, Headless Chrome full GET: HTTP 200, 2026-12-02 18:06:59 America/Los_Angeles (America/Los_Angeles). \"Start with a security deposit of $300 to $5,000 and $0 annual fee. 5% cash back2 on your first $2,000 in combined eligible purcha\"; \"Enjoy cash back on everyday purchases.2 5% cash back On your first $2,000 in combined eligible purchases each quarter in two categories you choose3 5% cash back On prepaid air, hotel and car reservations booked directly \"; \"graduate to the U.S. Bank Cash+® Visa Signature® Card. Upon graduation, your security deposit will be returned. Enjoy cash back on everyday purchases.2 5% cash back On your first $2,000 in combined\""
+    },
+    {
+      "url": "https://onboarding.usbank.com/gateway/partner/credit-card/begin?locationCode=8069&offerId=27PPH4GHG8&sourceCode=88239&page=terms",
+      "notes": "Official source, Headless Chrome full GET: HTTP 200, 2026-12-02 18:08:28 America/Los_Angeles (America/Los_Angeles). \"Annual Membership Fee None Transaction Fees\"; \"Foreign Transaction 3% of each foreign transaction U.S. Bank E\"; \"U.S. Bank Cash+ Secured Visa® Terms and conditions. Notification Banner After reviewing t\""
+    }
+  ],
+  "last_updated": "2026-12-02",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-02",
+  "selectable_rewards": {
+    "activation_required": true,
+    "selection_frequency": "quarterly",
+    "cap": "$2,000 combined eligible purchases per quarter in two selected 5% categories",
+    "selection_type": "category"
+  },
+  "notes": "Distinct secured product; requires a refundable $300–$5,000 security deposit, which determines the credit limit. May graduate to the unsecured Cash+ Visa Signature card after account review; deposit is returned on graduation. No welcome offer or recommended credit-score tier confirmed in the retrieved official pages."
+}

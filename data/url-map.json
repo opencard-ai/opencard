@@ -2446,5 +2446,11 @@
     "sources": {
       "official": "https://www.capitalone.com/credit-cards/quicksilver-student/"
     }
+  },
+  "us-bank-cash-plus-secured": {
+    "issuer": "us_bank",
+    "sources": {
+      "official": "https://www.usbank.com/credit-cards/cash-plus-secured-visa-credit-card.html"
+    }
   }
 }
