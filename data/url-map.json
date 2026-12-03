@@ -2476,5 +2476,11 @@
     "sources": {
       "official": "https://www.capitalone.com/credit-cards/bjs/"
     }
+  },
+  "t-mobile-visa": {
+    "issuer": "capital_one",
+    "sources": {
+      "official": "https://www.capitalone.com/credit-cards/t-mobile/"
+    }
   }
 }
