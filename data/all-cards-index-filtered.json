@@ -19214,87 +19214,83 @@
     "card_id": "us-bank-altitude-go-secured",
     "name": "U.S. Bank Altitude® Go Visa® Secured Card",
     "issuer": "U.S. Bank",
-    "network": "Visa",
+    "network": "visa",
     "annual_fee": 0,
-    "foreign_transaction_fee": 0,
-    "credit_required": "Fair to Good",
-    "welcome_offer": {
-      "spending_requirement": 0,
-      "time_period_months": 0,
-      "bonus_points": 0,
-      "bonus_value": 0,
-      "description": "Secured card - no welcome offer"
-    },
+    "foreign_transaction_fee": 3,
+    "credit_required": "Unknown",
+    "welcome_offer": null,
     "earning_rates": [
       {
         "category": "Dining",
         "rate": 4,
-        "notes": "4x points on dining, takeout and restaurant delivery"
+        "notes": "First $2,000 per quarter at restaurants, fast food and bars, then 1 point per $1; takeout and delivery included."
       },
       {
         "category": "Gas Stations",
         "rate": 2,
-        "notes": "2x points on gas stations, EV charging"
+        "notes": "Gas and EV charging."
       },
       {
         "category": "Groceries",
         "rate": 2,
-        "notes": "2x points on grocery stores"
+        "notes": "Excludes wholesale clubs, discount stores and supercenters."
       },
       {
         "category": "Streaming",
         "rate": 2,
-        "notes": "2x points on streaming services"
+        "notes": "Eligible streaming services."
       },
       {
         "category": "All Other Purchases",
         "rate": 1,
-        "notes": "1x point per $1 on all other purchases"
+        "notes": "Eligible net purchases."
       }
     ],
     "annual_credits": [],
     "travel_benefits": {
+      "hotel_status": [],
+      "lounge_access": [],
       "other_benefits": [
         {
-          "name": "Cell phone protection",
-          "description": "Up to $600 in coverage for stolen or damaged cell phones when paying monthly bill with card"
+          "name": "Streaming service credit",
+          "description": "$15 statement credit after 11 consecutive calendar months of eligible streaming purchases; one credit per 12-month period, subject to program terms."
         }
       ]
     },
-    "fhr_thc": {
-      "fhr_eligible": false,
-      "thc_eligible": false
-    },
     "insurance": {
-      "rental_insurance": "Secondary",
-      "trip_delay": false,
-      "trip_cancellation": false,
-      "purchase_protection": true,
-      "extended_warranty": true
+      "rental_insurance": null,
+      "trip_delay": null,
+      "trip_cancellation": null,
+      "purchase_protection": null,
+      "extended_warranty": null,
+      "return_protection": null
     },
     "tags": [
       "secured",
-      "rewards",
-      "dining"
+      "no-annual-fee"
     ],
     "sources": [
       {
         "url": "https://www.usbank.com/credit-cards/altitude-go-secured-visa-credit-card.html",
-        "notes": "Official U.S. Bank page"
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Apply now” | “4 Points (1 base and 3 bonus Points) for every $1 spent on your first $2,000 each quarter on restaurant, fast-food restaurant and bar purchases.” | “You will earn 2 Points (1 base and 1 bonus Point) for every $1 spent on purchases in the following categories:” | “An automatic statement credit of $15 per 12-month period” | “security deposit of $300 to $5,000”"
       },
       {
-        "url": "https://maxrewards.com/credit-cards/u-s-bank-altitude-go-secured",
-        "notes": "MaxRewards review"
+        "url": "https://onboarding.usbank.com/gateway/partner/credit-card/begin?locationCode=18569&offerId=B2MPW77HH7&sourceCode=88242&page=terms",
+        "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Annual Membership Fee None” | “Foreign Transaction 3% of each foreign transaction” | “Annual Percentage Rate (APR) for Purchases 28.74%” | “APR for Cash Advances 30.74%” | “Balance Transfer Either 5% of the amount of each transfer or $5 minimum, whichever is greater.” | “Late Payment Up to $41”"
       }
     ],
-    "last_updated": "2026-04-16T13:41:50.005Z",
+    "last_updated": "2026-12-02",
+    "last_verified": "2026-12-02",
     "status": "active",
-    "notes": "Secured card requiring $300-$5,000 deposit. Reports to all 3 credit bureaus. Good for credit building with rewards.",
     "hotel_program": null,
     "application_rules": {
       "rules": [],
-      "notes": null
-    }
+      "notes": "Refundable security deposit: $300–$5,000. Variable purchase and balance-transfer APR: 28.74%; cash advance APR: 30.74%. December 2026 terms."
+    },
+    "notes": "Refundable security deposit: $300–$5,000. Variable purchase and balance-transfer APR: 28.74%; cash advance APR: 30.74%. December 2026 terms.",
+    "balance_transfer_fee_pct": 5,
+    "balance_transfer_fee_min": 5,
+    "late_fee_max": 41
   },
   {
     "card_id": "us-bank-altitude-go",
