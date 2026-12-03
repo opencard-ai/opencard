@@ -2428,5 +2428,11 @@
     "sources": {
       "official": "https://www.onepay.com/credit-card"
     }
+  },
+  "onepay-walmart-spend": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.onepay.com/credit-card"
+    }
   }
 }
