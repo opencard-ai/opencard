@@ -2482,5 +2482,11 @@
     "sources": {
       "official": "https://www.capitalone.com/credit-cards/t-mobile/"
     }
+  },
+  "sofi-essential": {
+    "issuer": "sofi",
+    "sources": {
+      "official": "https://www.sofi.com/credit-card/essential/"
+    }
   }
 }
