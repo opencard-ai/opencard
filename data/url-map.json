@@ -404,7 +404,8 @@
   "citi-simplicity": {
     "issuer": "citi",
     "sources": {
-      "uscreditcardguide": "https://www.uscreditcardguide.com/citi-simplicity-credit-card/"
+      "uscreditcardguide": "https://www.uscreditcardguide.com/citi-simplicity-credit-card/",
+      "official": "https://www.citi.com/credit-cards/citi-simplicity-credit-card"
     }
   },
   "us-bank-altitude-reserve": {
