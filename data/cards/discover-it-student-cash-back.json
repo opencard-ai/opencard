@@ -5,7 +5,7 @@
   "network": "discover",
   "annual_fee": 0,
   "foreign_transaction_fee": 0,
-  "credit_required": "Fair to Good (Student)",
+  "credit_required": "Fair",
   "welcome_offer": {
     "spending_requirement": 0,
     "time_period_months": 12,
@@ -67,16 +67,16 @@
   "sources": [
     {
       "url": "https://www.discover.com/credit-cards/student-credit-card/it-card/",
-      "notes": "Official Discover page | Official Discover card page, checked 2026-10-19 (replaces redirecting URL)."
+      "notes": "Official Discover page | Official Discover card page, checked 2026-10-19 (replaces redirecting URL). | Credit label rechecked 2026-12-02 (full GET 200 via system Chrome, 6:53:07 PM PT): issuer Capital One product API loaded by this page publishes CREDIT_LEVEL Fair for Discover it Student Cash Back (externalBrandCode DFSSTUCASH, productId 42653). Fair is the issuer marketing label, not a numeric score floor. Product page full GET 200 at 6:52:38 PM PT confirms: No credit score required to apply; we may use credit scores if available. This check covers the credit label and eligibility wording only."
     },
     {
       "url": "https://money.usnews.com/credit-cards/discover/discover-it-student-cash-back",
       "notes": "U.S. News review"
     }
   ],
-  "last_updated": "2026-10-19",
+  "last_updated": "2026-12-02",
   "status": "active",
-  "notes": "Student version of Discover it Cash Back. Rotating 5% categories (Amazon, Gas, Restaurants, etc.). Cashback Match doubles first year earnings. Good for students building credit.",
+  "notes": "Student version of Discover it Cash Back. Rotating 5% categories (Amazon, Gas, Restaurants, etc.). Cashback Match doubles first year earnings. Good for students building credit. No credit score required to apply. Discover may use credit scores if available.",
   "hotel_program": null,
   "application_rules": {
     "rules": [],
