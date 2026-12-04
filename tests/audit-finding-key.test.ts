@@ -190,3 +190,16 @@ test('weekly summary prioritizes high escalations within the five-item cap', () 
 test('a null baseline suppresses new findings and escalations', () => {
   assert.equal(summary(null, [finding('synthetic')]), 'NO_REPLY');
 });
+
+test('mixed severities of one type have separate, correctly labelled groups without mutating input', () => {
+  const medium = finding('medium evidence', { severity: 'medium', card_id: 'medium-card' });
+  const high = finding('high evidence', { severity: 'high', card_id: 'high-card' });
+  const current = [medium, high];
+  const snapshot = JSON.stringify(current);
+  const message = summary([], current);
+  assert.match(message, /新增 2 項問題 \(高 1、中 1\)/);
+  assert.match(message, /【高】優惠已過期仍標記加碼（1）\n• high-card/);
+  assert.match(message, /【中】優惠已過期仍標記加碼（1）\n• medium-card/);
+  assert.ok(message.indexOf('high-card') < message.indexOf('medium-card'));
+  assert.equal(JSON.stringify(current), snapshot);
+});

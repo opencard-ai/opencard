@@ -1,4 +1,4 @@
-export type Finding = { card_id: string; type: string; severity: 'high' | 'medium' | 'low'; field?: string; detail: string; popular?: boolean };
+export type Finding = { card_id: string; type: string; severity: 'high' | 'medium' | 'low'; field?: string; detail: string; popular?: boolean; value?: unknown };
 
 /** Normalize only detail: preserve dates, URLs and other evidence, but ignore elapsed-day counters.
  * Also accepts the old type|card_id|field|detail key format without changing its identity fields. */

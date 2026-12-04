@@ -12,45 +12,61 @@ import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import type { Finding } from './finding-key';
 import { renderWeeklySummary } from './weekly-summary';
+import { auditArgs, auditDate, UsageError, cliError, AuditError } from './shared';
 
 const requireFromHere = createRequire(path.join(process.cwd(), 'package.json'));
 
-// OPENCARD_AUDIT_DIR relocates report history/baseline (default unchanged: artifacts/audit). From draft PR #64.
-const DIR = path.resolve(process.env.OPENCARD_AUDIT_DIR || 'artifacts/audit');
-if (DIR === path.parse(DIR).root) { console.error('audit:weekly: OPENCARD_AUDIT_DIR must not be the filesystem root'); process.exit(2); }
 const LOCK = path.join(os.tmpdir(), 'opencard-audit-weekly.lock');
 const LOCK_STALE_MS = 3 * 60 * 60 * 1000;
-const overrideToday = process.env.OPENCARD_AUDIT_TODAY;
-if (overrideToday !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(overrideToday) || !Number.isFinite(Date.parse(overrideToday)) || new Date(overrideToday).toISOString().slice(0, 10) !== overrideToday)) {
-  console.error('audit:weekly: OPENCARD_AUDIT_TODAY must be a valid YYYY-MM-DD date'); process.exit(2);
-}
-const today = overrideToday ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
 
 function sha(dir: string): string {
   const h = crypto.createHash('sha256');
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()) h.update(f).update(fs.readFileSync(path.join(dir, f)));
   return h.digest('hex');
 }
-function acquireLock(): boolean {
-  try {
-    const fd = fs.openSync(LOCK, 'wx'); fs.writeSync(fd, `${process.pid} ${new Date().toISOString()}\n`); fs.closeSync(fd); return true;
-  } catch {
+export function acquireLock(lock = LOCK): boolean {
+  // Retry once after removing an abandoned lock; never evict a live process by age.
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const [pidStr] = fs.readFileSync(LOCK, 'utf8').split(' ');
-      const age = Date.now() - fs.statSync(LOCK).mtimeMs;
-      let alive = false; try { process.kill(Number(pidStr), 0); alive = true; } catch { alive = false; }
-      if (!alive || age > LOCK_STALE_MS) { fs.rmSync(LOCK, { force: true }); return acquireLock(); }
-    } catch { /* fall through */ }
-    return false;
+      const fd = fs.openSync(lock, 'wx');
+      try { fs.writeSync(fd, `${process.pid} ${new Date().toISOString()}\n`); }
+      finally { fs.closeSync(fd); }
+      return true;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+      const pid = Number(fs.readFileSync(lock, 'utf8').split(' ')[0]);
+      if (Number.isSafeInteger(pid) && pid > 0) {
+        try { process.kill(pid, 0); return false; }
+        catch (probeError) {
+          if ((probeError as NodeJS.ErrnoException).code !== 'ESRCH') return false;
+        }
+      } else if (Date.now() - fs.statSync(lock).mtimeMs <= LOCK_STALE_MS) {
+        // A new lock can be empty while its owner is still writing the PID.
+        return false;
+      }
+      fs.rmSync(lock, { force: true });
+    }
   }
+  return false;
 }
 function run(args: string[]): void {
   const r = spawnSync(process.execPath, [requireFromHere.resolve('tsx/cli'), ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NODE_NO_WARNINGS: '1' } });
-  if (r.status !== 0) throw new Error(`${args.join(' ')} failed (exit ${r.status}): ${(r.stderr || r.stdout || '').slice(-800)}`);
+  if (r.error || r.status !== 0) throw new AuditError(`${path.basename(args[0])} failed (exit ${r.status ?? 'unavailable'})`);
 }
-class DataChangedError extends Error {}
+class DataChangedError extends AuditError {}
 
-function main(): number {
+export function main(args = process.argv.slice(2)): number {
+  const options = auditArgs(args);
+  if (options.help) {
+    console.log('Usage: weekly.ts [--help]\nRuns URL and local card audits. Env: OPENCARD_AUDIT_DIR, OPENCARD_AUDIT_TODAY. Exits 0 on success/overlap, 1 on failure, 2 on invalid configuration or changed card data.');
+    return 0;
+  }
+  const DIR = path.resolve(process.env.OPENCARD_AUDIT_DIR || 'artifacts/audit');
+  if (DIR === path.parse(DIR).root) throw new UsageError('OPENCARD_AUDIT_DIR must not be the filesystem root');
+  let today: string;
+  try { today = auditDate(process.env.OPENCARD_AUDIT_TODAY); }
+  catch { throw new UsageError('OPENCARD_AUDIT_TODAY must be a valid YYYY-MM-DD date'); }
+
   if (!acquireLock()) { console.error(`audit:weekly: another run holds ${LOCK}`); console.log('NO_REPLY'); return 0; }
   try {
     // Baseline = most recent db-audit report from an earlier date (read before today's run overwrites anything).
@@ -88,11 +104,13 @@ function main(): number {
     console.log(msg);
     return 0;
   } catch (e) {
-    console.error(`audit:weekly failed: ${e instanceof Error ? e.message : String(e)}`);
+    console.error(e instanceof AuditError ? `audit:weekly: ${e.message}` : 'audit:weekly failed: check input reports, child audits and output permissions');
     // Distinct non-zero code so cron records the data-changed abort as a failure.
     return e instanceof DataChangedError ? 2 : 1;
   } finally {
     fs.rmSync(LOCK, { force: true });
   }
 }
-process.exitCode = main();
+if (process.argv[1] && /(?:^|[/\\])weekly\.ts$/.test(process.argv[1])) {
+  try { process.exitCode = main(); } catch (error) { cliError('audit:weekly', error); }
+}
