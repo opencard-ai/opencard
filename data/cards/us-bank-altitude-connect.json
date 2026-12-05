@@ -82,9 +82,13 @@
     {
       "url": "https://onboarding.usbank.com/prca-web/credit-cards/standalone/offer-terms-and-conditions?experience=terms-and-conditions&locationCode=18569&offerId=8BB5BD89H1&sourceCode=88416",
       "notes": "Official pricing/terms: foreign transaction fee None/0% (checked 2026-10-19)."
+    },
+    {
+      "url": "https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html",
+      "notes": "2026-12-05 official check: added Global Entry / TSA PreCheck recurring credit. $100 every 4 years confirmed in the official Guide to Benefits linked from this page: https://mycardgtb.com/altitudeconnect (https://mycardgtb.com/altitudeconnect/download)."
     }
   ],
-  "last_updated": "2026-10-19",
+  "last_updated": "2026-12-05",
   "status": "active",
   "notes": "No annual fee with Priority Pass lounge access (4 visits). $100 credit for TSA PreCheck/Global Entry. Strong 4x on travel and gas.",
   "hotel_program": null,
@@ -100,9 +104,19 @@
       "category": "streaming",
       "description": "$30 annual streaming credit",
       "reset_type": "calendar_year"
+    },
+    {
+      "credit_key": "tsa-precheck-global-entry-credit",
+      "name": "Global Entry / TSA PreCheck Credit",
+      "amount": 100,
+      "frequency": "every_4_years",
+      "category": "travel",
+      "description": "Up to $100 in statement credits per eligible Visa Signature account number every 4 years for Global Entry or TSA PreCheck application fees charged to your card. The 4-year period starts on the date of the first qualified transaction.",
+      "reset_type": "every_4_years",
+      "source": "https://mycardgtb.com/altitudeconnect"
     }
   ],
   "last_scraped": "2026-04-24T17:25:00.046918",
-  "last_verified": "2026-04-24T17:25:00.046971",
+  "last_verified": "2026-12-05",
   "next_review": "2026-07-23T17:25:00.046971"
 }

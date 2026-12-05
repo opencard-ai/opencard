@@ -114,9 +114,13 @@
     {
       "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64842.html",
       "notes": "Official pricing/terms: foreign transaction fee None/0% (checked 2026-10-19)."
+    },
+    {
+      "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "notes": "2026-12-05 official check: added Global Entry / TSA PreCheck / NEXUS recurring credit."
     }
   ],
-  "last_updated": "2026-10-19",
+  "last_updated": "2026-12-05",
   "hotel_program": null,
   "application_rules": {
     "rules": [
@@ -200,10 +204,20 @@
       "description": "$10/month ($120/year) on Peloton.",
       "reset_type": "monthly",
       "source": "https://account.chase.com/sapphire/reserve/benefits"
+    },
+    {
+      "credit_key": "global-entry-tsa-precheck-nexus",
+      "name": "Global Entry / TSA PreCheck / NEXUS Credit",
+      "amount": 120,
+      "frequency": "every_4_years",
+      "category": "travel",
+      "description": "One statement credit of up to $120 every 4 years for the first Global Entry, TSA PreCheck, or NEXUS application fee charged to your card by you or an authorized user.",
+      "reset_type": "every_4_years",
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
     }
   ],
   "last_scraped": "2026-04-24T17:26:36.116494",
-  "last_verified": "2026-09-29",
+  "last_verified": "2026-12-05",
   "next_review": "2026-10-29T00:00:00.000-07:00",
   "late_fee": 40,
   "cash_advance_fee_flat": 5,

@@ -62,10 +62,6 @@
       {
         "name": "Priority Boarding",
         "description": "Board United-operated flights prior to general boarding."
-      },
-      {
-        "name": "Global Entry/TSA PreCheck",
-        "description": "Up to $120 statement credit every 4 years."
       }
     ]
   },
@@ -96,9 +92,13 @@
     {
       "url": "https://thepointsguy.com/news/united-credit-card-refresh-2025/",
       "notes": "TPG report on annual fee increase Mar 2025."
+    },
+    {
+      "url": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer",
+      "notes": "2026-12-05 official check: added Global Entry / TSA PreCheck / NEXUS recurring credit."
     }
   ],
-  "last_updated": "2026-06-30T20:55:00.000-07:00",
+  "last_updated": "2026-12-05",
   "hotel_program": null,
   "application_rules": {
     "rules": [],
@@ -169,6 +169,16 @@
       "description": "Up to $10 off one qualifying non-restaurant DoorDash order each calendar quarter (DashMart, 7-Eleven, CVS, Safeway, etc.). Requires active DashPass enrollment. Per Chase cobrand-doordash terms.",
       "reset_type": "calendar_quarter",
       "source": "https://www.chase.com/digital/resources/terms-of-use/cobrand-doordash"
+    },
+    {
+      "credit_key": "global-entry-tsa-precheck-nexus",
+      "name": "Global Entry / TSA PreCheck / NEXUS Credit",
+      "amount": 120,
+      "frequency": "every_4_years",
+      "category": "travel",
+      "description": "One statement credit of up to $120 every 4 years for the first Global Entry, TSA PreCheck, or NEXUS application fee charged to your card by you or an authorized user.",
+      "reset_type": "every_4_years",
+      "source": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer"
     }
   ],
   "_excluded": [
@@ -177,6 +187,6 @@
     "Removed 'United Travel Credit' duplicate (was double-listing the same hotel benefit)"
   ],
   "last_scraped": "2026-04-24T17:26:36.116494",
-  "last_verified": "2026-06-30",
+  "last_verified": "2026-12-05",
   "next_review": "2026-09-28T00:00:00.000-07:00"
 }
