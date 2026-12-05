@@ -58,6 +58,14 @@
       {
         "name": "35% Rebate on Business/First Class",
         "description": "Get 35% of points back when redeeming for business/first class flights (must select one airline)"
+      },
+      {
+        "name": "Amex Travel Online Flight Statement Credit (spend-gated)",
+        "description": "After $250,000 in eligible purchases on the Card in a calendar year, unlock up to $1,200 in statement credits on flights booked on AmexTravel.com or the Amex Travel App for use in the following calendar year."
+      },
+      {
+        "name": "American Express One AP Statement Credit (spend-gated)",
+        "description": "After $250,000 in eligible purchases in a calendar year, unlock up to $2,400 in statement credits for use in the following calendar year on American Express One AP monthly fees. Requires actively making check and/or ACH payments in One AP funded by an enrolled bank account and paying the One AP monthly bill with the eligible Business Platinum Card."
       }
     ]
   },
@@ -104,9 +112,13 @@
       "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/business-platinum-charge-card/64281-9-0",
       "title": "American Express - Business Platinum Card® - Terms, Conditions & Disclosures",
       "notes": "Official Amex offer terms, checked 2026-10-19: welcome-offer eligibility wording (Amex does not use Chase 5/24). | GET 200 on 2026-11-13: 'As High As 300,000 ... Welcome Offer' (exact amount shown after applying)."
+    },
+    {
+      "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "notes": "2026-12-05 official product page and terms check (https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/business-platinum-charge-card/64281-9-0): Updated CLEAR+ to $219/calendar year; added ChatGPT Business, Adobe, Wireless, Dell bonus, Global Entry/TSA PreCheck and ZO event/Dining Club credits. Added January 1, 2027 FHR two-night requirement and February 17, 2027 wireless merchant restriction. Recorded $250,000 spend-gated flight/One AP benefits for following-year use outside recurring_credits."
     }
   ],
-  "last_updated": "2026-11-13",
+  "last_updated": "2026-12-05",
   "hotel_program": {
     "program": "Marriott Bonvoy",
     "tier": "Gold Elite",
@@ -133,7 +145,7 @@
       "amount": 300,
       "frequency": "semi_annual",
       "category": "hotel",
-      "description": "$300/half ($600/year) on prepaid stays at Fine Hotels & Resorts and The Hotel Collection.",
+      "description": "Up to $300 in statement credits semi-annually ($600 per calendar year) on prepaid Fine Hotels + Resorts or The Hotel Collection bookings through American Express Travel. The Hotel Collection requires a minimum two-night stay. Effective January 1, 2027, Fine Hotels + Resorts bookings also require a minimum two-night stay to be eligible.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
     },
@@ -170,10 +182,10 @@
     {
       "credit_key": "clear-plus-credit",
       "name": "CLEAR Plus Credit",
-      "amount": 209,
+      "amount": 219,
       "frequency": "annual",
       "category": "travel",
-      "description": "$209/year on CLEAR Plus Membership (auto-renewal required).",
+      "description": "Up to $219 in statement credits per calendar year on an auto-renewing CLEAR+ Membership, excluding taxes and fees.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
     },
@@ -185,6 +197,66 @@
       "category": "hotel",
       "description": "Up to $50/quarter ($200/year cap) statement credit for purchases made directly with Hilton portfolio properties. Requires enrollment + Hilton for Business membership.",
       "reset_type": "calendar_quarter",
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+    },
+    {
+      "credit_key": "chatgpt-business-credit",
+      "name": "ChatGPT Business Credit",
+      "amount": 300,
+      "frequency": "annual",
+      "category": "digital",
+      "description": "Up to $300 in statement credits per calendar year on U.S. purchases of ChatGPT Business made directly with OpenAI. Enrollment required. Subject to auto-renewal.",
+      "reset_type": "calendar_year",
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+    },
+    {
+      "credit_key": "adobe-credit",
+      "name": "Adobe Credit",
+      "amount": 250,
+      "frequency": "annual",
+      "category": "digital",
+      "description": "$250 statement credit per calendar year after $600 or more in eligible U.S. purchases directly with Adobe in a calendar year. Enrollment required.",
+      "reset_type": "calendar_year",
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+    },
+    {
+      "credit_key": "wireless-credit",
+      "name": "Wireless Credit",
+      "amount": 10,
+      "frequency": "monthly",
+      "category": "digital",
+      "description": "Up to $10 per month ($120/year) in statement credits for wireless telephone service purchases made directly with a U.S. wireless provider. Enrollment required. Effective February 17, 2027, select merchants only.",
+      "reset_type": "monthly",
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+    },
+    {
+      "credit_key": "dell-credit-bonus",
+      "name": "Dell Credit (bonus)",
+      "amount": 1000,
+      "frequency": "annual",
+      "category": "shopping",
+      "description": "Additional $1,000 statement credit after $5,000 or more in eligible U.S. purchases directly with Dell Technologies in a calendar year. Enrollment required.",
+      "reset_type": "calendar_year",
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+    },
+    {
+      "credit_key": "global-entry-tsa-precheck",
+      "name": "Global Entry / TSA PreCheck Credit",
+      "amount": 120,
+      "frequency": "every_4_years",
+      "category": "travel",
+      "description": "$120 statement credit for a Global Entry application fee, or up to $85 for a TSA PreCheck application fee through a TSA official enrollment provider, every 4 years, when charged to the Card.",
+      "reset_type": "every_4_years",
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+    },
+    {
+      "credit_key": "zo-event-dining-credit",
+      "name": "ZO Event / Dining Club Credit",
+      "amount": 500,
+      "frequency": "annual",
+      "category": "other",
+      "description": "Up to $500 in statement credits per calendar year toward event space bookings at ZO or Studio locations and/or a Dining Club membership; not a general-purpose credit. Enrollment not required, but access requirements apply.",
+      "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
     }
   ],
@@ -213,7 +285,7 @@
     "last_updated": "2026-05-07"
   },
   "last_scraped": "2026-04-24",
-  "last_verified": "2026-11-13",
+  "last_verified": "2026-12-05",
   "next_review": "2026-12-13T00:00:00Z",
   "featured": true
 }
