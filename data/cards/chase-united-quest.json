@@ -63,7 +63,6 @@
       "2 free checked bags for you and one companion on same reservation on United-operated flights",
       "10,000-mile discount on award flights each year after first cardmember anniversary",
       "25% back on inflight purchases (food, beverages, Wi-Fi) as statement credit",
-      "Global Entry or TSA PreCheck credit up to $120 every 4 years",
       "Primary rental car coverage (up to $60,000 for theft/collision damage)",
       "Trip cancellation insurance (up to $1,500/person, $6,000/trip)",
       "Trip delay insurance (up to $500 for expenses after 12-hour delay)",
@@ -107,9 +106,13 @@
     {
       "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65756.html",
       "notes": "Official pricing/terms: foreign transaction fee None/0% (checked 2026-10-19)."
+    },
+    {
+      "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest",
+      "notes": "2026-12-05 official check: added Global Entry / TSA PreCheck / NEXUS recurring credit."
     }
   ],
-  "last_updated": "2026-10-19",
+  "last_updated": "2026-12-05",
   "hotel_program": null,
   "application_rules": {
     "rules": [],
@@ -180,9 +183,19 @@
       "description": "Up to $10 off one qualifying non-restaurant DoorDash order each calendar quarter (DashMart, 7-Eleven, CVS, Safeway, etc.). Requires active DashPass enrollment. Per Chase cobrand-doordash terms.",
       "reset_type": "calendar_quarter",
       "source": "https://www.chase.com/digital/resources/terms-of-use/cobrand-doordash"
+    },
+    {
+      "credit_key": "global-entry-tsa-precheck-nexus",
+      "name": "Global Entry / TSA PreCheck / NEXUS Credit",
+      "amount": 120,
+      "frequency": "every_4_years",
+      "category": "travel",
+      "description": "One statement credit of up to $120 every 4 years for the first Global Entry, TSA PreCheck, or NEXUS application fee charged to your card by you or an authorized user.",
+      "reset_type": "every_4_years",
+      "source": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
     }
   ],
   "last_scraped": "2026-07-29T17:53:57Z",
-  "last_verified": "2026-08-11",
+  "last_verified": "2026-12-05",
   "next_review": "2026-09-28T00:00:00.000-07:00"
 }
