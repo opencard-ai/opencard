@@ -77,13 +77,13 @@
   "recurring_credits": [
     {
       "credit_key": "flexible-business-credit-fedex-grubhub-office-supply",
-      "name": "Flexible Business Credit (FedEx / Grubhub / Office Supply)",
+      "name": "Flexible Business Credit (Grubhub / Office Supply / UPS.com)",
       "amount": 20,
       "frequency": "monthly",
       "category": "shopping",
-      "description": "$20/month ($240/yr) on US purchases at FedEx, Grubhub, or office supply stores. Enrollment required.",
+      "description": "Up to $20/month ($240/year) in statement credits on eligible U.S. purchases at Grubhub, U.S. Office Supply Stores, and shipments at UPS.com. Enrollment required.",
       "reset_type": "monthly",
-      "source": "https://global.americanexpress.com/card-benefits/detail/240-flexible-business-credit/business-gold"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
     },
     {
       "credit_key": "walmart-credit",
@@ -101,7 +101,17 @@
       "amount": 150,
       "frequency": "annual",
       "category": "digital",
-      "description": "$150/yr on US Squarespace purchases. Added October 2025.",
+      "description": "Up to $150 in statement credits per calendar year on U.S. purchases with Squarespace. Enrollment required. Subscriptions subject to auto-renewal.",
+      "reset_type": "calendar_year",
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+    },
+    {
+      "credit_key": "chatgpt-business-credit",
+      "name": "ChatGPT Business Credit",
+      "amount": 300,
+      "frequency": "annual",
+      "category": "digital",
+      "description": "Up to $300 in statement credits per calendar year on U.S. purchases of ChatGPT Business made directly with OpenAI. Enrollment required. Subject to auto-renewal.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
     }
@@ -140,9 +150,13 @@
     {
       "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/business-gold-06-30-2026.pdf",
       "notes": "Amex Card Member Agreement (06/30/2026): Foreign Transaction fee None (checked 2026-10-19)."
+    },
+    {
+      "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+      "notes": "2026-12-05 official product page and terms check (https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/businessgold-card/64573-9-0): Added $300/calendar-year ChatGPT Business credit; updated Flexible Business Credit merchants to Grubhub, U.S. Office Supply Stores and UPS.com (FedEx eligibility ended); clarified Squarespace enrollment and auto-renewal. Walmart+ amount/cadence unchanged."
     }
   ],
-  "last_updated": "2026-11-13",
+  "last_updated": "2026-12-05",
   "hotel_program": {
     "program": "Marriott Bonvoy",
     "tier": "Gold Elite",
@@ -169,7 +183,7 @@
     "last_updated": "2026-05-07"
   },
   "last_scraped": "2026-04-24",
-  "last_verified": "2026-11-13",
+  "last_verified": "2026-12-05",
   "next_review": "2026-12-13T00:00:00Z",
   "featured": true
 }
