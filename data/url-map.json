@@ -676,13 +676,6 @@
       "official": "https://www.chase.com/personal/credit-cards/ihg-rewards"
     }
   },
-  "amex-amazon-biz": {
-    "issuer": "amex",
-    "sources": {
-      "official": "https://www.americanexpress.com/us/business/credit-cards/amazon-business/",
-      "uscreditcardguide": "https://www.uscreditcardguide.com/amex-amazon-business-credit-card/"
-    }
-  },
   "amex-graphite-biz": {
     "issuer": "amex",
     "sources": {

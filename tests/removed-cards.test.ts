@@ -95,3 +95,18 @@ test("Royal Caribbean transferred listing points first to Royal ONE", () => {
   assert.equal(card.alternatives[0], "boa-royal-one");
   assert.ok(!card.alternatives.includes("boa-royal-one-plus"));
 });
+
+test("amex-amazon-biz retirement removes every live catalog entry", () => {
+  const card = removedCards.find(({ id }) => id === "amex-amazon-biz");
+  assert.ok(card);
+  assert.equal(card.removedOn, "2026-12-07");
+  assert.match(card.name, /Transferred/);
+  assert.deepEqual(card.alternatives, ["us-bank-amazon-business", "citi-double-cash", "wells-fargo-active-cash"]);
+  for (const file of ["all-cards-index.json", "all-cards-index-filtered.json", "reference-list.json"]) {
+    const entries = JSON.parse(fs.readFileSync(`data/${file}`, "utf8"));
+    assert.ok(entries.every((entry: { card_id: string }) => entry.card_id !== card.id), file);
+  }
+  const urlMap = JSON.parse(fs.readFileSync("data/url-map.json", "utf8"));
+  assert.ok(!(card.id in urlMap));
+  assert.ok(!fs.readFileSync("OFFICIAL_URLS_NEEDED.md", "utf8").includes(`(ID: ${card.id})`));
+});

@@ -186,3 +186,17 @@ test("transferred Royal Caribbean URL returns noindex 410 with Royal ONE first",
     assert.doesNotMatch(html, /50,000|spending \$1,000/);
   }
 });
+
+test("amex-amazon-biz returns noindex 410 with current internal alternatives", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => { throw new Error("offline"); });
+  const card = removedCards.find(({ id }) => id === "amex-amazon-biz")!;
+  for (const locale of locales) {
+    const response = await GET(new NextRequest(`${origin}/${locale}/cards/${card.id}`));
+    assert.equal(response.status, 410);
+    assert.equal(response.headers.get("x-robots-tag"), "noindex");
+    const html = await response.text();
+    const links = [...html.matchAll(/href="([^"\s]*\/cards\/[^"\s]*)"/g)].map((match) => match[1]);
+    assert.deepEqual(links, card.alternatives.map((id) => `/${locale}/cards/${id}`));
+    assert.ok(!html.includes(`href="/${locale}/cards/${card.id}"`));
+  }
+});

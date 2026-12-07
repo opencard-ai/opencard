@@ -48,6 +48,16 @@ export const removedCards: readonly {
       "wells-fargo-active-cash",
     ],
   },
+  {
+    id: "amex-amazon-biz",
+    name: "Amazon Business American Express Card (Transferred)",
+    removedOn: "2026-12-07",
+    alternatives: [
+      "us-bank-amazon-business",
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+    ],
+  },
 ];
 
 export function getRemovedCard(id: string) {
