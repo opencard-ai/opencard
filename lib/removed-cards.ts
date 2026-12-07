@@ -58,6 +58,16 @@ export const removedCards: readonly {
       "wells-fargo-active-cash",
     ],
   },
+  {
+    id: "chase-ritz-carlton",
+    name: "Chase Ritz-Carlton Credit Card (Discontinued)",
+    removedOn: "2026-12-07",
+    alternatives: [
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+      "fidelity-rewards-visa-signature",
+    ],
+  },
 ];
 
 export function getRemovedCard(id: string) {

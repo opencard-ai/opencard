@@ -89,6 +89,6 @@ test("restored fee/credit fields and source titles", () => {
   assert.equal((pub.sources as unknown[]).length, raw.sources.filter((s: { url?: string }) => s && s.url).length);
   const named = toPublicCardRecord(JSON.parse(fs.readFileSync("data/cards/chase-southwest-priority.json", "utf8"))).sources as unknown as { url: string; title?: string }[];
   assert.ok(named.some((s) => s.title === "Chase"));
-  const strOnly = toPublicCardRecord(JSON.parse(fs.readFileSync("data/cards/chase-ritz-carlton.json", "utf8"))).sources as unknown as unknown[];
-  assert.ok(strOnly.every((s) => typeof s === "object"));
+  const strOnly = toPublicCardRecord({ ...raw, sources: ["Doctor of Credit", "Chase Official (archived)"] }).sources as unknown as unknown[];
+  assert.deepEqual(strOnly, []);
 });
