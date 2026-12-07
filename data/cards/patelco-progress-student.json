@@ -8,7 +8,7 @@
   "welcome_offer": {
     "bonus_points": 0,
     "estimated_value": 0,
-    "point_program": "None",
+    "point_program": "Patelco Rewards",
     "description": "No welcome cash or points bonus confirmed on the retrieved official sources.",
     "last_verified": "2026-12-07"
   },
@@ -46,7 +46,7 @@
   "sources": [
     {
       "url": "https://www.patelco.org/credit-cards-and-loans/credit-cards",
-      "notes": "Official full GET, HTTP 200, 2026-12-07T15:14:22-08:00 (America/Los_Angeles). \"No annual or balance transfer fees\"; \"2 points per $1 for school and grocery purchases; 1 points per $1 for all others\"."
+      "notes": "Official full GET, HTTP 200, 2026-12-07T15:14:22-08:00 (America/Los_Angeles). \"No annual or balance transfer fees\"; \"2 points per $1 for school and grocery purchases; 1 points per $1 for all others\". Official full GET HTTP 200, 2026-12-07T15:34:26-08:00 America/Los_Angeles. \"Patelco Rewards points:\"; \"2 points per $1 for school and grocery purchases\"."
     },
     {
       "url": "https://www.patelco.org/wp-content/uploads/2023/04/Progress-student-terms-conditions.pdf",
