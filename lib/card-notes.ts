@@ -3,6 +3,8 @@
  * Review dates are stored per note. Issuer pages are the authority for new
  * copy; catalog conflicts are tracked separately for Data review.
  */
+import type { FaqItem } from "@/lib/card-analysis";
+
 export type EditorNote = { note: string; reviewed: string };
 
 const NOTES: Record<string, EditorNote> = {
@@ -91,8 +93,12 @@ const NOTES: Record<string, EditorNote> = {
     note: "The Explorer earns its $150 fee (waived in year one) mainly through the free first checked bag for you and one companion on your reservation — but only when the ticket is bought with the card. Two United Club passes a year and the long list of credits (United Hotels, rideshare, Avis/Budget, Instacart, JSX) add value only if you already use those merchants. Skip it if you fly United less than twice a year; the 1x rate on everyday spending is weak.",
   },
   "chase-ink-biz-unlimited": {
-    reviewed: "2026-10-19",
-    note: "A flat 1.5% on everything with no annual fee and no cap, which beats 2%-up-to-$50,000 cards only once you spend about $100,000 a year. The bonus is large but needs $6,000 in three months, and Chase says it may not be available if you've had this or another no-fee Chase business card. Points are most useful paired with a Chase card that can transfer them.",
+    reviewed: "2026-12-07",
+    note: "Ink Business Unlimited earns unlimited 1.5% cash back on business purchases with a $0 annual fee. Compare it with Ink Business Cash if office supplies, internet, cable or phone services make up much of your spending: Cash has higher category rates with combined spending caps, while Unlimited is simpler for expenses outside those categories.\n\nBoth Ink cards currently offer $750 cash back after $6,000 in purchases in the first 3 months after account opening. Terms apply. Chase says the bonus may not be available if you have ever had this card or another Chase for Business card without an annual fee, and it may consider other business factors. Confirm the offer and your eligibility with Chase before applying; a spending requirement does not guarantee a bonus or approval.\n\nFor a Bank of America alternative, Business Advantage Unlimited Cash Rewards also has no annual fee and a base rate of 1.5% cash back on purchases. Business Advantage Customized Cash Rewards lets you choose a cash-back category, while Business Advantage Travel Rewards earns points rather than cash back. Compare the Ink Cash and BofA card pages linked below using your normal business expenses, and keep welcome offers separate from ongoing rewards.",
+  },
+  "chase-ink-biz-cash": {
+    reviewed: "2026-12-07",
+    note: "Ink Business Cash has a $0 annual fee. It earns 5% cash back on the first $25,000 in combined purchases at office supply stores and on internet, cable and phone services each account anniversary year. Gas stations and restaurants share a separate $25,000 combined cap for 2% cash back each account anniversary year. Those categories earn 1% after their respective caps; other purchases earn 1%. The caps are shared within each group, not available separately for each category.\n\nCompare Ink Business Unlimited if most expenses fall outside those categories: its unlimited 1.5% cash back on business purchases may be easier to manage. Both cards currently offer $750 cash back after $6,000 in purchases in the first 3 months after account opening, subject to terms. Chase says the bonus may not be available if you have ever had this card or another Chase for Business card without an annual fee, and it may consider other business factors. Confirm current terms and eligibility before applying.\n\nBank of America Business Advantage Customized Cash Rewards is another no-annual-fee option with a choice of cash-back category. Compare its category definitions directly with the bank before choosing. Business Advantage Unlimited Cash Rewards offers a simpler no-annual-fee alternative with a base 1.5% cash-back rate on purchases. Use the comparison links below to weigh category spending against flat rewards; do not increase spending just to earn a bonus.",
   },
   "amex-delta-reserve": {
     reviewed: "2026-10-19",
@@ -141,3 +147,40 @@ export function getEditorNote(cardId: string): EditorNote | undefined {
 }
 
 export const EDITOR_NOTE_CARD_IDS = Object.keys(NOTES);
+
+// Optional English editorial FAQs, reviewed with the notes on 2026-12-07.
+// Appended to the generated FAQ list so visible answers and JSON-LD stay together.
+const EXTRA_FAQS: Partial<Record<string, FaqItem[]>> = {
+  "chase-ink-biz-unlimited": [
+    {
+      question: "How does Ink Business Unlimited compare with Ink Business Cash?",
+      answer: "Both have a $0 annual fee. Unlimited earns unlimited 1.5% cash back on business purchases. Cash earns 5% on the first $25,000 in combined office supply store and internet, cable and phone service purchases each account anniversary year; gas stations and restaurants share a separate $25,000 combined limit for 2%. Cash earns 1% after each cap and on other purchases. Compare your category spending with the simplicity of flat rewards.",
+    },
+    {
+      question: "How does Ink Business Unlimited compare with Bank of America Business Advantage cards?",
+      answer: "Business Advantage Unlimited Cash Rewards also has no annual fee and a base 1.5% cash-back rate on purchases. Business Advantage Customized Cash Rewards offers a choice of cash-back category, while Business Advantage Travel Rewards earns 1.5 points per $1 on everyday purchases with no annual fee. Compare cash back with points and review each issuer's category and redemption terms before choosing.",
+    },
+    {
+      question: "Is the Ink Business Unlimited welcome offer a cash-back amount or a points valuation?",
+      answer: "Chase currently advertises $750 cash back after $6,000 in purchases in the first 3 months after account opening, subject to terms. A points valuation is not the advertised cash-back amount. Chase says the bonus may not be available if you have ever had this card or any other Chase for Business card without an annual fee, and it may consider other business factors. Check the current offer before applying.",
+    },
+  ],
+  "chase-ink-biz-cash": [
+    {
+      question: "Are Ink Business Cash's category caps separate for each type of purchase?",
+      answer: "No. Office supply stores and internet, cable and phone services share one combined $25,000 spending cap for 5% cash back each account anniversary year. Gas stations and restaurants share a separate combined $25,000 cap for 2% each account anniversary year. Purchases above the respective caps earn 1%, as do other purchases. These are account anniversary years, not calendar years.",
+    },
+    {
+      question: "When should I compare Ink Business Cash with Ink Business Unlimited?",
+      answer: "Compare them when much of your business spending falls outside Cash's bonus categories or exceeds its caps. Cash earns 1% on other purchases and after the category caps, while Unlimited earns unlimited 1.5% cash back on business purchases. Both have a $0 annual fee. Use your usual expenses to compare ongoing rewards separately from any welcome offer.",
+    },
+    {
+      question: "Which Bank of America Business Advantage cards are alternatives to Ink Business Cash?",
+      answer: "Business Advantage Customized Cash Rewards has no annual fee and lets you choose a cash-back category; review its category definitions with Bank of America. Business Advantage Unlimited Cash Rewards also has no annual fee and earns a base 1.5% cash back on purchases. Compare these with Ink Cash's capped office, telecom, gas and restaurant rewards using your actual business spending.",
+    },
+  ],
+};
+
+export function getExtraCardFaqs(cardId: string): FaqItem[] {
+  return EXTRA_FAQS[cardId] ?? [];
+}

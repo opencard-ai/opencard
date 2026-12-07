@@ -1,8 +1,9 @@
 /**
  * Data-driven card analysis for English card pages.
  *
- * Everything here is derived from the card record (data/cards/*.json) and the
- * OpenCard point valuations in lib/cpp-rates.ts. Nothing is invented: when a
+ * Generated analysis is derived from the card record (data/cards/*.json) and
+ * OpenCard point valuations in lib/cpp-rates.ts; issuer-reviewed editorial
+ * FAQs from lib/card-notes.ts are appended. Nothing is invented: when a
  * field is missing, the corresponding sentence is omitted rather than guessed.
  * Illustrative estimates always state their spending and valuation assumptions.
  */
@@ -11,6 +12,7 @@ import { getCpp } from "@/lib/cpp-rates";
 import { formatVariableOfferMax, isVariableOffer, welcomeBonusKind } from "@/lib/welcome-offer";
 import { isIndexableCard } from "@/lib/indexable-cards";
 import { knownNoForeignFee } from "@/lib/foreign-fee";
+import { getExtraCardFaqs } from "@/lib/card-notes";
 
 export type FaqItem = { question: string; answer: string };
 export type Comparison = { cardId: string; name: string; reason: string };
@@ -500,7 +502,7 @@ export function buildCardAnalysis(card: CreditCard, allCards: CreditCard[], pref
     credits,
     comparisons,
     gotchas,
-    faq,
+    faq: [...faq, ...getExtraCardFaqs(card.card_id)],
   };
 }
 
