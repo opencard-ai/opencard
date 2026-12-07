@@ -1,0 +1,62 @@
+{
+  "card_id": "us-bank-business-essentials-plus",
+  "name": "U.S. Bank Business Essentials™ Plus Visa Signature® Card",
+  "issuer": "U.S. Bank",
+  "network": "visa",
+  "annual_fee": 295,
+  "welcome_offer": {
+    "bonus_points": 100000,
+    "estimated_value": 1000,
+    "point_program": "U.S. Bank Rewards",
+    "description": "Earn $1,000 cash back, awarded as 100,000 points, after spending $15,000 within the first 150 days of account opening.",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [
+    {
+      "category": "All purchases",
+      "rate": 2,
+      "notes": "2 points per dollar, redeemable as cash back. Qualifying business checking balances may increase this rate to 2.5–3.5 points on up to $200,000 eligible purchases annually."
+    },
+    {
+      "category": "Top eligible category",
+      "rate": 5,
+      "notes": "Automatically earns 5 points per dollar in top eligible category each month, up to $200,000 annually; thereafter 2 points."
+    },
+    {
+      "category": "Prepaid hotels and car rentals through U.S. Bank Travel Center",
+      "rate": 10,
+      "notes": "10 points per dollar."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "business"
+  ],
+  "recurring_credits": [],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "Business card. Eligible top categories and qualifying checking balance conditions apply. No recommended credit tier confirmed.",
+  "sources": [
+    {
+      "url": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-plus-credit-card.html",
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:22:05-08:00 America/Los_Angeles. \"$295 annual fee\"; \"Unlimited 2% cash back on every purchase\"; \"2.5% cash back with $15,000 to $74,999 in qualifying balances\"; \"3% cash back with $75,000 to $149,999 in qualifying balances\"; \"3.5% cash back with $150,000 or more in qualifying balances\"; \"5% cash back on your top eligible spend category each month automatically up to $200,000 spent annually\"; \"Earn 10% cash back on prepaid hotels and car rentals booked directly in the Travel Center\"; \"You can earn $1,000 cash back, awarded as 100,000 points, after spending $15,000 within the first 150 days of opening your new account.\" Foreign transaction fee not confirmed on this page."
+    }
+  ]
+}

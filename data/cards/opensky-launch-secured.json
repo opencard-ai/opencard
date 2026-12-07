@@ -1,0 +1,51 @@
+{
+  "card_id": "opensky-launch-secured",
+  "name": "opensky Launch Secured Visa® Credit Card",
+  "issuer": "Capital Bank, N.A.",
+  "network": "visa",
+  "annual_fee": 36,
+  "foreign_transaction_fee": 3,
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 0,
+    "point_program": "None",
+    "description": "No welcome cash or points bonus confirmed on the retrieved official sources.",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "secured"
+  ],
+  "recurring_credits": [],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "Monthly fee is $2 for the first 12 months ($24 annualized), then $3 monthly ($36 annualized). The product page shows a $150 minimum deposit. No fixed standard earning rate or recommended credit tier confirmed.",
+  "sources": [
+    {
+      "url": "https://www.openskycc.com/launch-secured-visa",
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:22:05-08:00 America/Los_Angeles. \"Launch Secured Visa® Min. deposit 4 $150 Monthly fee 5 $2/mo\"."
+    },
+    {
+      "url": "https://app.openskycc.com/files/ca-l-011.pdf",
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:16:18-08:00 America/Los_Angeles; PDF extracted with pdftotext. \"3% of each Transaction in U.S. dollars\"."
+    }
+  ]
+}

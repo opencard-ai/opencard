@@ -2536,5 +2536,95 @@
     "sources": {
       "official": "https://www.psecu.com/credit-cards/founders-rewards-card"
     }
+  },
+  "psecu-secured-visa": {
+    "issuer": "psecu",
+    "sources": {
+      "official": "https://www.psecu.com/credit-cards/secured-visa-card"
+    }
+  },
+  "golden1-member-cash-rewards-plus": {
+    "issuer": "golden1",
+    "sources": {
+      "official": "https://www.golden1.com/credit-cards/member-cash-rewards-plus"
+    }
+  },
+  "patelco-pure": {
+    "issuer": "patelco",
+    "sources": {
+      "official": "https://www.patelco.org/credit-cards-and-loans/credit-cards"
+    }
+  },
+  "patelco-pure-secured": {
+    "issuer": "patelco",
+    "sources": {
+      "official": "https://www.patelco.org/credit-cards-and-loans/credit-cards"
+    }
+  },
+  "patelco-points-rewards": {
+    "issuer": "patelco",
+    "sources": {
+      "official": "https://www.patelco.org/credit-cards-and-loans/credit-cards"
+    }
+  },
+  "patelco-progress-student": {
+    "issuer": "patelco",
+    "sources": {
+      "official": "https://www.patelco.org/credit-cards-and-loans/credit-cards"
+    }
+  },
+  "schoolsfirst-inspire": {
+    "issuer": "schoolsfirst",
+    "sources": {
+      "official": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/inspire-mastercard/"
+    }
+  },
+  "schoolsfirst-school-employee": {
+    "issuer": "schoolsfirst",
+    "sources": {
+      "official": "https://www.schoolsfirstfcu.org/products/just-for-school-employees/credit-card/"
+    }
+  },
+  "schoolsfirst-rewards": {
+    "issuer": "schoolsfirst",
+    "sources": {
+      "official": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/rewards-mastercard/"
+    }
+  },
+  "schoolsfirst-share-secured": {
+    "issuer": "schoolsfirst",
+    "sources": {
+      "official": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/share-secured-mastercard/"
+    }
+  },
+  "us-bank-business-essentials-plus": {
+    "issuer": "us_bank",
+    "sources": {
+      "official": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-plus-credit-card.html"
+    }
+  },
+  "opensky-launch-secured": {
+    "issuer": "capital_bank",
+    "sources": {
+      "official": "https://www.openskycc.com/launch-secured-visa"
+    }
+  },
+  "td-flexpay": {
+    "issuer": "td",
+    "sources": {
+      "official": "https://www.td.com/us/en/personal-banking/credit-cards/flex-pay"
+    }
+  },
+  "td-clear": {
+    "issuer": "td",
+    "sources": {
+      "official": "https://www.td.com/us/en/personal-banking/credit-cards/clear"
+    }
+  },
+  "citi-att-points-plus": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/citi-att-pointsplus-credit-card"
+    }
   }
 }
