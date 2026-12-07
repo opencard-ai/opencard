@@ -2393,7 +2393,7 @@
   "wells-fargo-reflect": {
     "issuer": "wells_fargo",
     "sources": {
-      "official": "https://www.wellsfargo.com/reflect"
+      "official": "https://creditcards.wellsfargo.com/reflect-visa-credit-card/"
     }
   },
   "wells-fargo-signify-biz-cash": {
