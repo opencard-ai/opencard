@@ -1953,12 +1953,6 @@
       "official": "https://www.costco.com/credit-card"
     }
   },
-  "delta-skymiles-blue-amex": {
-    "issuer": "delta",
-    "sources": {
-      "official": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/"
-    }
-  },
   "discover-it-secured": {
     "issuer": "discover",
     "sources": {
