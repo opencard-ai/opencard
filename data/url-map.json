@@ -2507,5 +2507,12 @@
     "sources": {
       "official": "https://www.carecredit.com/howcarecreditworks/prospective/"
     }
+  },
+  "us-bank-harley-davidson": {
+    "issuer": "us-bank",
+    "sources": {
+      "official": "https://www.usbank.com/credit-cards/co-branded-credit-cards.html",
+      "official_product": "https://www.h-dvisa.com/credit/harley-davidson-visa-signature-credit.do"
+    }
   }
 }
