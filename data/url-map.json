@@ -2594,5 +2594,11 @@
     "sources": {
       "official": "https://www.dcu.org/borrow/credit-cards/visa-signature-cash-rewards-credit-card.html"
     }
+  },
+  "psecu-classic": {
+    "issuer": "psecu",
+    "sources": {
+      "official": "https://www.psecu.com/credit-cards/classic-card"
+    }
   }
 }
