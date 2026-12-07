@@ -2516,5 +2516,11 @@
       "official": "https://www.usbank.com/credit-cards/co-branded-credit-cards.html",
       "official_product": "https://www.h-dvisa.com/credit/harley-davidson-visa-signature-credit.do"
     }
+  },
+  "truist-enjoy-cash-secured": {
+    "issuer": "truist",
+    "sources": {
+      "official": "https://www.truist.com/credit-cards/enjoy-cash-secured"
+    }
   }
 }
