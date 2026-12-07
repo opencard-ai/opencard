@@ -924,12 +924,6 @@
       "official": "https://www.ally.com/cards/spend"
     }
   },
-  "us-bank-visa-platinum": {
-    "issuer": "us_bank",
-    "sources": {
-      "official": "https://www.usbank.com/credit-cards/visa-platinum"
-    }
-  },
   "us-bank-signon-cash": {
     "issuer": "us_bank",
     "sources": {

@@ -78,6 +78,16 @@ export const removedCards: readonly {
       "fidelity-rewards-visa-signature",
     ],
   },
+  {
+    id: "us-bank-visa-platinum",
+    name: "U.S. Bank Visa® Platinum Card (Discontinued)",
+    removedOn: "2026-12-07",
+    alternatives: [
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+      "fidelity-rewards-visa-signature",
+    ],
+  },
 ];
 
 export function getRemovedCard(id: string) {
