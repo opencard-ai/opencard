@@ -109,7 +109,7 @@
     "issuer": "amex",
     "sources": {
       "uscreditcardguide": "https://www.uscreditcardguide.com/amex-premier-rewards-gold-card/",
-      "official": "https://www.americanexpress.com/us/credit-cards/card/gold/",
+      "official": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
       "tpg": "https://thepointsguy.com/credit-cards/american-express-gold-card/"
     }
   },
@@ -294,14 +294,14 @@
     "issuer": "amex",
     "sources": {
       "uscreditcardguide": "https://www.uscreditcardguide.com/amex-business-platinum-card/",
-      "official": "https://www.americanexpress.com/en-us/business/credit-cards/platinum/"
+      "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
     }
   },
   "amex-biz-gold": {
     "issuer": "amex",
     "sources": {
       "uscreditcardguide": "https://www.uscreditcardguide.com/amex-business-gold-rewards-card/",
-      "official": "https://www.americanexpress.com/en-us/business/credit-cards/gold/"
+      "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
     }
   },
   "amex-delta-reserve": {
@@ -519,7 +519,7 @@
     "issuer": "boa",
     "sources": {
       "uscreditcardguide": "https://www.uscreditcardguide.com/boa-travel-rewards-credit-card/",
-      "official": "https://www.bankofamerica.com/credit-cards/travel-rewards/"
+      "official": "https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/"
     }
   },
   "barclays-aarp-essential": {
@@ -686,7 +686,7 @@
   "amex-graphite-biz": {
     "issuer": "amex",
     "sources": {
-      "official": "https://www.americanexpress.com/us/business/credit-cards/graphite-business/"
+      "official": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/graphite-business-cash-unlimited-card/65147/"
     }
   },
   "barclays-uber": {
@@ -789,7 +789,7 @@
   "boa-student-customized-cash-rewards": {
     "issuer": "boa",
     "sources": {
-      "official": "https://www.bankofamerica.com/credit-cards/student-credit-cards/"
+      "official": "https://www.bankofamerica.com/credit-cards/products/student-cash-back-credit-card/"
     }
   },
   "hsbc-gold": {
@@ -862,7 +862,7 @@
   "amazon-visa": {
     "issuer": "amazon",
     "sources": {
-      "official": "https://www.amazon.com/dp/B0041N1Y1U"
+      "official": "https://creditcards.chase.com/cash-back-credit-cards/amazon-rewards"
     }
   },
   "kroger-900": {
@@ -1516,13 +1516,13 @@
   "amex-delta-skymiles-gold-biz": {
     "issuer": "amex",
     "sources": {
-      "official": "https://www.americanexpress.com/us/business/credit-cards/delta-gold-business"
+      "official": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
     }
   },
   "amex-delta-skymiles-platinum-biz": {
     "issuer": "amex",
     "sources": {
-      "official": "https://www.americanexpress.com/us/business/credit-cards/delta-platinum-business"
+      "official": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/"
     }
   },
   "barclays-aadvantage-silver": {
@@ -1588,13 +1588,13 @@
   "bilt-blue": {
     "issuer": "bilt",
     "sources": {
-      "official": "https://www.bilt.com/credit-card/blue"
+      "official": "https://www.bilt.com/card/blue"
     }
   },
   "bilt-palladium": {
     "issuer": "bilt",
     "sources": {
-      "official": "https://www.bilt.com/credit-card/palladium"
+      "official": "https://www.bilt.com/card/palladium"
     }
   },
   "boa-alaska-airlines-visa-biz": {
@@ -1633,49 +1633,49 @@
   "boa-biz-advantage-customized-cash": {
     "issuer": "boa",
     "sources": {
-      "official": "https://www.bankofamerica.com/small-business/credit-cards/customized-cash"
+      "official": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards"
     }
   },
   "boa-biz-advantage-travel": {
     "issuer": "boa",
     "sources": {
-      "official": "https://www.bankofamerica.com/small-business/credit-cards/travel"
+      "official": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards"
     }
   },
   "boa-biz-advantage-unlimited-cash": {
     "issuer": "boa",
     "sources": {
-      "official": "https://www.bankofamerica.com/small-business/credit-cards/unlimited-cash"
+      "official": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards"
     }
   },
   "boa-customized-cash-rewards": {
     "issuer": "boa",
     "sources": {
-      "official": "https://www.bankofamerica.com/credit-cards/customized-cash-rewards"
+      "official": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/"
     }
   },
   "boa-customized-cash-rewards-secured": {
     "issuer": "boa",
     "sources": {
-      "official": "https://www.bankofamerica.com/credit-cards/customized-cash-rewards-secured"
+      "official": "https://www.bankofamerica.com/credit-cards/products/cash-back-secured-credit-card/"
     }
   },
   "boa-premium-rewards": {
     "issuer": "boa",
     "sources": {
-      "official": "https://www.bankofamerica.com/credit-cards/premium-rewards"
+      "official": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-credit-card/"
     }
   },
   "boa-premium-rewards-elite": {
     "issuer": "boa",
     "sources": {
-      "official": "https://www.bankofamerica.com/credit-cards/premium-rewards-elite"
+      "official": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/"
     }
   },
   "boa-student-travel-rewards": {
     "issuer": "boa",
     "sources": {
-      "official": "https://www.bankofamerica.com/credit-cards/student-travel-rewards"
+      "official": "https://www.bankofamerica.com/credit-cards/products/student-rewards-credit-card/"
     }
   },
   "capital-one-journey-student": {
@@ -1729,7 +1729,7 @@
   "capital-one-venture-one": {
     "issuer": "capital_one",
     "sources": {
-      "official": "https://www.capitalone.com/credit-cards/venture-one"
+      "official": "https://www.capitalone.com/credit-cards/ventureone/"
     }
   },
   "capital-one-venture-x-biz": {
@@ -1753,7 +1753,7 @@
   "chase-aer-lingus-visa-signature": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/aer-lingus"
+      "official": "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus"
     }
   },
   "chase-british-airways-visa-signature": {
