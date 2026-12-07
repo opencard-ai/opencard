@@ -2590,5 +2590,11 @@
     "sources": {
       "official": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/rewards-mastercard/"
     }
+  },
+  "schoolsfirst-share-secured": {
+    "issuer": "schoolsfirst",
+    "sources": {
+      "official": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/share-secured-mastercard/"
+    }
   }
 }
