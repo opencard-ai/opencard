@@ -4,7 +4,6 @@
   "issuer": "U.S. Bank",
   "network": "visa",
   "annual_fee": 295,
-  "foreign_transaction_fee": null,
   "welcome_offer": {
     "bonus_points": 100000,
     "estimated_value": 1000,
