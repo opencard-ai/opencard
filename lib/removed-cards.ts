@@ -68,6 +68,16 @@ export const removedCards: readonly {
       "fidelity-rewards-visa-signature",
     ],
   },
+  {
+    id: "us-bank-biz-leverage-visa",
+    name: "U.S. Bank Business Leverage® Visa Signature® Card (Discontinued)",
+    removedOn: "2026-12-07",
+    alternatives: [
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+      "fidelity-rewards-visa-signature",
+    ],
+  },
 ];
 
 export function getRemovedCard(id: string) {

@@ -2323,12 +2323,6 @@
       "official": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-credit-card.html"
     }
   },
-  "us-bank-biz-leverage-visa": {
-    "issuer": "us_bank",
-    "sources": {
-      "official": "https://www.usbank.com/business/ leverage"
-    }
-  },
   "us-bank-biz-triple-cash": {
     "issuer": "us_bank",
     "sources": {
