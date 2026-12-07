@@ -5,6 +5,9 @@
  * Keep in sync with the legacy slug redirects in next.config.ts.
  */
 export const CARD_ID_ALIASES: Readonly<Record<string, string>> = {
+  "delta-skymiles-blue-amex": "amex-delta-blue",
+  "chase-ink-business-unlimited": "chase-ink-biz-unlimited",
+  "chase-ink-business-cash": "chase-ink-biz-cash",
   // Stale duplicate merged 2026-10-02.
   "us-bank-altitude-connect-biz": "us-bank-biz-altitude-connect",
   // Retired product removed 2026-10-19; Wells Fargo business cards page now lands on Signify Business Cash

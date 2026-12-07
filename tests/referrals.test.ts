@@ -41,7 +41,7 @@ test("excluded card ids match the official-list mapping and never show a referra
   assert.deepEqual([...REFERRAL_EXCLUDED_CARD_IDS].sort(), [...EXPECTED_EXCLUDED_CARD_IDS].sort());
   for (const id of EXPECTED_EXCLUDED_CARD_IDS) {
     const live = getCardById(id);
-    if (id === "amex-amazon-biz") {
+    if (id === "amex-amazon-biz" || id === "amex-amazon-biz-prime") {
       assert.equal(live, null, id);
     } else {
       assert.ok(live, id);
@@ -60,9 +60,7 @@ test("transferred or otherwise closed cards return no referral", () => {
   const amazonBiz = getCardById("amex-amazon-biz");
   const amazonPrime = getCardById("amex-amazon-biz-prime");
   assert.equal(amazonBiz, null);
-  assert.ok(amazonPrime);
-  assert.equal(amazonPrime.status, "transferred");
-  assert.equal(isCardOpenForReferral(amazonPrime), false);
+  assert.equal(amazonPrime, null);
   assert.equal(
     getReferralOfferForCard(stub({ card_id: "amex-fixture-transferred", issuer: "American Express", status: "transferred" })),
     null,

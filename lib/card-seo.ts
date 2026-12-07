@@ -297,7 +297,6 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
 
 // Product history only: transferred records must never use fee/rate snippets.
 const TRANSFERRED: Record<string, { name: string; event: "amazon" | "sears" }> = {
-  "amex-amazon-biz-prime": { name: "Amazon Business Prime American Express Card", event: "amazon" },
   "synchrony-sears-mastercard": { name: "Sears Mastercard", event: "sears" },
 };
 const TRANSFER_COPY: Record<Lang, Record<"amazon" | "sears", { title: string; description: string }>> = {

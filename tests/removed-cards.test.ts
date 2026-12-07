@@ -140,3 +140,69 @@ test("us-bank-visa-platinum retirement removes every live catalog entry", () => 
   assert.ok(!(card.id in urlMap));
   assert.ok(!fs.readFileSync("OFFICIAL_URLS_NEEDED.md", "utf8").includes(`(ID: ${card.id})`));
 });
+
+test("amex-amazon-biz-prime retirement removes every live catalog entry", () => {
+  const card = removedCards.find(({ id }) => id === "amex-amazon-biz-prime");
+  assert.ok(card);
+  assert.equal(card.removedOn, "2026-12-07");
+  assert.match(card.name, /Transferred/);
+  assert.deepEqual(card.alternatives, ["us-bank-prime-business", "citi-double-cash", "wells-fargo-active-cash"]);
+  for (const file of ["all-cards-index.json", "all-cards-index-filtered.json", "reference-list.json"]) {
+    const entries = JSON.parse(fs.readFileSync(`data/${file}`, "utf8"));
+    assert.ok(entries.every((entry: { card_id: string }) => entry.card_id !== card.id), file);
+  }
+  const urlMap = JSON.parse(fs.readFileSync("data/url-map.json", "utf8"));
+  assert.ok(!(card.id in urlMap));
+  assert.ok(!fs.readFileSync("OFFICIAL_URLS_NEEDED.md", "utf8").includes(`(ID: ${card.id})`));
+});
+
+test("citi-rewards-plus retirement removes every live catalog entry", () => {
+  const card = removedCards.find(({ id }) => id === "citi-rewards-plus");
+  assert.ok(card);
+  assert.equal(card.removedOn, "2026-12-07");
+  assert.match(card.name, /Discontinued/);
+  assert.deepEqual(card.alternatives, ["citi-strata", "citi-double-cash", "wells-fargo-active-cash"]);
+  for (const file of ["all-cards-index.json", "all-cards-index-filtered.json", "reference-list.json"]) {
+    const entries = JSON.parse(fs.readFileSync(`data/${file}`, "utf8"));
+    assert.ok(entries.every((entry: { card_id: string }) => entry.card_id !== card.id), file);
+  }
+  const urlMap = JSON.parse(fs.readFileSync("data/url-map.json", "utf8"));
+  assert.ok(!(card.id in urlMap));
+  assert.ok(!fs.readFileSync("OFFICIAL_URLS_NEEDED.md", "utf8").includes(`(ID: ${card.id})`));
+});
+
+// Only former public card slugs receive redirects; scraper-only keys do not.
+const legacyCleanup: [string, string | null][] = [
+  ["delta-skymiles-blue-amex", "amex-delta-blue"],
+  ["chase-marriott-bold", null],
+  ["chase-ink-business-unlimited", "chase-ink-biz-unlimited"],
+  ["chase-ink-business-cash", "chase-ink-biz-cash"],
+  ["boa-cash-rewards", null],
+  ["aeroplan-card", null],
+];
+
+test("duplicate legacy keys leave no discovery entries and preserve former public URLs", async () => {
+  const redirects = await nextConfig.redirects!();
+  const urlMap = JSON.parse(fs.readFileSync("data/url-map.json", "utf8"));
+  const indexes = ["all-cards-index.json", "all-cards-index-filtered.json", "reference-list.json"]
+    .map((file) => JSON.parse(fs.readFileSync(`data/${file}`, "utf8")) as { card_id: string }[]);
+  for (const [id, canonical] of legacyCleanup) {
+    assert.ok(!fs.existsSync(`data/cards/${id}.json`), id);
+    assert.ok(!(id in urlMap), id);
+    assert.ok(indexes.every((entries) => entries.every((entry) => entry.card_id !== id)), id);
+    assert.ok(sitemap().every(({ url }) => !url.endsWith(`/cards/${id}`)), id);
+    for (const prefix of ["/:lang/cards/", "/cards/"]) {
+      const redirect = redirects.find(({ source }) => source === `${prefix}${id}`);
+      if (canonical) {
+        assert.ok(redirect, id);
+        assert.equal(redirect.destination, `${prefix}${canonical}`);
+        assert.equal(redirect.permanent, true);
+        assert.equal(getCardById(id)?.card_id, canonical);
+        assert.ok(fs.existsSync(`data/cards/${canonical}.json`), canonical);
+      } else {
+        assert.equal(redirect, undefined, id);
+        assert.equal(getCardById(id), null, id);
+      }
+    }
+  }
+});
