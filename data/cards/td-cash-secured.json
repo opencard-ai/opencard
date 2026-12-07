@@ -55,7 +55,7 @@
   },
   "last_verified": "2026-12-07",
   "selectable_rewards": {
-    "activation_required": true,
+    "activation_required": false,
     "selection_frequency": "quarterly",
     "selection_type": "category"
   },
