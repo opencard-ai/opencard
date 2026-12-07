@@ -36,7 +36,7 @@
       },
       {
         "name": "Travel Accident Insurance",
-        "description": "$100,000 in travel accident insurance"
+        "description": "$1 million in travel accident insurance"
       },
       {
         "name": "Auto Rental Insurance",
@@ -67,7 +67,8 @@
   "tags": [
     "business",
     "no-annual-fee",
-    "travel"
+    "travel",
+    "no-foreign-transaction-fee"
   ],
   "sources": [
     {

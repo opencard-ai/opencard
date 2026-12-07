@@ -73,8 +73,8 @@
   },
   "insurance": {
     "rental_insurance": "Primary",
-    "trip_delay": true,
-    "trip_cancellation": true,
+    "trip_delay": false,
+    "trip_cancellation": false,
     "purchase_protection": true,
     "extended_warranty": true,
     "baggage_delay": true,

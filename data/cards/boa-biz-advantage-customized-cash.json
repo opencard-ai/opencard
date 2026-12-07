@@ -18,12 +18,12 @@
     {
       "category": "Choice Category (3%)",
       "rate": 3,
-      "notes": "Choose 1: gas, office supplies, restaurants, travel, TV/telecom, or computer. On up to $50,000/yr, then 1%"
+      "notes": "Choose 1: gas stations & EV charging stations, office supply stores, travel, TV/telecom & wireless, computer services, or business consulting services. 3% choice category and 2% dining share the first $50,000 in combined choice category/dining purchases each calendar year, then 1%."
     },
     {
       "category": "Dining (2%)",
       "rate": 2,
-      "notes": "2% cash back on dining purchases"
+      "notes": "2% cash back on dining purchases. 3% choice category and 2% dining share the first $50,000 in combined choice category/dining purchases each calendar year, then 1%."
     },
     {
       "category": "Other",
@@ -36,7 +36,7 @@
     "other_benefits": [
       {
         "name": "Travel Accident Insurance",
-        "description": "$100,000 in travel accident insurance"
+        "description": "$1 million in travel accident insurance"
       },
       {
         "name": "Auto Rental Insurance",
