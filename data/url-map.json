@@ -2602,5 +2602,11 @@
     "sources": {
       "official": "https://businessbanking.usbank.com/San-Francisco-ca-hugo-fernandez"
     }
+  },
+  "opensky-launch-secured": {
+    "issuer": "opensky",
+    "sources": {
+      "official": "https://app.openskycc.com/"
+    }
   }
 }
