@@ -48,6 +48,36 @@ export const removedCards: readonly {
       "wells-fargo-active-cash",
     ],
   },
+  {
+    id: "amex-amazon-biz",
+    name: "Amazon Business American Express Card (Transferred)",
+    removedOn: "2026-12-07",
+    alternatives: [
+      "us-bank-amazon-business",
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+    ],
+  },
+  {
+    id: "us-bank-biz-leverage-visa",
+    name: "U.S. Bank Business Leverage® Visa Signature® Card (Discontinued)",
+    removedOn: "2026-12-07",
+    alternatives: [
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+      "fidelity-rewards-visa-signature",
+    ],
+  },
+  {
+    id: "us-bank-visa-platinum",
+    name: "U.S. Bank Visa® Platinum Card (Discontinued)",
+    removedOn: "2026-12-07",
+    alternatives: [
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+      "fidelity-rewards-visa-signature",
+    ],
+  },
 ];
 
 export function getRemovedCard(id: string) {

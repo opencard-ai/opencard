@@ -41,8 +41,12 @@ test("excluded card ids match the official-list mapping and never show a referra
   assert.deepEqual([...REFERRAL_EXCLUDED_CARD_IDS].sort(), [...EXPECTED_EXCLUDED_CARD_IDS].sort());
   for (const id of EXPECTED_EXCLUDED_CARD_IDS) {
     const live = getCardById(id);
-    assert.ok(live, id);
-    assert.equal(getReferralOfferForCard(live), null, id);
+    if (id === "amex-amazon-biz") {
+      assert.equal(live, null, id);
+    } else {
+      assert.ok(live, id);
+      assert.equal(getReferralOfferForCard(live), null, id);
+    }
     // Exclusion holds even if the record looks like a normal open Amex card.
     assert.equal(
       getReferralOfferForCard(stub({ card_id: id, issuer: "American Express", status: "active" })),
@@ -55,10 +59,9 @@ test("excluded card ids match the official-list mapping and never show a referra
 test("transferred or otherwise closed cards return no referral", () => {
   const amazonBiz = getCardById("amex-amazon-biz");
   const amazonPrime = getCardById("amex-amazon-biz-prime");
-  assert.ok(amazonBiz && amazonPrime);
-  assert.equal(amazonBiz.status, "transferred");
+  assert.equal(amazonBiz, null);
+  assert.ok(amazonPrime);
   assert.equal(amazonPrime.status, "transferred");
-  assert.equal(isCardOpenForReferral(amazonBiz), false);
   assert.equal(isCardOpenForReferral(amazonPrime), false);
   assert.equal(
     getReferralOfferForCard(stub({ card_id: "amex-fixture-transferred", issuer: "American Express", status: "transferred" })),

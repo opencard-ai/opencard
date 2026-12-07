@@ -4,7 +4,7 @@ import { getCardById } from "../lib/cards";
 import { cardSeoMeta } from "../lib/card-seo";
 import { locales } from "../lib/i18n";
 
-const ids = ["amex-amazon-biz", "amex-amazon-biz-prime", "synchrony-sears-mastercard"];
+const ids = ["amex-amazon-biz-prime", "synchrony-sears-mastercard"];
 test("transferred snippets describe product history without fees, rates, or application wording in every locale", () => {
   for (const id of ids) {
     const card = getCardById(id)!;

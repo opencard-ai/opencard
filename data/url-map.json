@@ -676,13 +676,6 @@
       "official": "https://www.chase.com/personal/credit-cards/ihg-rewards"
     }
   },
-  "amex-amazon-biz": {
-    "issuer": "amex",
-    "sources": {
-      "official": "https://www.americanexpress.com/us/business/credit-cards/amazon-business/",
-      "uscreditcardguide": "https://www.uscreditcardguide.com/amex-amazon-business-credit-card/"
-    }
-  },
   "amex-graphite-biz": {
     "issuer": "amex",
     "sources": {
@@ -929,12 +922,6 @@
     "issuer": "ally",
     "sources": {
       "official": "https://www.ally.com/cards/spend"
-    }
-  },
-  "us-bank-visa-platinum": {
-    "issuer": "us_bank",
-    "sources": {
-      "official": "https://www.usbank.com/credit-cards/visa-platinum"
     }
   },
   "us-bank-signon-cash": {
@@ -1936,7 +1923,7 @@
   "citi-aadvantage-mileup": {
     "issuer": "citi",
     "sources": {
-      "official": "https://www.citi.com/aadvantage-mileup"
+      "official": "https://creditcards.aa.com/credit-cards/citi-mileup-card-american-airlines-direct/"
     }
   },
   "citi-american-airlines-mastercard": {
@@ -2334,12 +2321,6 @@
     "issuer": "us_bank",
     "sources": {
       "official": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-credit-card.html"
-    }
-  },
-  "us-bank-biz-leverage-visa": {
-    "issuer": "us_bank",
-    "sources": {
-      "official": "https://www.usbank.com/business/ leverage"
     }
   },
   "us-bank-biz-triple-cash": {
