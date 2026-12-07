@@ -4,12 +4,12 @@
   "issuer": "U.S. Bank",
   "network": "visa",
   "annual_fee": 295,
-  "foreign_transaction_fee": 0,
+  "foreign_transaction_fee": null,
   "welcome_offer": {
-    "bonus_points": 0,
-    "estimated_value": 0,
+    "bonus_points": 100000,
+    "estimated_value": 1000,
     "point_program": "U.S. Bank Rewards",
-    "description": "No welcome offer confirmed on the retrieved official sources.",
+    "description": "Earn $1,000 cash back, awarded as 100,000 points, after spending $15,000 within the first 150 days of account opening.",
     "last_verified": "2026-12-07"
   },
   "earning_rates": [
@@ -44,8 +44,7 @@
     "return_protection": null
   },
   "tags": [
-    "business",
-    "no-foreign-transaction-fee"
+    "business"
   ],
   "recurring_credits": [],
   "last_updated": "2026-12-07",
@@ -57,8 +56,8 @@
   "notes": "Business card. Eligible top categories and qualifying checking balance conditions apply. No recommended credit tier confirmed.",
   "sources": [
     {
-      "url": "https://businessbanking.usbank.com/San-Francisco-ca-hugo-fernandez",
-      "notes": "Official full GET HTTP 200, 2026-12-07T15:15:41-08:00 America/Los_Angeles. \"Unlimited 2% cash back on every purchase. No cap.\"; \"5% cash back on your top eligible spend category automatically up to $200,000 annually\"; \"10% cash back on prepaid hotel and car rentals directly in the Travel Center\"; \"No foreign transaction fees\"; \"$295 annual fee\"."
+      "url": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-plus-credit-card.html",
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:22:05-08:00 America/Los_Angeles. \"$295 annual fee\"; \"Unlimited 2% cash back on every purchase\"; \"2.5% cash back with $15,000 to $74,999 in qualifying balances\"; \"3% cash back with $75,000 to $149,999 in qualifying balances\"; \"3.5% cash back with $150,000 or more in qualifying balances\"; \"5% cash back on your top eligible spend category each month automatically up to $200,000 spent annually\"; \"Earn 10% cash back on prepaid hotels and car rentals booked directly in the Travel Center\"; \"You can earn $1,000 cash back, awarded as 100,000 points, after spending $15,000 within the first 150 days of opening your new account.\" Foreign transaction fee not confirmed on this page."
     }
   ]
 }

@@ -2598,9 +2598,9 @@
     }
   },
   "us-bank-business-essentials-plus": {
-    "issuer": "us-bank",
+    "issuer": "us_bank",
     "sources": {
-      "official": "https://businessbanking.usbank.com/San-Francisco-ca-hugo-fernandez"
+      "official": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-plus-credit-card.html"
     }
   },
   "opensky-launch-secured": {
