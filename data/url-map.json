@@ -155,13 +155,6 @@
       "tpg": "https://thepointsguy.com/credit-cards/chase-ink-business-preferred/"
     }
   },
-  "chase-ink-business-unlimited": {
-    "issuer": "chase",
-    "sources": {
-      "official": "https://creditcards.chase.com/business-credit-cards/ink/business-unlimited",
-      "uscreditcardguide": "https://www.uscreditcardguide.com/chase-ink-unlimited-credit-card/"
-    }
-  },
   "chase-marriott-boundless": {
     "issuer": "chase",
     "sources": {
