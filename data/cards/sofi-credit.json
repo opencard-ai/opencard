@@ -1,7 +1,7 @@
 {
   "card_id": "sofi-credit",
   "name": "SoFi Credit Card (Unlimited 2%)",
-  "issuer": "SoFi / First Bank",
+  "issuer": "SoFi Bank, N.A.",
   "network": "mastercard",
   "annual_fee": 0,
   "foreign_transaction_fee": 0,
@@ -64,9 +64,13 @@
     {
       "url": "https://www.creditkarma.com/credit-cards/insights/sofi-unlimited-credit-card",
       "notes": "Credit Karma review"
+    },
+    {
+      "url": "https://www.sofi.com/card/terms?cardType=c",
+      "notes": "Official SoFi Unlimited 2% application terms, full GET 200 checked 2026-12-07: “The SoFi Unlimited 2% Credit Card is issued by SoFi Bank, N.A.” Confirms current issuer; does not establish a transfer date or the reported January 2026 monthly fee for existing cardholders."
     }
   ],
-  "last_updated": "2026-10-19",
+  "last_updated": "2026-12-07",
   "status": "active",
   "notes": "SoFi Unlimited 2% Credit Card is invitation-only or requires pre-qualification through SoFi account. Not available to general public. Best redemption value is 1 cent/point into SoFi ecosystem (checking, savings, investment, or loan paydown). Cannot redeem for cash directly — must be SoFi ecosystem. Some existing cardholders transitioned to a monthly fee model as of Jan 2026; new applicants are not charged monthly fee.",
   "hotel_program": null,
