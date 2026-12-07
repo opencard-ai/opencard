@@ -37,6 +37,9 @@ function snapshot(t: TestContext) {
     ['gsc/history.json', '[]'],
     ['gsc/cohort-baseline.json', '{}'],
     ['gsc/2026-11-12-daily.json', '{}'],
+    ['gsc/2026-11-12-inspections.json', '{}'],
+    ['gsc/2026-11-12-pages.json', '{}'],
+    ['gsc/2026-11-09-page-query.json', '{}'],
     ['gsc/2026-11-12-daily.md', 'synthetic daily'],
     ['gsc/2026-11-09-weekly.json', '{}'],
     ['gsc/2026-11-09-weekly.md', 'synthetic weekly'],
@@ -59,7 +62,7 @@ const cli = (script: string, args: string[]) => {
 
 test('checkManifest verifies synthetic bytes including an empty file', t => {
   const { src, manifest } = snapshot(t);
-  assert.deepEqual(checkManifest(manifest, rel => fs.readFileSync(path.join(src, rel))), { ok: true, problems: [], verified: 12 });
+  assert.deepEqual(checkManifest(manifest, rel => fs.readFileSync(path.join(src, rel))), { ok: true, problems: [], verified: 15 });
 });
 for (const mode of ['sha', 'size', 'missing'] as const) {
   test(`checkManifest rejects ${mode} mismatch`, t => {
@@ -68,11 +71,11 @@ for (const mode of ['sha', 'size', 'missing'] as const) {
     if (mode === 'size') manifest[0].size++;
     const r = checkManifest(manifest, rel => mode === 'missing' && rel === manifest[0].path ? null : fs.readFileSync(path.join(src, rel)));
     assert.equal(r.ok, false);
-    assert.equal(r.verified, 11);
+    assert.equal(r.verified, 14);
     assert.match(r.problems[0], mode === 'missing' ? /missing:/ : /sha256\/size mismatch:/);
   });
 }
-for (const rel of ['../x', 'audit/../x', 'other/x', 'audit/.', 'audit/..', 'gsc/../x', 'gsc/.', 'gsc/..', 'gsc/nested/history.json', 'gsc/token.json', 'gsc/notes.txt', 'gsc/2026-11-12-daily.txt']) {
+for (const rel of ['../x', 'audit/../x', 'other/x', 'audit/.', 'audit/..', 'gsc/../x', 'gsc/.', 'gsc/..', 'gsc/nested/history.json', 'gsc/token.json', 'gsc/2026-11-12-pages.md', 'gsc/2026-11-12-unknown.json', 'gsc/notes.txt', 'gsc/2026-11-12-daily.txt']) {
   test(`checkManifest rejects bad path ${rel} before reading`, () => {
     const r = checkManifest([entry(rel, 'x')], () => { assert.fail('must not read a bad path'); });
     assert.equal(r.ok, false);
@@ -97,7 +100,7 @@ test('load-state CLI copies only listed offer state and audit reports', t => {
   for (const [rel, body] of Object.entries(f.files).filter(([rel]) => !rel.startsWith('gsc/'))) {
     assert.equal(fs.readFileSync(path.join(rel.startsWith('audit/') ? audit : offer, path.basename(rel)), 'utf8'), body);
   }
-  assert.match(r.stdout, /manifest verified: 13 files/);
+  assert.match(r.stdout, /manifest verified: 16 files/);
 });
 test('load-state CLI copies only audit files strictly before --today', t => {
   const f = snapshot(t), today = '2026-11-15';

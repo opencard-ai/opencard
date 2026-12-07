@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sitemap from '../app/sitemap';
-import { GUIDES } from '../lib/guides';
+import { GUIDES, getGuidesForLocale } from '../lib/guides';
 import { classifyPolicy, classifyCohort, compareCohorts, normalizeUrl, cardIdsFromRecords } from './gsc-cohorts';
 const origin = 'https://opencardai.com';
 const retained = `${origin}/en/cards/chase-sapphire-reserve`;
@@ -20,7 +20,7 @@ test('sitemap policy indexes open English cards and translated guides, excludes 
   assert.equal(classifyPolicy(excluded, context), 'noindex');
   assert.equal(classifyPolicy(`${origin}/en/cards/amex-blue-cash-everyday`, context), 'indexable');
   assert.equal(classifyPolicy(`${origin}/en/cards/amex-blue-from-american-express`, context), 'noindex');
-  assert.equal(classifyPolicy(`${origin}/zh/guides/${GUIDES[0].slug}`, context), 'indexable');
+  assert.equal(classifyPolicy(`${origin}/zh/guides/${getGuidesForLocale('zh')[0].slug}`, context), 'indexable');
   assert.equal(classifyPolicy(`${origin}/zh/guides/chase-5-24-rule`, context), 'noindex');
   assert.equal(classifyPolicy(`${origin}/en/guides/${GUIDES[0].slug}`, context), 'indexable');
   assert.equal(classifyPolicy(`${origin}/es/benefit-expiration-tracker`, context), 'noindex');
