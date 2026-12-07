@@ -2542,5 +2542,11 @@
     "sources": {
       "official": "https://www.psecu.com/credit-cards/secured-visa-card"
     }
+  },
+  "golden1-member-cash-rewards-plus": {
+    "issuer": "golden1",
+    "sources": {
+      "official": "https://www.golden1.com/credit-cards/member-cash-rewards-plus"
+    }
   }
 }
