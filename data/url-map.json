@@ -128,7 +128,8 @@
   "amex-marriott-bevy": {
     "issuer": "amex",
     "sources": {
-      "uscreditcardguide": "https://www.uscreditcardguide.com/amex-marriott-bonvoy-bevy-credit-card/"
+      "uscreditcardguide": "https://www.uscreditcardguide.com/amex-marriott-bonvoy-bevy-credit-card/",
+      "official": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
     }
   },
   "chase-sapphire-reserve": {
