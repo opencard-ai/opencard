@@ -2522,5 +2522,11 @@
     "sources": {
       "official": "https://www.truist.com/credit-cards/enjoy-cash-secured"
     }
+  },
+  "opensky-plus-secured": {
+    "issuer": "capital_bank",
+    "sources": {
+      "official": "https://www.openskycc.com/plus-secured-visa"
+    }
   }
 }
