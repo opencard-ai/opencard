@@ -2381,7 +2381,7 @@
   "wells-fargo-choice-privileges": {
     "issuer": "wells_fargo",
     "sources": {
-      "official": "https://www.wellsfargo.com/choice-privileges"
+      "official": "https://creditcards.wellsfargo.com/choice-hotels-privileges-select-mastercard/"
     }
   },
   "wells-fargo-one-key-plus": {
