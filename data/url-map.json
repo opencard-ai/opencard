@@ -2644,5 +2644,11 @@
     "sources": {
       "official": "https://www.synchrony.com/partner/whbm"
     }
+  },
+  "at-home-design-rewards": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/athome"
+    }
   }
 }
