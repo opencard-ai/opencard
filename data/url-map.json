@@ -2049,7 +2049,8 @@
   "fidelity-rewards-visa-signature": {
     "issuer": "fidelity",
     "sources": {
-      "official": "https://www.fidelity.com/credit-cards/rewards"
+      "official": "https://www.fidelity.com/spend-save/visa-signature-card",
+      "official_issuer": "https://www.fidelityrewards.com/credit/benefits.do"
     }
   },
   "hawaiian-airlines-world-elite-mastercard": {
