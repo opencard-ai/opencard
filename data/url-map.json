@@ -2576,5 +2576,11 @@
     "sources": {
       "official": "https://www.truist.com/credit-cards/enjoy-beyond"
     }
+  },
+  "opensky-secured": {
+    "issuer": "capital_bank",
+    "sources": {
+      "official": "https://www.openskycc.com/opensky-secured-visa"
+    }
   }
 }
