@@ -56,18 +56,18 @@
   "sources": [
     {
       "url": "https://www.fidelity.com/spend-save/visa-signature-card",
-      "notes": "Fidelity official page | Official card page: No annual fee, foreign transaction fee, caps, limits, or expirations plus Zero Fraud Liabi (checked 2026-10-19)."
+      "notes": "Fidelity official page | Official card page: No annual fee, foreign transaction fee, caps, limits, or expirations plus Zero Fraud Liabi (checked 2026-10-19). | Full GET 200 checked 2026-12-07: official Fidelity card page identifies Elan Financial Services as creditor and issuer; Fidelity and Elan are separate companies."
     },
     {
       "url": "https://www.fidelityrewards.com/credit/benefits.do",
-      "notes": "Fidelity Rewards benefits page"
+      "notes": "Official Elan-operated Fidelity Rewards site, full GET 200 checked 2026-12-07: footer states this website is owned and operated by Elan Financial Services and identifies Elan as creditor and issuer."
     },
     {
       "url": "https://www.forbes.com/advisor/credit-cards/reviews/fidelity-rewards-visa-signature/",
       "notes": "Forbes Advisor review"
     }
   ],
-  "last_updated": "2026-10-19",
+  "last_updated": "2026-12-07",
   "status": "active",
   "notes": "Effective April 22, 2025, some changes to the rewards program were announced — cardholders should refer to their November statement or new account materials. The card requires a Fidelity account to redeem rewards at best rate (2%). Redemption to non-Fidelity accounts caps at 1.5%. No annual fee and no foreign transaction fees.",
   "hotel_program": null,

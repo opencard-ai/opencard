@@ -66,6 +66,10 @@
     {
       "url": "https://wallethub.com/d/harley-davidson-credit-card-1720c",
       "notes": "Third-party review — WalletHub may block cron UA, use as cross-reference only"
+    },
+    {
+      "url": "https://www.usbank.com/credit-cards/co-branded-credit-cards.html",
+      "notes": "Official U.S. Bank partner-card page, full GET 200 checked 2026-12-07: lists H-D Visa Signature and links to h-dvisa.com; issuer disclosure names U.S. Bank National Association. The recovered h-dvisa.com product-page footer also names U.S. Bank as creditor and issuer, but that GET ended with curl transport error 56; product terms were not reverified. No official Barclays-transfer evidence found."
     }
   ],
   "hotel_program": null,
@@ -73,8 +77,8 @@
     "rules": [],
     "notes": null
   },
-  "notes": "Successor to the Barclays-issued Harley-Davidson card (transferred to U.S. Bank ~2024). 0% intro APR for 9 billing cycles on purchases and balance transfers, then 17.49%–30.49% variable. Sibling product H.O.G. Elite Visa Signature ($99 AF) is a separate catalog entry.",
-  "last_updated": "2026-05-13T00:00:00.000Z",
+  "notes": "Issued by U.S. Bank National Association; a prior Barclays transfer has not been confirmed from official sources. 0% intro APR for 9 billing cycles on purchases and balance transfers, then 17.49%–30.49% variable. Sibling product H.O.G. Elite Visa Signature ($99 AF) is a separate catalog entry.",
+  "last_updated": "2026-12-07",
   "last_verified": "2026-05-13T00:00:00.000Z",
   "next_review": "2026-08-11T00:00:00.000Z"
 }

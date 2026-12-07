@@ -128,7 +128,8 @@
   "amex-marriott-bevy": {
     "issuer": "amex",
     "sources": {
-      "uscreditcardguide": "https://www.uscreditcardguide.com/amex-marriott-bonvoy-bevy-credit-card/"
+      "uscreditcardguide": "https://www.uscreditcardguide.com/amex-marriott-bonvoy-bevy-credit-card/",
+      "official": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/"
     }
   },
   "chase-sapphire-reserve": {
@@ -2049,7 +2050,8 @@
   "fidelity-rewards-visa-signature": {
     "issuer": "fidelity",
     "sources": {
-      "official": "https://www.fidelity.com/credit-cards/rewards"
+      "official": "https://www.fidelity.com/spend-save/visa-signature-card",
+      "official_issuer": "https://www.fidelityrewards.com/credit/benefits.do"
     }
   },
   "hawaiian-airlines-world-elite-mastercard": {
@@ -2097,7 +2099,7 @@
   "kohls-charge": {
     "issuer": "kohls",
     "sources": {
-      "official": "https://www.kohls.com/credit-card"
+      "official": "https://www.capitalone.com/credit-cards/kohls/"
     }
   },
   "luxury-card-black": {
@@ -2506,6 +2508,13 @@
     "issuer": "synchrony",
     "sources": {
       "official": "https://www.carecredit.com/howcarecreditworks/prospective/"
+    }
+  },
+  "us-bank-harley-davidson": {
+    "issuer": "us-bank",
+    "sources": {
+      "official": "https://www.usbank.com/credit-cards/co-branded-credit-cards.html",
+      "official_product": "https://www.h-dvisa.com/credit/harley-davidson-visa-signature-credit.do"
     }
   }
 }
