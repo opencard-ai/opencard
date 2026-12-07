@@ -5,7 +5,7 @@
  * Runs via cron job.
  */
 
-import { google } from 'googleapis';
+import { google, type searchconsole_v1 } from 'googleapis';
 import { loadGscAuth } from './gsc-auth';
 import fs from 'fs';
 import path from 'path';
@@ -18,6 +18,24 @@ const STATE_DIR = process.env.GSC_STATE_DIR;
 const REPORT_PATH = path.join(STATE_DIR || process.cwd(), STATE_DIR ? 'history.json' : '.gsc-report-history.json');
 const BASELINE_PATH = path.join(STATE_DIR || process.cwd(), STATE_DIR ? 'cohort-baseline.json' : '.gsc-cohort-baseline.json');
 const SITE_URL = 'https://opencardai.com';
+export const INSPECTION_URLS = [
+  '/en', '/zh', '/zh-cn', '/es', '/en/compare', '/en/developers',
+].map(path => `${SITE_URL}${path}`);
+export const ANALYTICS_ROW_LIMIT = 25000;
+export const ANALYTICS_ROW_CAP = 50000;
+
+interface Inspection {
+  inspectionUrl: string;
+  reportDate: string;
+  inspectedAt: string;
+  verdict?: string | null;
+  coverageState?: string | null;
+  indexingState?: string | null;
+  lastCrawlTime?: string | null;
+  googleCanonical?: string | null;
+  userCanonical?: string | null;
+  error?: 'inspect_failed';
+}
 
 interface SearchMetric {
   clicks: number;
@@ -54,6 +72,7 @@ interface GSCReport extends SearchMetric {
   pageCoverage: { current: number; previous: number; rowLimit: number };
   topPages: PageMetric[];
   opportunities: OpportunityMetric[];
+  inspections: Inspection[];
 }
 
 function dateString(date: Date): string {
@@ -71,7 +90,7 @@ function percentageChange(current: number, previous: number): number | null {
   return ((current - previous) / previous) * 100;
 }
 
-function metricFromRow(row: any): SearchMetric {
+function metricFromRow(row: searchconsole_v1.Schema$ApiDataRow | undefined): SearchMetric {
   return {
     clicks: Number(row?.clicks || 0),
     impressions: Number(row?.impressions || 0),
@@ -80,7 +99,7 @@ function metricFromRow(row: any): SearchMetric {
   };
 }
 
-async function fetchDailyReport(): Promise<{ report: GSCReport; alerts: string[] }> {
+async function fetchDailyReport(weekly: boolean) {
   const { auth, siteUrl } = loadGscAuth(google);
   if (STATE_DIR) fs.mkdirSync(STATE_DIR, { recursive: true });
   const searchConsole = google.searchconsole({ version: 'v1', auth });
@@ -96,11 +115,13 @@ async function fetchDailyReport(): Promise<{ report: GSCReport; alerts: string[]
     endDate: Date,
     dimensions?: string[],
     rowLimit = 1,
+    startRow = 0,
   ) => {
     const requestBody: Record<string, unknown> = {
       startDate: dateString(startDate),
       endDate: dateString(endDate),
       rowLimit,
+      startRow,
     };
     if (dimensions?.length) requestBody.dimensions = dimensions;
 
@@ -111,14 +132,60 @@ async function fetchDailyReport(): Promise<{ report: GSCReport; alerts: string[]
     return response.data.rows || [];
   };
 
-  const [currentRows, previousRows, pageRows, previousPageRows, queryPageRows, sitemapResponse] = await Promise.all([
+  // A full final page at the cap is conservatively marked truncated. GSC can
+  // also omit rows internally, even when our pagination reaches a short page.
+  const paginated = async (start: Date, end: Date, dimensions: string[]) => {
+    const rows = [];
+    while (rows.length < ANALYTICS_ROW_CAP) {
+      const batch = await queryAnalytics(start, end, dimensions, ANALYTICS_ROW_LIMIT, rows.length);
+      rows.push(...batch);
+      if (batch.length < ANALYTICS_ROW_LIMIT) break;
+    }
+    return { rows, rowCount: rows.length, truncated: rows.length >= ANALYTICS_ROW_CAP, cap: ANALYTICS_ROW_CAP };
+  };
+  const [currentRows, previousRows, pages, previousPages, queryPageRows, sitemapResponse, pageQuery] = await Promise.all([
     queryAnalytics(currentStart, currentEnd),
     queryAnalytics(previousStart, previousEnd),
-    queryAnalytics(currentStart, currentEnd, ['page'], 25000),
-    queryAnalytics(previousStart, previousEnd, ['page'], 25000),
+    paginated(currentStart, currentEnd, ['page']),
+    paginated(previousStart, previousEnd, ['page']),
     queryAnalytics(currentStart, currentEnd, ['query', 'page'], 1000),
     searchConsole.sitemaps.list({ siteUrl }),
+    weekly ? paginated(currentStart, currentEnd, ['page', 'query']) : undefined,
   ]);
+  const pageRows = pages.rows;
+  const previousPageRows = previousPages.rows;
+  const reportDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const cardUrls = pageRows
+    .filter(row => {
+      try {
+        const url = new URL(String(row.keys?.[0] || ''));
+        return url.origin === SITE_URL && /^\/[a-z]{2}(?:-[a-z]{2})?\/cards\/[^/]+\/?$/.test(url.pathname);
+      } catch { return false; }
+    })
+    .sort((a, b) => Number(b.impressions || 0) - Number(a.impressions || 0))
+    .map(row => String(row.keys![0]));
+  const inspectionUrls = [...new Set([...INSPECTION_URLS, ...cardUrls])].slice(0, 10);
+  const inspections: Inspection[] = [];
+  for (const inspectionUrl of inspectionUrls) {
+    const entry: Inspection = { inspectionUrl, reportDate, inspectedAt: new Date().toISOString() };
+    try {
+      const response = await searchConsole.urlInspection.index.inspect({ requestBody: {
+        inspectionUrl,
+        // URL-prefix Inspection properties require their trailing slash. Keep
+        // the analytics property string returned by the auth loader unchanged.
+        siteUrl: siteUrl.startsWith('sc-domain:') ? siteUrl : `${siteUrl.replace(/\/+$/, '')}/`,
+      } });
+      const status = response.data.inspectionResult?.indexStatusResult;
+      if (status) {
+        for (const key of ['verdict', 'coverageState', 'indexingState', 'lastCrawlTime', 'googleCanonical', 'userCanonical'] as const) {
+          if (status[key] != null) entry[key] = status[key];
+        }
+      }
+    } catch {
+      entry.error = 'inspect_failed';
+    }
+    inspections.push(entry);
+  }
 
   const current = metricFromRow(currentRows[0]);
   const previous = metricFromRow(previousRows[0]);
@@ -141,7 +208,7 @@ async function fetchDailyReport(): Promise<{ report: GSCReport; alerts: string[]
   const cohorts = compareCohorts(asPages(pageRows), asPages(previousPageRows), context, baseline);
 
   const topPages = pageRows
-    .map((row: any): PageMetric => ({
+    .map((row): PageMetric => ({
       url: String(row.keys?.[0] || ''),
       policy: classifyPolicy(String(row.keys?.[0] || ''), context),
       ...metricFromRow(row),
@@ -150,7 +217,7 @@ async function fetchDailyReport(): Promise<{ report: GSCReport; alerts: string[]
     .slice(0, 5);
 
   const opportunities = queryPageRows
-    .map((row: any): OpportunityMetric => ({
+    .map((row): OpportunityMetric => ({
       query: String(row.keys?.[0] || ''),
       url: String(row.keys?.[1] || ''),
       ...metricFromRow(row),
@@ -177,7 +244,7 @@ async function fetchDailyReport(): Promise<{ report: GSCReport; alerts: string[]
   );
 
   const report: GSCReport = {
-    date: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()),
+    date: reportDate,
     period: { startDate: dateString(currentStart), endDate: dateString(currentEnd) },
     previousPeriod: {
       startDate: dateString(previousStart),
@@ -188,9 +255,10 @@ async function fetchDailyReport(): Promise<{ report: GSCReport; alerts: string[]
     sitemap,
     cohortBaseline: baseline.capturedAt,
     cohorts,
-    pageCoverage: { current: pageRows.length, previous: previousPageRows.length, rowLimit: 25000 },
+    pageCoverage: { current: pageRows.length, previous: previousPageRows.length, rowLimit: ANALYTICS_ROW_CAP },
     topPages,
     opportunities,
+    inspections,
   };
 
   const alerts: string[] = [];
@@ -211,7 +279,19 @@ async function fetchDailyReport(): Promise<{ report: GSCReport; alerts: string[]
   history.push(report);
   fs.writeFileSync(REPORT_PATH, JSON.stringify(history.slice(-30), null, 2));
 
-  return { report, alerts };
+  const snapshot = (result: typeof pages, start: Date, end: Date, withQuery = false) => ({
+    period: { startDate: dateString(start), endDate: dateString(end) },
+    dataState: 'final', rowCount: result.rowCount, truncated: result.truncated, cap: result.cap,
+    rows: result.rows.map(row => ({
+      url: String(row.keys?.[0] || ''),
+      ...(withQuery ? { query: String(row.keys?.[1] || '') } : {}),
+      ...metricFromRow(row),
+    })),
+  });
+  return { report, alerts,
+    pages: { date: report.date, ctrUnit: 'percent', current: snapshot(pages, currentStart, currentEnd), previous: snapshot(previousPages, previousStart, previousEnd) },
+    pageQuery: pageQuery ? { date: report.date, ctrUnit: 'percent', ...snapshot(pageQuery, currentStart, currentEnd, true) } : undefined,
+  };
 }
 
 function formatDelta(current: number, previous: number): string {
@@ -246,6 +326,12 @@ function formatReport(report: GSCReport, alerts: string[]): string {
   message += `• Last downloaded: ${report.sitemap.lastDownloaded || 'unknown'}\n`;
   message += `• Note: sitemap indexed counts may lag; URL Inspection remains authoritative for an individual URL.\n\n`;
 
+  message += `🔎 **URL Inspections**\n`;
+  for (const item of report.inspections) {
+    message += `• ${item.inspectionUrl}: ${item.error || [item.verdict, item.coverageState].filter(Boolean).join(' / ') || 'unknown'}; last crawl ${item.lastCrawlTime || 'unknown'}\n`;
+  }
+  message += '\n';
+
   if (report.topPages.length) {
     message += `🏆 **Top Pages by Impressions**\n`;
     report.topPages.forEach((page, index) => {
@@ -279,7 +365,7 @@ async function main() {
       else throw new Error('Invalid arguments');
     }
     if (weekly && !outDir) throw new Error('--weekly requires --out-dir');
-    const { report, alerts } = await fetchDailyReport();
+    const { report, alerts, pages, pageQuery } = await fetchDailyReport(weekly);
     const message = formatReport(report, alerts);
     if (outDir) {
       fs.mkdirSync(outDir, { recursive: true });
@@ -288,13 +374,16 @@ async function main() {
         fs.writeFileSync(path.join(outDir!, `${report.date}-${kind}.json`), JSON.stringify(data, null, 2) + '\n');
       };
       write('daily', message, { ...report, alerts });
+      for (const [kind, data] of Object.entries({ inspections: { date: report.date, inspections: report.inspections }, pages, ...(pageQuery ? { 'page-query': pageQuery } : {}) })) {
+        fs.writeFileSync(path.join(outDir, `${report.date}-${kind}.json`), JSON.stringify(data) + '\n');
+      }
       // The finalized seven-day report already contains comparison, cohorts and short
       // lists of alerts, top pages and opportunities; reuse those same metrics.
       if (weekly) write('weekly', message.replace('GSC Daily Report', 'GSC Weekly Summary'), { ...report, alerts, kind: 'weekly' });
     }
     console.log(message);
     if (alerts.length) process.exitCode = 1;
-  } catch (error: any) {
+  } catch {
     console.error('❌ GSC Report Error: report failed; check configuration, state and GSC access');
     process.exitCode = 1;
   }

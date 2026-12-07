@@ -3,7 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 export const jobs = { offer: { dir: 'offer-watch', label: 'offer-watch' }, audit: { dir: 'audit', label: 'weekly-audit' }, gsc: { dir: 'gsc', label: 'gsc' } };
 export const gscFiles = ['history.json', 'cohort-baseline.json'];
-export const gscPattern = /^\d{4}-\d{2}-\d{2}-(daily|weekly)\.(json|md)$/;
+export const gscPattern = /^\d{4}-\d{2}-\d{2}-((daily|weekly)\.(json|md)|(inspections|pages|page-query)\.json)$/;
 export const offerFiles = ['ledger.json', 'history.jsonl', 'daily-state.json'];
 export const auditPattern = /^\d{4}-\d{2}-\d{2}-(db-audit\.json|db-audit\.md|url-check\.json)$/;
 export const sha256 = b => createHash('sha256').update(b).digest('hex');
@@ -34,6 +34,14 @@ export function incoming(src, job, today) {
   if (job === 'offer' && offerFiles.some(f => !names.includes(f))) throw new Error('missing offer state');
   if (job === 'gsc' && [...gscFiles, `${today}-daily.json`, `${today}-daily.md`].some(f => !names.includes(f))) throw new Error('missing gsc state');
   if (job === 'gsc' && names.some(n => n.includes('-weekly.')) && ['json', 'md'].some(ext => !names.includes(`${today}-weekly.${ext}`))) throw new Error('incomplete weekly state');
+  // Legacy daily/weekly snapshots remain valid. New-format candidates must
+  // include both daily sidecars and page×query rows with their weekly pair.
+  if (job === 'gsc' && names.some(n => /-(inspections|pages|page-query)\.json$/.test(n))) {
+    const required = [`${today}-inspections.json`, `${today}-pages.json`];
+    if (names.includes(`${today}-weekly.json`)) required.push(`${today}-page-query.json`);
+    if (required.some(n => !names.includes(n))) throw new Error('missing gsc analytics/inspection state');
+    if (names.includes(`${today}-page-query.json`) && !names.includes(`${today}-weekly.json`)) throw new Error('incomplete weekly state');
+  }
   return names.map(name => {
     if (!(job === 'offer' ? offerFiles.includes(name) : job === 'gsc' ? gscFiles.includes(name) || gscPattern.test(name) && name.slice(0, 10) === today : auditPattern.test(name) && name.slice(0, 10) === today)) throw new Error(`disallowed state name: ${name}`);
     const bytes = regular(path.join(src, name));

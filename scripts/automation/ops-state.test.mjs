@@ -409,8 +409,8 @@ test('both commit-state ops-state checkouts fetch full history', () => {
   }
 });
 
-function gscIncoming(dir, weekly = false) {
-  for (const name of ['history.json', 'cohort-baseline.json', '2026-11-15-daily.json', '2026-11-15-daily.md', ...(weekly ? ['2026-11-15-weekly.json', '2026-11-15-weekly.md'] : [])]) write(dir, name, name.endsWith('.json') ? '{}' : 'synthetic report');
+function gscIncoming(dir, weekly = false, modern = true) {
+  for (const name of ['history.json', 'cohort-baseline.json', '2026-11-15-daily.json', '2026-11-15-daily.md', ...(modern ? ['2026-11-15-inspections.json', '2026-11-15-pages.json', ...(weekly ? ['2026-11-15-page-query.json'] : [])] : []), ...(weekly ? ['2026-11-15-weekly.json', '2026-11-15-weekly.md'] : [])]) write(dir, name, name.endsWith('.json') ? '{}' : 'synthetic report');
 }
 test('gsc first-run pull needs no prior history; later pull copies only persistent state', t => {
   const d = temp(t), src = path.join(d, 'src'); snapshot(src);
@@ -428,14 +428,22 @@ test('gsc first-run pull needs no prior history; later pull copies only persiste
 test('gsc incoming requires all daily and state files, paired optional weekly files, valid JSON and today names', t => {
   const d = temp(t), dir = path.join(d, 'incoming');
   const reset = () => { fs.rmSync(dir, { recursive: true, force: true }); gscIncoming(dir); };
-  reset(); assert.equal(incoming(dir, 'gsc', '2026-11-15').length, 4);
-  gscIncoming(dir, true); assert.equal(incoming(dir, 'gsc', '2026-11-15').length, 6);
-  for (const name of ['history.json', 'cohort-baseline.json', '2026-11-15-daily.json', '2026-11-15-daily.md']) {
+  reset(); assert.equal(incoming(dir, 'gsc', '2026-11-15').length, 6);
+  gscIncoming(dir, true); assert.equal(incoming(dir, 'gsc', '2026-11-15').length, 9);
+  for (const name of ['history.json', 'cohort-baseline.json', '2026-11-15-daily.json', '2026-11-15-daily.md', '2026-11-15-inspections.json', '2026-11-15-pages.json']) {
     reset(); fs.unlinkSync(path.join(dir, name)); assert.throws(() => incoming(dir, 'gsc', '2026-11-15'), /missing/);
   }
-  for (const [name, bytes] of [['2026-11-14-weekly.md', 'synthetic'], ['2026-11-15-notes.md', 'synthetic'], ['history.json', '{'], ['2026-11-15-daily.json', '{']]) {
+  for (const [name, bytes] of [['2026-11-14-weekly.md', 'synthetic'], ['2026-11-15-notes.md', 'synthetic'], ['token.json', '{}'], ['2026-11-15-pages.md', 'synthetic'], ['history.json', '{'], ['2026-11-15-daily.json', '{']]) {
     reset(); write(dir, name, bytes); assert.throws(() => incoming(dir, 'gsc', '2026-11-15'));
   }
+  for (const weekly of [false, true]) {
+    fs.rmSync(dir, { recursive: true }); gscIncoming(dir, weekly, false);
+    assert.equal(incoming(dir, 'gsc', '2026-11-15').length, weekly ? 6 : 4);
+  }
+  reset(); gscIncoming(dir, true); fs.unlinkSync(path.join(dir, '2026-11-15-page-query.json'));
+  assert.throws(() => incoming(dir, 'gsc', '2026-11-15'), /missing/);
+  reset(); write(dir, '2026-11-15-page-query.json', '{}');
+  assert.throws(() => incoming(dir, 'gsc', '2026-11-15'), /incomplete/);
   reset(); write(dir, '2026-11-15-weekly.json', '{}'); assert.throws(() => incoming(dir, 'gsc', '2026-11-15'), /incomplete/);
   reset(); fs.unlinkSync(path.join(dir, 'history.json')); fs.symlinkSync(path.join(dir, 'cohort-baseline.json'), path.join(dir, 'history.json'));
   assert.throws(() => incoming(dir, 'gsc', '2026-11-15'), /regular/);
@@ -453,7 +461,7 @@ test('gsc commit subject and single retry preserve both offer and audit writers'
   const m = manifestAt(repo);
   assert.equal(m.runs.gsc.rebased_onto, audit.commit_sha);
   assert.equal(m.runs.offer.last_run_id, '123'); assert.equal(m.runs.audit.last_run_id, '456');
-  assert.equal(m.files.filter(f => f.path.startsWith('gsc/')).length, 6);
+  assert.equal(m.files.filter(f => f.path.startsWith('gsc/')).length, 9);
 });
 for (const mode of ['own-dir', 'own-run', 'wrong-label', 'cross-directory']) test(`gsc concurrent conflict ${mode} is unsafe`, t => {
   const f = repoFixture(t);
