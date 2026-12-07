@@ -1812,6 +1812,12 @@
       "uscreditcardguide": "https://www.uscreditcardguide.com/chase-ink-unlimited-credit-card/"
     }
   },
+  "chase-ritz-carlton": {
+    "issuer": "chase",
+    "sources": {
+      "official": "https://www.chase.com/ritz-carlton"
+    }
+  },
   "chase-sapphire-reserve-biz": {
     "issuer": "chase",
     "sources": {

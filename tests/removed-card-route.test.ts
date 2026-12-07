@@ -201,20 +201,6 @@ test("amex-amazon-biz returns noindex 410 with current internal alternatives", a
   }
 });
 
-test("chase-ritz-carlton returns noindex 410 with current internal alternatives", async (t) => {
-  t.mock.method(globalThis, "fetch", async () => { throw new Error("offline"); });
-  const card = removedCards.find(({ id }) => id === "chase-ritz-carlton")!;
-  for (const locale of locales) {
-    const response = await GET(new NextRequest(`${origin}/${locale}/cards/${card.id}`));
-    assert.equal(response.status, 410);
-    assert.equal(response.headers.get("x-robots-tag"), "noindex");
-    const html = await response.text();
-    const links = [...html.matchAll(/href="([^"\s]*\/cards\/[^"\s]*)"/g)].map((match) => match[1]);
-    assert.deepEqual(links, card.alternatives.map((id) => `/${locale}/cards/${id}`));
-    assert.ok(!html.includes(`href="/${locale}/cards/${card.id}"`));
-  }
-});
-
 test("us-bank-biz-leverage-visa returns noindex 410 with current internal alternatives", async (t) => {
   t.mock.method(globalThis, "fetch", async () => { throw new Error("offline"); });
   const card = removedCards.find(({ id }) => id === "us-bank-biz-leverage-visa")!;

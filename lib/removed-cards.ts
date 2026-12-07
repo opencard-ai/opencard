@@ -59,16 +59,6 @@ export const removedCards: readonly {
     ],
   },
   {
-    id: "chase-ritz-carlton",
-    name: "Chase Ritz-Carlton Credit Card (Discontinued)",
-    removedOn: "2026-12-07",
-    alternatives: [
-      "citi-double-cash",
-      "wells-fargo-active-cash",
-      "fidelity-rewards-visa-signature",
-    ],
-  },
-  {
     id: "us-bank-biz-leverage-visa",
     name: "U.S. Bank Business Leverage® Visa Signature® Card (Discontinued)",
     removedOn: "2026-12-07",
