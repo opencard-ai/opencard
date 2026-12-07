@@ -2552,5 +2552,11 @@
     "sources": {
       "official": "https://www.varomoney.com/credit-builder/"
     }
+  },
+  "synchrony-premier-world-mastercard": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/synchrony-mastercards"
+    }
   }
 }
