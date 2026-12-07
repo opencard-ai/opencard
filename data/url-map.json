@@ -2596,5 +2596,11 @@
     "sources": {
       "official": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/share-secured-mastercard/"
     }
+  },
+  "us-bank-business-essentials-plus": {
+    "issuer": "us-bank",
+    "sources": {
+      "official": "https://businessbanking.usbank.com/San-Francisco-ca-hugo-fernandez"
+    }
   }
 }
