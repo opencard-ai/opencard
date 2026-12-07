@@ -2588,5 +2588,11 @@
     "sources": {
       "official": "https://www.becu.org/everyday-banking/credit-card/rewards-points-credit-card"
     }
+  },
+  "dcu-visa-signature-cash-rewards": {
+    "issuer": "dcu",
+    "sources": {
+      "official": "https://www.dcu.org/borrow/credit-cards/visa-signature-cash-rewards-credit-card.html"
+    }
   }
 }
