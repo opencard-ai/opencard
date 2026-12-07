@@ -2620,5 +2620,11 @@
     "sources": {
       "official": "https://www.td.com/us/en/personal-banking/credit-cards/clear"
     }
+  },
+  "citi-att-points-plus": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/citi-att-pointsplus-credit-card?msockid=1e2e0c7b8d3f6d27131b1ad78c946cc3"
+    }
   }
 }
