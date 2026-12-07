@@ -2554,5 +2554,11 @@
     "sources": {
       "official": "https://www.patelco.org/credit-cards-and-loans/credit-cards"
     }
+  },
+  "patelco-pure-secured": {
+    "issuer": "patelco",
+    "sources": {
+      "official": "https://www.patelco.org/credit-cards-and-loans/credit-cards"
+    }
   }
 }
