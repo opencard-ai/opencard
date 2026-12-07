@@ -2632,5 +2632,11 @@
     "sources": {
       "official": "https://www.synchrony.com/partner/chicos"
     }
+  },
+  "soma-mastercard": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/soma"
+    }
   }
 }
