@@ -155,13 +155,6 @@
       "tpg": "https://thepointsguy.com/credit-cards/chase-ink-business-preferred/"
     }
   },
-  "chase-ink-business-cash": {
-    "issuer": "chase",
-    "sources": {
-      "official": "https://creditcards.chase.com/business-credit-cards/ink/business-cash",
-      "uscreditcardguide": "https://www.uscreditcardguide.com/chase-ink-cash-credit-card/"
-    }
-  },
   "chase-ink-business-unlimited": {
     "issuer": "chase",
     "sources": {

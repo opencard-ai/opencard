@@ -173,6 +173,7 @@ test("citi-rewards-plus retirement removes every live catalog entry", () => {
 
 // Only former public card slugs receive redirects; scraper-only keys do not.
 const legacyCleanup: [string, string | null][] = [
+  ["chase-ink-business-cash", "chase-ink-biz-cash"],
   ["boa-cash-rewards", null],
   ["aeroplan-card", null],
 ];

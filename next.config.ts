@@ -31,6 +31,7 @@ const nextConfig: NextConfig = {
     // of letting retired slugs surface as Search Console 404s. Each mapping is
     // emitted for both locale-prefixed card pages and bare /cards/* paths.
     const legacyCardRedirects = [
+      ["chase-ink-business-cash", "chase-ink-biz-cash"],
       ["amex-bce", "amex-blue-cash-everyday"],
       ["amex-bcp", "amex-blue-cash-preferred"],
       ["amex-hilton-aspire", "amex-hilton-honors-aspire"],
