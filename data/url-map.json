@@ -2578,5 +2578,11 @@
     "sources": {
       "official": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/inspire-mastercard/"
     }
+  },
+  "schoolsfirst-school-employee": {
+    "issuer": "schoolsfirst",
+    "sources": {
+      "official": "https://www.schoolsfirstfcu.org/products/just-for-school-employees/credit-card/"
+    }
   }
 }
