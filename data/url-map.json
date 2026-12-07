@@ -2584,5 +2584,11 @@
     "sources": {
       "official": "https://www.schoolsfirstfcu.org/products/just-for-school-employees/credit-card/"
     }
+  },
+  "schoolsfirst-rewards": {
+    "issuer": "schoolsfirst",
+    "sources": {
+      "official": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/rewards-mastercard/"
+    }
   }
 }
