@@ -2600,5 +2600,11 @@
     "sources": {
       "official": "https://www.psecu.com/credit-cards/classic-card"
     }
+  },
+  "psecu-founders-rewards": {
+    "issuer": "psecu",
+    "sources": {
+      "official": "https://www.psecu.com/credit-cards/founders-rewards-card"
+    }
   }
 }
