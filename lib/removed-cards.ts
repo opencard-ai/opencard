@@ -88,6 +88,16 @@ export const removedCards: readonly {
       "wells-fargo-active-cash",
     ],
   },
+  {
+    id: "citi-rewards-plus",
+    name: "Citi Rewards+® Card (Discontinued)",
+    removedOn: "2026-12-07",
+    alternatives: [
+      "citi-strata",
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+    ],
+  },
 ];
 
 export function getRemovedCard(id: string) {

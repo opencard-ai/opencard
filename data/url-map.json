@@ -1944,12 +1944,6 @@
       "official": "https://www.citi.com/dividend"
     }
   },
-  "citi-rewards-plus": {
-    "issuer": "citi",
-    "sources": {
-      "official": "https://www.citi.com/rewards-plus"
-    }
-  },
   "citi-secured-mastercard": {
     "issuer": "citi",
     "sources": {
