@@ -2570,5 +2570,11 @@
     "sources": {
       "official": "https://www.truist.com/credit-cards/enjoy-cash"
     }
+  },
+  "truist-enjoy-beyond": {
+    "issuer": "truist",
+    "sources": {
+      "official": "https://www.truist.com/credit-cards/enjoy-beyond"
+    }
   }
 }
