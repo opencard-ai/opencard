@@ -37,11 +37,11 @@
     "rules": []
   },
   "last_verified": "2026-12-07",
-  "notes": "Monthly fee is $2 for the first 12 months ($24 annualized), then $3 monthly ($36 annualized). Minimum refundable security deposit $150 according to the current application. Up to 10% cash back is available through specific merchant offers; no fixed standard earning rate is confirmed. No recommended credit tier confirmed.",
+  "notes": "Monthly fee is $2 for the first 12 months ($24 annualized), then $3 monthly ($36 annualized). The product page shows a $150 minimum deposit. No fixed standard earning rate or recommended credit tier confirmed.",
   "sources": [
     {
-      "url": "https://app.openskycc.com/",
-      "notes": "Official full GET HTTP 200, 2026-12-07T15:16:18-08:00 America/Los_Angeles. \"Minimum security deposit required $150\"; \"Up to 10% cash back rewards\"; \"monthly fee is billed at a rate of $2 per month, annualized at $24 for the first 12 months. Beginning year two and for as long as the account remains open, the monthly fee is billed at a rate of $3 per month, annualized at $36.\""
+      "url": "https://www.openskycc.com/launch-secured-visa",
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:22:05-08:00 America/Los_Angeles. \"Launch Secured Visa® Min. deposit 4 $150 Monthly fee 5 $2/mo\"."
     },
     {
       "url": "https://app.openskycc.com/files/ca-l-011.pdf",

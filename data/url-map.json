@@ -2604,9 +2604,9 @@
     }
   },
   "opensky-launch-secured": {
-    "issuer": "opensky",
+    "issuer": "capital_bank",
     "sources": {
-      "official": "https://app.openskycc.com/"
+      "official": "https://www.openskycc.com/launch-secured-visa"
     }
   },
   "td-flexpay": {
