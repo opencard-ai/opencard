@@ -78,6 +78,16 @@ export const removedCards: readonly {
       "fidelity-rewards-visa-signature",
     ],
   },
+  {
+    id: "amex-amazon-biz-prime",
+    name: "Amazon Business Prime Card (Transferred)",
+    removedOn: "2026-12-07",
+    alternatives: [
+      "us-bank-prime-business",
+      "citi-double-cash",
+      "wells-fargo-active-cash",
+    ],
+  },
 ];
 
 export function getRemovedCard(id: string) {

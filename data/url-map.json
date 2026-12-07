@@ -342,12 +342,6 @@
       "uscreditcardguide": "https://www.uscreditcardguide.com/amex-cash-magnet-credit-card/"
     }
   },
-  "amex-amazon-biz-prime": {
-    "issuer": "amex",
-    "sources": {
-      "uscreditcardguide": "https://www.uscreditcardguide.com/amex-amazon-business-prime-credit-card/"
-    }
-  },
   "amex-blue-biz-cash": {
     "issuer": "amex",
     "sources": {

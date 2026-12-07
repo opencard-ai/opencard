@@ -228,3 +228,17 @@ test("us-bank-visa-platinum returns noindex 410 with current internal alternativ
     assert.ok(!html.includes(`href="/${locale}/cards/${card.id}"`));
   }
 });
+
+test("amex-amazon-biz-prime returns noindex 410 with current internal alternatives", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => { throw new Error("offline"); });
+  const card = removedCards.find(({ id }) => id === "amex-amazon-biz-prime")!;
+  for (const locale of locales) {
+    const response = await GET(new NextRequest(`${origin}/${locale}/cards/${card.id}`));
+    assert.equal(response.status, 410);
+    assert.equal(response.headers.get("x-robots-tag"), "noindex");
+    const html = await response.text();
+    const links = [...html.matchAll(/href="([^"\s]*\/cards\/[^"\s]*)"/g)].map((match) => match[1]);
+    assert.deepEqual(links, card.alternatives.map((id) => `/${locale}/cards/${id}`));
+    assert.ok(!html.includes(`href="/${locale}/cards/${card.id}"`));
+  }
+});
