@@ -2564,5 +2564,11 @@
     "sources": {
       "official": "https://www.synchrony.com/partner/dicks-sporting-goods"
     }
+  },
+  "truist-enjoy-cash": {
+    "issuer": "truist",
+    "sources": {
+      "official": "https://www.truist.com/credit-cards/enjoy-cash"
+    }
   }
 }
