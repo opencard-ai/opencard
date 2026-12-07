@@ -2069,7 +2069,7 @@
   "hsbc-premier": {
     "issuer": "hsbc",
     "sources": {
-      "official": "https://www.hsbc.com/credit-cards/premier"
+      "official": "https://www.us.hsbc.com/credit-cards/products/premier/"
     }
   },
   "hsbc-premier-world-mastercard": {
