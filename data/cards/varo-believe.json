@@ -1,0 +1,57 @@
+{
+  "card_id": "varo-believe",
+  "name": "Varo Visa® Believe Credit Card",
+  "issuer": "Varo Bank, N.A.",
+  "network": "visa",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 0,
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 0,
+    "point_program": "none",
+    "description": "No welcome offer confirmed on the retrieved official sources.",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "secured",
+    "no-annual-fee",
+    "no-foreign-transaction-fee"
+  ],
+  "recurring_credits": [],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "Secured credit card requiring a Varo Bank Account and qualification. Merchant cashback offers vary and require the applicable online link or activation in the Varo app; each offer has its own terms, so no fixed standard earning rate is modeled. No credit check to apply.",
+  "sources": [
+    {
+      "url": "https://www.varomoney.com/credit-builder/",
+      "notes": "Official source, Full HTTP GET; HTML and embedded scripts inspected: HTTP 200, 2026-12-07T09:46:37.386301-08:00 (America/Los_Angeles). \"No interest, annual fees, or security deposit Reports to all 3 major credit bureaus Get started or rebuild with the Varo Visa ® Believe Card¹ Get Varo Open a Varo Bank Ac\"; \"Get started or rebuild with the Varo Visa ® Believe Card¹ Get Varo Open a Varo Bank Account to start qualifying. Everything you need to reach your goals. N\"; \"See if you qualify. YOU’VE GOT CRED. Varo sends the credit activity from your secured credit card to\""
+    },
+    {
+      "url": "https://prod-cdn.varomoney.com/agreements/CHARGE_CARD_AGREEMENT.pdf",
+      "notes": "Official source, Full HTTP GET; PDF text extracted: HTTP 200, 2026-12-07T09:48:02.744983-08:00 (America/Los_Angeles). \"Annual Fee $0.00 Transaction Fees $0.00 Foreign Transaction $0.00 Card Replacement Fee $0.00 Penalty Fees $0.00 Over-the-Spending Limit Fee $0.00 Return Payment Fee $0.00 ATM Fee, AllPoint ® ATMs only** $0.00 *Fees subject to chan\"; \"Foreign Transaction Fees. There is no fee for foreign transactions (see Section I.H “Transactions Made in Foreign Currencies” for additional restrictions on such transactions). 8 3\""
+    },
+    {
+      "url": "https://prod-cdn.varomoney.com/agreements/CASHBACK_PROGRAM_AGREEMENT.pdf",
+      "notes": "Official source, Full HTTP GET; PDF text extracted: HTTP 200, 2026-12-07T09:48:26.462299-08:00 (America/Los_Angeles). \"Some Offers are for purchases made as transactions completed online through links from the App (defined below) to Merchants’ websites (“Online Offers”) and some Offers are for purchases made using one of your Varo-issued cards/access devices (including but not limited to your Varo debit card or Varo Believe card) after activating the Offer in the Varo App (“Activated Offers”). Note that Online Offers and Activated Offers may not be the same, even from the same Merchant. This Varo Cashback Progra\"; \"Each Offer is subject to its own terms and conditions which can be found in the App. By acknowledging this Addendum or by participating in any Offer following the effective date of\""
+    }
+  ]
+}

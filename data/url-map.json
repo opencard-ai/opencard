@@ -2546,5 +2546,11 @@
     "sources": {
       "official": "https://current.com/benefits/credit-building/"
     }
+  },
+  "varo-believe": {
+    "issuer": "varo",
+    "sources": {
+      "official": "https://www.varomoney.com/credit-builder/"
+    }
   }
 }
