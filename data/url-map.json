@@ -2566,5 +2566,11 @@
     "sources": {
       "official": "https://www.patelco.org/credit-cards-and-loans/credit-cards"
     }
+  },
+  "patelco-progress-student": {
+    "issuer": "patelco",
+    "sources": {
+      "official": "https://www.patelco.org/credit-cards-and-loans/credit-cards"
+    }
   }
 }
