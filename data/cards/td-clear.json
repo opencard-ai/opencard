@@ -3,7 +3,7 @@
   "name": "TD Clear Visa® Platinum Credit Cards",
   "issuer": "TD Bank",
   "network": "visa",
-  "annual_fee": 0,
+  "annual_fee": 120,
   "foreign_transaction_fee": 0,
   "welcome_offer": {
     "bonus_points": 0,
@@ -34,14 +34,13 @@
     "return_protection": null
   },
   "tags": [
-    "no-annual-fee",
     "no-foreign-transaction-fee"
   ],
   "recurring_credits": [],
   "sources": [
     {
       "url": "https://www.td.com/us/en/personal-banking/credit-cards/clear",
-      "notes": "Official full GET HTTP 200, 2026-12-07T15:16:48-08:00 America/Los_Angeles. \"Annual Fee None; Foreign Transaction Fee $0; Monthly Fee $10 Monthly Membership Fee ($120 annualized) or $20 Monthly Membership Fee ($240 annualized)\"."
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:16:48-08:00 America/Los_Angeles. \"Annual Fee None; Foreign Transaction Fee $0; Monthly Fee $10 Monthly Membership Fee ($120 annualized) or $20 Monthly Membership Fee ($240 annualized)\". Official full GET HTTP 200, 2026-12-07T15:34:26-08:00 America/Los_Angeles. \"The Clear Platinum Visa Credit Card with $1,000 Credit Limit has a $10 monthly membership fee.\" \"The Clear Platinum Visa Credit Card with $2,000 credit limit has a $20 monthly membership fee.\""
     },
     {
       "url": "https://www.td.com/us/en/personal-banking/credit-cards/compare-cards?prod_ids=en_cc_101%2Cen_cc_102%2Cen_cc_106",
@@ -54,5 +53,5 @@
     "rules": []
   },
   "last_verified": "2026-12-07",
-  "notes": "No recommended credit tier confirmed. Two credit-limit options: $1,000 with a $10 monthly membership fee, or $2,000 with a $20 monthly membership fee."
+  "notes": "No recommended credit tier confirmed. Monthly membership fee is $10–$20 depending on credit line. \"The Clear Platinum Visa Credit Card with $1,000 Credit Limit has a $10 monthly membership fee.\" \"The Clear Platinum Visa Credit Card with $2,000 credit limit has a $20 monthly membership fee.\""
 }
