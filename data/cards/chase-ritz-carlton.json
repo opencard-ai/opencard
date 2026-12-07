@@ -96,13 +96,13 @@
       },
       {
         "rule": "Card is Discontinued",
-        "description": "No longer open to new applicants. Existing cardholders may keep the card or product change to a different Chase card."
+        "description": "No longer open to new applicants. Existing cardholders may keep the card."
       }
     ],
-    "notes": "This card has been discontinued by Chase. Existing cardholders can continue using the card. Contact Chase to discuss product change options."
+    "notes": "This card is closed to new applicants. Existing cardholders can continue using the card."
   },
   "discontinued": true,
-  "discontinued_notes": "Closed to new applicants: the Ritz-Carlton card is not on Chase's official all-credit-cards list (checked 2026-10-19). Existing cardholders keep it; it is generally available only by product change from another Chase Marriott card (press reports).",
+  "discontinued_notes": "Closed to new applicants. Chase newsroom release (2022-09-22): \"The Ritz-Carlton Card is no longer available to new applicants.\" https://media.chase.com/news/marriott-launch-bonvoy-bountiful",
   "last_updated": "2026-10-19",
   "recurring_credits": [
     {
