@@ -172,14 +172,14 @@
   "chase-marriott-boundless": {
     "issuer": "chase",
     "sources": {
-      "official": "https://creditcards.chase.com/travel-credit-cards/marriott/bonvoy-boundless",
+      "official": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
       "uscreditcardguide": "https://www.uscreditcardguide.com/chase-marriott-premier-plus-credit-card/"
     }
   },
   "chase-ihg-premier": {
     "issuer": "chase",
     "sources": {
-      "official": "https://creditcards.chase.com/travel-credit-cards/ihg/ihg-premier",
+      "official": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
       "uscreditcardguide": "https://www.uscreditcardguide.com/chase-ihg-premier-credit-card/"
     }
   },
@@ -281,7 +281,7 @@
   "discover-it": {
     "issuer": "discover",
     "sources": {
-      "official": "https://www.discover.com/credit-cards/cash-back/"
+      "official": "https://www.discover.com/credit-cards/cash-back/it-card/"
     }
   },
   "amex-hilton-honors-aspire": {
@@ -493,7 +493,7 @@
     "issuer": "us",
     "sources": {
       "uscreditcardguide": "https://www.uscreditcardguide.com/us-bank-altitude-go-credit-card/",
-      "official": "https://www.usbank.com/credit-cards/altitude-go"
+      "official": "https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html"
     }
   },
   "us-bank-altitude-connect": {
@@ -506,7 +506,7 @@
     "issuer": "us",
     "sources": {
       "uscreditcardguide": "https://www.uscreditcardguide.com/us-bank-smartly-credit-card/",
-      "official": "https://www.usbank.com/credit-cards/smartly"
+      "official": "https://www.usbank.com/credit-cards/bank-smartly-visa-signature-credit-card.html"
     }
   },
   "apple-card": {
@@ -946,7 +946,7 @@
   "us-bank-cash-plus": {
     "issuer": "us_bank",
     "sources": {
-      "official": "https://www.usbank.com/credit-cards/cash-plus"
+      "official": "https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html"
     }
   },
   "us-bank-flex-perks": {
@@ -1390,7 +1390,7 @@
   "discover-it-chrome": {
     "issuer": "discover",
     "sources": {
-      "official": "https://www.discover.com/credit-cards/chrome"
+      "official": "https://www.discover.com/credit-cards/cash-back/chrome/"
     }
   },
   "discover-it-secure": {
@@ -1759,31 +1759,31 @@
   "chase-british-airways-visa-signature": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/british-airways"
+      "official": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways"
     }
   },
   "chase-disney-inspire": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/disney-inspire"
+      "official": "https://www.chase.com/personal/credit-cards/disney-inspire"
     }
   },
   "chase-disney-visa": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/disney-visa"
+      "official": "https://creditcards.chase.com/rewards-credit-cards/disney/rewards"
     }
   },
   "chase-freedom-rise": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/freedom-rise"
+      "official": "https://creditcards.chase.com/cash-back-credit-cards/freedom/rise"
     }
   },
   "chase-hyatt-biz": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/hyatt-business"
+      "official": "https://creditcards.chase.com/business-credit-cards/world-of-hyatt/hyatt-business-card"
     }
   },
   "chase-iberia-visa-signature": {
@@ -1795,13 +1795,13 @@
   "chase-ihg-premier-biz": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/ihg-premier-business"
+      "official": "https://creditcards.chase.com/business-credit-cards/IHG/business"
     }
   },
   "chase-ink-biz-cash": {
     "issuer": "chase",
     "sources": {
-      "official": "https://creditcards.chase.com/business-credit-cards/ink/business-cash",
+      "official": "https://creditcards.chase.com/business-credit-cards/ink/cash",
       "uscreditcardguide": "https://www.uscreditcardguide.com/chase-ink-cash-credit-card/"
     }
   },
@@ -1815,13 +1815,13 @@
   "chase-ink-biz-premier": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/ink-business-premier"
+      "official": "https://creditcards.chase.com/business-credit-cards/ink/premier"
     }
   },
   "chase-ink-biz-unlimited": {
     "issuer": "chase",
     "sources": {
-      "official": "https://creditcards.chase.com/business-credit-cards/ink/business-unlimited",
+      "official": "https://creditcards.chase.com/business-credit-cards/ink/unlimited",
       "uscreditcardguide": "https://www.uscreditcardguide.com/chase-ink-unlimited-credit-card/"
     }
   },
@@ -1834,13 +1834,13 @@
   "chase-sapphire-reserve-biz": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/sapphire-reserve-business"
+      "official": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve"
     }
   },
   "chase-southwest-performance-biz": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/southwest-performance-business"
+      "official": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business"
     }
   },
   "chase-southwest-performance-plus": {
@@ -1852,31 +1852,31 @@
   "chase-southwest-premier-biz": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/southwest-premier-business"
+      "official": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business"
     }
   },
   "chase-united-biz": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/united-business"
+      "official": "https://creditcards.chase.com/business-credit-cards/united/united-business-card"
     }
   },
   "chase-united-club-biz": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/united-club-business"
+      "official": "https://creditcards.chase.com/business-credit-cards/united/united-club-business"
     }
   },
   "chase-united-club-infinite": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/united-club-infinite"
+      "official": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
     }
   },
   "chase-united-gateway": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/united-gateway"
+      "official": "https://creditcards.chase.com/travel-credit-cards/united/united-gateway"
     }
   },
   "chase-united-infinite": {
@@ -1918,19 +1918,19 @@
   "citi-aa-platinum-select": {
     "issuer": "citi",
     "sources": {
-      "official": "https://www.citi.com/aadvantage-platinum-select"
+      "official": "https://www.citi.com/credit-cards/citi-aadvantage-platinum-select-world-elite-mastercard"
     }
   },
   "citi-aadvantage-executive": {
     "issuer": "citi",
     "sources": {
-      "official": "https://www.citi.com/aadvantage-executive"
+      "official": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard"
     }
   },
   "citi-aadvantage-globe": {
     "issuer": "citi",
     "sources": {
-      "official": "https://www.citi.com/aadvantage-globe"
+      "official": "https://www.citi.com/credit-cards/citi-aadvantage-globe-mastercard"
     }
   },
   "citi-aadvantage-mileup": {
@@ -1948,13 +1948,13 @@
   "citi-costco-anywhere": {
     "issuer": "citi",
     "sources": {
-      "official": "https://www.citi.com/costco-anywhere"
+      "official": "https://www.citi.com/credit-cards/costco-anywhere-visa-card"
     }
   },
   "citi-costco-biz": {
     "issuer": "citi",
     "sources": {
-      "official": "https://www.citi.com/costco-business"
+      "official": "https://www.citi.com/credit-cards/costco-anywhere-visa-business-card"
     }
   },
   "citi-dividend": {
@@ -1972,13 +1972,13 @@
   "citi-secured-mastercard": {
     "issuer": "citi",
     "sources": {
-      "official": "https://www.citi.com/secured-mastercard"
+      "official": "https://www.citi.com/credit-cards/citi-secured-credit-card"
     }
   },
   "citi-strata": {
     "issuer": "citi",
     "sources": {
-      "official": "https://www.citi.com/strata"
+      "official": "https://www.citi.com/credit-cards/citi-strata-credit-card"
     }
   },
   "citi-strata-elite-premier": {
@@ -2014,7 +2014,7 @@
   "delta-skymiles-blue-amex": {
     "issuer": "delta",
     "sources": {
-      "official": "https://www.delta.com/us/en/delta-skymiles/blue"
+      "official": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/"
     }
   },
   "discover-it-secured": {
@@ -2026,19 +2026,19 @@
   "discover-it-student-cash-back": {
     "issuer": "discover",
     "sources": {
-      "official": "https://www.discover.com/credit-cards/student-cash-back"
+      "official": "https://www.discover.com/credit-cards/student-credit-card/it-card/"
     }
   },
   "discover-it-student-chrome": {
     "issuer": "discover",
     "sources": {
-      "official": "https://www.discover.com/credit-cards/student-chrome"
+      "official": "https://www.discover.com/credit-cards/student-credit-card/chrome-card/"
     }
   },
   "doordash-rewards-mastercard": {
     "issuer": "doordash",
     "sources": {
-      "official": "https://www.doordash.com/credit-card"
+      "official": "https://creditcards.chase.com/cash-back-credit-cards/doordash"
     }
   },
   "emirates-skywards-mastercard": {
@@ -2063,13 +2063,13 @@
   "hsbc-elite-credit": {
     "issuer": "hsbc",
     "sources": {
-      "official": "https://www.hsbc.com/credit-cards/elite"
+      "official": "https://www.us.hsbc.com/credit-cards/products/elite/"
     }
   },
   "hsbc-premier": {
     "issuer": "hsbc",
     "sources": {
-      "official": "https://www.hsbc.com/credit-cards/premier"
+      "official": "https://www.us.hsbc.com/credit-cards/products/premier/"
     }
   },
   "hsbc-premier-world-mastercard": {
@@ -2105,31 +2105,31 @@
   "luxury-card-black": {
     "issuer": "luxury",
     "sources": {
-      "official": "https://www.luxurycard.com/black"
+      "official": "https://www.luxurycard.com/blackcard"
     }
   },
   "luxury-card-gold": {
     "issuer": "luxury",
     "sources": {
-      "official": "https://www.luxurycard.com/gold"
+      "official": "https://www.luxurycard.com/goldcard"
     }
   },
   "luxury-card-titanium": {
     "issuer": "luxury",
     "sources": {
-      "official": "https://www.luxurycard.com/titanium"
+      "official": "https://www.luxurycard.com/titaniumcard"
     }
   },
   "marriott-bonvoy-bold": {
     "issuer": "marriott",
     "sources": {
-      "official": "https://www.marriott.com/credit-card/bold"
+      "official": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold"
     }
   },
   "marriott-bonvoy-bountiful": {
     "issuer": "marriott",
     "sources": {
-      "official": "https://www.marriott.com/credit-card/bountiful"
+      "official": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful"
     }
   },
   "my-gm-rewards-mastercard": {
@@ -2213,19 +2213,19 @@
   "sofi-credit": {
     "issuer": "sofi",
     "sources": {
-      "official": "https://www.sofi.com/credit-card/"
+      "official": "https://www.sofi.com/credit-card/unlimited/"
     }
   },
   "southwest-rapid-rewards-plus": {
     "issuer": "southwest",
     "sources": {
-      "official": "https://www.southwest.com/rapid-rewards-plus"
+      "official": "https://creditcards.chase.com/travel-credit-cards/southwest/plus"
     }
   },
   "southwest-rapid-rewards-premier": {
     "issuer": "southwest",
     "sources": {
-      "official": "https://www.southwest.com/rapid-rewards-premier"
+      "official": "https://creditcards.chase.com/travel-credit-cards/southwest/premier"
     }
   },
   "southwest-rapid-rewards-priority": {
@@ -2255,7 +2255,7 @@
   "synchrony-care-credit-rewards-mastercard": {
     "issuer": "synchrony",
     "sources": {
-      "official": "https://www.synchrony.com/care-credit"
+      "official": "https://www.carecredit.com/mastercard/"
     }
   },
   "synchrony-paypal-cashback-mastercard": {
@@ -2285,25 +2285,25 @@
   "td-biz-solutions-credit": {
     "issuer": "td",
     "sources": {
-      "official": "https://www.tdbank.com/biz-solutions-credit"
+      "official": "https://www.td.com/us/en/personal-banking/credit-cards/business-solutions-credit-card"
     }
   },
   "td-cash-credit": {
     "issuer": "td",
     "sources": {
-      "official": "https://www.tdbank.com/cash-credit"
+      "official": "https://www.td.com/us/en/personal-banking/credit-cards/cash-card"
     }
   },
   "td-double-up-credit": {
     "issuer": "td",
     "sources": {
-      "official": "https://www.tdbank.com/double-up-credit"
+      "official": "https://www.td.com/us/en/personal-banking/credit-cards/double-up"
     }
   },
   "td-first-class-visa-signature": {
     "issuer": "td",
     "sources": {
-      "official": "https://www.tdbank.com/first-class-visa"
+      "official": "https://www.td.com/us/en/personal-banking/credit-cards/first-class-card"
     }
   },
   "upgrade-triple-cash-rewards-visa": {
@@ -2327,7 +2327,7 @@
   "us-bank-biz-altitude-connect": {
     "issuer": "us_bank",
     "sources": {
-      "official": "https://www.usbank.com/business/altitude-connect"
+      "official": "https://www.usbank.com/business-banking/business-credit-cards/business-altitude-connect-credit-card.html"
     }
   },
   "us-bank-biz-essentials": {
@@ -2345,7 +2345,7 @@
   "us-bank-biz-triple-cash": {
     "issuer": "us_bank",
     "sources": {
-      "official": "https://www.usbank.com/business/triple-cash"
+      "official": "https://www.usbank.com/business-banking/business-credit-cards/business-triple-cash-back-credit-card.html"
     }
   },
   "us-bank-prime-business": {
@@ -2363,7 +2363,7 @@
   "venmo-card": {
     "issuer": "venmo",
     "sources": {
-      "official": "https://www.venmo.com/card"
+      "official": "https://venmo.com/about/creditcard"
     }
   },
   "walgreens-mastercard": {
@@ -2375,13 +2375,13 @@
   "wells-fargo-autograph-journey": {
     "issuer": "wells_fargo",
     "sources": {
-      "official": "https://www.wellsfargo.com/autograph-journey"
+      "official": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/"
     }
   },
   "wells-fargo-choice-privileges": {
     "issuer": "wells_fargo",
     "sources": {
-      "official": "https://www.wellsfargo.com/choice-privileges"
+      "official": "https://creditcards.wellsfargo.com/choice-hotels-privileges-select-mastercard/"
     }
   },
   "wells-fargo-one-key-plus": {
@@ -2393,13 +2393,13 @@
   "wells-fargo-reflect": {
     "issuer": "wells_fargo",
     "sources": {
-      "official": "https://www.wellsfargo.com/reflect"
+      "official": "https://creditcards.wellsfargo.com/reflect-visa-credit-card/"
     }
   },
   "wells-fargo-signify-biz-cash": {
     "issuer": "wells_fargo",
     "sources": {
-      "official": "https://www.wellsfargo.com/signify-business-cash"
+      "official": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/"
     }
   },
   "wyndham-rewards-earner-barclays": {
@@ -2513,7 +2513,7 @@
   "us-bank-harley-davidson": {
     "issuer": "us-bank",
     "sources": {
-      "official": "https://www.usbank.com/credit-cards/co-branded-credit-cards.html",
+      "official": "https://www.h-dvisa.com/credit/harley-davidson-visa-signature-credit.do",
       "official_product": "https://www.h-dvisa.com/credit/harley-davidson-visa-signature-credit.do"
     }
   },
