@@ -1,0 +1,58 @@
+{
+  "card_id": "td-clear",
+  "name": "TD Clear Visa® Platinum Credit Cards",
+  "issuer": "TD Bank",
+  "network": "visa",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 0,
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 0,
+    "point_program": "None",
+    "description": "No welcome cash or points bonus confirmed on the retrieved official sources.",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [
+    {
+      "category": "All purchases",
+      "rate": 0,
+      "notes": "Issuer comparison lists reward point redemption as not applicable."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "no-annual-fee",
+    "no-foreign-transaction-fee"
+  ],
+  "recurring_credits": [],
+  "sources": [
+    {
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/clear",
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:16:48-08:00 America/Los_Angeles. \"Annual Fee None; Foreign Transaction Fee $0; Monthly Fee $10 Monthly Membership Fee ($120 annualized) or $20 Monthly Membership Fee ($240 annualized)\"."
+    },
+    {
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/compare-cards?prod_ids=en_cc_101%2Cen_cc_102%2Cen_cc_106",
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:16:48-08:00 America/Los_Angeles. Under \"Redeem Reward Points For\", FlexPay and both Clear options are \"Not applicable\"."
+    }
+  ],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "No recommended credit tier confirmed. Two credit-limit options: $1,000 with a $10 monthly membership fee, or $2,000 with a $20 monthly membership fee."
+}

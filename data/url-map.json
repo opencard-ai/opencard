@@ -2614,5 +2614,11 @@
     "sources": {
       "official": "https://www.td.com/us/en/personal-banking/credit-cards/flex-pay"
     }
+  },
+  "td-clear": {
+    "issuer": "td",
+    "sources": {
+      "official": "https://www.td.com/us/en/personal-banking/credit-cards/clear"
+    }
   }
 }
