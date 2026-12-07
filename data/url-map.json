@@ -1801,7 +1801,7 @@
   "chase-ink-biz-cash": {
     "issuer": "chase",
     "sources": {
-      "official": "https://creditcards.chase.com/business-credit-cards/ink/business-cash",
+      "official": "https://creditcards.chase.com/business-credit-cards/ink/cash",
       "uscreditcardguide": "https://www.uscreditcardguide.com/chase-ink-cash-credit-card/"
     }
   },
