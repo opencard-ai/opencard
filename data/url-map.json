@@ -2572,5 +2572,11 @@
     "sources": {
       "official": "https://www.patelco.org/credit-cards-and-loans/credit-cards"
     }
+  },
+  "schoolsfirst-inspire": {
+    "issuer": "schoolsfirst",
+    "sources": {
+      "official": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/inspire-mastercard/"
+    }
   }
 }
