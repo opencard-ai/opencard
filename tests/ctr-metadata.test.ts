@@ -30,7 +30,11 @@ test("Growth CTR snippets distinguish cash products and respect the no-FX eviden
   assert.doesNotMatch(quicksilver.title, /capital 1/i);
   assert.match(quicksilver.description, /cash-back card/);
   const customized = cardSeoMeta(card("boa-biz-advantage-customized-cash"), "en");
-  assert.match(customized.title, /Business Customized Cash Rewards/);
+  assert.equal(customized.title, "BofA Business Customized Cash Rewards: No Annual Fee (2026)");
+  assert.match(customized.description, /Business Advantage Customized Cash Rewards/);
+  const travel = cardSeoMeta(card("boa-biz-advantage-travel"), "en");
+  assert.equal(travel.title, "Bank of America Business Travel: No Annual Fee (2026)");
+  assert.match(travel.description, /Business Advantage Travel Rewards/);
   // The record does not capture the issuer's combined choice/dining cap.
   assert.doesNotMatch(customized.description, /3%|2%|50,000/);
   const unlimited = cardSeoMeta(card("boa-biz-advantage-unlimited-cash"), "en");

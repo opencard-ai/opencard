@@ -5,6 +5,16 @@ type RelatedLink = { path: string; en: string; zh: string };
 
 // Short editorial links in the existing end-of-page comparison block.
 const RELATED: Record<string, RelatedLink[]> = {
+  "chase-ink-biz-unlimited": [
+    { path: "cards/chase-ink-biz-cash", en: "Compare Ink Business Cash categories", zh: "比較 Ink Business Cash 的回饋類別" },
+    { path: "cards/boa-biz-advantage-unlimited-cash", en: "Compare BofA Business Advantage Unlimited Cash Rewards", zh: "比較 BofA Business Advantage Unlimited Cash Rewards" },
+    { path: "cards/boa-biz-advantage-travel", en: "Compare BofA Business Advantage Travel Rewards", zh: "比較 BofA Business Advantage Travel Rewards" },
+  ],
+  "chase-ink-biz-cash": [
+    { path: "cards/chase-ink-biz-unlimited", en: "Compare Ink Business Unlimited flat rewards", zh: "比較 Ink Business Unlimited 的單一回饋率" },
+    { path: "cards/boa-biz-advantage-customized-cash", en: "Compare BofA Business Advantage Customized Cash Rewards", zh: "比較 BofA Business Advantage Customized Cash Rewards" },
+    { path: "cards/boa-biz-advantage-unlimited-cash", en: "Compare BofA Business Advantage Unlimited Cash Rewards", zh: "比較 BofA Business Advantage Unlimited Cash Rewards" },
+  ],
   "capital-one-quicksilver": [
     { path: "cards/capital-one-savor", en: "Compare Savor rewards", zh: "看看 Savor 的回饋" },
     { path: "guides/capital-one-quicksilver-vs-wells-fargo-active-cash", en: "Quicksilver vs. Active Cash", zh: "Quicksilver 和 Active Cash 怎麼選" },

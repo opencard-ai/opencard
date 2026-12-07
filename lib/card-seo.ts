@@ -156,7 +156,7 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
   },
   "boa-biz-advantage-customized-cash": {
     title: "BofA Business Customized Cash Rewards: No Annual Fee (2026)",
-    description: "Bank of America Business Customized Cash Rewards: $0 annual fee and your choice of cash-back category. Review spending caps and dining rewards.",
+    description: "Bank of America Business Advantage Customized Cash Rewards: no annual fee, a choice of cash-back category and dining rewards. Compare business cards.",
   },
   // CTR batch 3 (2026-11-02): GSC pages at position 8-30 with 0 clicks. DB + issuer facts only.
   "chase-ink-biz-unlimited": {
@@ -245,7 +245,7 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
   },
   "boa-biz-advantage-travel": {
     title: "Bank of America Business Travel: No Annual Fee (2026)",
-    description: "Bank of America Business Travel Rewards: $0 annual fee, 1.5 points per $1 on everyday purchases; 3 points per $1 through BofA Travel.",
+    description: "Bank of America Business Advantage Travel Rewards: no annual fee and unlimited 1.5 points per $1 on everyday purchases. Compare business rewards cards.",
   },
   "barclays-gap-good-rewards-mastercard": {
     title: "Gap Credit Card: No Annual Fee, 20% Off First Buy (2026)",
