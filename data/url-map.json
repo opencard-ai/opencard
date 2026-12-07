@@ -2582,5 +2582,11 @@
     "sources": {
       "official": "https://www.openskycc.com/opensky-secured-visa"
     }
+  },
+  "becu-elevate": {
+    "issuer": "becu",
+    "sources": {
+      "official": "https://www.becu.org/everyday-banking/credit-card/rewards-points-credit-card"
+    }
   }
 }

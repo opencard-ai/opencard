@@ -1,0 +1,80 @@
+{
+  "card_id": "becu-elevate",
+  "name": "Elevate Rewards Visa Signature Credit Card",
+  "issuer": "BECU",
+  "network": "visa",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 0,
+  "welcome_offer": {
+    "bonus_points": 20000,
+    "estimated_value": 200,
+    "point_program": "BECU Elevate Visa Rewards",
+    "spending_requirement": 2000,
+    "time_period_months": 3,
+    "description": "Receive 20,000 bonus rewards points ($200 redemption value) after $2,000 in qualifying purchases in the first 90 days of account opening. Not available if you opened an Elevate Credit Card within the last 12 months, switch an existing card to Elevate, or have a BECU secured credit card.",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [
+    {
+      "category": "Dining",
+      "rate": 3,
+      "notes": "Points per dollar on qualifying dining, including takeout and eligible delivery services."
+    },
+    {
+      "category": "Travel",
+      "rate": 3,
+      "notes": "Points per dollar on qualifying airlines, hotels/motels, cruise lines and vehicle/auto rentals."
+    },
+    {
+      "category": "Transit",
+      "rate": 3,
+      "notes": "Points per dollar on qualifying taxis, buses, passenger railway and limousines."
+    },
+    {
+      "category": "Streaming Services",
+      "rate": 3,
+      "notes": "Points per dollar on qualifying streaming services."
+    },
+    {
+      "category": "All other purchases",
+      "rate": 1,
+      "notes": "One point per dollar on all other qualifying purchases; no point caps or expiration."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "no-annual-fee",
+    "no-foreign-transaction-fee"
+  ],
+  "recurring_credits": [],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "BECU membership and credit approval required. Online applications are temporarily unavailable; the issuer explicitly directs applicants to the nearest BECU location. Recommended credit score tier not published in the retrieved official sources.",
+  "sources": [
+    {
+      "url": "https://www.becu.org/everyday-banking/credit-card/rewards-points-credit-card",
+      "notes": "Official source, Full HTTP GET; HTML and embedded scripts inspected: HTTP 200, 2026-12-07T09:48:46.484421-08:00 (America/Los_Angeles). \"Elevate Rewards Visa Signature Credit Card 1 Start earning 3x the rewards on travel, dining and more Plus, enjoy a special intro offer of 20,000 points for spending $2,000 on purchases in the first 90 days. 2 That's $200 in redemption value. See rates and details . Online applications are temporarily unavailable for this product. To apply, visit your nearest BECU location \"; \"Enjoy flexible rewards without paying annual or foreign transaction fees 20,000 Bonus Poin\"; \"For each one (1) dollar of Qualifying Purchases in the following merchant categories charged to your Elevate Credit Card, you will be awarded three (3) points: Dining at restaurants, including takeout and eligible delivery services; Travel, including Airlines, Hotel/Motels, Cruise lines, and Vehicle/Auto rentals; Transit, including Taxis, Buses, Passenger Railway, and Limousines; Streaming services. For each one (1) dollar of all other Qualifying Purchases charged to your Elevate Credit Card, you will be awarded one (1) point. Your points will begin to accumulate from the date your Card Account is opened, and you will continue to earn points as long as\"; \"Receive 20,000 bonus rewards points after making $2,000 or more in purchases in the first 90 days of account opening. After the introductory bonus offer period ends, you will accrue rewards points per the terms and conditions of the Elevate Visa Rewards Program. Balance transfers, cash advances, traveler's cheques, foreign currency, money orders, wire transfers, or similar cash-like transactions, lottery tickets, casino gaming chips, racetrack wagers, or similar betting transactions, any checks that access your account, interest, unauthorized or fraudulent charges, and any fees of any kind are not qualifying purchases for this offer. This offer is not valid if you opened an Elevate Credit Card within the last 12 months. This offer is also not valid if you switch your existing card to the Elevate Credit Card. Introductory bonus offers are not available for BECU secured credit cards. Back 3 For each one (1) d\""
+    },
+    {
+      "url": "https://www.becu.org/everyday-banking/credit-card/compare-credit-card",
+      "notes": "Official source, Full HTTP GET; HTML and embedded scripts inspected: HTTP 200, 2026-12-07T09:48:26.666329-08:00 (America/Los_Angeles). \"Foreign Transaction Fee No foreign transaction fees No foreign transaction fees No foreign transaction fees Cash Advance Fee 5% of cash advance amount\"; \"3x points on Dining, Travel, Transit, Streaming Services 3 18.74% - 28.74% APR 1x point everywhere else No points expiration No caps on points 2% cash back on all pu\""
+    }
+  ]
+}
