@@ -2399,7 +2399,7 @@
   "wells-fargo-signify-biz-cash": {
     "issuer": "wells_fargo",
     "sources": {
-      "official": "https://www.wellsfargo.com/signify-business-cash"
+      "official": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/"
     }
   },
   "wyndham-rewards-earner-barclays": {
