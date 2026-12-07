@@ -1,0 +1,57 @@
+{
+  "card_id": "opensky-plus-secured",
+  "name": "opensky® Plus Secured Visa® Credit Card",
+  "issuer": "Capital Bank, N.A.",
+  "network": "visa",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 3,
+  "welcome_offer": {
+    "bonus_points": 70,
+    "estimated_value": 70,
+    "point_program": "Statement Credit",
+    "bonus_type": "cash",
+    "description": "Receive a $70 statement credit with a $1,000 security deposit, or $30 with a $500 deposit. Apply, be approved, and fully fund the qualifying deposit on the same day. Limited-time offer; account must be open and in good standing when credited; allow up to three billing cycles. A deposit is not purchase spending.",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "secured",
+    "no-annual-fee"
+  ],
+  "recurring_credits": [],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "Refundable security deposit of $300–$3,000, subject to approval; no credit check to apply. Opensky Rewards provides up to 10% cash back through specific merchant offers; qualifying purchases must meet each offer’s terms and some require activation. No fixed across-all-purchases rate is published, so earning_rates is empty rather than representing the advertised maximum as a standard rate. A recommended credit-score tier is not confirmed.",
+  "sources": [
+    {
+      "url": "https://www.openskycc.com/plus-secured-visa",
+      "notes": "Official source; full HTTP GET; HTML and embedded scripts inspected; HTTP 200, fetched 2026-12-07T09:47:29.867366-08:00 (America/Los_Angeles). \"Get up to $70* on us. Fund same-day $500 $30 welcome bonus Fund same-day $1,000 $70 welcome bonus Best 'no annual fee' c\"; \"No credit check to apply\"; \"up to 10% cash back just for buying stuff you'd buy anyway. Turn your everyday spending into rewards while building credit. Same routine, double the benefits—all the rewa\"; \"*This offer is available for a limited time. To qualify for the $20, $30 or $70 statement credit, you must submit your application, be approved, and fully fund your security deposit at the qualifying level on the same day. ‍ To receive the $20 statement credit offer you must fund your opensky Secured Visa® with a minimum of $300. For the $30 statement credit offer you must fund your Plus Secured Visa® with a minimum of $500. For the $70 statement credit offer you must fund your Plus Secured Visa® with a minimum of $1,000. ‍ Limit one statement credit per customer. Your account must remain open and in good standing at the time the statement credit is applied. This may take up to three billing cycles to appear and will be reflected as “Adjustment to your account”. The statement credit is not a payment and will not reduce your minimum payment obligation. This offer is subject to change, modification, or cancellation at any time, consistent with applicable law. Additional terms and conditions may apply. ‍ 1 Opensky Secured Visa® cards require a refundable security deposit. Your credit li\"; \"minimum is $300 and up to $3,000 (subject to approval). ‍ 2 Based on Q1 2025, op\""
+    },
+    {
+      "url": "https://app.openskycc.com/files/tc-sky1p-019.pdf",
+      "notes": "Official source; full HTTP GET; PDF text extracted; HTTP 200, fetched 2026-12-07T09:47:29.046539-08:00 (America/Los_Angeles). \"opensky® Plus Secured Visa® Credit Card – Important Disclosures Please take \"; \"Annual Fee None Transaction Fees • Cash \"; \"Foreign Transaction 3% of each Transaction in U.S. dollars. Penal\"; \"issued by Capital Bank, NA is accurate as of 10/28/2026. This informat\""
+    },
+    {
+      "url": "https://app.openskycc.com/files/OpenSky_Rewards_TermsandConditions.pdf",
+      "notes": "Official source; full HTTP GET; PDF text extracted; HTTP 200, fetched 2026-12-07T09:48:05.601011-08:00 (America/Los_Angeles). \"Participation in Program. Cash back rewards (“Rewards”) are earned when an eligible Cardholder makes a qualifying purchase using their enrolled payment card pursuant to these Terms and Conditions (“Qualifying Purchase”). To earn Rewards, you must fulfill the specific terms of a Program offer (“Offer”) made available through the Program platform found in https://myaccount.openskycc.com . Certain Offers may require that you activate them on the Program platform prior to making a Qualifying Purchase. You may be subject to additional terms and conditions, warranties, or other requirements of a merchant or offer provider (“Contributing Company”) participating in opensky Rewards. We reserve the right to modify, remove, or otherwise restrict any Offer at any time, but no such change will affect any Rewards earned prior to such change. With regard to qualifying transactions you make with your Eligible Card at a Contributing Company, you acknowledge that the Offer is not valid with other rebate or loyalty program offers. Purchases from a Contributing Company may not qualify if a separate coupon code or promotion is used or if your card is registered in another loyalty program. All offers are subject to the offer conditions as described in \""
+    }
+  ]
+}

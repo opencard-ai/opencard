@@ -1,0 +1,58 @@
+{
+  "card_id": "dcu-visa-signature-cash-rewards",
+  "name": "Visa Signature Cash Rewards Credit Card",
+  "issuer": "Digital Federal Credit Union",
+  "network": "visa",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 0,
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 0,
+    "point_program": "DCU Rewards",
+    "description": "No welcome offer confirmed on the retrieved official sources.",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [
+    {
+      "category": "All purchases",
+      "rate": 1,
+      "notes": "One point per dollar spent; redeem for cash back, travel, gift cards and merchandise. No unverified cash conversion rate modeled."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "no-annual-fee",
+    "no-foreign-transaction-fee"
+  ],
+  "recurring_credits": [],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "DCU membership required. The issuer states one point per dollar spent; this is a points earning rate rather than a verified 1% cash return. No recommended credit score tier confirmed.",
+  "sources": [
+    {
+      "url": "https://www.dcu.org/borrow/credit-cards/visa-signature-cash-rewards-credit-card.html",
+      "notes": "Official source, Full HTTP GET; HTML and embedded scripts inspected: HTTP 200, 2026-12-07T09:48:46.091205-08:00 (America/Los_Angeles). \"DCU's Visa ® Signature Cash Rewards Credit Card This credit card has a great rate and even greater rewards. No annual, balance transfer, foreign transaction, or cash advance fees Fraud notifications and the ability to freeze/unfreeze your credit card Tap-to-Pay functionality APPLY NOW View Disclosures Membership Required Features & Benefits Interest Rates Below The Na\"; \"Get one point for each dollar spent, which you can easily track in Digital Banking . Then redeem them for cash back, travel, gift cards, and more than 1,500 merchandise items (including top brands). Learn More Monthly Fico ® Score 2 You’ll have \"; \"FEES $0 annual fee $0 balance transfer fee $0 cash advance fee $0 foreign currency transaction fee Rates are effective as of ¹APR = Annual P\""
+    },
+    {
+      "url": "https://www.dcu.org/borrow/credit-cards.html",
+      "notes": "Official source, Full HTTP GET; HTML and embedded scripts inspected: HTTP 200, 2026-12-07T09:48:26.283673-08:00 (America/Los_Angeles). \"No annual, balance transfer, foreign transaction, or cash advance fees Fraud notifications and the ability to freeze/unfreeze your cred\"; \"VISA ® SIGNATURE CASH REWARDS This credit card has a great rate and even greater rewards. Rates as low as 15.00% APR View Disclosures Earn rewards on everyday purchases Redeem points for cash back, travel, gift cards, and much more Apply Now Learn More VISA ® PLATINUM SECURED Could help wi\""
+    }
+  ]
+}

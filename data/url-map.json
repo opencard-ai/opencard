@@ -2516,5 +2516,95 @@
       "official": "https://www.usbank.com/credit-cards/co-branded-credit-cards.html",
       "official_product": "https://www.h-dvisa.com/credit/harley-davidson-visa-signature-credit.do"
     }
+  },
+  "truist-enjoy-cash-secured": {
+    "issuer": "truist",
+    "sources": {
+      "official": "https://www.truist.com/credit-cards/enjoy-cash-secured"
+    }
+  },
+  "opensky-plus-secured": {
+    "issuer": "capital_bank",
+    "sources": {
+      "official": "https://www.openskycc.com/plus-secured-visa"
+    }
+  },
+  "td-cash-secured": {
+    "issuer": "td_bank",
+    "sources": {
+      "official": "https://www.td.com/us/en/personal-banking/credit-cards/secured-credit-card"
+    }
+  },
+  "tsc-credit-cards": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/citi-tractor-supply-credit-cards?category=retail-store-credit-cards&afc=167"
+    }
+  },
+  "current-build-card": {
+    "issuer": "cross_river",
+    "sources": {
+      "official": "https://current.com/benefits/credit-building/"
+    }
+  },
+  "varo-believe": {
+    "issuer": "varo",
+    "sources": {
+      "official": "https://www.varomoney.com/credit-builder/"
+    }
+  },
+  "synchrony-premier-world-mastercard": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/synchrony-mastercards"
+    }
+  },
+  "dicks-credit-card": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/dicks-sporting-goods"
+    }
+  },
+  "truist-enjoy-cash": {
+    "issuer": "truist",
+    "sources": {
+      "official": "https://www.truist.com/credit-cards/enjoy-cash"
+    }
+  },
+  "truist-enjoy-beyond": {
+    "issuer": "truist",
+    "sources": {
+      "official": "https://www.truist.com/credit-cards/enjoy-beyond"
+    }
+  },
+  "opensky-secured": {
+    "issuer": "capital_bank",
+    "sources": {
+      "official": "https://www.openskycc.com/opensky-secured-visa"
+    }
+  },
+  "becu-elevate": {
+    "issuer": "becu",
+    "sources": {
+      "official": "https://www.becu.org/everyday-banking/credit-card/rewards-points-credit-card"
+    }
+  },
+  "dcu-visa-signature-cash-rewards": {
+    "issuer": "dcu",
+    "sources": {
+      "official": "https://www.dcu.org/borrow/credit-cards/visa-signature-cash-rewards-credit-card.html"
+    }
+  },
+  "psecu-classic": {
+    "issuer": "psecu",
+    "sources": {
+      "official": "https://www.psecu.com/credit-cards/classic-card"
+    }
+  },
+  "psecu-founders-rewards": {
+    "issuer": "psecu",
+    "sources": {
+      "official": "https://www.psecu.com/credit-cards/founders-rewards-card"
+    }
   }
 }

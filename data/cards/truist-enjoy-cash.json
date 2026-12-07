@@ -1,0 +1,63 @@
+{
+  "card_id": "truist-enjoy-cash",
+  "name": "Truist Enjoy Cash credit card",
+  "issuer": "Truist Bank",
+  "network": "visa",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 0,
+  "welcome_offer": {
+    "bonus_points": 200,
+    "estimated_value": 200,
+    "point_program": "Statement Credit",
+    "bonus_type": "cash",
+    "spending_requirement": 1000,
+    "time_period_months": 3,
+    "description": "Earn a $200 statement credit after $1,000 in eligible purchases within 90 days of account opening. Offer ends January 15, 2027; credit posts within 2–3 billing cycles after the promotion ends. Limit one per account.",
+    "expires": "2027-01-15",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [
+    {
+      "category": "All eligible purchases",
+      "rate": 1.5,
+      "notes": "Flat-rate rewards option only. Choose this structure or the alternative 3% gas/EV charging, 2% utilities/groceries (shared $1,000 monthly cap, then 1%), and 1% other structure when applying. Selection cannot be changed."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "cash-back",
+    "no-annual-fee",
+    "no-foreign-transaction-fee"
+  ],
+  "recurring_credits": [],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "Choose either 3%/2%/1% tiered category rewards or flat 1.5% rewards when applying; these are alternatives and do not stack. The tiered structure shares a $1,000 combined monthly cap for 3% gas/EV charging and 2% groceries/utilities, then 1%. Additional 10%–50% Loyalty Cash Bonus depends on banking relationship and redemption into an eligible Truist deposit account. Credit-score tier unconfirmed.",
+  "sources": [
+    {
+      "url": "https://www.truist.com/credit-cards/enjoy-cash",
+      "notes": "Official source; full HTTP GET; HTML and embedded scripts inspected; HTTP 200, fetched 2026-12-07T09:49:11.708492-08:00 (America/Los_Angeles). \"Earn a $200 statement credit with a new Truist Enjoy Cash credit card Disclosure * Spend $1,000 in eligible purchases within 90 days of account opening. Offer ends January 15, 2027. Choose how you'd like to earn cash bac\"; \"Choose how you'd like to earn cash back rewards: 3%-2%-1% tiered category cash back rewards Disclosure 1 or a flat 1.5% cash back on all eligible purchases Disclosure 2 . Heads up! Once selected, your rewards type can’t be changed. Apply now (3% - 2% - 1%) for Truist Enjoy Cash credit card option 3%, 2%, or 1% cash back. Apply n\"; \"$1,000 Monthly Category Cap on 2% or 3% Eligible Purchases Each month, you may earn two percent (2%) or three percent (3%) Rewards on up to $1,000 in combined Eligible Purchases made at merchants who are assigned a specific Merchant Categor\"; \"Earn a 10% - 50% Loyalty Cash Bonus based on your Truist deposit relationship when cash rewards are redeemed into an eligible Truist deposit account Disclosure 3 0% intro APR on purchases for 12 months after ac\""
+    },
+    {
+      "url": "https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-cash-credit-card-disclosure.pdf",
+      "notes": "Official source; full HTTP GET; PDF text extracted; HTTP 200, fetched 2026-12-07T09:49:31.034438-08:00 (America/Los_Angeles). \"Annual Fee None Transaction Fe\"; \"Foreign Transaction Fee None Penalty Fee\""
+    }
+  ]
+}
