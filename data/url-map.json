@@ -862,7 +862,7 @@
   "amazon-visa": {
     "issuer": "amazon",
     "sources": {
-      "official": "https://www.amazon.com/dp/B0041N1Y1U"
+      "official": "https://creditcards.chase.com/cash-back-credit-cards/amazon-rewards"
     }
   },
   "kroger-900": {
