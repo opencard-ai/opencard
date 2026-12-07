@@ -2363,7 +2363,7 @@
   "venmo-card": {
     "issuer": "venmo",
     "sources": {
-      "official": "https://www.venmo.com/card"
+      "official": "https://venmo.com/about/creditcard"
     }
   },
   "walgreens-mastercard": {
