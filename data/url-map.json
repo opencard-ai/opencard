@@ -2536,5 +2536,11 @@
     "sources": {
       "official": "https://www.psecu.com/credit-cards/founders-rewards-card"
     }
+  },
+  "psecu-secured-visa": {
+    "issuer": "psecu",
+    "sources": {
+      "official": "https://www.psecu.com/credit-cards/secured-visa-card"
+    }
   }
 }
