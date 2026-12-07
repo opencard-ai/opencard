@@ -637,12 +637,6 @@
       "official": "https://www.chase.com/business/ink/ink-preferred-plus"
     }
   },
-  "chase-marriott-bold": {
-    "issuer": "chase",
-    "sources": {
-      "official": "https://www.chase.com/personal/credit-cards/marriott-bold"
-    }
-  },
   "chase-ihg-rewards": {
     "issuer": "chase",
     "sources": {
