@@ -2650,11 +2650,5 @@
     "sources": {
       "official": "https://www.synchrony.com/partner/athome"
     }
-  },
-  "nfl-extra-points-amex": {
-    "issuer": "comenity",
-    "sources": {
-      "official": "https://newsroom.breadfinancial.com/nfl-xtra-points-amex-announcement"
-    }
   }
 }
