@@ -8,8 +8,8 @@
   "welcome_offer": {
     "bonus_points": 0,
     "estimated_value": 0,
-    "point_program": "None",
-    "description": "No welcome cash or points bonus confirmed on the retrieved official sources.",
+    "point_program": "Citi ThankYou Points",
+    "description": "Welcome offer amounts were not shown on the retrieved official page.",
     "last_verified": "2026-12-07"
   },
   "earning_rates": [
@@ -55,7 +55,7 @@
   "recurring_credits": [],
   "sources": [
     {
-      "url": "https://www.citi.com/credit-cards/citi-att-pointsplus-credit-card?msockid=1e2e0c7b8d3f6d27131b1ad78c946cc3",
+      "url": "https://www.citi.com/credit-cards/citi-att-pointsplus-credit-card",
       "notes": "Official full GET HTTP 200, 2026-12-07T15:17:19-08:00 America/Los_Angeles. \"Annual Fee – None. Fee for foreign transactions – None.\"; \"Earn 3 ThankYou® Points for every $1 spent at gas and EV charging stations\"; \"Earn 2 ThankYou® Points for every $1 spent at grocery stores\"; \"Earn 2 ThankYou® Points for every $1 spent on AT&T products and services\"; \"Earn 1 ThankYou® Point for every $1 spent on all other purchases.\""
     }
   ],
