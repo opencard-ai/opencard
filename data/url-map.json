@@ -2558,5 +2558,11 @@
     "sources": {
       "official": "https://www.synchrony.com/partner/synchrony-mastercards"
     }
+  },
+  "dicks-credit-card": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/dicks-sporting-goods"
+    }
   }
 }
