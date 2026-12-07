@@ -2638,5 +2638,11 @@
     "sources": {
       "official": "https://www.synchrony.com/partner/soma"
     }
+  },
+  "whbm-mastercard": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/whbm"
+    }
   }
 }
