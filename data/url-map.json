@@ -1516,7 +1516,7 @@
   "amex-delta-skymiles-gold-biz": {
     "issuer": "amex",
     "sources": {
-      "official": "https://www.americanexpress.com/us/business/credit-cards/delta-gold-business"
+      "official": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/"
     }
   },
   "amex-delta-skymiles-platinum-biz": {
