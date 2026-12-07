@@ -2528,5 +2528,11 @@
     "sources": {
       "official": "https://www.openskycc.com/plus-secured-visa"
     }
+  },
+  "td-cash-secured": {
+    "issuer": "td_bank",
+    "sources": {
+      "official": "https://www.td.com/us/en/personal-banking/credit-cards/secured-credit-card"
+    }
   }
 }

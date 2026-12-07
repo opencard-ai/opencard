@@ -1,0 +1,73 @@
+{
+  "card_id": "td-cash-secured",
+  "name": "TD Cash Secured Credit Card",
+  "issuer": "TD Bank, N.A.",
+  "network": "visa",
+  "annual_fee": 29,
+  "foreign_transaction_fee": 3,
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 0,
+    "point_program": "Cash Back",
+    "description": "No welcome offer confirmed on the accessible official product and disclosure pages.",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [
+    {
+      "category": "3% selected category",
+      "rate": 3,
+      "notes": "Choose one of Dining, Entertainment, Gas Stations, Grocery Stores, or Travel. Categories can change quarterly; default 3% category is Dining."
+    },
+    {
+      "category": "2% selected category",
+      "rate": 2,
+      "notes": "Choose a second Spend Category; default is Grocery Stores. Categories can change quarterly."
+    },
+    {
+      "category": "All other purchases",
+      "rate": 1,
+      "notes": "Eligible purchases; excludes cash equivalents, money orders, gift-card purchases and reloads. Rewards earned as points redeemable for cash back."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "secured",
+    "cash-back"
+  ],
+  "recurring_credits": [],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "selectable_rewards": {
+    "activation_required": true,
+    "selection_frequency": "quarterly",
+    "selection_type": "category"
+  },
+  "notes": "Security deposit in a TD Bank savings account determines the credit limit; minimum credit limit $300. Funding is required within 45 calendar days after approval. A recommended credit-score tier is not confirmed.",
+  "sources": [
+    {
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/secured-credit-card",
+      "notes": "Official source; full HTTP GET; HTML and embedded scripts inspected; HTTP 200, fetched 2026-12-07T09:47:14.130974-08:00 (America/Los_Angeles). \"Earn 3% and 2% Cash Back on your choice of Spend Categories . Plus, you can switch your categories quarterly. Earn 1% Cash Back on other purchases 2 $29 annual fee* TD Cash Secured Credit Card Apply now Wh\"; \"Spend Categories: Every quarter, choose your 3% and 2% Spend Categories, and earn 1% on all other purchases. At time of card opening, the card Spend Categories will default to 3% Cash Back on Dining, and 2% at Grocery Stores. Each quarter, you can choose to change your Spend Categories. Each Spend Category represents Purchases that are grouped by the type of goods and services sold by the merchant, based on that merchant’s Spend Category Code (“MCC”). Merchants who accept Visa credit c\"; \"Spend Categories Include: Dining Entertainment Gas Stations Grocery Stores Travel Security deposits: Base\"; \"All rewards are earned as points redeemable for Cash Back. Eligible purchases do not include purchases of any cash equivalents, money orders, and/or gift cards or reloading of gift cards. 1 The TD Cash Secured Credit Card can help build your c\""
+    },
+    {
+      "url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/secured-personal-terms-en.pdf",
+      "notes": "Official source; full HTTP GET; PDF text extracted; HTTP 200, fetched 2026-12-07T09:47:29.558639-08:00 (America/Los_Angeles). \"Annual Fee: $29 Transaction Fees: • Ba\"; \"Foreign Transactions 3% of each transaction in U.S. dollars Penalty Fe\"; \"minimum credit limit for the Credit Card Account is $300, and you must deposit and maintain an amount up to your Credit Card Account credit limit in the Collateral Account within forty-five (45) calendar days from approval (if your Credit Card Account is approved). The amount you deposit into the Collateral Account will be your credit limit for your Credit Card Account and you may not make any additional deposits or \"; \"issued and administered by TD Bank, N.A. (\"TD Bank\") located in Wilmington, DE. Any Account opened in response to this applic\""
+    }
+  ]
+}
