@@ -1224,12 +1224,6 @@
       "official": "https://www.saksfifthavenue.com/credit-card"
     }
   },
-  "aeroplan-card": {
-    "issuer": "aeroplan",
-    "sources": {
-      "official": "https://www.aeroplan.com/credit-card"
-    }
-  },
   "alaska-visa": {
     "issuer": "alaska",
     "sources": {

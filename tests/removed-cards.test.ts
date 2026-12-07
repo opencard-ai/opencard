@@ -170,3 +170,34 @@ test("citi-rewards-plus retirement removes every live catalog entry", () => {
   assert.ok(!(card.id in urlMap));
   assert.ok(!fs.readFileSync("OFFICIAL_URLS_NEEDED.md", "utf8").includes(`(ID: ${card.id})`));
 });
+
+// Only former public card slugs receive redirects; scraper-only keys do not.
+const legacyCleanup: [string, string | null][] = [
+  ["aeroplan-card", null],
+];
+
+test("duplicate legacy keys leave no discovery entries and preserve former public URLs", async () => {
+  const redirects = await nextConfig.redirects!();
+  const urlMap = JSON.parse(fs.readFileSync("data/url-map.json", "utf8"));
+  const indexes = ["all-cards-index.json", "all-cards-index-filtered.json", "reference-list.json"]
+    .map((file) => JSON.parse(fs.readFileSync(`data/${file}`, "utf8")) as { card_id: string }[]);
+  for (const [id, canonical] of legacyCleanup) {
+    assert.ok(!fs.existsSync(`data/cards/${id}.json`), id);
+    assert.ok(!(id in urlMap), id);
+    assert.ok(indexes.every((entries) => entries.every((entry) => entry.card_id !== id)), id);
+    assert.ok(sitemap().every(({ url }) => !url.endsWith(`/cards/${id}`)), id);
+    for (const prefix of ["/:lang/cards/", "/cards/"]) {
+      const redirect = redirects.find(({ source }) => source === `${prefix}${id}`);
+      if (canonical) {
+        assert.ok(redirect, id);
+        assert.equal(redirect.destination, `${prefix}${canonical}`);
+        assert.equal(redirect.permanent, true);
+        assert.equal(getCardById(id)?.card_id, canonical);
+        assert.ok(fs.existsSync(`data/cards/${canonical}.json`), canonical);
+      } else {
+        assert.equal(redirect, undefined, id);
+        assert.equal(getCardById(id), null, id);
+      }
+    }
+  }
+});
