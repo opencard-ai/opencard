@@ -2534,5 +2534,11 @@
     "sources": {
       "official": "https://www.td.com/us/en/personal-banking/credit-cards/secured-credit-card"
     }
+  },
+  "tsc-credit-cards": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/citi-tractor-supply-credit-cards?category=retail-store-credit-cards&afc=167"
+    }
   }
 }
