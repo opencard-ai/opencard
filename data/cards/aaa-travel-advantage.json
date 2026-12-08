@@ -53,7 +53,7 @@
   "sources": [
     {
       "url": "https://www.aaa.com/AAA/common/bread/",
-      "notes": "Official full GET HTTP 200, 2026-12-07T15:49:00.206594-08:00 (America/Los_Angeles). \"$0 annual fee\"; \"0% foreign transaction fees\"; \"AAA Travel Advantage Visa Signature Credit Card\"; \"$100 statement credit after you spend $1,000 on your AAA Visa Signature ® credit card in the first 90 days of account opening!\"; \"Maximum of $350 USD in cash back in a calendar year on the 5% category, and earn 1% cash back on all net eligible purchases thereafter.\"."
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:49:00.206594-08:00 (America/Los_Angeles). \"$0 annual fee\"; \"0% foreign transaction fees\"; \"AAA Travel Advantage Visa Signature Credit Card\"; \"$100 statement credit after you spend $1,000 on your AAA Visa Signature ® credit card in the first 90 days of account opening!\"; \"Maximum of $350 USD in cash back in a calendar year on the 5% category, and earn 1% cash back on all net eligible purchases thereafter.\". Review-fix evidence: Official full GET HTTP 200, 2026-12-07T16:17:05.023210-08:00 (America/Los_Angeles). \"5% cash back on gas and electric vehicle-charging stations\"; \"3% cash back on travel, restaurants, grocery store and AAA purchases\"; \"1% cash back on all other purchases\"."
     },
     {
       "url": "https://d.comenity.net/legaldocs/traveladvantagesig/legal-documents/cca",
