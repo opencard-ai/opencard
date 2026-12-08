@@ -21,9 +21,14 @@
       "notes": "Maximum $500 cash back annually across grocery stores, wholesale clubs and gas stations combined; then 1% in these categories."
     },
     {
-      "category": "Gas and EV charging, wholesale clubs, streaming services, pharmacies and AAA",
+      "category": "Gas and EV charging, wholesale clubs",
       "rate": 3,
       "notes": "Maximum $500 cash back annually across grocery stores, wholesale clubs and gas stations combined; then 1% in these categories."
+    },
+    {
+      "category": "Streaming services, pharmacies and AAA",
+      "rate": 3,
+      "notes": "Cash back; category and merchant-code exclusions apply."
     },
     {
       "category": "All other purchases",
@@ -53,7 +58,7 @@
   "sources": [
     {
       "url": "https://www.aaa.com/AAA/common/bread/",
-      "notes": "Official full GET HTTP 200, 2026-12-07T15:49:00.283528-08:00 (America/Los_Angeles). \"$0 annual fee\"; \"0% foreign transaction fees\"; \"AAA Daily Advantage Visa Signature Credit Card\"; \"$100 statement credit after you spend $1,000 on your AAA Visa Signature ® credit card in the first 90 days of account opening!\"; \"Maximum of $500 USD cash back earned in a calendar year at grocery stores, wholesale clubs and gas stations combined.\"."
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:49:00.283528-08:00 (America/Los_Angeles). \"$0 annual fee\"; \"0% foreign transaction fees\"; \"AAA Daily Advantage Visa Signature Credit Card\"; \"$100 statement credit after you spend $1,000 on your AAA Visa Signature ® credit card in the first 90 days of account opening!\"; \"Maximum of $500 USD cash back earned in a calendar year at grocery stores, wholesale clubs and gas stations combined.\". Review-fix evidence: Official full GET HTTP 200, 2026-12-07T16:17:04.848408-08:00 (America/Los_Angeles). \"5% cash back on grocery store purchases\"; \"3% cash back on gas and electric vehicle-charging, wholesale clubs, streaming services, pharmacy and AAA purchases\"; \"1% cash back on all other purchases\"."
     },
     {
       "url": "https://d.comenity.net/legaldocs/dailyadvantagesig/legal-documents/cca",
