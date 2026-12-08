@@ -9,7 +9,7 @@
     "bonus_points": 0,
     "estimated_value": 50,
     "point_program": "myAcademy Rewards Credit Card program",
-    "description": "$50 reward after $500 of purchases outside Academy within 90 days of opening the Mastercard account; reward redeemable at Academy. Also $30 off a qualifying first purchase after same-day application and approval, with exclusions and same-session online purchase requirement.",
+    "description": "$50 reward after $500 of purchases outside Academy within 90 days of opening the Mastercard account; reward redeemable at Academy. Also $30 off a qualifying first purchase of $30.01 or more paid entirely with the card after same-day application and approval, with exclusions and same-session online purchase requirement.",
     "last_verified": "2026-12-07",
     "spending_requirement": 500,
     "time_period_months": 3
@@ -47,7 +47,7 @@
   "sources": [
     {
       "url": "https://www.academy.com/myacademy-rewards-credit-card",
-      "notes": "Official full GET HTTP 200, 2026-12-07T16:00:32.215613-08:00 (America/Los_Angeles). \"There is no annual fee associated with the cards.\"; \"2% back in rewards on spend outside Academy Sports + Outdoors.\"; \"The 5% cardmember discount will be applied for purchases less than $30.01.\"; \"This credit card program is unavailable to California residents.\"; \"Use your myAcademy Rewards Mastercard Credit Card to make $500 in purchases outside Academy\"."
+      "notes": "Official full GET HTTP 200, 2026-12-07T16:00:32.215613-08:00 (America/Los_Angeles). \"There is no annual fee associated with the cards.\"; \"2% back in rewards on spend outside Academy Sports + Outdoors.\"; \"The 5% cardmember discount will be applied for purchases less than $30.01.\"; \"This credit card program is unavailable to California residents.\"; \"Use your myAcademy Rewards Mastercard Credit Card to make $500 in purchases outside Academy\". Review-fix evidence: Official full GET HTTP 200, 2026-12-07T16:00:32.215613-08:00 (America/Los_Angeles). \"$50 Reward After $500 Spend Outside Academy Within 90 Days of Account Opening\"; \"After your first purchase, all transactions on your myAcademy Rewards Mastercard Credit Card or myAcademy Rewards Credit Card automatically receive 5% off at checkout.\"; \"$30 OFF First Card Purchase of $30.01 at Academy\"; \"Your purchase must be $30.01 or more and paid entirely with your myAcademy Rewards Mastercard or Credit Card (no split payments)\"."
     },
     {
       "url": "https://c.comenity.net/legaldocs/myacademy/legal-documents/cca",
