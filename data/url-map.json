@@ -2674,5 +2674,11 @@
     "sources": {
       "official": "https://www.citi.com/credit-cards/citi-llbean-credit-card"
     }
+  },
+  "dillards-mastercard": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/dillards-credit-cards"
+    }
   }
 }
