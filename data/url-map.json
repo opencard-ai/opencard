@@ -2680,5 +2680,11 @@
     "sources": {
       "official": "https://www.citi.com/credit-cards/dillards-credit-cards"
     }
+  },
+  "us-bank-business-shield": {
+    "issuer": "us_bank",
+    "sources": {
+      "official": "https://www.usbank.com/business-banking/business-credit-cards/business-shield-credit-card.html"
+    }
   }
 }
