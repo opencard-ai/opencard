@@ -1168,9 +1168,9 @@
     }
   },
   "bloomingdales-card": {
-    "issuer": "bloomingdales",
+    "issuer": "citi",
     "sources": {
-      "official": "https://www.bloomingdales.com/credit-card"
+      "official": "https://www.citi.com/credit-cards/bloomingdales-credit-cards"
     }
   },
   "macys-american-express": {
