@@ -2668,5 +2668,11 @@
     "sources": {
       "official": "https://www.academy.com/myacademy-rewards-credit-card"
     }
+  },
+  "llbean-mastercard": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/citi-llbean-credit-card"
+    }
   }
 }
