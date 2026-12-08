@@ -64,12 +64,12 @@
       "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Annual Percentage Rate (APR) for Purchases 33.49%” | “Annual Fee $0 $0” | “Foreign Transaction 3% of each transaction in U.S. dollars.” | “Balance Transfer Either $5 or 5% of the amount of each transfer, whichever is greater. Not Applicable Cash Advance Either $10 or 5% of the amount of each cash advance, whichever is greater.” | “Late Payment Up to $41”"
     },
     {
-      "url": "https://www.gap.com/RewardProgramTerms",
-      "notes": "Official full GET checked 2026-12-02 (America/Los_Angeles). “Earn 25 points per $1* spent.” | “Earn 15 points per $1* spent.” | “Earn 5 points per $1* spent.” | “500 points = $1 reward.”"
+      "url": "https://www.gap.com/customer-service/encore-program?cid=1099008",
+      "notes": "Official full GET HTTP 200, 2026-12-08 (America/Los_Angeles). “500 points = $1 reward.” | “Earn 25 points per $1 * spent at our family of brands” | “Earn 15 points per $1* spent” | “Earn 5 points per $1* spent”"
     }
   ],
-  "last_updated": "2026-12-02",
-  "last_verified": "2026-12-02",
+  "last_updated": "2026-12-08",
+  "last_verified": "2026-12-08",
   "status": "active",
   "hotel_program": null,
   "application_rules": {
