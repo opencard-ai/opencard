@@ -51,7 +51,7 @@
   "sources": [
     {
       "url": "https://www.citi.com/credit-cards/dillards-credit-cards",
-      "notes": "Official full GET HTTP 200, 2026-12-07T15:59:29.170197-08:00 (America/Los_Angeles). \"Cardmembers earn 2 points 4 for every $1 spent on all eligible Dillard’s purchases.\"; \"they earn 2 points 4 for every $1 spent on all eligible purchases at U.S. gas stations and supermarkets\"; \"1 point 4 per $1 spent on all other eligible purchases\"; \"Welcome Shopping Pass has a $100 maximum discount.\"."
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:59:29.170197-08:00 (America/Los_Angeles). \"Cardmembers earn 2 points 4 for every $1 spent on all eligible Dillard’s purchases.\"; \"they earn 2 points 4 for every $1 spent on all eligible purchases at U.S. gas stations and supermarkets\"; \"1 point 4 per $1 spent on all other eligible purchases\"; \"Welcome Shopping Pass has a $100 maximum discount.\". Review-fix evidence: Official full GET HTTP 200, 2026-12-07T16:17:04.969797-08:00 (America/Los_Angeles). \"10% off Welcome Shopping Pass\"; \"To qualify for Welcome Shopping Pass, you must charge $100 in net purchases (purchases minus returns/credits) with your Dillard’s Credit Card or Dillard’s Mastercard at Dillard’s stores or dillards.com on the day of account opening.\"."
     },
     {
       "url": "https://citiretailservices.citibankonline.com/apply/dillards-credit-card?app=UNSOL&siteId=PLCN_DILLARDS&sc=08601#tnc",
