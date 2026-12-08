@@ -1,0 +1,4773 @@
+{
+  "checked_at": "2026-12-08T06:18:16.996Z",
+  "count": 531,
+  "results": [
+    {
+      "card_id": "aaa-daily-advantage",
+      "url": "https://d.comenity.net/legaldocs/dailyadvantagesig/legal-documents/cca",
+      "status": 200,
+      "final_url": "https://d.comenity.net/legaldocs/dailyadvantagesig/legal-documents/cca",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "aaa-daily-advantage",
+      "url": "https://www.aaa.com/AAA/common/bread/",
+      "status": 200,
+      "final_url": "https://www.aaa.com/AAA/common/bread/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "aaa-travel-advantage",
+      "url": "https://d.comenity.net/legaldocs/traveladvantagesig/legal-documents/cca",
+      "status": 200,
+      "final_url": "https://d.comenity.net/legaldocs/traveladvantagesig/legal-documents/cca",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "aaa-travel-advantage",
+      "url": "https://www.aaa.com/AAA/common/bread/",
+      "status": 200,
+      "final_url": "https://www.aaa.com/AAA/common/bread/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "alliant-cashback",
+      "url": "https://www.alliantcreditunion.org/credit-cards/visa-signature-card",
+      "status": 403,
+      "final_url": "https://www.alliantcreditunion.org/credit-cards/visa-signature-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "alliant-cashback",
+      "url": "https://www.alliantcreditunion.org/help/are-there-any-fees-associated-with-my-visa-signature-credit-card",
+      "status": 403,
+      "final_url": "https://www.alliantcreditunion.org/help/are-there-any-fees-associated-with-my-visa-signature-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "amazon-prime-visa",
+      "url": "https://creditcards.chase.com/cash-back-credit-cards/amazon-prime-rewards",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/cash-back-credit-cards/amazon-prime-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amazon-prime-visa",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC59329.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC59329.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amazon-visa",
+      "url": "https://creditcards.chase.com/cash-back-credit-cards/amazon-rewards",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/cash-back-credit-cards/amazon-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amazon-visa",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC59318.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC59318.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-biz-gold",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/business-gold-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/business-gold-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-biz-gold",
+      "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/businessgold-card/64573-9-0",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/businessgold-card/64573-9-0",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-biz-gold",
+      "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-biz-platinum",
+      "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/business-platinum-charge-card/64281-9-0",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/business-platinum-charge-card/64281-9-0",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-biz-platinum",
+      "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-blue-biz-cash",
+      "url": "https://www.americanexpress.com/en-us/business/credit-cards/blue-business-cash/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/business/credit-cards/blue-business-cash/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-blue-biz-plus",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/blue-business-plus-cc-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/blue-business-plus-cc-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-blue-biz-plus",
+      "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-blue-cash-everyday",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/blue-cash-everyday-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/blue-cash-everyday-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-blue-cash-everyday",
+      "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/blue-cash-everyday-credit-card/25330-10-0",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/blue-cash-everyday-credit-card/25330-10-0",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-blue-cash-everyday",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-everyday/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-everyday/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-blue-cash-preferred",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-blue-from-american-express",
+      "url": "https://global.americanexpress.com/card-benefits/view-all/blue",
+      "status": 200,
+      "final_url": "https://global.americanexpress.com/card-benefits/view-all/blue",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-cash-magnet",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/amex-cash-magnet-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/amex-cash-magnet-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-blue",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/delta-skymiles-blue-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/delta-skymiles-blue-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-blue",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-blue-american-express-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-gold",
+      "url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "status": 200,
+      "final_url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-gold",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/delta-skymiles-gold-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/delta-skymiles-gold-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-gold",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-gold-american-express-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-gold",
+      "url": "https://www.dailydrop.com/credit-cards/delta-skymiles-gold-american-express-card",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/delta-skymiles-gold-american-express-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-gold",
+      "url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-personal-cards",
+      "status": 200,
+      "final_url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-personal-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-gold-biz",
+      "url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "status": 200,
+      "final_url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-gold-biz",
+      "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-gold-biz",
+      "url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-business-cards",
+      "status": 200,
+      "final_url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-business-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-platinum",
+      "url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "status": 200,
+      "final_url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-platinum",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/delta-skymiles-platinum-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/delta-skymiles-platinum-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-platinum",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-platinum-american-express-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-platinum",
+      "url": "https://www.dailydrop.com/credit-cards/delta-skymiles-platinum-american-express-card",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/delta-skymiles-platinum-american-express-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-platinum",
+      "url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-personal-cards",
+      "status": 200,
+      "final_url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-personal-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-reserve",
+      "url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "status": 200,
+      "final_url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-reserve",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/delta-reserve-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/delta-reserve-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-reserve",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-reserve",
+      "url": "https://www.dailydrop.com/credit-cards/delta-skymiles-reserve-american-express-card",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/delta-skymiles-reserve-american-express-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-reserve",
+      "url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-personal-cards",
+      "status": 200,
+      "final_url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-personal-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-skymiles-platinum-biz",
+      "url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "status": 200,
+      "final_url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-skymiles-platinum-biz",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/delta-skymiles-platinum-business-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/delta-skymiles-platinum-business-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-skymiles-platinum-biz",
+      "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-skymiles-platinum-biz",
+      "url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-business-cards",
+      "status": 200,
+      "final_url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-business-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-skymiles-reserve-biz",
+      "url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "status": 200,
+      "final_url": "https://news.delta.com/more-travel-value-added-delta-skymiles-cards-no-increase-annual-fees",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-skymiles-reserve-biz",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/delta-skymiles-reserve-business-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/delta-skymiles-reserve-business-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-skymiles-reserve-biz",
+      "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-reserve/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-reserve/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-delta-skymiles-reserve-biz",
+      "url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-business-cards",
+      "status": 200,
+      "final_url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-business-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-everyday",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/amex-everyday-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/amex-everyday-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-everyday-preferred",
+      "url": "https://global.americanexpress.com/card-benefits/view-all/amex-everyday-preferred",
+      "status": 200,
+      "final_url": "https://global.americanexpress.com/card-benefits/view-all/amex-everyday-preferred",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-everyday-preferred",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/amex-everyday-preferred/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-gold",
+      "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/gold-card/25330-10-0/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/gold-card/25330-10-0/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-gold",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/gold-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-graphite-biz",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/graphite-business-cash-unlimited-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/graphite-business-cash-unlimited-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-graphite-biz",
+      "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/graphite-business-cash-unlimited-card/65147/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/graphite-business-cash-unlimited-card/65147/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-green",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-adhoc-2026-08-20/american-express-classic-green-card-08-20-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-adhoc-2026-08-20/american-express-classic-green-card-08-20-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-green",
+      "url": "https://www.americanexpress.com/en-us/company/legal/cardmember-agreements/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/company/legal/cardmember-agreements/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-hilton-honors",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-hilton-honors",
+      "url": "https://www.hilton.com/en/hilton-honors/credit-cards/",
+      "status": 403,
+      "final_url": "https://www.hilton.com/en/hilton-honors/credit-cards/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "amex-hilton-honors-aspire",
+      "url": "https://global.americanexpress.com/card-benefits/detail/complimentary-free-weekend-night/hilton-aspire",
+      "status": 200,
+      "final_url": "https://global.americanexpress.com/card-benefits/detail/complimentary-free-weekend-night/hilton-aspire",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-hilton-honors-aspire",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/hilton-honors-american-express-aspire-card-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/hilton-honors-american-express-aspire-card-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-hilton-honors-aspire",
+      "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/hilton-honors-aspire-credit-card/25330-10-0/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/hilton-honors-aspire-credit-card/25330-10-0/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-hilton-honors-aspire",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-hilton-honors-aspire",
+      "url": "https://www.hilton.com/en/hilton-honors/credit-cards/",
+      "status": 403,
+      "final_url": "https://www.hilton.com/en/hilton-honors/credit-cards/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "amex-hilton-honors-biz",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/hilton-honors-american-express-business-card-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/hilton-honors-american-express-business-card-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-hilton-honors-biz",
+      "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/hilton-honors/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-hilton-honors-biz",
+      "url": "https://www.hilton.com/en/hilton-honors/credit-cards/",
+      "status": 403,
+      "final_url": "https://www.hilton.com/en/hilton-honors/credit-cards/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "amex-hilton-surpass",
+      "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/hilton-honors-surpass-credit-card/25330-10-0/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/hilton-honors-surpass-credit-card/25330-10-0/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-hilton-surpass",
+      "url": "https://www.hilton.com/en/hilton-honors/credit-cards/",
+      "status": 403,
+      "final_url": "https://www.hilton.com/en/hilton-honors/credit-cards/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "amex-marriott-bevy",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/bonvoy-bevy-amex-card-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/bonvoy-bevy-amex-card-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-bevy",
+      "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/marriott-bonvoy-bevy-card/25330-10-0/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/marriott-bonvoy-bevy-card/25330-10-0/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-bevy",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-bevy",
+      "url": "https://www.marriott.com/credit-cards.mi",
+      "status": 200,
+      "final_url": "https://www.marriott.com/credit-cards.mi",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-bevy",
+      "url": "https://www.marriott.com/credit-cards/marriott-bonvoy-bevy-american-express-card.mi",
+      "status": 200,
+      "final_url": "https://www.marriott.com/credit-cards/marriott-bonvoy-bevy-american-express-card.mi",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-bonvoy-biz",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/bonvoy-business-amex-card-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/sbs-small-business/bonvoy-business-amex-card-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-bonvoy-biz",
+      "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-bonvoy-biz",
+      "url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/42732/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/42732/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-bonvoy-biz",
+      "url": "https://www.marriott.com/credit-cards/marriott-bonvoy-business-american-express-card.mi",
+      "status": 200,
+      "final_url": "https://www.marriott.com/credit-cards/marriott-bonvoy-business-american-express-card.mi",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-brilliant",
+      "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/marriott-bonvoy-brilliant-card/25330-10-0/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/marriott-bonvoy-brilliant-card/25330-10-0/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-brilliant",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-brilliant",
+      "url": "https://www.dailydrop.com/credit-cards/marriott-bonvoy-brilliant-american-express-card",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/marriott-bonvoy-brilliant-american-express-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-brilliant",
+      "url": "https://www.marriott.com/credit-cards.mi",
+      "status": 200,
+      "final_url": "https://www.marriott.com/credit-cards.mi",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-marriott-brilliant",
+      "url": "https://www.marriott.com/credit-cards/marriott-bonvoy-brilliant-american-express-card.mi",
+      "status": 200,
+      "final_url": "https://www.marriott.com/credit-cards/marriott-bonvoy-brilliant-american-express-card.mi",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-morgan-stanley-blue",
+      "url": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "status": 200,
+      "final_url": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-morgan-stanley-blue",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/morgan-stanley-blue-cash-preferred-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-lending/morgan-stanley-blue-cash-preferred-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-morgan-stanley-platinum",
+      "url": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "status": 200,
+      "final_url": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-morgan-stanley-platinum",
+      "url": "https://global.americanexpress.com/card-benefits/view-all/morgan-stanley-platinum-card",
+      "status": 200,
+      "final_url": "https://global.americanexpress.com/card-benefits/view-all/morgan-stanley-platinum-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-morgan-stanley-platinum",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q3-pdf-cmas/cps-charge/morgan-stanley-platinum-09-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q3-pdf-cmas/cps-charge/morgan-stanley-platinum-09-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-morgan-stanley-platinum",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/platinum/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-morgan-stanley-platinum",
+      "url": "https://www.morganstanley.com/what-we-do/wealth-management/cashplus",
+      "status": 200,
+      "final_url": "https://www.morganstanley.com/what-we-do/wealth-management/cashplus",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-platinum",
+      "url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-charge/platinum-card-06-30-2026.pdf",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/content/dam/amex/en-us/company/legal/cardmember-agreements/public-site-2026-q2-pdf-cmas/cps-charge/platinum-card-06-30-2026.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-platinum",
+      "url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/platinum-card/25330-10-0/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/platinum-card/25330-10-0/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-platinum",
+      "url": "https://www.americanexpress.com/us/credit-cards/card/platinum/",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/credit-cards/card/platinum/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "amex-platinum",
+      "url": "https://www.creditcards.com/credit-cards/the-platinum-card-from-american-express/",
+      "status": 200,
+      "final_url": "https://www.creditcards.com/credit-cards/the-platinum-card-from-american-express/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "apple-card",
+      "url": "https://www.apple.com/apple-card/",
+      "status": 200,
+      "final_url": "https://www.apple.com/apple-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "apple-card",
+      "url": "https://www.goldmansachs.com/pressroom/press-releases/2026/goldman-sachs-announces-agreement-to-transition-apple-card-program-to-chase",
+      "status": 200,
+      "final_url": "https://www.goldmansachs.com/pressroom/press-releases/2026/goldman-sachs-announces-agreement-to-transition-apple-card-program-to-chase",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "apple-card",
+      "url": "https://www.jpmorganchase.com/ir/news/2026/chase-to-become-new-issuer-of-apple-card",
+      "status": 200,
+      "final_url": "https://www.jpmorganchase.com/ir/news/2026/chase-to-become-new-issuer-of-apple-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "at-home-design-rewards",
+      "url": "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e040160.pdf",
+      "status": 200,
+      "final_url": "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e040160.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "at-home-design-rewards",
+      "url": "https://www.synchrony.com/partner/athome",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/athome",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-aadvantage-silver",
+      "url": "https://cards.barclaycardus.com/banking/cards/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-aarp-essential-rewards-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/aarp-essential-rewards-mastercard/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/aarp-essential-rewards-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-aarp-travel-rewards-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/aarp-travel-rewards-mastercard/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/aarp-travel-rewards-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-athleta-rewards-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/athleta-encore-mastercard/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/athleta-encore-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-athleta-rewards-mastercard",
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47939",
+      "status": 200,
+      "final_url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47939",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-athleta-rewards-mastercard",
+      "url": "https://www.gap.com/RewardProgramTerms",
+      "status": 200,
+      "final_url": "https://www.gap.com/customer-service/encore-program?cid=1099008&terms-conditions=1",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-banana-republic-rewards-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/banana-republic-encore-mastercard/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/banana-republic-encore-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-banana-republic-rewards-mastercard",
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47929",
+      "status": 200,
+      "final_url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47929",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-banana-republic-rewards-mastercard",
+      "url": "https://www.gap.com/RewardProgramTerms",
+      "status": 200,
+      "final_url": "https://www.gap.com/customer-service/encore-program?cid=1099008&terms-conditions=1",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-carnival-world-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/carnival-rewards-mastercard/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/carnival-rewards-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-celebrity-cruises-visa-signature",
+      "url": "https://www.celebritycruises.com/royal-one-visa-card",
+      "status": 200,
+      "final_url": "https://www.celebritycruises.com/royal-one-visa-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-frontier-airlines-world-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/frontier-airlines-world-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-gap-good-rewards-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/gap-encore-mastercard/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/gap-encore-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-gap-good-rewards-mastercard",
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47922",
+      "status": 200,
+      "final_url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47922",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-gap-good-rewards-mastercard",
+      "url": "https://www.gap.com/RewardProgramTerms",
+      "status": 200,
+      "final_url": "https://www.gap.com/customer-service/encore-program?cid=1099008&terms-conditions=1",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-jetblue",
+      "url": "https://cards.barclaycardus.com/banking/cards/jetblue-card/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/jetblue-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-jetblue-biz",
+      "url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/jetblue-business-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-jetblue-biz",
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48031",
+      "status": 200,
+      "final_url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48031",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-jetblue-biz",
+      "url": "https://www.jetblue.com/trueblue/credit-cards",
+      "status": 200,
+      "final_url": "https://www.jetblue.com/trueblue/credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-jetblue-plus",
+      "url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/jetblue-plus-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-jetblue-premier",
+      "url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/jetblue-premier-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-jetblue-premier",
+      "url": "https://ir.jetblue.com/news/news-details/2026/JetBlue-and-Barclays-Roll-Out-Enhanced-Benefits-Now-Available-for-Premier-Cardmembers/default.aspx",
+      "status": 403,
+      "final_url": "https://ir.jetblue.com/news/news-details/2026/JetBlue-and-Barclays-Roll-Out-Enhanced-Benefits-Now-Available-for-Premier-Cardmembers/default.aspx",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "barclays-old-navy-navyist-rewards-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/old-navy-encore-mastercard/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/old-navy-encore-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-old-navy-navyist-rewards-mastercard",
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47946",
+      "status": 200,
+      "final_url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47946",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-old-navy-navyist-rewards-mastercard",
+      "url": "https://www.gap.com/RewardProgramTerms",
+      "status": 200,
+      "final_url": "https://www.gap.com/customer-service/encore-program?cid=1099008&terms-conditions=1",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-wyndham-earner",
+      "url": "https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-card/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-wyndham-earner-biz",
+      "url": "https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-business-card/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-business-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-wyndham-earner-plus",
+      "url": "https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-plus-card/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-plus-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-wyndham-earner-premier",
+      "url": "https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-premier-card/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/wyndham-rewards-earner-premier-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-wyndham-earner-premier",
+      "url": "https://investor.wyndhamhotels.com/news-events/press-releases/detail/422/wyndham-and-barclays-launch-updated-credit-card-suite",
+      "status": 200,
+      "final_url": "https://investor.wyndhamhotels.com/news-events/press-releases/detail/422/wyndham-and-barclays-launch-updated-credit-card-suite",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "barclays-wyndham-earner-premier",
+      "url": "https://www.wyndhamhotels.com/wyndham-rewards/terms",
+      "status": 200,
+      "final_url": "https://www.wyndhamhotels.com/wyndham-rewards/terms",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "becu-elevate",
+      "url": "https://www.becu.org/everyday-banking/credit-card/compare-credit-card",
+      "status": 200,
+      "final_url": "https://www.becu.org/everyday-banking/credit-card/compare-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "becu-elevate",
+      "url": "https://www.becu.org/everyday-banking/credit-card/rewards-points-credit-card",
+      "status": 200,
+      "final_url": "https://www.becu.org/everyday-banking/credit-card/rewards-points-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "becu-rise",
+      "url": "https://www.becu.org/everyday-banking/credit-card/cash-back-credit-card",
+      "status": 200,
+      "final_url": "https://www.becu.org/everyday-banking/credit-card/cash-back-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "becu-rise",
+      "url": "https://www.becu.org/everyday-banking/credit-card/compare-credit-card",
+      "status": 200,
+      "final_url": "https://www.becu.org/everyday-banking/credit-card/compare-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bilt-blue",
+      "url": "https://legal.cardless.com/schumer/bilt/rates_and_fees.pdf",
+      "status": 200,
+      "final_url": "https://legal.cardless.com/schumer/bilt/rates_and_fees.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bilt-blue",
+      "url": "https://newsroom.biltrewards.com/meetbiltcard2.0",
+      "status": 200,
+      "final_url": "https://newsroom.biltrewards.com/meetbiltcard2.0",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bilt-blue",
+      "url": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
+      "status": 403,
+      "final_url": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "bilt-obsidian",
+      "url": "https://legal.cardless.com/schumer/bilt/rates_and_fees.pdf",
+      "status": 200,
+      "final_url": "https://legal.cardless.com/schumer/bilt/rates_and_fees.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bilt-obsidian",
+      "url": "https://newsroom.biltrewards.com/meetbiltcard2.0",
+      "status": 200,
+      "final_url": "https://newsroom.biltrewards.com/meetbiltcard2.0",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bilt-obsidian",
+      "url": "https://www.bilt.com/card",
+      "status": 200,
+      "final_url": "https://www.bilt.com/card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bilt-palladium",
+      "url": "https://legal.cardless.com/schumer/bilt/rates_and_fees.pdf",
+      "status": 200,
+      "final_url": "https://legal.cardless.com/schumer/bilt/rates_and_fees.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bilt-palladium",
+      "url": "https://newsroom.biltrewards.com/meetbiltcard2.0",
+      "status": 200,
+      "final_url": "https://newsroom.biltrewards.com/meetbiltcard2.0",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bilt-palladium",
+      "url": "https://www.bilt.com/card",
+      "status": 200,
+      "final_url": "https://www.bilt.com/card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bjs-one-mastercard",
+      "url": "https://www.capitalone.com/credit-cards/bjs/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/bjs-wholesale-club/",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bloomingdales-card",
+      "url": "https://citiretailservices.citibankonline.com/apply/bloomingdales-credit-card?app=UNSOL&siteId=PLCN_BLOOMINGDALES&langId=EN&sc=80202#tnc",
+      "status": 200,
+      "final_url": "https://citiretailservices.citibankonline.com/apply/bloomingdales-credit-card?app=UNSOL&siteId=PLCN_BLOOMINGDALES&langId=EN&sc=80202",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bloomingdales-card",
+      "url": "https://www.citi.com/credit-cards/bloomingdales-credit-cards",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/bloomingdales-credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-alaska-ascent",
+      "url": "https://www.alaskaair.com/atmosrewards/content/credit-cards/visa-ascent",
+      "status": 200,
+      "final_url": "https://www.alaskaair.com/atmosrewards/content/credit-cards/visa-ascent",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-alaska-ascent",
+      "url": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-alaska-ascent",
+      "url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4082302&productoffercode=YB&locale=en_US",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4082302&productoffercode=YB&locale=en_US",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-alaska-atmos-biz",
+      "url": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards",
+      "status": 200,
+      "final_url": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-alaska-summit",
+      "url": "https://www.alaskaair.com/atmosrewards/content/credit-cards/visa-summit",
+      "status": 200,
+      "final_url": "https://www.alaskaair.com/atmosrewards/content/credit-cards/visa-summit",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-alaska-summit",
+      "url": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/alaska-airlines-infinite-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-alaska-summit",
+      "url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4080616&productoffercode=EK&locale=en_US",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4080616&productoffercode=EK&locale=en_US",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-biz-advantage-customized-cash",
+      "url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards",
+      "status": 200,
+      "final_url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-biz-advantage-customized-cash",
+      "url": "https://www.bankofamerica.com/smallbusiness/credit-cards/terms-and-conditions/?campaignid=4078728&productoffercode=BS&locale=en_US",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/smallbusiness/credit-cards/terms-and-conditions/?campaignid=4078728&productoffercode=BS&locale=en_US",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-biz-advantage-travel",
+      "url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards",
+      "status": 200,
+      "final_url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-biz-advantage-unlimited-cash",
+      "url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards",
+      "status": 200,
+      "final_url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-biz-advantage-unlimited-cash",
+      "url": "https://www.bankofamerica.com/smallbusiness/credit-cards/terms-and-conditions/?campaignid=4078727&productoffercode=7B&locale=en_US",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/smallbusiness/credit-cards/terms-and-conditions/?campaignid=4078727&productoffercode=7B&locale=en_US",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-customized-cash-rewards",
+      "url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
+      "status": 200,
+      "final_url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-customized-cash-rewards",
+      "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/02/new-bofa-rewards--program-to-reach-millions-more-clients-with-ex",
+      "status": 200,
+      "final_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/02/new-bofa-rewards--program-to-reach-millions-more-clients-with-ex",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-customized-cash-rewards",
+      "url": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-customized-cash-rewards-secured",
+      "url": "https://www.bankofamerica.com/credit-cards/products/cash-back-secured-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/cash-back-secured-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-premium-rewards",
+      "url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
+      "status": 200,
+      "final_url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-premium-rewards",
+      "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/02/new-bofa-rewards--program-to-reach-millions-more-clients-with-ex",
+      "status": 200,
+      "final_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/02/new-bofa-rewards--program-to-reach-millions-more-clients-with-ex",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-premium-rewards",
+      "url": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-premium-rewards",
+      "url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4079485&productoffercode=UN&locale=en_US",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4079485&productoffercode=UN&locale=en_US",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-premium-rewards-elite",
+      "url": "https://pointsnav.com/credit-cards/bank-america-premium-rewards-elite",
+      "status": 200,
+      "final_url": "https://pointsnav.com/credit-cards/bank-america-premium-rewards-elite",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-premium-rewards-elite",
+      "url": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/premium-rewards-elite-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-premium-rewards-elite",
+      "url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4079322&productoffercode=R9&locale=en_US",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4079322&productoffercode=R9&locale=en_US",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-royal-one",
+      "url": "https://www.bankofamerica.com/credit-cards/products/royal-one-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/royal-one-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-royal-one",
+      "url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4081180&productoffercode=E3&locale=en_US",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4081180&productoffercode=E3&locale=en_US",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-royal-one",
+      "url": "https://www.royalcaribbean.com/royal-one-visa-card",
+      "status": 200,
+      "final_url": "https://www.royalcaribbean.com/royal-one-visa-card",
+      "same_page": true,
+      "soft_404": true,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-royal-one-plus",
+      "url": "https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/royal-one-plus-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-royal-one-plus",
+      "url": "https://www.royalcaribbean.com/royal-one-visa-card",
+      "status": 200,
+      "final_url": "https://www.royalcaribbean.com/royal-one-visa-card",
+      "same_page": true,
+      "soft_404": true,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-student-customized-cash-rewards",
+      "url": "https://www.bankofamerica.com/credit-cards/products/student-cash-back-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/student-cash-back-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-student-travel-rewards",
+      "url": "https://www.bankofamerica.com/credit-cards/products/student-rewards-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/student-rewards-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-travel-rewards",
+      "url": "https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/travel-rewards-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-travel-rewards",
+      "url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4079333&productoffercode=75&locale=en_US",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/terms-and-conditions/?campaignid=4079333&productoffercode=75&locale=en_US",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-unlimited-cash-rewards",
+      "url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
+      "status": 200,
+      "final_url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-unlimited-cash-rewards",
+      "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/02/new-bofa-rewards--program-to-reach-millions-more-clients-with-ex",
+      "status": 200,
+      "final_url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/02/new-bofa-rewards--program-to-reach-millions-more-clients-with-ex",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-unlimited-cash-rewards",
+      "url": "https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/products/unlimited-cash-back-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "boa-unlimited-cash-rewards",
+      "url": "https://www.bankofamerica.com/salesservices/getDisclosure?campaignID=4082058&poCode=6E&locale=en_US&isMobile=true&format=ccr",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/salesservices/getDisclosure?campaignID=4082058&poCode=6E&locale=en_US&isMobile=true&format=ccr",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "bread-cashback-american-express",
+      "url": "https://www.breadfinancial.com/en/bread-rewards-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.breadfinancial.com/en/bread-rewards-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-journey-student",
+      "url": "https://www.capitalone.com/credit-cards/students/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/students/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-platinum",
+      "url": "https://disclosures.capitalone.com/disclosure.42128.en-US.html",
+      "status": 200,
+      "final_url": "https://disclosures.capitalone.com/disclosure.42128.en-US.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-platinum",
+      "url": "https://www.capitalone.com/credit-cards/platinum/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/platinum/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-platinum-secured",
+      "url": "https://disclosures.capitalone.com/disclosure.41706.en-US.html",
+      "status": 200,
+      "final_url": "https://disclosures.capitalone.com/disclosure.41706.en-US.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-platinum-secured",
+      "url": "https://www.capitalone.com/credit-cards/platinum-secured/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/platinum-secured/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver",
+      "url": "https://www.capitalone.com/credit-cards/quicksilver/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/quicksilver/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver",
+      "url": "https://www.capitalone.com/learn-grow/money-management/quicksilver-card-benefits/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/learn-grow/money-management/quicksilver-card-benefits/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver-one",
+      "url": "https://disclosures.capitalone.com/disclosure.42136.en-US.html",
+      "status": 200,
+      "final_url": "https://disclosures.capitalone.com/disclosure.42136.en-US.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver-one",
+      "url": "https://www.capitalone.com/credit-cards/quicksilverone/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/quicksilverone/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver-one",
+      "url": "https://www.capitalone.com/learn-grow/money-management/quicksilver-vs-quicksilverone/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/learn-grow/money-management/quicksilver-vs-quicksilverone/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver-secured",
+      "url": "https://disclosures.capitalone.com/disclosure.42151.en-US.html",
+      "status": 200,
+      "final_url": "https://disclosures.capitalone.com/disclosure.42151.en-US.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver-secured",
+      "url": "https://www.capitalone.com/credit-cards/quicksilver-secured/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/quicksilver-secured/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver-secured",
+      "url": "https://www.capitalone.com/learn-grow/money-management/quicksilver-vs-quicksilverone/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/learn-grow/money-management/quicksilver-vs-quicksilverone/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver-student",
+      "url": "https://disclosures.capitalone.com/disclosure.42208.en-US.html",
+      "status": 200,
+      "final_url": "https://disclosures.capitalone.com/disclosure.42208.en-US.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-quicksilver-student",
+      "url": "https://www.capitalone.com/credit-cards/quicksilver-student/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/quicksilver-student/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-savor",
+      "url": "https://www.capitalone.com/credit-cards/savor/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/savor/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-savor-good-credit",
+      "url": "https://disclosures.capitalone.com/disclosure.42633.en-US.html",
+      "status": 200,
+      "final_url": "https://disclosures.capitalone.com/disclosure.42633.en-US.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-savor-good-credit",
+      "url": "https://www.capitalone.com/credit-cards/savor-good-credit/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/savor-good-credit/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-savor-student",
+      "url": "https://disclosures.capitalone.com/disclosure.42214.en-US.html",
+      "status": 200,
+      "final_url": "https://disclosures.capitalone.com/disclosure.42214.en-US.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-savor-student",
+      "url": "https://www.capitalone.com/credit-cards/savor-student/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/savor-student/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-savorone",
+      "url": "https://www.capitalone.com/credit-cards/savorone/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/savorone/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-savorone",
+      "url": "https://www.capitalone.com/learn-grow/money-management/everything-about-savorone/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/learn-grow/money-management/everything-about-savorone/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-spark-cash",
+      "url": "https://www.capitalone.com/small-business/credit-cards/cash-back/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/small-business/credit-cards/cash-back/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-spark-cash",
+      "url": "https://www.capitalone.com/small-business/credit-cards/spark-cash/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/small-business/credit-cards/spark-cash/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-spark-cash-plus",
+      "url": "https://www.capitalone.com/small-business/credit-cards/spark-cash-plus/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/small-business/credit-cards/spark-cash-plus/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-spark-cash-select",
+      "url": "https://www.capitalone.com/small-business/credit-cards/spark-cash-select/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/small-business/credit-cards/spark-cash-select/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-venture",
+      "url": "https://www.capitalone.com/credit-cards/venture/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/venture/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-venture-biz",
+      "url": "https://www.capitalone.com/small-business/credit-cards/venture-business/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/small-business/credit-cards/venture-business/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-venture-one",
+      "url": "https://www.capitalone.com/credit-cards/ventureone/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/ventureone/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-venture-one-biz",
+      "url": "https://www.capitalone.com/small-business/credit-cards/ventureone-business/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/small-business/credit-cards/ventureone-business/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-venture-x",
+      "url": "https://www.capitalone.com/credit-cards/venture-x/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/venture-x/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-venture-x-biz",
+      "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "capital-one-venture-x-biz",
+      "url": "https://www.dailydrop.com/credit-cards/capital-one-venture-x-business",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/capital-one-venture-x-business",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "cathay-world-elite",
+      "url": "https://pay.cathaypacific.com/en_US/offers/uscreditcard.html",
+      "status": 200,
+      "final_url": "https://pay.cathaypacific.com/en_US/offers/uscreditcard.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "cathay-world-elite",
+      "url": "https://www.synchrony.com/partner/cathay",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/cathay",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-aer-lingus-visa-signature",
+      "url": "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/avios/aer-lingus",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-aeroplan",
+      "url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-aeroplan",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65070.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65070.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-british-airways-visa-signature",
+      "url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/avios/british-airways",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-british-airways-visa-signature",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61716.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61716.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-disney-inspire",
+      "url": "https://www.chase.com/personal/credit-cards/disney-inspire",
+      "status": 200,
+      "final_url": "https://www.chase.com/personal/credit-cards/disney-inspire",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-disney-premier",
+      "url": "https://creditcards.chase.com/rewards-credit-cards/disney/premier",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/rewards-credit-cards/disney/premier",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-disney-premier",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63172.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63172.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-disney-visa",
+      "url": "https://creditcards.chase.com/rewards-credit-cards/disney/rewards",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/rewards-credit-cards/disney/rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-disney-visa",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63171.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63171.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-freedom-flex",
+      "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/flex",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-freedom-flex",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65280.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65280.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-freedom-rise",
+      "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/rise",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/rise",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-freedom-unlimited",
+      "url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-hyatt",
+      "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-hyatt",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61032.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61032.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-hyatt-biz",
+      "url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/world-of-hyatt",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-hyatt-biz",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61032.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61032.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-hyatt-biz",
+      "url": "https://world.hyatt.com/content/gp/en/rewards/hyatt-credit-card.html",
+      "status": 403,
+      "final_url": "https://world.hyatt.com/content/gp/en/rewards/hyatt-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "chase-iberia-visa-signature",
+      "url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/avios/iberia",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ihg-premier",
+      "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ihg-premier-biz",
+      "url": "https://creditcards.chase.com/business-credit-cards/IHG/business",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/IHG/business",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ihg-premier-biz",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65355.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65355.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-cash",
+      "url": "https://creditcards.chase.com/business-credit-cards/ink/cash",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/ink/cash",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-cash",
+      "url": "https://www.cardratings.com/credit-card/chase-ink-cash-business-card",
+      "status": 200,
+      "final_url": "https://www.cardratings.com/credit-card/chase-ink-cash-business-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-cash",
+      "url": "https://www.dailydrop.com/credit-cards/ink-business-cash-credit-card",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/ink-business-cash-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-preferred",
+      "url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/ink/business-preferred",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-preferred",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63764.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63764.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-preferred",
+      "url": "https://www.dailydrop.com/credit-cards/ink-business-preferred-credit-card",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/ink-business-preferred-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-premier",
+      "url": "https://creditcards.chase.com/business-credit-cards/ink/premier",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/ink/premier",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-premier",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63834.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63834.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-premier",
+      "url": "https://www.dailydrop.com/credit-cards/ink-business-premier-credit-card",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/ink-business-premier-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ink-biz-unlimited",
+      "url": "https://creditcards.chase.com/business-credit-cards/ink/unlimited",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/ink/unlimited",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-marriott-boundless",
+      "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/boundless",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-ritz-carlton",
+      "url": "https://creditcards.chase.com/all-credit-cards",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/all-credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-sapphire-preferred",
+      "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-sapphire-preferred",
+      "url": "https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred",
+      "status": 200,
+      "final_url": "https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-sapphire-reserve",
+      "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-sapphire-reserve",
+      "url": "https://roamingcactus.com/credit-cards/chase-sapphire-reserve-credits-2026-explained",
+      "status": 200,
+      "final_url": "https://roamingcactus.com/credit-cards/chase-sapphire-reserve-credits-2026-explained",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-sapphire-reserve",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64842.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64842.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-sapphire-reserve-biz",
+      "url": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-sapphire-reserve-biz",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64346.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64346.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-slate",
+      "url": "https://creditcards.chase.com/balance-transfer-credit-cards/slate",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/balance-transfer-credit-cards/slate",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-slate",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65339.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65339.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-slate",
+      "url": "https://www.chase.com/personal/credit-cards/education/chase-cards/chase-slate-vs-freedom-unlimited",
+      "status": 200,
+      "final_url": "https://www.chase.com/personal/credit-cards/education/chase-cards/chase-slate-vs-freedom-unlimited",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-southwest-performance-biz",
+      "url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/southwest/performance-business",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-southwest-performance-biz",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61809.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61809.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-southwest-premier-biz",
+      "url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/southwest/premier-business",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-southwest-premier-biz",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65025.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65025.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-southwest-premier-biz",
+      "url": "https://www.swamedia.com/news-and-stories/news-release/chase-and-southwest-airlines-introduce-new-benefits-on-southwest-rapid-rewards-c-MC7BWJWDE2MZA5DLJDR7CI2FM7JE",
+      "status": 200,
+      "final_url": "https://www.swamedia.com/news-and-stories/news-release/chase-and-southwest-airlines-introduce-new-benefits-on-southwest-rapid-rewards-c-MC7BWJWDE2MZA5DLJDR7CI2FM7JE",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-southwest-priority",
+      "url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-southwest-priority",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64006.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC64006.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-biz",
+      "url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/united/united-business-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-biz",
+      "url": "https://media.chase.com/news/united-refresh-2025",
+      "status": 200,
+      "final_url": "https://media.chase.com/news/united-refresh-2025",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-biz",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65426.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65426.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-club-biz",
+      "url": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-club-biz",
+      "url": "https://media.chase.com/news/united-refresh-2025",
+      "status": 200,
+      "final_url": "https://media.chase.com/news/united-refresh-2025",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-club-biz",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65424.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65424.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-club-infinite",
+      "url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-club-infinite",
+      "url": "https://media.chase.com/news/united-refresh-2025",
+      "status": 200,
+      "final_url": "https://media.chase.com/news/united-refresh-2025",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-club-infinite",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC62957.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC62957.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-explorer",
+      "url": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-gateway",
+      "url": "https://creditcards.chase.com/travel-credit-cards/united/united-gateway",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/united/united-gateway",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-gateway",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65777.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65777.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-quest",
+      "url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/united/united-quest",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chase-united-quest",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65756.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65756.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chicos-mastercard",
+      "url": "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e091575.html",
+      "status": 200,
+      "final_url": "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e091575.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chicos-mastercard",
+      "url": "https://www.synchrony.com/partner/chicos",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/chicos",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chime-card",
+      "url": "https://help.chime.com/can-i-use-my-card-outside-of-the-united-states-bd7df069",
+      "status": 200,
+      "final_url": "https://help.chime.com/can-i-use-my-card-outside-of-the-united-states-bd7df069",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chime-card",
+      "url": "https://help.chime.com/explore-products-ad7f967f/card-rewards-4257e5c4/what-is-the-cash-back-rewards-program-08ef1359",
+      "status": 200,
+      "final_url": "https://help.chime.com/explore-products-ad7f967f/card-rewards-4257e5c4/what-is-the-cash-back-rewards-program-08ef1359",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "chime-card",
+      "url": "https://help.chime.com/what-is-the-chime-card-8655725d",
+      "status": 200,
+      "final_url": "https://help.chime.com/what-is-the-chime-card-8655725d",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "choice-privileges-visa",
+      "url": "https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-aa-platinum-select",
+      "url": "https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/",
+      "status": 200,
+      "final_url": "https://creditcards.aa.com/credit-cards/citi-platinum-card-american-airlines-direct/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-aadvantage-business",
+      "url": "https://online.citi.com/US/nga/cards/displayterms?app=UNSOL&HKOP=28469e9e7a0ca39f048a942a09b5df437463a0896c800dc4f6461fedeca7dd02",
+      "status": 200,
+      "final_url": "https://online.citi.com/US/nga/cards/displayterms?app=UNSOL&HKOP=28469e9e7a0ca39f048a942a09b5df437463a0896c800dc4f6461fedeca7dd02",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-aadvantage-business",
+      "url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-aadvantage-executive",
+      "url": "https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/",
+      "status": 200,
+      "final_url": "https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-aadvantage-executive",
+      "url": "https://creditcards.aa.com/credit-cards/execterms/",
+      "status": 200,
+      "final_url": "https://creditcards.aa.com/credit-cards/execterms/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-aadvantage-executive",
+      "url": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-aadvantage-globe",
+      "url": "https://creditcards.aa.com/credit-cards/citi-globe-card-american-airlines-direct/",
+      "status": 200,
+      "final_url": "https://creditcards.aa.com/credit-cards/citi-globe-card-american-airlines-direct/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-aadvantage-mileup",
+      "url": "https://creditcards.aa.com/credit-cards/citi-mileup-card-american-airlines-direct/",
+      "status": 200,
+      "final_url": "https://creditcards.aa.com/credit-cards/citi-mileup-card-american-airlines-direct/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-aadvantage-mileup",
+      "url": "https://www.dailydrop.com/credit-cards/american-airlines-aadvantage-mileup",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/american-airlines-aadvantage-mileup",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-att-points-plus",
+      "url": "https://www.citi.com/credit-cards/citi-att-pointsplus-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-att-pointsplus-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-costco-anywhere",
+      "url": "https://www.costco.com/f/-/credit-card",
+      "status": 200,
+      "final_url": "https://www.costco.com/f/-/credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-costco-anywhere",
+      "url": "https://www.costcotravel.com/Info/Credit-Card",
+      "status": 403,
+      "final_url": "https://www.costcotravel.com/Info/Credit-Card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "citi-costco-anywhere",
+      "url": "https://www.dailydrop.com/credit-cards/costco-anywhere-visa-card-by-citi",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/costco-anywhere-visa-card-by-citi",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-costco-biz",
+      "url": "https://online.citi.com/US/nga/cards/displayterms?app=UNSOL&HKOP=b341c59873b22a94d20e83608931e24bdeb7fd16781330334755146c701538f2",
+      "status": 200,
+      "final_url": "https://online.citi.com/US/nga/cards/displayterms?app=UNSOL&HKOP=b341c59873b22a94d20e83608931e24bdeb7fd16781330334755146c701538f2",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-costco-biz",
+      "url": "https://www.citi.com/credit-cards/costco-anywhere-visa-business-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/costco-anywhere-visa-business-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-custom-cash",
+      "url": "https://www.citi.com/credit-cards/citi-custom-cash-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-custom-cash-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-dividend",
+      "url": "https://www.citi.com/credit-cards/view-all-credit-cards",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/view-all-credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-double-cash",
+      "url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-double-cash-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-prestige",
+      "url": "https://www.citi.com/credit-cards/view-all-credit-cards",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/view-all-credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-secured-mastercard",
+      "url": "https://www.citi.com/credit-cards/citi-secured-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-secured-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-simplicity",
+      "url": "https://www.citi.com/credit-cards/citi-simplicity-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-simplicity-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-strata",
+      "url": "https://www.citi.com/credit-cards/citi-strata-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-strata-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-strata-elite",
+      "url": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-strata-elite-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-strata-premier",
+      "url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "citi-strata-premier",
+      "url": "https://www.dailydrop.com/credit-cards/citi-strata-premier-card",
+      "status": 200,
+      "final_url": "https://www.dailydrop.com/credit-cards/citi-strata-premier-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "comenity-bed-bath-beyond-mastercard",
+      "url": "https://www.bedbathandbeyond.com/",
+      "status": 200,
+      "final_url": "https://www.bedbathandbeyond.com/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "comenity-kayak-credit-card",
+      "url": "https://www.breadfinancial.com/en/bread-financial-overview.html",
+      "status": 200,
+      "final_url": "https://www.breadfinancial.com/en/bread-financial-overview.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "comenity-ulta-beauty-mastercard",
+      "url": "https://d.comenity.net/legaldocs/ultabeautyrewards/legal-documents/schumerbox-cca",
+      "status": 200,
+      "final_url": "https://d.comenity.net/legaldocs/ultabeautyrewards/legal-documents/schumerbox-cca",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "comenity-ulta-beauty-mastercard",
+      "url": "https://www.ulta.com/rewards/credit-card",
+      "status": 200,
+      "final_url": "https://www.ulta.com/rewards/credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "current-build-card",
+      "url": "https://cdn.current.com/agreements/rate-fees-information.pdf",
+      "status": 200,
+      "final_url": "https://cdn.current.com/agreements/rate-fees-information.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "current-build-card",
+      "url": "https://current.com/benefits/credit-building/",
+      "status": 200,
+      "final_url": "https://current.com/benefits/credit-building/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "current-build-card",
+      "url": "https://current.com/current_points_terms_and_conditions/",
+      "status": 200,
+      "final_url": "https://current.com/current_points_terms_and_conditions/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "dcu-visa-signature-cash-rewards",
+      "url": "https://www.dcu.org/borrow/credit-cards.html",
+      "status": 200,
+      "final_url": "https://www.dcu.org/borrow/credit-cards.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "dcu-visa-signature-cash-rewards",
+      "url": "https://www.dcu.org/borrow/credit-cards/visa-signature-cash-rewards-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.dcu.org/borrow/credit-cards/visa-signature-cash-rewards-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "dicks-credit-card",
+      "url": "https://www.synchrony.com/partner/dicks-sporting-goods",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/dicks-sporting-goods",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "dillards-mastercard",
+      "url": "https://citiretailservices.citibankonline.com/apply/dillards-credit-card?app=UNSOL&siteId=PLCN_DILLARDS&sc=08601#tnc",
+      "status": 200,
+      "final_url": "https://citiretailservices.citibankonline.com/apply/dillards-credit-card?app=UNSOL&siteId=PLCN_DILLARDS&sc=08601",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "dillards-mastercard",
+      "url": "https://www.citi.com/credit-cards/dillards-credit-cards",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/dillards-credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "discover-it",
+      "url": "https://www.discover.com/credit-cards/cash-back/cashback-bonus.html",
+      "status": 200,
+      "final_url": "https://www.discover.com/credit-cards/cash-back/cashback-bonus.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "discover-it",
+      "url": "https://www.discover.com/credit-cards/cash-back/cashback-calendar.html",
+      "status": 200,
+      "final_url": "https://www.discover.com/credit-cards/cash-back/cashback-calendar.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "discover-it-chrome",
+      "url": "https://www.discover.com/credit-cards/cash-back/chrome/",
+      "status": 200,
+      "final_url": "https://www.discover.com/credit-cards/cash-back/chrome/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "discover-it-miles",
+      "url": "https://www.discover.com/credit-cards/travel/",
+      "status": 200,
+      "final_url": "https://www.discover.com/credit-cards/travel/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "discover-it-secured",
+      "url": "https://www.discover.com/credit-cards/secured-credit-card/",
+      "status": 200,
+      "final_url": "https://www.discover.com/credit-cards/secured-credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "discover-it-student-cash-back",
+      "url": "https://www.discover.com/credit-cards/student-credit-card/it-card/",
+      "status": 200,
+      "final_url": "https://www.discover.com/credit-cards/student-credit-card/it-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "discover-it-student-chrome",
+      "url": "https://www.discover.com/credit-cards/student-credit-card/chrome-card/",
+      "status": 200,
+      "final_url": "https://www.discover.com/credit-cards/student-credit-card/chrome-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "doordash-rewards-mastercard",
+      "url": "https://creditcards.chase.com/cash-back-credit-cards/doordash",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/cash-back-credit-cards/doordash",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "doordash-rewards-mastercard",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61934.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61934.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "emirates-skywards-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/emirates-skywards-premium-world-elite-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "fidelity-rewards-visa-signature",
+      "url": "https://www.fidelity.com/spend-save/visa-signature-card",
+      "status": 200,
+      "final_url": "https://www.fidelity.com/spend-save/visa-signature-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "fidelity-rewards-visa-signature",
+      "url": "https://www.fidelityrewards.com/credit/benefits.do",
+      "status": 200,
+      "final_url": "https://www.fidelityrewards.com/credit/benefits.do",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "golden1-member-cash-rewards-plus",
+      "url": "https://www.golden1.com/credit-cards/member-cash-rewards-plus",
+      "status": null,
+      "error": "timeout"
+    },
+    {
+      "card_id": "harbor-freight-credit-card",
+      "url": "https://apply.syf.com/cs/groups/public/documents/et_statusdoc/e096332.html",
+      "status": 200,
+      "final_url": "https://apply.syf.com/cs/groups/public/documents/et_statusdoc/e096332.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "harbor-freight-credit-card",
+      "url": "https://go.harborfreight.com/how-can-i-get-a-discount-at-harbor-freight/",
+      "status": 200,
+      "final_url": "https://go.harborfreight.com/how-can-i-get-a-discount-at-harbor-freight/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "harbor-freight-credit-card",
+      "url": "https://www.synchrony.com/partner/harborfreight",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/harborfreight",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "hawaiian-airlines-world-elite-mastercard",
+      "url": "https://cards.barclaycardus.com/?p=hawaiian",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/?p=hawaiian",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "hawaiian-airlines-world-elite-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "hsbc-elite-credit",
+      "url": "https://www.us.hsbc.com/credit-cards/products/elite/",
+      "status": 200,
+      "final_url": "https://www.us.hsbc.com/credit-cards/products/elite/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "hsbc-premier",
+      "url": "https://www.us.hsbc.com/credit-cards/products/premier/",
+      "status": 200,
+      "final_url": "https://www.us.hsbc.com/credit-cards/products/premier/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "ihg-one-rewards-traveler",
+      "url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "ihg-one-rewards-traveler",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65295.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65295.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "jpmorgan-reserve",
+      "url": "https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0552_Web.pdf",
+      "status": 200,
+      "final_url": "https://asset.chase.com/content/dam/card/rulesregulations/en/RPA0552_Web.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "kohls-charge",
+      "url": "https://www.capitalone.com/credit-cards/kohls/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/kohls/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "llbean-mastercard",
+      "url": "https://citiretailservices.citibankonline.com/apply/ll-bean-credit-card?app=UNSOL&siteId=PLCN_LLBEAN&sc=07603#tnc",
+      "status": 200,
+      "final_url": "https://citiretailservices.citibankonline.com/apply/ll-bean-credit-card?app=UNSOL&siteId=PLCN_LLBEAN&sc=07603",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "llbean-mastercard",
+      "url": "https://www.citi.com/credit-cards/citi-llbean-credit-card",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-llbean-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "luxury-card-black",
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48974",
+      "status": 200,
+      "final_url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48974",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "luxury-card-black",
+      "url": "https://www.luxurycard.com/blackcard",
+      "status": 200,
+      "final_url": "https://www.luxurycard.com/blackcard",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "luxury-card-gold",
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48898",
+      "status": 200,
+      "final_url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48898",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "luxury-card-gold",
+      "url": "https://www.luxurycard.com/goldcard",
+      "status": 200,
+      "final_url": "https://www.luxurycard.com/goldcard",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "luxury-card-titanium",
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48836",
+      "status": 200,
+      "final_url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48836",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "luxury-card-titanium",
+      "url": "https://www.luxurycard.com/titaniumcard",
+      "status": 200,
+      "final_url": "https://www.luxurycard.com/titaniumcard",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "marriott-bonvoy-bold",
+      "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "marriott-bonvoy-bold",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65105.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC65105.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "marriott-bonvoy-bountiful",
+      "url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "marriott-bonvoy-bountiful",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61472.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC61472.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "my-gm-rewards-mastercard",
+      "url": "https://cards.barclaycardus.com/banking/cards/general-motors/",
+      "status": 200,
+      "final_url": "https://cards.barclaycardus.com/banking/cards/general-motors/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "my-gm-rewards-mastercard",
+      "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47943",
+      "status": 200,
+      "final_url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc47943",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "myacademy-rewards-mastercard",
+      "url": "https://c.comenity.net/legaldocs/myacademy/legal-documents/cca",
+      "status": 200,
+      "final_url": "https://c.comenity.net/legaldocs/myacademy/legal-documents/cca",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "myacademy-rewards-mastercard",
+      "url": "https://www.academy.com/myacademy-rewards-credit-card",
+      "status": 200,
+      "final_url": "https://www.academy.com/captcha/knfjvdun/challenge.html?url=L215YWNhZGVteS1yZXdhcmRzLWNyZWRpdC1jYXJk&uuid=ee18dc1b-f2ce-11f1-a557-fdd957ada9f7&vid=",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "navy-federal-cashrewards",
+      "url": "https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html",
+      "status": 200,
+      "final_url": "https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "navy-federal-cashrewards-plus",
+      "url": "https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html",
+      "status": 200,
+      "final_url": "https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "navy-federal-flagship-rewards",
+      "url": "https://www.navyfederal.org/loans-cards/credit-cards/flagship-premier-visa-signature.html",
+      "status": 200,
+      "final_url": "https://www.navyfederal.org/loans-cards/credit-cards/flagship-premier-visa-signature.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "navy-federal-go-rewards",
+      "url": "https://www.navyfederal.org/loans-cards/credit-cards/go-rewards.html",
+      "status": 200,
+      "final_url": "https://www.navyfederal.org/loans-cards/credit-cards/go-rewards.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "navy-federal-more-rewards",
+      "url": "https://www.navyfederal.org/loans-cards/credit-cards/more-rewards.html",
+      "status": 200,
+      "final_url": "https://www.navyfederal.org/loans-cards/credit-cards/more-rewards.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "onepay-cashrewards-mastercard",
+      "url": "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e079080.html",
+      "status": 200,
+      "final_url": "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e079080.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "onepay-cashrewards-mastercard",
+      "url": "https://www.onepay.com/credit-card",
+      "status": 200,
+      "final_url": "https://www.onepay.com/credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "onepay-cashrewards-mastercard",
+      "url": "https://www.onepay.com/help-center/articles/about-the-onepay-credit-card?from=products",
+      "status": 200,
+      "final_url": "https://www.onepay.com/help-center/articles/about-the-onepay-credit-card?from=products",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "onepay-walmart-spend",
+      "url": "https://www.onepay.com/credit-card",
+      "status": 200,
+      "final_url": "https://www.onepay.com/credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "onepay-walmart-spend",
+      "url": "https://www.onepay.com/help-center/articles/about-the-onepay-credit-card?from=products",
+      "status": 200,
+      "final_url": "https://www.onepay.com/help-center/articles/about-the-onepay-credit-card?from=products",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "opensky-launch-secured",
+      "url": "https://app.openskycc.com/files/ca-l-011.pdf",
+      "status": 200,
+      "final_url": "https://app.openskycc.com/files/ca-l-011.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "opensky-launch-secured",
+      "url": "https://www.openskycc.com/launch-secured-visa",
+      "status": 200,
+      "final_url": "https://www.openskycc.com/launch-secured-visa",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "opensky-plus-secured",
+      "url": "https://app.openskycc.com/files/OpenSky_Rewards_TermsandConditions.pdf",
+      "status": 200,
+      "final_url": "https://app.openskycc.com/files/OpenSky_Rewards_TermsandConditions.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "opensky-plus-secured",
+      "url": "https://app.openskycc.com/files/tc-sky1p-019.pdf",
+      "status": 200,
+      "final_url": "https://app.openskycc.com/files/tc-sky1p-019.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "opensky-plus-secured",
+      "url": "https://www.openskycc.com/plus-secured-visa",
+      "status": 200,
+      "final_url": "https://www.openskycc.com/plus-secured-visa",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "opensky-secured",
+      "url": "https://app.openskycc.com/files/OpenSky_Rewards_TermsandConditions.pdf",
+      "status": 200,
+      "final_url": "https://app.openskycc.com/files/OpenSky_Rewards_TermsandConditions.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "opensky-secured",
+      "url": "https://app.openskycc.com/files/tc-sky1-074.pdf",
+      "status": 200,
+      "final_url": "https://app.openskycc.com/files/tc-sky1-074.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "opensky-secured",
+      "url": "https://www.openskycc.com/opensky-secured-visa",
+      "status": 200,
+      "final_url": "https://www.openskycc.com/opensky-secured-visa",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "patelco-points-rewards",
+      "url": "https://www.patelco.org/credit-cards-and-loans/credit-cards",
+      "status": 200,
+      "final_url": "https://www.patelco.org/credit-cards-and-loans/credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "patelco-points-rewards",
+      "url": "https://www.patelco.org/wp-content/uploads/2023/04/Points-terms-conditions.pdf",
+      "status": 200,
+      "final_url": "https://www.patelco.org/wp-content/uploads/2023/04/Points-terms-conditions.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "patelco-progress-student",
+      "url": "https://www.patelco.org/credit-cards-and-loans/credit-cards",
+      "status": 200,
+      "final_url": "https://www.patelco.org/credit-cards-and-loans/credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "patelco-progress-student",
+      "url": "https://www.patelco.org/wp-content/uploads/2023/04/Progress-student-terms-conditions.pdf",
+      "status": 200,
+      "final_url": "https://www.patelco.org/wp-content/uploads/2023/04/Progress-student-terms-conditions.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "patelco-pure",
+      "url": "https://www.patelco.org/credit-cards-and-loans/credit-cards",
+      "status": 200,
+      "final_url": "https://www.patelco.org/credit-cards-and-loans/credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "patelco-pure",
+      "url": "https://www.patelco.org/wp-content/uploads/2023/04/Pure-terms-conditions.pdf",
+      "status": 200,
+      "final_url": "https://www.patelco.org/wp-content/uploads/2023/04/Pure-terms-conditions.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "patelco-pure-secured",
+      "url": "https://www.patelco.org/credit-cards-and-loans/credit-cards",
+      "status": 200,
+      "final_url": "https://www.patelco.org/credit-cards-and-loans/credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "patelco-pure-secured",
+      "url": "https://www.patelco.org/wp-content/uploads/2023/04/Pure-secured-terms-conditions.pdf",
+      "status": 200,
+      "final_url": "https://www.patelco.org/wp-content/uploads/2023/04/Pure-secured-terms-conditions.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "penfed-gold-visa",
+      "url": "https://www.penfed.org/credit-cards/gold-visa",
+      "status": 403,
+      "final_url": "https://www.penfed.org/credit-cards/gold-visa",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "penfed-pathfinder-rewards",
+      "url": "https://www.penfed.org/credit-cards/pathfinder-rewards-visa",
+      "status": 403,
+      "final_url": "https://www.penfed.org/credit-cards/pathfinder-rewards-visa",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "penfed-platinum-rewards",
+      "url": "https://www.penfed.org/credit-cards/platinum-rewards-visa",
+      "status": 403,
+      "final_url": "https://www.penfed.org/credit-cards/platinum-rewards-visa",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "penfed-power-cash-rewards",
+      "url": "https://www.penfed.org/credit-cards/power-cash-rewards-visa",
+      "status": 403,
+      "final_url": "https://www.penfed.org/credit-cards/power-cash-rewards-visa",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "petal-1-visa",
+      "url": "https://www.petalcard.com/petal-1",
+      "status": 200,
+      "final_url": "https://www.petalcard.com/petal-1",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "petal-2-visa",
+      "url": "https://www.petalcard.com/petal-2",
+      "status": 200,
+      "final_url": "https://www.petalcard.com/petal-2",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "pnc-cash-rewards-visa",
+      "url": "https://www.pnc.com/en/personal-banking/banking/credit-cards/pnc-cash-rewards-visa-credit-card.html",
+      "status": null,
+      "error": "timeout"
+    },
+    {
+      "card_id": "pnc-core-visa",
+      "url": "https://www.pnc.com/en/personal-banking/banking/credit-cards.html",
+      "status": null,
+      "error": "timeout"
+    },
+    {
+      "card_id": "pnc-points-visa",
+      "url": "https://www.pnc.com/en/personal-banking/banking/credit-cards.html",
+      "status": null,
+      "error": "timeout"
+    },
+    {
+      "card_id": "psecu-classic",
+      "url": "https://www.psecu.com/credit-cards/choose",
+      "status": 200,
+      "final_url": "https://www.psecu.com/credit-cards/choose",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "psecu-classic",
+      "url": "https://www.psecu.com/credit-cards/classic-card",
+      "status": 200,
+      "final_url": "https://www.psecu.com/credit-cards/classic-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "psecu-classic",
+      "url": "https://www.psecu.com/hubfs/-/media/files/pdf/credit-services/3902.pdf",
+      "status": 200,
+      "final_url": "https://www.psecu.com/hubfs/-/media/files/pdf/credit-services/3902.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "psecu-founders-rewards",
+      "url": "https://www.psecu.com/credit-cards/choose",
+      "status": 200,
+      "final_url": "https://www.psecu.com/credit-cards/choose",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "psecu-founders-rewards",
+      "url": "https://www.psecu.com/credit-cards/founders-rewards-card",
+      "status": 200,
+      "final_url": "https://www.psecu.com/credit-cards/founders-rewards-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "psecu-founders-rewards",
+      "url": "https://www.psecu.com/hubfs/-/media/files/pdf/services/3896.pdf",
+      "status": 200,
+      "final_url": "https://www.psecu.com/hubfs/-/media/files/pdf/services/3896.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "psecu-secured-visa",
+      "url": "https://www.psecu.com/credit-cards/choose",
+      "status": 200,
+      "final_url": "https://www.psecu.com/credit-cards/choose",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "psecu-secured-visa",
+      "url": "https://www.psecu.com/credit-cards/secured-visa-card",
+      "status": 200,
+      "final_url": "https://www.psecu.com/credit-cards/secured-visa-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "rei-co-op-mastercard",
+      "url": "https://www.capitalone.com/credit-cards/rei/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/rei/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "robinhood-platinum",
+      "url": "https://robinhood.com/us/en/creditcard/platinum/",
+      "status": 200,
+      "final_url": "https://robinhood.com/us/en/creditcard/platinum/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "schoolsfirst-inspire",
+      "url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/better-than-average/",
+      "status": 200,
+      "final_url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/better-than-average/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "schoolsfirst-inspire",
+      "url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/inspire-mastercard/",
+      "status": 200,
+      "final_url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/inspire-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "schoolsfirst-rewards",
+      "url": "https://www.schoolsfirstfcu.org/disclosures/cc-rewards-schumer/",
+      "status": 200,
+      "final_url": "https://www.schoolsfirstfcu.org/disclosures/cc-rewards-schumer/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "schoolsfirst-rewards",
+      "url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/rewards-mastercard/",
+      "status": 200,
+      "final_url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/rewards-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "schoolsfirst-school-employee",
+      "url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/better-than-average/",
+      "status": 200,
+      "final_url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/better-than-average/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "schoolsfirst-school-employee",
+      "url": "https://www.schoolsfirstfcu.org/products/just-for-school-employees/credit-card/",
+      "status": 200,
+      "final_url": "https://www.schoolsfirstfcu.org/products/just-for-school-employees/credit-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "schoolsfirst-share-secured",
+      "url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/better-than-average/",
+      "status": 200,
+      "final_url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/better-than-average/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "schoolsfirst-share-secured",
+      "url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/share-secured-mastercard/",
+      "status": 200,
+      "final_url": "https://www.schoolsfirstfcu.org/products/credit-cards-personal-loans/credit-cards/share-secured-mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "sofi-credit",
+      "url": "https://www.sofi.com/card/terms?cardType=c",
+      "status": 200,
+      "final_url": "https://www.sofi.com/card/terms?cardType=c",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "sofi-credit",
+      "url": "https://www.sofi.com/credit-card/unlimited/",
+      "status": 200,
+      "final_url": "https://www.sofi.com/credit-card/unlimited/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "sofi-essential",
+      "url": "https://support.sofi.com/hc/en-us/articles/sofi-credit-card-rewards-and-additional-benefits",
+      "status": 200,
+      "final_url": "https://support.sofi.com/hc/en-us/articles/sofi-credit-card-rewards-and-additional-benefits",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "sofi-essential",
+      "url": "https://www.sofi.com/card/rewards?cardType=a",
+      "status": 200,
+      "final_url": "https://www.sofi.com/card/rewards?cardType=a",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "sofi-essential",
+      "url": "https://www.sofi.com/card/terms?cardType=a",
+      "status": 200,
+      "final_url": "https://www.sofi.com/card/terms?cardType=a",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "sofi-essential",
+      "url": "https://www.sofi.com/credit-card/essential/",
+      "status": 200,
+      "final_url": "https://www.sofi.com/credit-card/essential/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "soma-mastercard",
+      "url": "https://uapply.syf.com/cs/groups/public/documents/et_tcdoc/e091638.html",
+      "status": 200,
+      "final_url": "https://uapply.syf.com/cs/groups/public/documents/et_tcdoc/e091638.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "soma-mastercard",
+      "url": "https://www.synchrony.com/partner/soma",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/soma",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "southwest-rapid-rewards-plus",
+      "url": "https://creditcards.chase.com/travel-credit-cards/southwest/plus",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/southwest/plus",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "southwest-rapid-rewards-plus",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63968.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63968.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "southwest-rapid-rewards-premier",
+      "url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier",
+      "status": 200,
+      "final_url": "https://creditcards.chase.com/travel-credit-cards/southwest/premier",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "southwest-rapid-rewards-premier",
+      "url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63993.html",
+      "status": 200,
+      "final_url": "https://sites.chase.com/services/creatives/pricingandterms.html/content/dam/pricingandterms/LGC63993.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "southwest-rapid-rewards-premier",
+      "url": "https://www.swamedia.com/news-and-stories/news-release/chase-and-southwest-airlines-introduce-new-benefits-on-southwest-rapid-rewards-c-MC7BWJWDE2MZA5DLJDR7CI2FM7JE",
+      "status": 200,
+      "final_url": "https://www.swamedia.com/news-and-stories/news-release/chase-and-southwest-airlines-introduce-new-benefits-on-southwest-rapid-rewards-c-MC7BWJWDE2MZA5DLJDR7CI2FM7JE",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "spirit-airlines-mastercard",
+      "url": "https://www.bankofamerica.com/credit-cards/products/spirit-airlines-credit-card/",
+      "status": 200,
+      "final_url": "https://www.bankofamerica.com/credit-cards/",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "spirit-airlines-mastercard",
+      "url": "https://www.usatoday.com/story/money/2026/05/04/spirit-airlines-free-spirit-credit-card/89931545007/",
+      "status": 402,
+      "final_url": "https://www.usatoday.com/story/money/2026/05/04/spirit-airlines-free-spirit-credit-card/89931545007/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "state-farm-cash-medallion",
+      "url": "https://www.statefarm.com/finances/banking/credit-cards",
+      "status": 401,
+      "final_url": "https://www.statefarm.com/finances/banking/credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "synchrony-amazon-prime-store-card",
+      "url": "https://www.amazon.com/Synchrony-Bank-Amazon-com-Store-Card/dp/B008A0GNA8",
+      "status": 200,
+      "final_url": "https://www.amazon.com/Synchrony-Bank-Amazon-com-Store-Card/dp/B008A0GNA8",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-amazon-store",
+      "url": "https://www.synchrony.com/amazon",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/amazon",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-care-credit-rewards-mastercard",
+      "url": "https://www.carecredit.com/mastercard/",
+      "status": 200,
+      "final_url": "https://www.carecredit.com/mastercard/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-carecredit-card",
+      "url": "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e073098.html",
+      "status": 200,
+      "final_url": "https://apply.syf.com/cs/groups/public/documents/et_tcdoc/e073098.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-carecredit-card",
+      "url": "https://www.carecredit.com/",
+      "status": 200,
+      "final_url": "https://www.carecredit.com/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-carecredit-card",
+      "url": "https://www.carecredit.com/howcarecreditworks/prospective/",
+      "status": 200,
+      "final_url": "https://www.carecredit.com/howcarecreditworks/prospective/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-paypal-cashback-mastercard",
+      "url": "https://www.paypal.com/us/digital-wallet/manage-money/paypal-cashback-mastercard",
+      "status": 403,
+      "final_url": "https://www.paypal.com/us/digital-wallet/manage-money/paypal-cashback-mastercard",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "synchrony-premier-world-mastercard",
+      "url": "https://www.synchrony.com/partner/synchrony-mastercards",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/synchrony-mastercards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-premier-world-mastercard",
+      "url": "https://www.synchronycredit.com/essimages/cs/groups/ess_webasset/dualcard/@tru/en/promohtmls/ess048627.html",
+      "status": 200,
+      "final_url": "https://www.synchronycredit.com/essimages/cs/groups/ess_webasset/dualcard/@tru/en/promohtmls/ess048627.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-sams-club-mastercard",
+      "url": "https://www.synchrony.com/partner/sams-club",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/sams-club",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-verizon-visa",
+      "url": "https://www.synchrony.com/partner/verizon",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/verizon",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "synchrony-verizon-visa",
+      "url": "https://www.verizon.com/financial-services/verizon-visa-card/",
+      "status": 200,
+      "final_url": "https://www.verizon.com/financial-services/verizon-visa-card/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "t-mobile-visa",
+      "url": "https://www.capitalone.com/credit-cards/t-mobile/",
+      "status": 200,
+      "final_url": "https://www.capitalone.com/credit-cards/t-mobile/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "target-circle-card",
+      "url": "https://www.target.com/circlecard",
+      "status": 200,
+      "final_url": "https://www.target.com/circlecard",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "target-circle-card",
+      "url": "https://www.target.com/circlecard/credit-rates-and-fees",
+      "status": 200,
+      "final_url": "https://www.target.com/circlecard/credit-rates-and-fees",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-biz-solutions-credit",
+      "url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/business-solutions-terms-en.pdf",
+      "status": 200,
+      "final_url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/business-solutions-terms-en.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-biz-solutions-credit",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/business-solutions-credit-card",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards/business-solutions-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-cash-credit",
+      "url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/tdcash-personal-terms-en.pdf",
+      "status": 200,
+      "final_url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/tdcash-personal-terms-en.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-cash-credit",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-cash-credit",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/cash-card",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards/cash-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-cash-secured",
+      "url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/secured-personal-terms-en.pdf",
+      "status": 200,
+      "final_url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/secured-personal-terms-en.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-cash-secured",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/secured-credit-card",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards/secured-credit-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-clear",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/clear",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards/clear",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-clear",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/compare-cards?prod_ids=en_cc_101%2Cen_cc_102%2Cen_cc_106",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards/compare-cards?prod_ids=en_cc_101%2Cen_cc_102%2Cen_cc_106",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-double-up-credit",
+      "url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/tddoubleup-personal-terms-en.pdf",
+      "status": 200,
+      "final_url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/tddoubleup-personal-terms-en.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-double-up-credit",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/double-up",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards/double-up",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-first-class-visa-signature",
+      "url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/firstclass-personal-terms-en.pdf",
+      "status": 200,
+      "final_url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/firstclass-personal-terms-en.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-first-class-visa-signature",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/first-class-card",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards/first-class-card",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-flexpay",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/compare-cards?prod_ids=en_cc_101%2Cen_cc_102%2Cen_cc_106",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards/compare-cards?prod_ids=en_cc_101%2Cen_cc_102%2Cen_cc_106",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "td-flexpay",
+      "url": "https://www.td.com/us/en/personal-banking/credit-cards/flex-pay",
+      "status": 200,
+      "final_url": "https://www.td.com/us/en/personal-banking/credit-cards/flex-pay",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "truist-enjoy-beyond",
+      "url": "https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-beyond-credit-card-disclosure.pdf",
+      "status": 200,
+      "final_url": "https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-beyond-credit-card-disclosure.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "truist-enjoy-beyond",
+      "url": "https://www.truist.com/credit-cards/enjoy-beyond",
+      "status": 200,
+      "final_url": "https://www.truist.com/credit-cards/enjoy-beyond",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "truist-enjoy-cash",
+      "url": "https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-cash-credit-card-disclosure.pdf",
+      "status": 200,
+      "final_url": "https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-cash-credit-card-disclosure.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "truist-enjoy-cash",
+      "url": "https://www.truist.com/credit-cards/enjoy-cash",
+      "status": 200,
+      "final_url": "https://www.truist.com/credit-cards/enjoy-cash",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "truist-enjoy-cash-secured",
+      "url": "https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-cash-secured-credit-card-disclosure.pdf",
+      "status": 200,
+      "final_url": "https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/credit-card/truist-enjoy-cash-secured-credit-card-disclosure.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "truist-enjoy-cash-secured",
+      "url": "https://www.truist.com/credit-cards",
+      "status": 200,
+      "final_url": "https://www.truist.com/credit-cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "truist-enjoy-cash-secured",
+      "url": "https://www.truist.com/credit-cards/enjoy-cash-secured",
+      "status": 200,
+      "final_url": "https://www.truist.com/credit-cards/enjoy-cash-secured",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "tsc-credit-cards",
+      "url": "https://citiretailservices.citibankonline.com/apply/tractor-supply-credit-card?app=UNSOL&siteId=PLCN_TRACTORSUPPLY&sc=03201#tnc",
+      "status": 200,
+      "final_url": "https://citiretailservices.citibankonline.com/apply/tractor-supply-credit-card?app=UNSOL&siteId=PLCN_TRACTORSUPPLY&sc=03201",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "tsc-credit-cards",
+      "url": "https://www.citi.com/credit-cards/citi-tractor-supply-credit-cards?category=retail-store-credit-cards&afc=167",
+      "status": 200,
+      "final_url": "https://www.citi.com/credit-cards/citi-tractor-supply-credit-cards?category=retail-store-credit-cards&afc=167",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "upgrade-triple-cash-rewards-visa",
+      "url": "https://www.cardratings.com/credit-card/upgrade-triple-cash-rewards-visa.html",
+      "status": 200,
+      "final_url": "https://www.cardratings.com/credit-card/upgrade-triple-cash-rewards-visa.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "upgrade-triple-cash-rewards-visa",
+      "url": "https://www.upgrade.com/credit-card/onecard-essentials/",
+      "status": 200,
+      "final_url": "https://www.upgrade.com/credit-card/onecard-essentials/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "upgrade-triple-cash-rewards-visa",
+      "url": "https://www.upgrade.com/upgrade-card/triple-cash/",
+      "status": 200,
+      "final_url": "https://www.upgrade.com/credit-card/onecard-essentials/",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-altitude-connect",
+      "url": "https://onboarding.usbank.com/prca-web/credit-cards/standalone/offer-terms-and-conditions?experience=terms-and-conditions&locationCode=18569&offerId=8BB5BD89H1&sourceCode=88416",
+      "status": 200,
+      "final_url": "https://onboarding.usbank.com/prca-web/credit-cards/standalone/offer-terms-and-conditions?experience=terms-and-conditions&locationCode=18569&offerId=8BB5BD89H1&sourceCode=88416",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-altitude-connect",
+      "url": "https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-altitude-go",
+      "url": "https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards/altitude-go-visa-signature-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-altitude-go-secured",
+      "url": "https://onboarding.usbank.com/gateway/partner/credit-card/begin?locationCode=18569&offerId=B2MPW77HH7&sourceCode=88242&page=terms",
+      "status": 200,
+      "final_url": "https://onboarding.usbank.com/prca-web/credit-cards/standalone?flowId=terms&locationCode=18569&offerId=B2MPW77HH7&sourceCode=88242",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-altitude-go-secured",
+      "url": "https://www.usbank.com/credit-cards/altitude-go-secured-visa-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards/altitude-go-secured-visa-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-altitude-reserve",
+      "url": "https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits",
+      "status": 200,
+      "final_url": "https://rewards.usbank.com/benefits/card/AltitudeReserveBenefits",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-altitude-reserve",
+      "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards.html",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-amazon-business",
+      "url": "https://www.americanexpress.com/us/customer-service/faq.amazon-program-update.html",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/customer-service/faq.amazon-program-update.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-amazon-business",
+      "url": "https://www.usbank.com/business-banking/business-credit-cards/amazon-business-credit-cards.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/business-banking/business-credit-cards/amazon-business-credit-cards.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-biz-altitude-connect",
+      "url": "https://www.usbank.com/business-banking/business-credit-cards/business-altitude-connect-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/business-banking/business-credit-cards/business-altitude-connect-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-biz-essentials",
+      "url": "https://onboarding.usbank.com/prca-web/credit-cards/standalone/offer-terms-and-conditions?experience=terms-and-conditions&locationCode=8069&offerId=655BX1B58G&sourceCode=88637",
+      "status": 200,
+      "final_url": "https://onboarding.usbank.com/prca-web/credit-cards/standalone/offer-terms-and-conditions?experience=terms-and-conditions&locationCode=8069&offerId=655BX1B58G&sourceCode=88637",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-biz-essentials",
+      "url": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-biz-triple-cash",
+      "url": "https://www.usbank.com/business-banking/business-credit-cards/business-triple-cash-back-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/business-banking/business-credit-cards/business-triple-cash-back-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-business-essentials-plus",
+      "url": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-plus-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/business-banking/business-credit-cards/business-essentials-plus-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-cash-plus",
+      "url": "https://rewards.usbank.com/benefits/card/CashPlusBenefits/program-rules?cardType=V",
+      "status": 200,
+      "final_url": "https://rewards.usbank.com/benefits/card/CashPlusBenefits/program-rules?cardType=V",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-cash-plus",
+      "url": "https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards/cash-plus-visa-signature-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-cash-plus-secured",
+      "url": "https://onboarding.usbank.com/gateway/partner/credit-card/begin?locationCode=8069&offerId=27PPH4GHG8&sourceCode=88239&page=terms",
+      "status": 200,
+      "final_url": "https://onboarding.usbank.com/prca-web/credit-cards/standalone?flowId=terms&locationCode=8069&offerId=27PPH4GHG8&sourceCode=88239",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-cash-plus-secured",
+      "url": "https://www.usbank.com/credit-cards/cash-plus-secured-visa-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards/cash-plus-secured-visa-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-harley-davidson",
+      "url": "https://www.h-dvisa.com/credit/harley-davidson-visa-signature-credit.do",
+      "status": 200,
+      "final_url": "https://www.h-dvisa.com/credit/harley-davidson-visa-signature-credit.do",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-harley-davidson",
+      "url": "https://www.usbank.com/credit-cards/co-branded-credit-cards.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards/co-branded-credit-cards.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-prime-business",
+      "url": "https://www.americanexpress.com/us/customer-service/faq.amazon-program-update.html",
+      "status": 200,
+      "final_url": "https://www.americanexpress.com/us/customer-service/faq.amazon-program-update.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-prime-business",
+      "url": "https://www.usbank.com/business-banking/business-credit-cards/amazon-business-credit-cards.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/business-banking/business-credit-cards/amazon-business-credit-cards.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-shopper-cash-rewards",
+      "url": "https://www.usbank.com/credit-cards.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-shopper-cash-rewards",
+      "url": "https://www.usbank.com/credit-cards/shopper-cash-rewards-visa-signature-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards.html",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "us-bank-smartly",
+      "url": "https://www.usbank.com/credit-cards/bank-smartly-visa-signature-credit-card.html",
+      "status": 200,
+      "final_url": "https://www.usbank.com/credit-cards/bank-smartly-visa-signature-credit-card.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "varo-believe",
+      "url": "https://prod-cdn.varomoney.com/agreements/CASHBACK_PROGRAM_AGREEMENT.pdf",
+      "status": 200,
+      "final_url": "https://prod-cdn.varomoney.com/agreements/CASHBACK_PROGRAM_AGREEMENT.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "varo-believe",
+      "url": "https://prod-cdn.varomoney.com/agreements/CHARGE_CARD_AGREEMENT.pdf",
+      "status": 200,
+      "final_url": "https://prod-cdn.varomoney.com/agreements/CHARGE_CARD_AGREEMENT.pdf",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "varo-believe",
+      "url": "https://www.varomoney.com/credit-builder/",
+      "status": 200,
+      "final_url": "https://www.varomoney.com/credit-builder/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "venmo-card",
+      "url": "https://venmo.com/about/creditcard",
+      "status": 200,
+      "final_url": "https://venmo.com/about/creditcard",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "walgreens-mastercard",
+      "url": "https://www.synchrony.com/partner/walgreens",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/walgreens",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-active-cash",
+      "url": "https://creditcards.wellsfargo.com/active-cash-credit-card/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/active-cash-credit-card/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-active-cash",
+      "url": "https://www.wellsfargo.com/credit-cards/documents/active-cash-terms/",
+      "status": 200,
+      "final_url": "https://www.wellsfargo.com/credit-cards/documents/active-cash-terms/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-attune",
+      "url": "https://creditcards.wellsfargo.com/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-attune",
+      "url": "https://creditcards.wellsfargo.com/attune-credit-card/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/?sub_channel=WEB&vendor_code=WF",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-autograph",
+      "url": "https://creditcards.wellsfargo.com/autograph-visa-credit-card/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/autograph-visa-credit-card/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-autograph",
+      "url": "https://www.wellsfargo.com/credit-cards/documents/autograph-visa-terms/?FPID=012988I6P10000&product_code=CC&subproduct_code=AU&cx_nm=CXNAME_CSMPD_CG&sub_channel=WEB&vendor_code=WF&lp_cx_nm=CXNAME_CSMDUAL&utm_medium=www-redirect&utm_source=credit-cards--autograph-visa--terms",
+      "status": 200,
+      "final_url": "https://www.wellsfargo.com/credit-cards/documents/autograph-visa-terms/?FPID=012988I6P10000&product_code=CC&subproduct_code=AU&cx_nm=CXNAME_CSMPD_CG&sub_channel=WEB&vendor_code=WF&lp_cx_nm=CXNAME_CSMDUAL&utm_medium=www-redirect&utm_source=credit-cards--autograph-visa--terms",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-autograph-journey",
+      "url": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/autograph-journey-visa-credit-card/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-autograph-journey",
+      "url": "https://www.wellsfargo.com/credit-cards/documents/autograph-journey-visa-terms/?FPID=0127E1I0P10000&product_code=CC&subproduct_code=MT&cx_nm=CXNAME_CSMPD_CG&sub_channel=WEB&vendor_code=WF&lp_cx_nm=CXNAME_CSMDUAL&utm_medium=www-redirect&utm_source=credit-cards--autograph-journey-visa--terms",
+      "status": 200,
+      "final_url": "https://www.wellsfargo.com/credit-cards/documents/autograph-journey-visa-terms/?FPID=0127E1I0P10000&product_code=CC&subproduct_code=MT&cx_nm=CXNAME_CSMPD_CG&sub_channel=WEB&vendor_code=WF&lp_cx_nm=CXNAME_CSMDUAL&utm_medium=www-redirect&utm_source=credit-cards--autograph-journey-visa--terms",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-choice-privileges",
+      "url": "https://creditcards.wellsfargo.com/choice-hotels-privileges-select-mastercard/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/choice-hotels-privileges-select-mastercard/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-choice-privileges",
+      "url": "https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/wells-fargo-choice-privileges-credit-cards/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-choice-privileges",
+      "url": "https://media.choicehotels.com/2025-07-30-Choice-Privileges-R-Select-Mastercard-R-Named-one-of-MONEY-coms-2025-Best-Credit-Cards",
+      "status": 403,
+      "final_url": "https://media.choicehotels.com/2025-07-30-Choice-Privileges-R-Select-Mastercard-R-Named-one-of-MONEY-coms-2025-Best-Credit-Cards",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": true
+    },
+    {
+      "card_id": "wells-fargo-one-key",
+      "url": "https://creditcards.wellsfargo.com/one-key-credit-card/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/one-key-credit-card/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-one-key-plus",
+      "url": "https://creditcards.wellsfargo.com/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-one-key-plus",
+      "url": "https://creditcards.wellsfargo.com/one-key-plus-credit-card/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/?sub_channel=WEB&vendor_code=WF",
+      "same_page": false,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-reflect",
+      "url": "https://creditcards.wellsfargo.com/reflect-visa-credit-card/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/reflect-visa-credit-card/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-signify-biz-cash",
+      "url": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/",
+      "status": 200,
+      "final_url": "https://creditcards.wellsfargo.com/business-credit-cards/signify-business-cash-credit-card/?sub_channel=WEB&vendor_code=WF",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "wells-fargo-signify-biz-cash",
+      "url": "https://www.wellsfargo.com/biz/business-credit/credit-cards/signify-business-cash-credit-card-terms-conditions/",
+      "status": 200,
+      "final_url": "https://www.wellsfargo.com/biz/business-credit/credit-cards/signify-business-cash-credit-card-terms-conditions/",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "whbm-mastercard",
+      "url": "https://uapply.syf.com/cs/groups/public/documents/et_tcdoc/e091629.html",
+      "status": 200,
+      "final_url": "https://uapply.syf.com/cs/groups/public/documents/et_tcdoc/e091629.html",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    },
+    {
+      "card_id": "whbm-mastercard",
+      "url": "https://www.synchrony.com/partner/whbm",
+      "status": 200,
+      "final_url": "https://www.synchrony.com/partner/whbm",
+      "same_page": true,
+      "soft_404": false,
+      "blocked": false
+    }
+  ]
+}
