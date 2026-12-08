@@ -2656,5 +2656,11 @@
     "sources": {
       "official": "https://www.aaa.com/AAA/common/bread/"
     }
+  },
+  "aaa-travel-advantage": {
+    "issuer": "comenity",
+    "sources": {
+      "official": "https://www.aaa.com/AAA/common/bread/"
+    }
   }
 }

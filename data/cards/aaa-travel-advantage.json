@@ -1,0 +1,70 @@
+{
+  "card_id": "aaa-travel-advantage",
+  "name": "AAA Travel Advantage Visa Signature® Credit Card",
+  "issuer": "Comenity Capital Bank",
+  "network": "visa",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 0,
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 100,
+    "point_program": "AAA Travel Advantage",
+    "description": "$100 statement credit after spending $1,000 in the first 90 days of account opening.",
+    "last_verified": "2026-12-07",
+    "spending_requirement": 1000,
+    "time_period_months": 3
+  },
+  "earning_rates": [
+    {
+      "category": "Gas and EV charging stations",
+      "rate": 5,
+      "notes": "Maximum $350 cash back annually in the 5% category; then 1% in that category."
+    },
+    {
+      "category": "Travel, restaurants, grocery stores and AAA",
+      "rate": 3,
+      "notes": "Cash back; category and merchant-code exclusions apply."
+    },
+    {
+      "category": "All other purchases",
+      "rate": 1,
+      "notes": "Cash back."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "no-annual-fee",
+    "no-foreign-transaction-fee"
+  ],
+  "recurring_credits": [],
+  "sources": [
+    {
+      "url": "https://www.aaa.com/AAA/common/bread/",
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:49:00.206594-08:00 (America/Los_Angeles). \"$0 annual fee\"; \"0% foreign transaction fees\"; \"AAA Travel Advantage Visa Signature Credit Card\"; \"$100 statement credit after you spend $1,000 on your AAA Visa Signature ® credit card in the first 90 days of account opening!\"; \"Maximum of $350 USD in cash back in a calendar year on the 5% category, and earn 1% cash back on all net eligible purchases thereafter.\"."
+    },
+    {
+      "url": "https://d.comenity.net/legaldocs/traveladvantagesig/legal-documents/cca",
+      "notes": "Official full GET HTTP 200, 2026-12-07T16:02:33.416173-08:00 (America/Los_Angeles). \"Annual Fee None\"; \"Foreign Transaction\"; \"None\"."
+    }
+  ],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "Maximum $350 cash back annually in the 5% category; then 1% in that category. AAA membership is not required. Cash back expires five years after posting. No recommended credit tier confirmed."
+}
