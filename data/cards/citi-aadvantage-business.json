@@ -1,0 +1,74 @@
+{
+  "card_id": "citi-aadvantage-business",
+  "name": "Citi® / AAdvantage Business™ World Elite Mastercard®",
+  "issuer": "Citi",
+  "network": "mastercard",
+  "annual_fee": 99,
+  "foreign_transaction_fee": 0,
+  "welcome_offer": {
+    "bonus_points": 75000,
+    "point_program": "American Airlines AAdvantage",
+    "description": "75,000 AAdvantage bonus miles after $5,000 in purchases within the first 5 months; Citi 48-month bonus/conversion eligibility restriction applies.",
+    "last_verified": "2026-12-07",
+    "spending_requirement": 5000,
+    "time_period_months": 5
+  },
+  "earning_rates": [
+    {
+      "category": "American Airlines purchases",
+      "rate": 2,
+      "notes": "AAdvantage miles per dollar on eligible purchases."
+    },
+    {
+      "category": "Car rental merchants and gas stations",
+      "rate": 2,
+      "notes": "AAdvantage miles per dollar."
+    },
+    {
+      "category": "Telecommunications, cable and satellite providers",
+      "rate": 2,
+      "notes": "AAdvantage miles per dollar."
+    },
+    {
+      "category": "All other purchases",
+      "rate": 1,
+      "notes": "AAdvantage miles per dollar."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "no-foreign-transaction-fee",
+    "business"
+  ],
+  "recurring_credits": [],
+  "sources": [
+    {
+      "url": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card",
+      "notes": "Official full GET HTTP 200, rendered with system Chrome, 2026-12-07T16:04:22.236188-08:00 (America/Los_Angeles). \"Earn 75,000 AAdvantage® bonus miles\"; \"after $5,000 in purchases within the first 5 months of account opening.\"; \"Annual Fee1 $99 Waived for the first year.\". Review-fix evidence: Official full GET HTTP 200, 2026-12-07T16:17:05.009677-08:00 (America/Los_Angeles). \"Earn 2 AAdvantage ® miles for your business on every $1 spent on eligible American Airlines purchases\"; \"Earn 2 AAdvantage ® miles for your business on every $1 spent at telecommunications merchants and cable and satellite providers\". Official full GET HTTP 200, 2026-12-07T15:59:29.172926-08:00 (America/Los_Angeles). \"No foreign transaction fees\"; \"Earn 2 AAdvantage ® miles for your business on every $1 spent at car rental merchants and gas stations\"; \"Earn 1 AAdvantage ® mile for your business on every $1 spent on all other purchases\"."
+    },
+    {
+      "url": "https://online.citi.com/US/nga/cards/displayterms?app=UNSOL&HKOP=28469e9e7a0ca39f048a942a09b5df437463a0896c800dc4f6461fedeca7dd02",
+      "notes": "Official full GET HTTP 200, rendered with system Chrome, 2026-12-07T16:05:18.204072-08:00 (America/Los_Angeles). \"Annual Fee $99. However, the annual fee is waived for the first 12 months.\"; \"Foreign Purchase Transaction None\"."
+    }
+  ],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "Annual fee waived for the first year. Business card. Bonus eligibility subject to Citi’s 48-month new-account bonus/conversion restriction. No recommended credit tier confirmed."
+}

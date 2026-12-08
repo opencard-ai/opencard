@@ -1,0 +1,67 @@
+{
+  "card_id": "llbean-mastercard",
+  "name": "L.L.Bean® Mastercard®",
+  "issuer": "Citi",
+  "network": "mastercard",
+  "annual_fee": 0,
+  "foreign_transaction_fee": 3,
+  "welcome_offer": {
+    "bonus_points": 0,
+    "estimated_value": 0,
+    "point_program": "L.L.Bean Mastercard Cardmember Rewards Program",
+    "description": "20% off at L.L.Bean upon approval; discount offer, not a fixed cash or points bonus.",
+    "last_verified": "2026-12-07"
+  },
+  "earning_rates": [
+    {
+      "category": "L.L.Bean purchases",
+      "rate": 5,
+      "notes": "Bean Bucks percentage; eligible U.S. L.L.Bean stores, website and phone orders."
+    },
+    {
+      "category": "Restaurants",
+      "rate": 2,
+      "notes": "Bean Bucks percentage; some bakeries and in-store cafes earn 1% based on merchant coding."
+    },
+    {
+      "category": "All other purchases",
+      "rate": 1,
+      "notes": "Bean Bucks percentage; exclusions include foreign-currency purchases and business purchases."
+    }
+  ],
+  "annual_credits": [],
+  "travel_benefits": {
+    "lounge_access": [],
+    "hotel_status": [],
+    "other_benefits": []
+  },
+  "insurance": {
+    "rental_insurance": null,
+    "trip_delay": null,
+    "purchase_protection": null,
+    "extended_warranty": null,
+    "trip_cancellation": null,
+    "return_protection": null
+  },
+  "tags": [
+    "no-annual-fee"
+  ],
+  "recurring_credits": [],
+  "sources": [
+    {
+      "url": "https://www.citi.com/credit-cards/citi-llbean-credit-card",
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:59:29.167362-08:00 (America/Los_Angeles). \"Get 20% Off At L.L.Bean upon approval\"; \"5% at L.L.Bean, 2% at restaurants, 1% all other purchases\"."
+    },
+    {
+      "url": "https://citiretailservices.citibankonline.com/apply/ll-bean-credit-card?app=UNSOL&siteId=PLCN_LLBEAN&sc=07603#tnc",
+      "notes": "Official full GET HTTP 200, rendered with system Chrome, 2026-12-07T16:04:27.344177-08:00 (America/Los_Angeles). \"Annual Fees None\"; \"Foreign Purchase Transaction 3% of each purchase transaction in US dollars.\"; \"Bean Bucks are not earned on foreign currency purchases\"."
+    }
+  ],
+  "last_updated": "2026-12-07",
+  "hotel_program": null,
+  "application_rules": {
+    "rules": []
+  },
+  "last_verified": "2026-12-07",
+  "notes": "One Bean Buck equals $1 toward L.L.Bean purchases; rewards are not cash. 20% off at L.L.Bean upon approval, subject to offer terms. No recommended credit tier confirmed."
+}

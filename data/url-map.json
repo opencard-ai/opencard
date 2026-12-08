@@ -2626,5 +2626,65 @@
     "sources": {
       "official": "https://www.citi.com/credit-cards/citi-att-pointsplus-credit-card"
     }
+  },
+  "chicos-mastercard": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/chicos"
+    }
+  },
+  "soma-mastercard": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/soma"
+    }
+  },
+  "whbm-mastercard": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/whbm"
+    }
+  },
+  "at-home-design-rewards": {
+    "issuer": "synchrony",
+    "sources": {
+      "official": "https://www.synchrony.com/partner/athome"
+    }
+  },
+  "aaa-daily-advantage": {
+    "issuer": "comenity",
+    "sources": {
+      "official": "https://www.aaa.com/AAA/common/bread/"
+    }
+  },
+  "aaa-travel-advantage": {
+    "issuer": "comenity",
+    "sources": {
+      "official": "https://www.aaa.com/AAA/common/bread/"
+    }
+  },
+  "myacademy-rewards-mastercard": {
+    "issuer": "comenity",
+    "sources": {
+      "official": "https://www.academy.com/myacademy-rewards-credit-card"
+    }
+  },
+  "llbean-mastercard": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/citi-llbean-credit-card"
+    }
+  },
+  "dillards-mastercard": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/dillards-credit-cards"
+    }
+  },
+  "citi-aadvantage-business": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+    }
   }
 }
