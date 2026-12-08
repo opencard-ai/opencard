@@ -23,7 +23,47 @@ function mockStore() {
 const id = "chase-ink-biz-cash";
 const day = "2026-12-02";
 const context = (card_id = id) => ({ params: Promise.resolve({ card_id }) });
-const request = (headers: Record<string, string> = {}, method = "GET") => new Request("https://example.test/api/apply/chase-ink-biz-cash?url=https://untrusted.example", { headers, method });
+const request = (headers: Record<string, string> = {}, method = "GET") => new Request("https://example.test/api/apply/chase-ink-biz-cash?url=https://untrusted.example", { headers: { "user-agent": "Mozilla/5.0 Chrome/120.0 Safari/537.36", ...headers }, method });
+
+test("bot filtering affects counting only and fails open", async () => {
+  let scheduled = 0;
+  const handle = createApplyHandler(() => { scheduled++; }, async () => null);
+  const browsers = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1",
+    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36 Edg/120.0",
+    "Mozilla/5.0 (Linux; Android 14; SAMSUNG SM-S918B) AppleWebKit/537.36 SamsungBrowser/23.0 Chrome/115.0 Mobile Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36 OPR/105.0",
+    "Mozilla/5.0 (Linux; Android 11; CUBOT CHEETAH 2 Build/MRA58K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/101.0.4951.54 Mobile Safari/537.36",
+    "Mozilla/5.0 (Linux; Android 14; CUBOT; P80) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36 Instagram 300.0.0.0.0 Android",
+    "Mozilla/5.0 (Linux; Android 14; Curlphone UptimePro MonitorPlus UndiciPhone) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36",
+  ];
+  const baseline = await handle(request({ "user-agent": browsers[0] }), context());
+  assert.equal(scheduled, 1);
+  for (const ua of browsers.slice(1)) {
+    const response = await handle(request({ "user-agent": ua }), context());
+    assert.equal(response.status, baseline.status);
+    assert.deepEqual([...response.headers], [...baseline.headers]);
+  }
+  assert.equal(scheduled, browsers.length);
+  for (const ua of ["Googlebot/2.1", "bingbot/2.0", "GPTBot/1.0", "ClaudeBot/1.0", "AhrefsBot/1.0", "DotBot/1.0", "bot/1.0", "Twitterbot/1.0", "curl/8.0", "Java/17", "undici", "uptime/1.0", "monitor/1.0", "WhatsApp/2.0", "python-requests/2.31", "HeadlessChrome/120", "facebookexternalhit/1.1", "", "   ", null]) {
+    const req = ua === null ? new Request("https://example.test/api/apply/chase-ink-biz-cash") : request({ "user-agent": ua });
+    const response = await handle(req, context());
+    assert.equal(response.status, baseline.status);
+    assert.deepEqual([...response.headers], [...baseline.headers]);
+    assert.equal(await response.text(), await baseline.clone().text());
+    assert.equal(scheduled, browsers.length);
+  }
+  const throwing = request();
+  const originalGet = throwing.headers.get.bind(throwing.headers);
+  throwing.headers.get = name => { if (name.toLowerCase() === "user-agent") throw new Error("detection failure"); return originalGet(name); };
+  const response = await handle(throwing, context());
+  assert.equal(response.status, baseline.status);
+  assert.deepEqual([...response.headers], [...baseline.headers]);
+  assert.equal(scheduled, browsers.length + 1);
+});
 
 test("increments UTC card hash and refreshes 400-day TTL; rejects invalid ids and dates", async () => {
   const { store, calls } = mockStore();

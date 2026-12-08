@@ -2,6 +2,7 @@ import { getCardById, isClosedToNewApplicants } from "./cards";
 import { getCardLinks } from "./card-links";
 import { getAffiliateUrl, isValidAffiliateUrl } from "./affiliate";
 import { incrementApplyClick, isApplyCardId, type ApplyCounterFactory } from "./apply-clicks";
+import { isLikelyBotRequest } from "./apply-bot-filter";
 
 type Context = { params: Promise<{ card_id: string }> };
 type Schedule = (work: () => Promise<void>) => void;
@@ -20,7 +21,7 @@ export function createApplyHandler(schedule: Schedule, getStore?: ApplyCounterFa
     if (request.method === "GET" && !request.headers.has("rsc") && !request.headers.has("next-router-prefetch") &&
         !request.headers.get("purpose")?.toLowerCase().includes("prefetch") &&
         !request.headers.get("sec-purpose")?.toLowerCase().includes("prefetch") &&
-        request.headers.get("x-opencard-removed-render") !== "1") {
+        request.headers.get("x-opencard-removed-render") !== "1" && !isLikelyBotRequest(request.headers)) {
       try {
         schedule(() => incrementApplyClick(card_id, getStore));
       } catch { /* Scheduling failure must not prevent a valid redirect. */ }
