@@ -1170,7 +1170,7 @@
   "bloomingdales-card": {
     "issuer": "bloomingdales",
     "sources": {
-      "official": "https://www.bloomingdales.com/credit-card"
+      "official": "https://www.citi.com/credit-cards/bloomingdales-credit-cards"
     }
   },
   "macys-american-express": {
@@ -1446,7 +1446,7 @@
   "chase-slate": {
     "issuer": "chase",
     "sources": {
-      "official": "https://www.chase.com/slate"
+      "official": "https://creditcards.chase.com/balance-transfer-credit-cards/slate"
     }
   },
   "chase-freedom": {
