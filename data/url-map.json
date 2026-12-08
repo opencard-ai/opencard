@@ -2686,5 +2686,11 @@
     "sources": {
       "official": "https://www.usbank.com/business-banking/business-credit-cards/business-shield-credit-card.html"
     }
+  },
+  "citi-aadvantage-business": {
+    "issuer": "citi",
+    "sources": {
+      "official": "https://www.citi.com/credit-cards/citi-aadvantage-business-credit-card"
+    }
   }
 }
