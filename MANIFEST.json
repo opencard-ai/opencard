@@ -486,6 +486,41 @@
       "size": 2434
     },
     {
+      "path": "gsc/2026-12-07-daily.json",
+      "sha256": "dda64653552cc415225a6a6bf4cec3d8bc72785deca17f9c8e6e78abe0e9c35b",
+      "size": 8991
+    },
+    {
+      "path": "gsc/2026-12-07-daily.md",
+      "sha256": "6d074179a3cb2f6a77b151ce8cb5754e117815dce81468cdef77469995a3ed3f",
+      "size": 3526
+    },
+    {
+      "path": "gsc/2026-12-07-inspections.json",
+      "sha256": "e6637edffc3071619bc98fffa13b9095b6bcb98df9160414bcfe137659206f5f",
+      "size": 3747
+    },
+    {
+      "path": "gsc/2026-12-07-page-query.json",
+      "sha256": "921eea63665d4a78906c673608e9ba4fdbf018d22533b0e40eb16daee9c0d8c9",
+      "size": 657678
+    },
+    {
+      "path": "gsc/2026-12-07-pages.json",
+      "sha256": "0de2b9ca5eac1f555c0078a7fa20d6e675161cfd5cef45d7322611415863f3d6",
+      "size": 49638
+    },
+    {
+      "path": "gsc/2026-12-07-weekly.json",
+      "sha256": "7fcbaa46283a3ac6527d89fa4d595dc6ada3f425a6f7714a1fca61c6b80e08d8",
+      "size": 9011
+    },
+    {
+      "path": "gsc/2026-12-07-weekly.md",
+      "sha256": "367309c2f61d27d2f146425704acad28778b3d0c9b4b8a36a1bec8f7bc140995",
+      "size": 3528
+    },
+    {
       "path": "gsc/cohort-baseline.json",
       "source": "Mac metrics export 2026-11-23: cohort-baseline.json",
       "mac_sha256": "3d3921934d09d847d09b6a034d66823a3515ebcf1b3cd528e137b4a1551fbb0d",
@@ -496,8 +531,8 @@
     },
     {
       "path": "gsc/history.json",
-      "sha256": "97232bf438e75de6c39b51e015296b0eaf92907d5696faba12f0a58ffa9639cb",
-      "size": 143027
+      "sha256": "9ead13e1aa40c25159f35a2c214f0c6c4ecd2f38d67a6a593a7d4cccbd22264b",
+      "size": 147923
     },
     {
       "path": "offer-watch/daily-state.json",
@@ -524,11 +559,11 @@
       "base_sha": "c8c905342f53add33b80696df13ae166657f860c"
     },
     "gsc": {
-      "last_run_id": "47716703233",
+      "last_run_id": "47996733645",
       "last_run_attempt": "1",
-      "pt_date": "2026-12-06",
+      "pt_date": "2026-12-07",
       "writer_epoch": "gsc-20261121-1",
-      "base_sha": "f0004a8270626790f99b33761f0b9a267da85a29"
+      "base_sha": "aa77664aed3cdd39dced3503a01fbef88c3a52ba"
     },
     "audit": {
       "last_run_id": "46609802729",
