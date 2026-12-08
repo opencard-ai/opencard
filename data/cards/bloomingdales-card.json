@@ -45,7 +45,7 @@
   "sources": [
     {
       "url": "https://www.citi.com/credit-cards/bloomingdales-credit-cards",
-      "notes": "Official full GET HTTP 200, 2026-12-07T15:59:29.169024-08:00 (America/Los_Angeles). \"Loyallists: 3 points per $1 spent\"; \"Top of the List Unlocked 2 : 10 points per $1 spent\"; \"5,000 Points = $25 Reward\"; \"Up to a total savings of $250 over the two days when you open a Bloomingdale’s card.\"."
+      "notes": "Official full GET HTTP 200, 2026-12-07T15:59:29.169024-08:00 (America/Los_Angeles). \"Loyallists: 3 points per $1 spent\"; \"Top of the List Unlocked 2 : 10 points per $1 spent\"; \"5,000 Points = $25 Reward\"; \"Up to a total savings of $250 over the two days when you open a Bloomingdale’s card.\". Review-fix evidence: Official full GET HTTP 200, 2026-12-07T16:17:04.810793-08:00 (America/Los_Angeles). \"Get 20% off today and tomorrow\"; \"Top of the List 2 : 4 points per $1 spent\"; \"With a Bloomingdale’s American Express Card Rack up points outside of Bloomingdale’s too! 2 Loyallists: 3 points per $1 spent Top of the List 2 : 4 points per $1 spent Top of the List Unlocked 2 : 4 points per $1 spent\"."
     },
     {
       "url": "https://citiretailservices.citibankonline.com/apply/bloomingdales-credit-card?app=UNSOL&siteId=PLCN_BLOOMINGDALES&langId=EN&sc=80202#tnc",
@@ -58,5 +58,5 @@
     "rules": []
   },
   "last_verified": "2026-12-07",
-  "notes": "One family covering store and American Express variants; store card has no purchases outside Bloomingdale’s. 5,000 points redeem for a $25 reward. Reuses existing stale bloomingdales-card URL-map key; no prior canonical/archive record exists. 20% off today and tomorrow, capped at $250 across both days when opening an account, subject to credit approval. No recommended credit tier confirmed."
+  "notes": "One family covering store and American Express variants; store card has no purchases outside Bloomingdale’s. 5,000 points redeem for a $25 reward. 20% off today and tomorrow, capped at $250 across both days when opening an account, subject to credit approval. No recommended credit tier confirmed."
 }
