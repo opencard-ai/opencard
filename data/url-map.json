@@ -2650,5 +2650,11 @@
     "sources": {
       "official": "https://www.synchrony.com/partner/athome"
     }
+  },
+  "aaa-daily-advantage": {
+    "issuer": "comenity",
+    "sources": {
+      "official": "https://www.aaa.com/AAA/common/bread/"
+    }
   }
 }
