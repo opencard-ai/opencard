@@ -2407,7 +2407,7 @@
   "bjs-one-mastercard": {
     "issuer": "capital_one",
     "sources": {
-      "official": "https://www.capitalone.com/credit-cards/bjs/"
+      "official": "https://www.capitalone.com/credit-cards/bjs-wholesale-club/"
     }
   },
   "t-mobile-visa": {
