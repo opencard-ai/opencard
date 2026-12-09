@@ -44,11 +44,11 @@
   "recurring_credits": [],
   "sources": [
     {
-      "url": "https://www.capitalone.com/credit-cards/bjs/",
+      "url": "https://www.capitalone.com/credit-cards/bjs-wholesale-club/",
       "notes": "Official source, Full HTTP GET; HTML and embedded JSON inspected: HTTP 200, 2026-12-02T18:05:39-08:00 (America/Los_Angeles). \"BJ’s One® Credit Card cardholders earn 3% back and BJ’s One+® Credit Card cardholders earn 5% back in rewards on eligible purchases of goods and services in-club at BJ’s front-end registers, on BJs.com or in the BJ’s app\"; \"BJ’s One® Credit Card cardholders earn 1.5% back and BJ’s One+® Credit Card cardholders earn 2% back in rewards on purchases made outside of BJ’s with their BJ’s One® or BJ’s One+® Mastercard®, minus any returns, refunds\"; \"Receive an instant discount of 10¢ oﬀ each gallon of fuel at BJ’s Gas® when you use your BJ’s One® Credit Card or 15¢ oﬀ each gallon of fuel at BJ’s Gas when you use your BJ’s One+® Credit Card to pay for your fuel purch\""
     },
     {
-      "url": "https://www.capitalone.com/credit-cards/bjs/",
+      "url": "https://www.capitalone.com/credit-cards/bjs-wholesale-club/",
       "notes": "Official source, Headless Chrome full GET; opened rates and disclosures modal: HTTP 200, 2026-12-02 18:10:13 America/Los_Angeles (America/Los_Angeles). \"Requires The Club+ Membership BJ’s One+® Mastercard® Reviews not yet available Good-Excellent Credit Check My Eligibility Apply Now ANNUAL FEE $0 REWARDS 5% back in rewards on most purchases at BJ’s1 2% back in rewards o\"; \"Requires The Club Membership BJ’s One® Mastercard® Reviews not yet available Good-Excellent Credit Check My Eligibility Apply Now ANNUAL FEE $0 REWARDS 3% back in rewards on most purchases at BJ’s1 1.5% back in rewards o\""
     }
   ],
