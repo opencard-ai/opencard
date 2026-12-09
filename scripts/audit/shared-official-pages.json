@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.hilton.com/en/hilton-honors/credit-cards",
+    "cards": ["amex-hilton-honors", "amex-hilton-surpass", "amex-hilton-honors-aspire", "amex-hilton-honors-biz"],
+    "verified": "2026-12-09 full GET HTTP 200",
+    "evidence": "Each card has its own welcome offer and earning breakdown; annual fees: Hilton Honors $0, Surpass $150, Aspire $550, Business $195."
+  },
+  {
+    "url": "https://www.bilt.com/card",
+    "cards": ["bilt-obsidian", "bilt-palladium"],
+    "verified": "2026-12-09 full GET HTTP 200",
+    "evidence": "Obsidian: $95 annual fee and $200 Bilt Cash welcome offer; Palladium: $495 annual fee, 50,000 points and Gold Status."
+  },
+  {
+    "url": "https://www.navyfederal.org/loans-cards/credit-cards/cash-rewards.html",
+    "cards": ["navy-federal-cashrewards", "navy-federal-cashrewards-plus"],
+    "verified": "2026-12-09 full GET HTTP 200",
+    "evidence": "Unlimited 2% cash back on all purchases with cash Rewards Plus; unlimited 1.5% with cash Rewards."
+  },
+  {
+    "url": "https://www.usbank.com/business-banking/business-credit-cards/amazon-business-credit-cards.html",
+    "cards": ["us-bank-amazon-business", "us-bank-prime-business"],
+    "verified": "2026-12-09 full GET HTTP 200",
+    "evidence": "Reward-details table compares Prime Business and Amazon Business: 5% versus 3% at Amazon, with $0 annual fees for both."
+  }
+]
