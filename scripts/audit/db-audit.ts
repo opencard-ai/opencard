@@ -6,6 +6,7 @@ import path from 'node:path';
 import { expiryReport } from '../offer-watch/gate';
 import { recomputeEstimatedValue } from '../../lib/cpp-rates';
 import { CURATED_CARD_IDS } from '../../lib/indexable-cards';
+import { isExemptSharedOfficialUrl, parseSharedOfficialPages } from './shared-official-pages';
 
 type Card = Record<string, any>;
 type Sev = 'high' | 'medium' | 'low';
@@ -192,7 +193,8 @@ for (const c of cards) {
   if (first) { const u = first.replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase(); (byUrl.get(u) || byUrl.set(u, []).get(u)!).push(c.card_id); }
 }
 for (const [k, ids] of byName) if (ids.length > 1) for (const id of ids) findings.push({ card_id: id, type: 'duplicate_card_entry', severity: 'medium', field: 'name', detail: `same normalized name "${k}" as ${ids.filter(x => x !== id).join(', ')}` });
-for (const [u, ids] of byUrl) if (ids.length > 1) for (const id of ids) findings.push({ card_id: id, type: 'shared_official_url', severity: 'low', field: 'sources', detail: `first official URL ${u} also used by ${ids.filter(x => x !== id).join(', ')}` });
+const sharedOfficialPages = parseSharedOfficialPages(JSON.parse(fs.readFileSync(path.join(__dirname, 'shared-official-pages.json'), 'utf8')));
+for (const [u, ids] of byUrl) if (ids.length > 1 && !isExemptSharedOfficialUrl(u, ids.map(id => ({ card_id: id, issuer: cards.find(c => c.card_id === id)?.issuer })), { allowlist: sharedOfficialPages, isOfficial })) for (const id of ids) findings.push({ card_id: id, type: 'shared_official_url', severity: 'low', field: 'sources', detail: `first official URL ${u} also used by ${ids.filter(x => x !== id).join(', ')}` });
 // ---- URL reachability (from url-check.ts)
 const urlFile = arg('--urls') || `artifacts/audit/${today}-url-check.json`;
 if (fs.existsSync(urlFile)) {
