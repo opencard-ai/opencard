@@ -36,6 +36,7 @@ const cards: CreditCard[] = tiers.flatMap(tier => Array.from({ length: 8 }, (_, 
 function render(locale = "en", query = "", input = cards) {
   const navigate = () => { throw new Error("Server rendering must not navigate"); };
   const router: AppRouterInstance = {
+    bfcacheId: "test",
     back: navigate, forward: navigate, refresh: navigate,
     push: navigate, replace: navigate, prefetch: navigate,
   };

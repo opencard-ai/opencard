@@ -56,7 +56,7 @@ function fixture(t: TestContext, candidate: Record<string, unknown> = { welcome_
       result = spawnSync(process.execPath, ['--import', loader, '--import', preload, cli, name, '--run', run, ...extra], {
         cwd: root,
         // Do not forward API keys, NODE_OPTIONS, or other ambient credentials.
-        env: { PATH: process.env.PATH, TZ: timezone, TSX_DISABLE_CACHE: '1' },
+        env: { PATH: process.env.PATH, TZ: timezone, TSX_DISABLE_CACHE: '1' } as unknown as NodeJS.ProcessEnv,
         stdio: ['ignore', stdoutFd, stderrFd], timeout: 20000,
       });
     } finally {
