@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-11",
+  "period": {
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-09"
+  },
+  "previousPeriod": {
+    "startDate": "2026-11-26",
+    "endDate": "2026-12-02",
+    "clicks": 7,
+    "impressions": 20717,
+    "ctr": 0.03378867596659748,
+    "position": 18.35729111357822
+  },
+  "clicks": 5,
+  "impressions": 21708,
+  "ctr": 0.023032983231988206,
+  "position": 18.00253362815552,
+  "sitemap": {
+    "submitted": 418,
+    "indexed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "lastDownloaded": "2026-12-10T18:33:00.572Z"
+  },
+  "cohortBaseline": "2026-09-15T02:54:38.789Z",
+  "cohorts": {
+    "retained": {
+      "current": {
+        "clicks": 0,
+        "impressions": 1129,
+        "ctr": 0,
+        "position": 26.769707705934454,
+        "pages": 26
+      },
+      "previous": {
+        "clicks": 1,
+        "impressions": 737,
+        "ctr": 0.13568521031207598,
+        "position": 21.90773405698779,
+        "pages": 22
+      }
+    },
+    "excluded": {
+      "current": {
+        "clicks": 0,
+        "impressions": 99,
+        "ctr": 0,
+        "position": 17.86868686868687,
+        "pages": 1
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 126,
+        "ctr": 0,
+        "position": 17.015873015873016,
+        "pages": 6
+      }
+    },
+    "new": {
+      "current": {
+        "clicks": 4,
+        "impressions": 20496,
+        "ctr": 0.0195160031225605,
+        "position": 17.542593676814988,
+        "pages": 196
+      },
+      "previous": {
+        "clicks": 6,
+        "impressions": 20204,
+        "ctr": 0.02969708968521085,
+        "position": 17.845327657889527,
+        "pages": 133
+      }
+    },
+    "unknown": {
+      "current": {
+        "clicks": 1,
+        "impressions": 640,
+        "ctr": 0.15625,
+        "position": 19.0765625,
+        "pages": 12
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 698,
+        "ctr": 0,
+        "position": 21.00429799426934,
+        "pages": 13
+      }
+    }
+  },
+  "pageCoverage": {
+    "current": 235,
+    "previous": 174,
+    "rowLimit": 50000
+  },
+  "topPages": [
+    {
+      "url": "https://opencardai.com/en/cards/comenity-ulta-beauty-mastercard",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 3632,
+      "ctr": 0,
+      "position": 6.506057268722467
+    },
+    {
+      "url": "https://opencardai.com/en/guides/old-navy-vs-banana-republic-credit-card",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 1042,
+      "ctr": 0,
+      "position": 9.238003838771593
+    },
+    {
+      "url": "https://opencardai.com/en/cards/barclays-old-navy-navyist-rewards-mastercard",
+      "policy": "indexable",
+      "clicks": 2,
+      "impressions": 895,
+      "ctr": 0.22346368715083798,
+      "position": 11.26145251396648
+    },
+    {
+      "url": "https://opencardai.com/en/cards/chase-ink-biz-unlimited",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 811,
+      "ctr": 0,
+      "position": 23.87916152897657
+    },
+    {
+      "url": "https://opencardai.com/en/cards/chase-ink-biz-cash",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 683,
+      "ctr": 0,
+      "position": 19.587115666178622
+    }
+  ],
+  "opportunities": [
+    {
+      "query": "capital 1 cash card",
+      "url": "https://opencardai.com/en/cards/capital-one-quicksilver",
+      "clicks": 0,
+      "impressions": 128,
+      "ctr": 0,
+      "position": 9.3515625
+    },
+    {
+      "query": "bank of america business cash rewards",
+      "url": "https://opencardai.com/en/cards/boa-biz-advantage-customized-cash",
+      "clicks": 0,
+      "impressions": 54,
+      "ctr": 0,
+      "position": 9.222222222222221
+    },
+    {
+      "query": "bank of america business travel card",
+      "url": "https://opencardai.com/en/cards/boa-biz-advantage-travel",
+      "clicks": 0,
+      "impressions": 50,
+      "ctr": 0,
+      "position": 9.46
+    },
+    {
+      "query": "bank of america business travel rewards",
+      "url": "https://opencardai.com/en/cards/boa-biz-advantage-travel",
+      "clicks": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 5.340909090909091
+    },
+    {
+      "query": "bank of america cash rewards business",
+      "url": "https://opencardai.com/en/cards/boa-biz-advantage-customized-cash",
+      "clicks": 0,
+      "impressions": 41,
+      "ctr": 0,
+      "position": 9.560975609756097
+    }
+  ],
+  "inspections": [
+    {
+      "inspectionUrl": "https://opencardai.com/en",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:38:30.383Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-08T23:51:23Z",
+      "googleCanonical": "https://opencardai.com/en",
+      "userCanonical": "https://opencardai.com/en"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/zh",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:38:36.518Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-03T19:24:13Z",
+      "googleCanonical": "https://opencardai.com/zh",
+      "userCanonical": "https://opencardai.com/zh"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/zh-cn",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:38:42.754Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-09-16T07:34:30Z",
+      "googleCanonical": "https://opencardai.com/zh-cn",
+      "userCanonical": "https://opencardai.com/zh-cn"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/es",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:38:48.937Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-11-26T03:42:02Z",
+      "googleCanonical": "https://opencardai.com/es",
+      "userCanonical": "https://opencardai.com/es"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/compare",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:38:55.116Z",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/developers",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:39:01.249Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-11-02T16:20:19Z",
+      "googleCanonical": "https://opencardai.com/en/developers",
+      "userCanonical": "https://opencardai.com/en/developers"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/comenity-ulta-beauty-mastercard",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:39:07.426Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-10-25T08:58:14Z",
+      "googleCanonical": "https://opencardai.com/en/cards/comenity-ulta-beauty-mastercard",
+      "userCanonical": "https://opencardai.com/en/cards/comenity-ulta-beauty-mastercard"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/barclays-old-navy-navyist-rewards-mastercard",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:39:13.628Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-10-24T06:31:45Z",
+      "googleCanonical": "https://opencardai.com/en/cards/barclays-old-navy-navyist-rewards-mastercard",
+      "userCanonical": "https://opencardai.com/en/cards/barclays-old-navy-navyist-rewards-mastercard"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/chase-ink-biz-unlimited",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:39:19.805Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-10-24T05:00:52Z",
+      "googleCanonical": "https://opencardai.com/en/cards/chase-ink-biz-unlimited",
+      "userCanonical": "https://opencardai.com/en/cards/chase-ink-biz-unlimited"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/chase-ink-biz-cash",
+      "reportDate": "2026-12-11",
+      "inspectedAt": "2026-12-11T08:39:25.951Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-11-02T18:46:54Z",
+      "googleCanonical": "https://opencardai.com/en/cards/chase-ink-biz-cash",
+      "userCanonical": "https://opencardai.com/en/cards/chase-ink-biz-cash"
+    }
+  ],
+  "alerts": []
+}
