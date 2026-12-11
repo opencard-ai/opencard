@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 process.env.URL_CHECK_NO_RUN = '1';
-const load = async () => (await import('../scripts/audit/url-check.ts')).pickReferer as (u: string, o: string[]) => string;
+const load = async () => (await import('../scripts/audit/url-check')).pickReferer as (u: string, o: string[]) => string;
 
 const apply = 'https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/msb/morgan-stanley-platinum-card/ep-msb-mcs-58?print=false';
 
