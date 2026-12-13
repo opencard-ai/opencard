@@ -1,8 +1,4 @@
 {
-  "updated": "2026-12-12T10:25:11.469Z",
-  "fetch_failures": {
-    "amex-blue-cash-preferred": [
-      "issuer_error_or_block_page"
-    ]
-  }
+  "updated": "2026-12-13T08:17:25.553Z",
+  "fetch_failures": {}
 }
