@@ -13,6 +13,7 @@ import generateSitemap from '../app/sitemap';
 import { getAllCards } from '../lib/cards';
 import { GUIDES } from '../lib/guides';
 import { Baseline, COHORT_LABELS, Cohort, IndexPolicy, classifyPolicy, compareCohorts, normalizeUrl, cardIdsFromRecords } from './gsc-cohorts';
+import { gscWindows } from './gsc-windows';
 
 const STATE_DIR = process.env.GSC_STATE_DIR;
 const REPORT_PATH = path.join(STATE_DIR || process.cwd(), STATE_DIR ? 'history.json' : '.gsc-report-history.json');
@@ -79,12 +80,6 @@ function dateString(date: Date): string {
   return date.toISOString().split('T')[0];
 }
 
-function shiftDate(date: Date, days: number): Date {
-  const shifted = new Date(date);
-  shifted.setUTCDate(shifted.getUTCDate() + days);
-  return shifted;
-}
-
 function percentageChange(current: number, previous: number): number | null {
   if (previous === 0) return null;
   return ((current - previous) / previous) * 100;
@@ -99,16 +94,13 @@ function metricFromRow(row: searchconsole_v1.Schema$ApiDataRow | undefined): Sea
   };
 }
 
-async function fetchDailyReport(weekly: boolean) {
+async function fetchDailyReport(weekly: boolean, dateOverride?: string) {
   const { auth, siteUrl } = loadGscAuth(google);
   if (STATE_DIR) fs.mkdirSync(STATE_DIR, { recursive: true });
   const searchConsole = google.searchconsole({ version: 'v1', auth });
 
   // Search Console data is normally finalized with a two-day delay.
-  const currentEnd = shiftDate(new Date(), -2);
-  const currentStart = shiftDate(currentEnd, -6);
-  const previousEnd = shiftDate(currentStart, -1);
-  const previousStart = shiftDate(previousEnd, -6);
+  const { currentStart, currentEnd, previousStart, previousEnd } = gscWindows(dateOverride ? new Date(`${dateOverride}T00:00:00Z`) : new Date());
 
   const queryAnalytics = async (
     startDate: Date,
@@ -154,7 +146,7 @@ async function fetchDailyReport(weekly: boolean) {
   ]);
   const pageRows = pages.rows;
   const previousPageRows = previousPages.rows;
-  const reportDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const reportDate = dateOverride || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const cardUrls = pageRows
     .filter(row => {
       try {
@@ -359,13 +351,16 @@ async function main() {
     const argv = process.argv?.slice(2) || [];
     let outDir: string | undefined;
     let weekly = false;
+    let dateOverride: string | undefined;
     for (let i = 0; i < argv.length; i++) {
       if (argv[i] === '--weekly') weekly = true;
+      else if (argv[i] === '--date' && argv[i + 1]) dateOverride = argv[++i];
       else if (argv[i] === '--out-dir' && argv[i + 1] && !argv[i + 1].startsWith('--')) outDir = argv[++i];
       else throw new Error('Invalid arguments');
     }
+    if (dateOverride && (!/^\d{4}-\d{2}-\d{2}$/.test(dateOverride) || !Number.isFinite(Date.parse(dateOverride)) || new Date(dateOverride).toISOString().slice(0, 10) !== dateOverride)) throw new Error('Invalid --date');
     if (weekly && !outDir) throw new Error('--weekly requires --out-dir');
-    const { report, alerts, pages, pageQuery } = await fetchDailyReport(weekly);
+    const { report, alerts, pages, pageQuery } = await fetchDailyReport(weekly, dateOverride);
     const message = formatReport(report, alerts);
     if (outDir) {
       fs.mkdirSync(outDir, { recursive: true });

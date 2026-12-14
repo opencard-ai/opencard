@@ -8,6 +8,13 @@ import { incoming } from './ops-state/core.mjs';
 import ts from 'typescript';
 import { loadGscAuth } from './gsc-auth';
 import * as cohorts from './gsc-cohorts';
+import { gscWindows } from './gsc-windows';
+
+test('analytics windows follow the supplied UTC anchor across month and year boundaries', () => {
+  const windows = gscWindows(new Date('2026-01-02T00:00:00Z'));
+  assert.deepEqual(Object.values(windows).map(date => date.toISOString().slice(0, 10)),
+    ['2025-12-25', '2025-12-31', '2025-12-18', '2025-12-24']);
+});
 
 interface InspectionRequest { inspectionUrl: string; siteUrl: string }
 interface AnalyticsRequest { dimensions?: string[]; startRow: number; startDate: string; endDate: string; rowLimit: number }
@@ -26,7 +33,8 @@ for (const cloud of [false, true]) for (const alert of [false, true]) for (const
   }
   const output: string[] = [];
   const errors: string[] = [];
-  const fakeProcess = { cwd: () => '/fixture', env: cloud ? { GSC_STATE_DIR: '/state', GSC_SERVICE_ACCOUNT_JSON: JSON.stringify({ client_id: 'synthetic', refresh_token: 'synthetic', site_url: 'https://example.test' }) } : {}, argv: ['node', 'script', '--out-dir', '/out', ...(weekly ? ['--weekly'] : [])], exitCode: 0 };
+  const override = cloud && weekly && variant === 'sparse' ? '2026-11-22' : undefined;
+  const fakeProcess = { cwd: () => '/fixture', env: cloud ? { GSC_STATE_DIR: '/state', GSC_SERVICE_ACCOUNT_JSON: JSON.stringify({ client_id: 'synthetic', refresh_token: 'synthetic', site_url: 'https://example.test' }) } : {}, argv: ['node', 'script', '--out-dir', '/out', ...(weekly ? ['--weekly'] : []), ...(override ? ['--date', override] : [])], exitCode: 0 };
   const row = (keys: string[]) => ({ keys, clicks: 0, impressions: 100, ctr: 0, position: 8 });
   const modules: Record<string, unknown> = {
     googleapis: { google: {
@@ -49,7 +57,7 @@ for (const cloud of [false, true]) for (const alert of [false, true]) for (const
               : [row([retained, 'last query'])];
           } else if (requestBody.dimensions?.length === 2) rows = [row(['retained query', retained]), row(['excluded query', excluded])];
           else if (requestBody.dimensions) rows = [...cards.map((url, i) => ({ ...row([url]), impressions: 100 - i })).reverse(), row(['https://other.test/en/cards/foreign']), ...(variant === 'sparse' ? [] : [row([retained])])];
-          else rows = [alert && requestBody.startDate === '2026-11-08' ? { ...row([]), clicks: 100, impressions: 1000 } : row([])];
+          else rows = [alert && requestBody.startDate === (override ? '2026-11-07' : '2026-11-08') ? { ...row([]), clicks: 100, impressions: 1000 } : row([])];
           return { data: { rows } };
         } },
         sitemaps: { list: async () => ({ data: { sitemap: [{
@@ -71,6 +79,7 @@ for (const cloud of [false, true]) for (const alert of [false, true]) for (const
     ] },
     '../lib/guides': { GUIDES: [] },
     './gsc-cohorts': cohorts,
+    './gsc-windows': { gscWindows },
     './gsc-auth': { loadGscAuth: (google: unknown) => cloud ? loadGscAuth(google, fakeProcess.env as NodeJS.ProcessEnv) : { auth: {}, siteUrl: 'https://opencardai.com' } },
   };
   const source = fs.readFileSync(path.join(process.cwd(), 'scripts/gsc-daily.ts'), 'utf8');
@@ -98,10 +107,11 @@ for (const cloud of [false, true]) for (const alert of [false, true]) for (const
   assert.ok(files.has(cloud ? '/state/cohort-baseline.json' : '/fixture/.gsc-cohort-baseline.json'));
   assert.match(output.join(''), /GSC Daily Report/);
   assert.equal(report.date, '2026-11-22');
-  assert.equal(report.period.startDate, '2026-11-15');
-  assert.equal(report.period.endDate, '2026-11-21');
-  assert.equal(report.previousPeriod.startDate, '2026-11-08');
-  assert.equal(report.previousPeriod.endDate, '2026-11-14');
+  assert.equal(report.period.startDate, override ? '2026-11-14' : '2026-11-15');
+  assert.equal(report.period.endDate, override ? '2026-11-20' : '2026-11-21');
+  assert.equal(report.previousPeriod.startDate, override ? '2026-11-07' : '2026-11-08');
+  assert.equal(report.previousPeriod.endDate, override ? '2026-11-13' : '2026-11-14');
+  assert.ok(analytics.every(request => request.startDate === report.period.startDate && request.endDate === report.period.endDate || request.startDate === report.previousPeriod.startDate && request.endDate === report.previousPeriod.endDate));
   assert.equal(inspections.length, variant === 'sparse' ? 7 : 10);
   assert.deepEqual(inspections.map(item => item.inspectionUrl), [
     ...['/en', '/zh', '/zh-cn', '/es', '/en/compare', '/en/developers'].map(p => `https://opencardai.com${p}`), ...cards,

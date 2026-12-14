@@ -8,6 +8,10 @@ on:
     - cron: '30 17 * * *'
   workflow_dispatch:
     inputs:
+      date:
+        description: 'Optional PT report date (YYYY-MM-DD)'
+        type: string
+        required: false
       force_shadow:
         description: 'Force read-only shadow mode'
         type: boolean
@@ -36,6 +40,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
+      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
@@ -58,11 +63,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           FORCE_SHADOW: ${{ inputs.force_shadow == true }}
+          INPUT_DATE: ${{ inputs.date }}
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/out"
-          TODAY=$(TZ=America/Los_Angeles date +%F)
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            # Attempt 1 preserves the original creation time even on reruns.
+            created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/1" --jq .created_at)
+            TODAY=$(node scripts/ops-state/slot-date.mjs slot "$created")
+          elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && -n "$INPUT_DATE" ]]; then
+            TODAY=$(node scripts/ops-state/slot-date.mjs validate "$INPUT_DATE")
+          else
+            TODAY=$(TZ=America/Los_Angeles date +%F)
+          fi
           echo "today=$TODAY" >> "$GITHUB_OUTPUT"
           if [[ "$GITHUB_EVENT_NAME" == pull_request* || "$FORCE_SHADOW" == true ]]; then
             echo 'mode=shadow' >> "$GITHUB_OUTPUT"
@@ -114,9 +128,9 @@ jobs:
           [[ "$GITHUB_REF" == refs/heads/main ]] || { echo 'live GSC runs require main' >&2; exit 1; }
           [[ -n "$GSC_SERVICE_ACCOUNT_JSON" ]] || { echo 'GSC_SERVICE_ACCOUNT_JSON is required for scheduled/dispatch runs on main' >&2; exit 1; }
           weekly=()
-          if [[ "$(TZ=America/Los_Angeles date +%u)" == 1 || "$FORCE_WEEKLY" == true ]]; then weekly=(--weekly); fi
+          if [[ "$(node scripts/ops-state/slot-date.mjs weekday "$TODAY")" == 1 || "$FORCE_WEEKLY" == true ]]; then weekly=(--weekly); fi
           set +e
-          node --import tsx scripts/gsc-daily.ts --out-dir "$RUNNER_TEMP/gsc" "${weekly[@]}" > "$RUNNER_TEMP/out/report.txt"
+          node --import tsx scripts/gsc-daily.ts --date "$TODAY" --out-dir "$RUNNER_TEMP/gsc" "${weekly[@]}" > "$RUNNER_TEMP/out/report.txt"
           code=$?
           set -e
           # Exit 1 is also the legacy alert signal. Accept only a completed alert report.
@@ -150,6 +164,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/candidate"
           cp -P "$RUNNER_TEMP/gsc/$TODAY"-* "$RUNNER_TEMP/gsc/history.json" "$RUNNER_TEMP/gsc/cohort-baseline.json" "$RUNNER_TEMP/candidate/"
           node scripts/ops-state/stage.mjs --from "$RUNNER_TEMP/candidate" --job gsc --today "$TODAY" --out "$RUNNER_TEMP/state-out"
+      - name: Add missing-day alert to notification summary
+        if: steps.stage.outcome == 'success' && !startsWith(github.event_name, 'pull_request')
+        env:
+          TODAY: ${{ steps.mode.outputs.today }}
+        run: node scripts/ops-state/missing-day.mjs "$TODAY" "$RUNNER_TEMP/ops-state" "$RUNNER_TEMP/out/summary.txt"
       - name: Preserve summary and logs
         if: always()
         env:
