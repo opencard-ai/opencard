@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { CreditCard } from "./cards";
 import { resolveCardId } from "./card-aliases";
-import { isIndexableCard } from "./indexable-cards";
+import { CURATED_CARD_IDS, isIndexableCard } from "./indexable-cards";
+import { getCardEditorial } from "./card-editorial";
 import { localizedAlternates } from "./seo";
 
 export type CardsParam = string | string[] | undefined;
@@ -58,6 +59,37 @@ export function getCompareSuggestions(
     return card && id !== selected.card_id && !card.discontinued &&
       (!card.status || card.status === "active") ? [card] : [];
   }).slice(0, 4);
+}
+
+export function getFeaturedComparePairs(cards: readonly CreditCard[], limit = 12): [CreditCard, CreditCard][] {
+  const cap = Math.max(0, Math.min(12, Math.floor(limit) || 0));
+  const byId = new Map(cards.map((card) => [card.card_id, card]));
+  const pairs: [CreditCard, CreditCard][] = [];
+  const seen = new Set<string>();
+  const appearances = new Map<string, number>();
+  const add = (a: CreditCard | undefined, b: CreditCard | undefined) => {
+    if (!a || !b || a.card_id === b.card_id || ![a, b].every(isIndexableCard)) return;
+    const pair = [a, b].sort((x, y) => x.card_id < y.card_id ? -1 : x.card_id > y.card_id ? 1 : 0) as [CreditCard, CreditCard];
+    const key = pair.map((card) => card.card_id).join(",");
+    if (seen.has(key) || pairs.length >= cap || pair.some((card) => (appearances.get(card.card_id) ?? 0) >= 2)) return;
+    seen.add(key);
+    pairs.push(pair);
+    for (const card of pair) appearances.set(card.card_id, (appearances.get(card.card_id) ?? 0) + 1);
+  };
+
+  // Popular pairs come first, then each curated card's first editorial alternative
+  // (or its first same-issuer suggestion when no editorial alternative exists).
+  // Each card appears at most twice overall, including the popular pairs.
+  for (const [a, b] of getPopularComparisons(cards)) add(a, b);
+  for (const id of [...CURATED_CARD_IDS].sort()) {
+    if (pairs.length >= cap) break;
+    const card = byId.get(id);
+    if (!card) continue;
+    const alternative = getCardEditorial(id)?.alternatives[0];
+    const other = alternative ? byId.get(alternative.cardId) : getCompareSuggestions(card, cards).find((candidate) => candidate.issuer === card.issuer);
+    add(card, other);
+  }
+  return pairs;
 }
 
 const SOCIAL_IMAGE = {

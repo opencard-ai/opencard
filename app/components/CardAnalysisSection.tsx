@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { CardAnalysis } from "@/lib/card-analysis";
 import { faqJsonLd } from "@/lib/card-analysis";
+import { getCardById } from "@/lib/cards";
+import { isIndexableCard } from "@/lib/indexable-cards";
+import { getComparePath } from "@/lib/compare-suggestions";
 import type { EditorNote } from "@/lib/card-notes";
 
 const usd = (n: number) => `${n < 0 ? "-" : ""}$${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
@@ -20,6 +23,7 @@ export default function CardAnalysisSection({
   reviewedDate?: string;
 }) {
   const { estimate, credits } = analysis;
+  const card = getCardById(cardId);
   const jsonLd = JSON.stringify(faqJsonLd(analysis.faq)).replace(/</g, "\\u003c");
   return (
     <section className="bg-white rounded-xl border border-blue-200 p-6" aria-labelledby="opencard-analysis">
@@ -80,6 +84,16 @@ export default function CardAnalysisSection({
               </Link>
             ))}
           </div>
+          {card && isIndexableCard(card) && (
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              {analysis.comparisons.slice(0, 3).map((c) => {
+                const alternative = getCardById(c.cardId);
+                return alternative && isIndexableCard(alternative) ? (
+                  <a key={c.cardId} className="text-xs font-semibold text-blue-700" href={`/en${getComparePath([cardId, c.cardId])}`}>Compare with {c.name} →</a>
+                ) : null;
+              })}
+            </div>
+          )}
           <a className="mt-2 inline-block text-xs font-semibold text-blue-700" href={`/en/compare?cards=${[cardId, ...analysis.comparisons.map((c) => c.cardId)].slice(0, 3).join(",")}`}>Compare side by side →</a>
         </div>
       )}

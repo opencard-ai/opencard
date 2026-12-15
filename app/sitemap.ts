@@ -4,6 +4,7 @@ import { getGuidesForLocale, hasLocalizedGuide } from "@/lib/guides";
 import { locales } from "@/lib/i18n";
 import { isIndexableCard } from "@/lib/indexable-cards";
 import { HREFLANG } from "@/lib/seo";
+import { getComparePath, getFeaturedComparePairs } from "@/lib/compare-suggestions";
 import { BEST_CATEGORIES } from "@/lib/best-categories";
 
 const baseUrl = "https://opencardai.com";
@@ -100,5 +101,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     alternates: languageAlternates(path, ["en", "zh"]),
   })));
 
-  return [...staticPages, ...guidePages, ...cardPages, ...bestPages];
+  const compareFeaturedPages: MetadataRoute.Sitemap = getFeaturedComparePairs(cards).map((pair) => {
+    const path = getComparePath(pair.map((card) => card.card_id));
+    return {
+      url: `${baseUrl}/en${path}`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+      alternates: languageAlternates(path, ["en"]),
+    };
+  });
+
+  return [...staticPages, ...guidePages, ...cardPages, ...bestPages, ...compareFeaturedPages];
 }
