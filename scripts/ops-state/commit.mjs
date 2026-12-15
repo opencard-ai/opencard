@@ -49,6 +49,7 @@ function writeCommit(a, files, rebasedOnto, git) {
     try { if (!fs.lstatSync(dest).isFile()) throw new Error(`not regular: ${rel}`); } catch (e) { if (e.code !== 'ENOENT') throw e; }
     const index = manifest.files.findIndex(f => f.path === rel), old = manifest.files[index];
     const hash = sha256(bytes);
+    if (a.job === 'gsc' && /^\d{4}-\d{2}-\d{2}-/.test(name) && fs.existsSync(dest) && sha256(fs.readFileSync(dest)) !== hash) throw new Error(`${rel} already exists on ops-state with different content; refusing to overwrite`);
     const entry = { ...(old || {}), path: rel, sha256: hash, size: bytes.length };
     if (!old || old.sha256 !== hash || old.size !== bytes.length) for (const k of ['mac_sha256', 'source', 'modified', 'urls_stripped']) delete entry[k];
     fs.writeFileSync(dest, bytes);

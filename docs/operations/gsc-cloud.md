@@ -39,3 +39,28 @@ The main cutover change enables production at the unchanged epoch `gsc-20261121-
 Shadow paths remain available: PRs use synthetic data and no credentials, dispatch `force_shadow` computes without writes, and a disabled/revoked owner fails closed to shadow. Artifacts retain the `state-out/` and `out/` layout described above. Successful shadow summaries cannot prove a production state write or notification.
 
 **Keep Mac OpenClaw job `6b894994` (`30 9 * * *` PT) enabled until a successful cloud write is confirmed.** That write cannot occur from local commits: the seed must reach ops-state, the production flag must be merged into main, and the next scheduled/dispatch run must succeed with state persisted. Verify `ops-state:gsc/` daily files, MANIFEST run metadata and the Monday weekly artifacts, plus the gated notification result. Only then consider disabling the Mac job in a separate authorized operation. This follow-up leaves the Mac job enabled.
+
+Scheduled runs use the PT date of the latest 17:30 UTC slot at or before the
+run's creation time, obtained from the GitHub Actions attempt 1 API. Using the
+original attempt avoids relying on whether the current run's `created_at` changes
+on rerun; GitHub's documentation does not guarantee that field's rerun behavior.
+If attempt 1 cannot be retrieved or parsed, the run fails closed. Dispatch runs
+use today's PT date unless the optional validated `date` input is supplied.
+A dated snapshot with different existing content is refused; identical snapshots
+are allowed. After staging and before commit, the run job checks for a missing
+previous-day daily JSON and adds an advisory to the normal notification, including
+when the report has no alerts. A missing day does not fail the run, but a check
+failure does. Delays can temporarily produce an alert
+if the preceding slot has not committed yet. The slot calculation assumes the
+run was created before the next scheduled slot; longer creation delays are
+ambiguous because GitHub exposes the cron expression, not the intended slot.
+
+With `--date`, analytics windows end two days before the report date, including
+for delayed slots and backfills. Without it, the existing UTC execution date
+anchors the windows. URL inspection results and timestamps reflect execution
+time; the selected card URLs come from the anchored analytics window. A newly
+created cohort baseline likewise reflects the actual capture time and membership.
+
+Normal notification requires a new state commit. If notification fails after a
+commit, a rerun with identical state makes no new commit and does not retry that
+notification; the first attempt uses the existing failure-notification path.

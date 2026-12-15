@@ -190,7 +190,7 @@ test('gsc live compute gates, weekly artifacts, alert exit handling and credenti
   assert.ok(block.includes("GSC_SERVICE_ACCOUNT_JSON: ${{ github.ref == 'refs/heads/main' && !startsWith(github.event_name, 'pull_request') && secrets.GSC_SERVICE_ACCOUNT_JSON || '' }}"));
   assert.equal([...w.matchAll(/secrets\.GSC_SERVICE_ACCOUNT_JSON/g)].length, 1);
   assert.match(w, /force_weekly:\n[^]*?type: boolean/);
-  assert.match(block, /TZ=America\/Los_Angeles date \+%u/);
+  assert.match(block, /slot-date\.mjs weekday/);
   assert.match(w, /steps\.daily\.outcome == 'success' && !startsWith\(github.event_name, 'pull_request'\)/);
   assert.doesNotMatch(w, /Discord|set -x|GSC_CLIENT_SECRET:|\.gsc-token\.json/);
   const script = runScripts(block)[0];
@@ -203,6 +203,7 @@ test('gsc live compute gates, weekly artifacts, alert exit handling and credenti
       // Only substitute the report/test invocation; run the workflow's JSON validation verbatim.
       fs.writeFileSync(path.join(dir, 'bin/node'), `#!${process.execPath}
 const args = process.argv.slice(2);
+if (args[0] === 'scripts/ops-state/slot-date.mjs') { console.log(process.env.FIXTURE_SCENARIO === 'monday' ? '1' : '7'); process.exit(0); }
 if (args.includes('--input-type=module')) {
   const { spawnSync } = require('node:child_process');
   const r = spawnSync(${JSON.stringify(process.execPath)}, args, { stdio: 'inherit' }); process.exit(r.status ?? 1);

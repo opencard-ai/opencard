@@ -483,3 +483,25 @@ test('offer safely retries after gsc state writer', t => {
   assert.equal(gitRunner(repo, ['rev-parse', 'HEAD^']), gsc.commit_sha);
   assert.equal(manifestAt(repo).runs.gsc.last_run_id, '123');
 });
+
+test('gsc dated snapshots reject different content and allow identical snapshots with updated history', t => {
+  const f = repoFixture(t), from = path.join(f.d, 'gsc-incoming');
+  gscIncoming(from);
+  const first = commitState({ ...f.a, from, job: 'gsc' }, f.runner);
+  write(from, 'history.json', '[{"date":"2026-11-15"}]');
+  const second = commitState({ ...f.a, from, job: 'gsc', 'base-sha': first.commit_sha, 'run-id': '124' }, f.runner);
+  write(from, '2026-11-15-daily.json', '{"changed":true}');
+  assert.throws(() => commitState({ ...f.a, from, job: 'gsc', 'base-sha': second.commit_sha, 'run-id': '125' }, f.runner), /gsc\/2026-11-15-daily.json already exists.*refusing to overwrite/);
+});
+
+test('missing-day alert replaces NO_REPLY and preserves existing report text', async t => {
+  const { addMissingDay } = await import('../ops-state/missing-day.mjs');
+  const f = repoFixture(t), summary = path.join(f.d, 'summary.txt');
+  fs.writeFileSync(summary, 'NO_REPLY\n');
+  assert.equal(addMissingDay('2026-11-15', f.repo, summary), true);
+  assert.match(fs.readFileSync(summary, 'utf8'), /2026-11-14-daily.json/);
+  assert.doesNotMatch(fs.readFileSync(summary, 'utf8'), /NO_REPLY/);
+  fs.writeFileSync(summary, 'Existing alert\n');
+  addMissingDay('2026-11-15', f.repo, summary);
+  assert.match(fs.readFileSync(summary, 'utf8'), /^Existing alert\nMissing GSC/);
+});
