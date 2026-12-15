@@ -28,6 +28,8 @@ type Props = {
   params: Promise<{ lang: string }>;
 };
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
