@@ -8,12 +8,11 @@
   "credit_required": "Unknown",
   "welcome_offer": {
     "bonus_type": "percent_discount",
-    "discount_percent": 25,
-    "description": "25% off the first qualifying purchase at Gap with the new card as sole payment type. Online discount code expires fourteen days after account opening. Apply by 11:59 p.m. PT on December 7, 2026; applicants approved after the offer ends receive 20%.",
+    "discount_percent": 20,
+    "description": "20% off the first qualifying purchase at Gap with the new card as sole payment type. Online discount code expires fourteen days after account opening.",
     "point_program": "Encore",
-    "offer_status": "public_limited_time",
-    "last_verified": "2026-12-02",
-    "expires_at": "2026-12-08T07:59:00Z"
+    "offer_status": "public",
+    "last_verified": "2026-12-15"
   },
   "earning_rates": [
     {
@@ -68,8 +67,8 @@
       "notes": "Official full GET HTTP 200, 2026-12-08 (America/Los_Angeles). “500 points = $1 reward.” | “Earn 25 points per $1 * spent at our family of brands” | “Earn 15 points per $1* spent” | “Earn 5 points per $1* spent”"
     }
   ],
-  "last_updated": "2026-12-08",
-  "last_verified": "2026-12-08",
+  "last_updated": "2026-12-15",
+  "last_verified": "2026-12-15",
   "status": "active",
   "hotel_program": null,
   "application_rules": {
