@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-18T23:15:29.708Z",
+  "updated": "2026-12-19T22:41:09.346Z",
   "fetch_failures": {
+    "boa-student-customized-cash-rewards": [
+      "http_403"
+    ],
+    "boa-customized-cash-rewards": [
+      "http_403"
+    ],
     "amex-blue-cash-preferred": [
       "issuer_error_or_block_page"
     ]
