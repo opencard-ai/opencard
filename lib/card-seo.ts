@@ -260,8 +260,8 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
     description: "Bank of America's student cash back card: no annual fee, 6% in a category you choose in year one and 2% at grocery stores and wholesale clubs (on up to $2,500 a quarter combined), plus a $200 bonus after $1,000 in 90 days.",
   },
   "barclays-old-navy-navyist-rewards-mastercard": {
-    title: "Old Navy Credit Card: 30% Off, $0 Fee & Perks (2026)",
-    description: "Old Navy Encore Mastercard (Barclays): 30% off first qualifying Old Navy purchase, $0 annual fee, Gap Inc. store credit rewards & 33.49% variable APR.",
+    title: "Old Navy Credit Card: 30% Off First Purchase (2026)",
+    description: "Old Navy Encore Mastercard: 30% off your first Old Navy purchase with your new card. No annual fee; Gap Inc. rewards redeemable as store credit.",
   },
   "barclays-athleta-rewards-mastercard": {
     title: "Athleta Encore Credit Card: No Annual Fee (2026)",
