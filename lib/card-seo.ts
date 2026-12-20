@@ -274,8 +274,8 @@ const OVERRIDES: Record<string, { title: string; description: string }> = {
   // CTR batch 5 (2026-11-16): Ulta + top-query pages. Facts re-checked on issuer pages 2026-11-16.
   // CTR test 2026-11-23: Ulta "ulta credit card" 0-click / high-impression page. Facts re-checked on ulta.com/rewards/credit-card 2026-11-23.
   "comenity-ulta-beauty-mastercard": {
-    title: "Ulta Credit Card: Earn 2 Points per $1 at Ulta (2026)",
-    description: "Ulta Beauty Rewards Mastercard: earn 2 points per $1 at Ulta and 1 point per $3 elsewhere. Get 20% off your first qualifying Ulta purchase. Terms apply.",
+    title: "Ulta Credit Card: 20% Off + 500 Bonus Points (2026)",
+    description: "Ulta Beauty Rewards Mastercard ($0 fee): 20% off first qualifying Ulta buy, 500 bonus points after $500 elsewhere in 90 days, and 2 pts/$1 at Ulta.",
   },
   "capital-one-spark-cash-plus": {
     title: "Spark Cash Plus: 2% Cash Back, 2.99% Late Fee, Refundable $150 Fee | OpenCard",
