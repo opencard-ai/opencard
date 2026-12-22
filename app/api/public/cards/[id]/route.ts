@@ -1,8 +1,11 @@
+import { publicApiRejection } from "@/lib/public-api-rate-limit";
 import { boundedJson, getCard, InputError, PUBLIC_HEADERS, preflight } from "@/lib/developer-api";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const rejection = await publicApiRejection(request, "public-card-detail", PUBLIC_HEADERS);
+  if (rejection) return rejection;
   const { id } = await params;
   try {
     const result = getCard({ card_id: id });
@@ -14,6 +17,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   }
 }
 
-export function OPTIONS() {
+export async function OPTIONS(request: Request) {
+  const rejection = await publicApiRejection(request, "public-card-detail", PUBLIC_HEADERS);
+  if (rejection) return rejection;
   return preflight("GET, OPTIONS");
 }

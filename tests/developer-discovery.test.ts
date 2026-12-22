@@ -71,7 +71,7 @@ test("MCP: initialize, tools/list, tools/call, errors", async () => {
   assert.equal((await rpc("{not json")).status, 400);
   assert.equal((await rpc([{ jsonrpc: "2.0", id: 1, method: "ping" }])).status, 400);
   assert.equal((await rpc("x".repeat(20_000))).status, 413);
-  assert.equal((await mcpGet()).status, 405);
+  assert.equal((await mcpGet(new Request("http://x/api/mcp"))).status, 405);
   assert.equal((await handleRpc(null))!.error !== undefined, true);
 });
 
@@ -157,16 +157,16 @@ test("CORS, preflight, cache headers, license", async () => {
   const body = await res.json();
   assert.deepEqual(body.license, LICENSE);
   assert.match(body.attribution, /CC BY 4\.0.*https:\/\/opencardai\.com/);
-  const pre = offersOptions();
+  const pre = await offersOptions(new Request("http://x/api/public/welcome-offers", { method: "OPTIONS" }));
   assert.equal(pre.status, 204);
   assert.match(pre.headers.get("access-control-allow-methods")!, /GET/);
   assert.match(pre.headers.get("access-control-allow-headers")!, /Content-Type/);
-  const mpre = mcpOptions();
+  const mpre = await mcpOptions(new Request("http://x/api/mcp", { method: "OPTIONS" }));
   assert.match(mpre.headers.get("access-control-allow-methods")!, /POST/);
   const m = await rpc({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "current_welcome_offers", arguments: { limit: 1 } } });
   assert.equal(m.headers.get("access-control-allow-origin"), "*");
   assert.match(JSON.parse((await m.json()).result.content[0].text).attribution, /CC BY 4\.0/);
-  assert.equal((await mcpGet()).status, 405);
+  assert.equal((await mcpGet(new Request("http://x/api/mcp"))).status, 405);
   assert.deepEqual(openApiSpec.info.license, { name: "CC-BY-4.0", url: "https://creativecommons.org/licenses/by/4.0/" });
   assert.match(LLMS_TXT, /CC BY 4\.0/);
 });

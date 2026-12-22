@@ -1,3 +1,4 @@
+import { publicApiRejection } from "@/lib/public-api-rate-limit";
 import { handleRpc, MAX_BODY_BYTES } from "@/lib/mcp-server";
 import { CORS_HEADERS, preflight } from "@/lib/developer-api";
 
@@ -11,6 +12,8 @@ function json(body: unknown, status = 200) {
 }
 
 export async function POST(request: Request) {
+  const rejection = await publicApiRejection(request, "mcp", CORS_HEADERS);
+  if (rejection) return rejection;
   const text = await request.text();
   if (Buffer.byteLength(text) > MAX_BODY_BYTES) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request too large" } }, 413);
   let body: unknown;
@@ -33,12 +36,16 @@ export async function POST(request: Request) {
 }
 
 // Stateless server: no server-initiated SSE stream, no sessions to delete.
-export async function GET() {
+export async function GET(request: Request) {
+  const rejection = await publicApiRejection(request, "mcp", CORS_HEADERS);
+  if (rejection) return rejection;
   return new Response("Method Not Allowed. POST JSON-RPC to this endpoint (MCP Streamable HTTP).", { status: 405, headers: { ...CORS_HEADERS, Allow: "POST, OPTIONS" } });
 }
 export const DELETE = GET;
 
-export function OPTIONS() {
+export async function OPTIONS(request: Request) {
+  const rejection = await publicApiRejection(request, "mcp", CORS_HEADERS);
+  if (rejection) return rejection;
   const response = preflight("POST, OPTIONS");
   response.headers.set("Access-Control-Allow-Headers", HEADERS["Access-Control-Allow-Headers"]);
   return response;

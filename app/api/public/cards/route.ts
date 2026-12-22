@@ -1,8 +1,11 @@
+import { publicApiRejection } from "@/lib/public-api-rate-limit";
 import { boundedJson, InputError, PUBLIC_HEADERS, preflight, searchCards } from "@/lib/developer-api";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
+  const rejection = await publicApiRejection(request, "public-cards", PUBLIC_HEADERS);
+  if (rejection) return rejection;
   const sp = new URL(request.url).searchParams;
   try {
     const result = searchCards({
@@ -22,6 +25,8 @@ export async function GET(request: Request) {
   }
 }
 
-export function OPTIONS() {
+export async function OPTIONS(request: Request) {
+  const rejection = await publicApiRejection(request, "public-cards", PUBLIC_HEADERS);
+  if (rejection) return rejection;
   return preflight("GET, OPTIONS");
 }

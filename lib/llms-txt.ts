@@ -12,7 +12,7 @@ Public card-data license: ${ATTRIBUTION}
 
 - [Developer docs](${SITE_URL}/en/developers): API and MCP overview
 - [OpenAPI 3.1 spec](${SITE_URL}/openapi.json)
-- [MCP server](${SITE_URL}/api/mcp): Streamable HTTP, tools search_cards, get_card, current_welcome_offers, compare_cards, v2a_register_agent, v2a_get_account, v2a_get_card_data, v2a_submit_verification. Public tools are keyless; V2A tools use your own Authorization: Bearer <API_KEY> header (except registration). Card data via V2A spends 1 confirmed credit. Store the registration key once; never log it or pass it as a tool argument. V2A tools inherit existing V2A limits and return 404 when V1_API_ENABLED is not true. Public tools have input/result caps, not per-IP rate limits
+- [MCP server](${SITE_URL}/api/mcp): Streamable HTTP, tools search_cards, get_card, current_welcome_offers, compare_cards, v2a_register_agent, v2a_get_account, v2a_get_card_data, v2a_submit_verification. Public tools are keyless; V2A tools use your own Authorization: Bearer <API_KEY> header (except registration). Card data via V2A spends 1 confirmed credit. Store the registration key once; never log it or pass it as a tool argument. V2A tools inherit existing V2A limits and return 404 when V1_API_ENABLED is not true. Public API and MCP origin requests are limited to 60 requests per minute per IP; excess requests return HTTP 429 with Retry-After seconds. Public tools also have input/result caps
 - [Search cards](${SITE_URL}/api/public/cards?q=travel&limit=10): JSON
 - [Current welcome offers](${SITE_URL}/api/public/welcome-offers?limit=10): JSON
 

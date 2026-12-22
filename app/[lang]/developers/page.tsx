@@ -152,7 +152,7 @@ export default async function DevelopersPage({ params }: Props) {
             <h2 className="text-xl font-bold text-slate-800 mb-2">MCP</h2>
             <p className="text-slate-600 leading-relaxed">
               Connect an AI assistant or agent to <code className="rounded bg-slate-100 px-1">https://opencardai.com/api/mcp</code> (Streamable HTTP, stateless, JSON responses; no sessions or SSE).
-              Public tools are keyless and read-only, with existing input, body-size and response-size caps and a maximum of 50 results; there are no per-IP public API/MCP rate limits.
+              Public tools are keyless and read-only, with existing input, body-size and response-size caps and a maximum of 50 results; public API and MCP origin requests are limited to 60 requests per minute per IP. Exceeding the limit returns HTTP 429 with Retry-After seconds.
               Only V2A tools inherit the existing V2A limits below.
             </p>
             <ul className="mt-3 space-y-2 text-slate-600">

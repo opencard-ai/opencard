@@ -1,3 +1,4 @@
+import { publicApiRejection } from "@/lib/public-api-rate-limit";
 import { getAllCards } from "@/lib/cards";
 import { resolveCardId } from "@/lib/card-aliases";
 import { NextResponse } from "next/server";
@@ -10,6 +11,8 @@ const noStore = { "Cache-Control": "no-store" };
 const cachedJson = (data: unknown) => NextResponse.json(data, { headers: cacheHeaders });
 
 export async function GET(request: Request) {
+  const rejection = await publicApiRejection(request, "cards");
+  if (rejection) return rejection;
   const { searchParams } = new URL(request.url);
   // Preserve the legacy shape: grouped by default, flat records for summary=1.
   const summary = searchParams.get("summary") === "1";
