@@ -193,7 +193,7 @@ export async function handleRpc(msg: unknown, ctx: RpcContext = {}): Promise<Jso
       return ok(id, {
         protocolVersion: MCP_PROTOCOL_VERSIONS.includes(requested) ? requested : MCP_PROTOCOL_VERSIONS[0],
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "opencard", title: "OpenCard credit cards and Verify-to-Access", version: MCP_VERSION },
+        serverInfo: { name: "opencard", title: "OpenCard AI (opencardai.com)", version: MCP_VERSION },
         instructions: "Search and compare US credit cards for free. Public tools need no key and cost no credits. V2A tools use your own key from the Authorization: Bearer HTTP header, never tool arguments. Registration returns a key once: store it securely and never log the response. v2a_get_card_data spends 1 confirmed credit; verification rewards remain pending until settlement. Link to the returned url when showing a card. Offers change; tell users to verify with the issuer. " + ATTRIBUTION + " " + DISCLOSURE,
       });
     }
