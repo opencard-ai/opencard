@@ -5,6 +5,10 @@ import { toPublicCardRecord, toPublicWelcomeOffer } from "@/lib/public-card";
 
 export const dynamic = "force-dynamic";
 
+const cacheHeaders = { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=3600" };
+const noStore = { "Cache-Control": "no-store" };
+const cachedJson = (data: unknown) => NextResponse.json(data, { headers: cacheHeaders });
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   // Preserve the legacy shape: grouped by default, flat records for summary=1.
@@ -14,17 +18,17 @@ export async function GET(request: Request) {
   const idsParam = searchParams.get("ids");
   const validId = /^[a-z0-9][a-z0-9-]{0,80}$/;
   if (cardId !== null && !validId.test(cardId)) {
-    return NextResponse.json({ error: "Invalid card_id" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid card_id" }, { status: 400, headers: noStore });
   }
   if (searchParams.has("summary") && !["0", "1"].includes(searchParams.get("summary")!)) {
-    return NextResponse.json({ error: "summary must be 0 or 1" }, { status: 400 });
+    return NextResponse.json({ error: "summary must be 0 or 1" }, { status: 400, headers: noStore });
   }
   if (idsParam !== null && idsParam.split(",").some(id => !validId.test(id.trim()))) {
-    return NextResponse.json({ error: "ids must contain comma-separated card IDs" }, { status: 400 });
+    return NextResponse.json({ error: "ids must contain comma-separated card IDs" }, { status: 400, headers: noStore });
   }
   const cards = getAllCards();
   if (cards.length === 0) {
-    return NextResponse.json({ error: "Card catalog unavailable" }, { status: 503 });
+    return NextResponse.json({ error: "Card catalog unavailable" }, { status: 503, headers: noStore });
   }
 
   // Filter by card_id if provided - always returns full data
@@ -32,9 +36,9 @@ export async function GET(request: Request) {
     const canonicalId = resolveCardId(cardId);
     const card = cards.find(c => c.card_id === canonicalId);
     if (!card) {
-      return NextResponse.json({ error: "Card not found" }, { status: 404 });
+      return NextResponse.json({ error: "Card not found" }, { status: 404, headers: noStore });
     }
-    return NextResponse.json(toPublicCardRecord(card));
+    return cachedJson(toPublicCardRecord(card));
   }
 
   // Multi-id batch: returns full data only for the listed comma-separated ids.
@@ -47,11 +51,11 @@ export async function GET(request: Request) {
         // Retired ids (merged duplicates) resolve to the canonical card.
         .map(resolveCardId),
     );
-    if (wanted.size === 0) return NextResponse.json([]);
+    if (wanted.size === 0) return cachedJson([]);
     if (wanted.size > 100) {
-      return NextResponse.json({ error: "Too many ids (max 100)" }, { status: 400 });
+      return NextResponse.json({ error: "Too many ids (max 100)" }, { status: 400, headers: noStore });
     }
-    return NextResponse.json(cards.filter(c => wanted.has(c.card_id)).map(toPublicCardRecord));
+    return cachedJson(cards.filter(c => wanted.has(c.card_id)).map(toPublicCardRecord));
   }
 
   // Filter by issuer if provided
@@ -79,7 +83,7 @@ export async function GET(request: Request) {
       last_updated: card.last_updated,
       status: card.status || "active",
     }));
-    return NextResponse.json(result);
+    return cachedJson(result);
   }
 
   // Summary mode (default): group by issuer
@@ -103,5 +107,5 @@ export async function GET(request: Request) {
     });
   }
 
-  return NextResponse.json(result);
+  return cachedJson(result);
 }

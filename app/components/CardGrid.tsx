@@ -5,10 +5,10 @@ import { useState, useCallback, useMemo } from "react";
 import { Bookmark, Scale } from "lucide-react";
 import CompareBar from "./CompareBar";
 import CardRow from "./CardRow";
-import type { CreditCard } from "@/lib/cards";
+import type { BrowseCard } from "@/lib/client-card-fields";
 
 interface CardGridProps {
-  cards: CreditCard[];
+  cards: BrowseCard[];
   issuers: string[];
   tags: string[];
   locale: any;
@@ -63,7 +63,7 @@ function buildDisplayTags(allTags: string[]) {
 }
 
 // Check if a card matches a tag filter value
-function cardMatchesTag(card: CreditCard, tagValue: string, allTags: string[]): boolean {
+function cardMatchesTag(card: BrowseCard, tagValue: string, allTags: string[]): boolean {
   if (!tagValue) return true;
   if (tagValue === "__no-af__") return card.annual_fee === 0;
 
@@ -90,7 +90,7 @@ type Tier =
   | "low-fee"
   | "no-fee";
 
-function getTier(card: CreditCard): Tier {
+function getTier(card: BrowseCard): Tier {
   const tags = card.tags || [];
   if (tags.includes("secured") || tags.includes("student")) return "secured-student";
   if (tags.includes("business")) return "business";
@@ -112,7 +112,7 @@ const TIER_ORDER: Tier[] = [
 // Popularity score for the default browse view. featured flag pins to top,
 // otherwise welcome_offer estimated_value drives the order. Cards with no
 // bonus tie at 0 and fall back to alphabetical via the secondary comparator.
-function popularityScore(card: CreditCard): number {
+function popularityScore(card: BrowseCard): number {
   if (card.featured === true) return Number.MAX_SAFE_INTEGER;
   const wo = card.welcome_offer;
   if (!wo) return 0;
@@ -330,7 +330,7 @@ function FilterBar({ issuers, tags, locale, selectedSort, setSelectedSort }: { i
   );
 }
 
-function CardList({ cards, tags, locale, lang, selectedSort, searchParams }: { cards: CreditCard[]; tags: string[]; locale: string; lang: string; selectedSort: string; searchParams: Pick<URLSearchParams, "get"> }) {
+function CardList({ cards, tags, locale, lang, selectedSort, searchParams }: { cards: BrowseCard[]; tags: string[]; locale: string; lang: string; selectedSort: string; searchParams: Pick<URLSearchParams, "get"> }) {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [expandedTiers, setExpandedTiers] = useState<Set<Tier>>(new Set());
 
@@ -379,7 +379,7 @@ function CardList({ cards, tags, locale, lang, selectedSort, searchParams }: { c
       if (selectedSort === "fee-asc") return a.annual_fee - b.annual_fee;
       if (selectedSort === "fee-desc") return b.annual_fee - a.annual_fee;
       if (selectedSort === "bonus") {
-        const getBonus = (c: CreditCard) => {
+        const getBonus = (c: BrowseCard) => {
           if (c.welcome_offer?.estimated_value != null) return Number(c.welcome_offer.estimated_value);
           if (c.welcome_offer?.bonus_value != null) {
             const parsed = parseFloat(String(c.welcome_offer.bonus_value).replace(/[^0-9.]/g, ""));
@@ -420,7 +420,7 @@ function CardList({ cards, tags, locale, lang, selectedSort, searchParams }: { c
         const hasActiveFilter = !!(search || selectedIssuer || selectedTag || selectedAf);
         const hasCustomSort = !!selectedSort && selectedSort !== "name";
         const useTierMode = !hasActiveFilter && !hasCustomSort;
-        const renderRow = (card: CreditCard) => {
+        const renderRow = (card: BrowseCard) => {
           const isCompared = compareIds.includes(card.card_id);
           const isMaxed = compareIds.length >= 3 && !isCompared;
           return (

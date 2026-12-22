@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { Bookmark, Check, ChevronRight, Gift, Scale } from "lucide-react";
 import { trackCardAdded, trackEvent } from "@/lib/analytics";
-import type { FindCard } from "@/lib/client-card-fields";
+import type { BrowseCard } from "@/lib/client-card-fields";
 import { formatVariableOffer, formatWelcomeBonus, welcomeBonusKind } from "@/lib/welcome-offer";
 import IssuerChip from "./IssuerChip";
 import CardArt from "./CardArt";
@@ -14,8 +14,7 @@ import { normalizeCardInstances, addCardInstance, cardProductIds } from "@/lib/c
 const STORAGE_KEY = "opencard_existing_cards";
 
 interface Props {
-  // Any CreditCard satisfies FindCard (it is a subset of its fields).
-  card: FindCard;
+  card: BrowseCard;
   lang: string;
   locale: string;
   isCompared: boolean;
