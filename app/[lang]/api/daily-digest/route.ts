@@ -23,9 +23,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ 
       items: localizedItems, 
       fetched: data.fetched 
-    });
+    }, { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=3600" } });
   } catch (error) {
     console.error("Failed to read news data:", error);
-    return NextResponse.json({ items: [], error: "Data unavailable" }, { status: 500 });
+    return NextResponse.json({ items: [], error: "Data unavailable" }, { status: 500, headers: { "Cache-Control": "no-store" } });
   }
 }

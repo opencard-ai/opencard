@@ -29,10 +29,14 @@ export type OfferListCard = Pick<CreditCard, "card_id" | "name" | "issuer" | "an
   welcome_offer?: ClientWelcomeOffer;
 };
 
-/** Fields used by FindWizard, CardRow and CompareBar. */
-export type FindCard = OfferListCard &
-  Pick<CreditCard, "credit_required" | "featured" | "tags"> & {
-    earning_rates: Pick<EarningRate, "category" | "rate">[];
+/** Fields used by the homepage grid, CardRow and CompareBar. */
+export type BrowseCard = OfferListCard & Pick<CreditCard, "featured" | "tags"> & {
+  earning_rates: Pick<EarningRate, "category" | "rate">[];
+};
+
+/** Additional fields used by FindWizard. */
+export type FindCard = BrowseCard &
+  Pick<CreditCard, "credit_required"> & {
     travel_benefits?: { lounge_access?: { name: string; type: string }[] };
   };
 
@@ -64,4 +68,12 @@ export function toFindCard(card: CreditCard): FindCard {
     out.travel_benefits = la ? { lounge_access: la.map((l) => pick(l, ["name", "type"] as const)) } : {};
   }
   return out;
+}
+
+export function toBrowseCard(card: CreditCard): BrowseCard {
+  return {
+    ...toOfferListCard(card),
+    ...pick(card, ["featured", "tags"] as const),
+    earning_rates: card.earning_rates.slice(0, 3).map((r) => pick(r, ["category", "rate"] as const)),
+  };
 }

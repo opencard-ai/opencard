@@ -7,6 +7,7 @@ import CardGrid, { DefaultCardGrid } from "@/app/components/CardGrid";
 import NewsFeed from "@/app/components/NewsFeed";
 import { t, locales } from "@/lib/i18n";
 import { getLocalizedGuides } from "@/lib/guides";
+import { toBrowseCard } from "@/lib/client-card-fields";
 
 // Homepage prerenders at build time; the default tier list supplies crawlable
 // card links while query-dependent browsing hydrates on the client.
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HomePage({ params }: Props) {
   const { lang } = await params;
-  const cards = getOpenCards(); // closed-to-new-applicant cards stay reachable by URL / My Cards, not in browse
+  const cards = getOpenCards().map(toBrowseCard); // closed-to-new-applicant cards stay reachable by URL / My Cards, not in browse
   const issuers = getAllIssuers();
   const tags = getAllTags();
   const locale = lang as any;

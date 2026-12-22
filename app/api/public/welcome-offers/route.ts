@@ -13,7 +13,7 @@ export async function GET(request: Request) {
     });
     return new Response(boundedJson(result), { headers: PUBLIC_HEADERS });
   } catch (e) {
-    if (e instanceof InputError) return new Response(JSON.stringify({ error: e.message }), { status: 400, headers: PUBLIC_HEADERS });
+    if (e instanceof InputError) return new Response(JSON.stringify({ error: e.message }), { status: 400, headers: { ...PUBLIC_HEADERS, "Cache-Control": "no-store" } });
     throw e;
   }
 }
