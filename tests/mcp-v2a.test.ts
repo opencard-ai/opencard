@@ -46,10 +46,15 @@ test("registry contract, version, annotations and placeholder-only discovery", a
   assert.equal(registry.$schema, "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json");
   assert.equal(registry.name, "io.github.opencard-ai/opencard");
   assert.equal(registry.version, MCP_VERSION);
+  assert.equal(registry.title, "OpenCard AI (opencardai.com)");
+  assert.ok(registry.title.length <= 100);
+  assert.equal(registry.websiteUrl, "https://opencardai.com/en/developers");
+  assert.deepEqual(registry.icons, [{ src: "https://opencardai.com/brand/icon-512.png", mimeType: "image/png", sizes: ["512x512"] }]);
   const initialized = await (await POST(new Request("https://opencardai.com/api/mcp", {
     method: "POST", body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize" }),
   }))).json();
   assert.equal(initialized.result.serverInfo.version, registry.version);
+  assert.equal(initialized.result.serverInfo.title, registry.title);
   assert.ok(registry.description.length <= 100);
   assert.deepEqual(registry.repository, { url: "https://github.com/opencard-ai/opencard", source: "github" });
   assert.ok(!("packages" in registry));
