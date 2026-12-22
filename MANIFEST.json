@@ -366,6 +366,21 @@
       "size": 184612
     },
     {
+      "path": "audit/2026-12-21-db-audit.json",
+      "sha256": "5aacb01bb4b8476e561bb38bed0149d09fccafa9b64eb81ddf34f8817d806631",
+      "size": 91606
+    },
+    {
+      "path": "audit/2026-12-21-db-audit.md",
+      "sha256": "7eab258614098a2649d76cfe2c03f95eb0fd12ae00ed26cde0bf2c53391876cc",
+      "size": 4067
+    },
+    {
+      "path": "audit/2026-12-21-url-check.json",
+      "sha256": "71e875f2907d89b251270220fff28c4e31bd91aa6bb97ca7a1984352ab74312f",
+      "size": 184043
+    },
+    {
       "path": "gsc/2026-11-23-daily.json",
       "sha256": "1f0a826db52fab4996fd5132824ba75f73bfd8b5610ec5c03187eff3da49a968",
       "size": 4404
@@ -886,11 +901,11 @@
       "base_sha": "8b7e9a091d3e200b928d17d954932ee8924bf6bd"
     },
     "audit": {
-      "last_run_id": "49563020523",
+      "last_run_id": "50940600841",
       "last_run_attempt": "1",
-      "pt_date": "2026-12-15",
+      "pt_date": "2026-12-21",
       "writer_epoch": "audit-20261115-1",
-      "base_sha": "12942b8f0fd3ff52c7e6afd351aed3fbc9157db4"
+      "base_sha": "5728e2bb5f99feea137f5b4b5c5d042f876d81b1"
     }
   }
 }
