@@ -1,8 +1,11 @@
+import { publicApiRejection } from "@/lib/public-api-rate-limit";
 import { boundedJson, currentWelcomeOffers, InputError, PUBLIC_HEADERS, preflight } from "@/lib/developer-api";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
+  const rejection = await publicApiRejection(request, "public-welcome-offers", PUBLIC_HEADERS);
+  if (rejection) return rejection;
   const sp = new URL(request.url).searchParams;
   try {
     const result = currentWelcomeOffers({
@@ -18,6 +21,8 @@ export async function GET(request: Request) {
   }
 }
 
-export function OPTIONS() {
+export async function OPTIONS(request: Request) {
+  const rejection = await publicApiRejection(request, "public-welcome-offers", PUBLIC_HEADERS);
+  if (rejection) return rejection;
   return preflight("GET, OPTIONS");
 }
