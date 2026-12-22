@@ -61,15 +61,14 @@ executed in this PR's acceptance tests**. Keep fixture/fixture for no-cost testi
 All RSS/provider calls in tests are local/mocked; keys in tests are synthetic.
 
 The separate isolated dry-run workflow remains manual and read-only. The cloud
-publish workflow uses primary 09:08 / 21:08 UTC and backup 11:08 / 23:08 UTC
-schedules with the `news-production` environment. In PST these are primary
-01:08 / 13:08 and backup 03:08 / 15:08; from 2027-03-14, unchanged crons mean
-primary 02:08 / 14:08 and backup 04:08 / 16:08 PDT. If the primary is retimed to
-`8 8,20 * * *`, move the backup to `8 10,22 * * *` too; restore both to
-`8 9,21 * * *` / `8 11,23 * * *` on 2027-11-07. The backup is a safety net for a
-dropped/late primary, not a second news slot: America/Los_Angeles hour < 12 still
-selects morning, otherwise evening. A backup for an already-published
-`news:<PT-date>:(morning|evening)` slot returns `SLOT_ALREADY_PUBLISHED` as a no-op
+publish workflow uses a once-daily primary at 09:08 UTC and backup at 11:08 UTC
+with the `news-production` environment. In PST these are 01:08 and 03:08 PT;
+from 2027-03-14, unchanged crons mean 02:08 and 04:08 PDT. If retimed for DST,
+move primary to `8 8 * * *` and backup to `8 10 * * *`; restore `8 9 * * *`
+and `8 11 * * *` on 2027-11-07. Scheduled runs always use the morning slot,
+including when delayed past noon. A scheduled run that starts during the PT midnight hour (00:00–00:59 PT, i.e. delayed past midnight) exits successfully with a notice and publishes nothing, so it cannot publish the next day's slot early. Manual auto dispatch uses the Pacific hour;
+manual evening remains available. The backup is a safety net: an already-published
+`news:<PT-date>:morning` slot returns `SLOT_ALREADY_PUBLISHED` as a no-op
 success, with no new PR or second merge. The `news-publish` concurrency group
 with `cancel-in-progress: false` makes a backup wait for an in-flight primary.
 The workflow's token permissions remain `contents: read`. It invokes public RSS + MiniMax

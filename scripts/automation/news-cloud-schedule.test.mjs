@@ -189,23 +189,29 @@ test('cloud workflow: explicit UTC schedule, read-only token permissions, pinned
   assert.deepEqual(Object.keys(owner).sort(), ['audit', 'gsc', 'news', 'offer', 'version']);
   assert.deepEqual(owner.gsc, { owner: 'github-actions', productionEnabled: true, epoch: 'gsc-20261121-1' });
   // GitHub ignored `timezone:` (run 43540487976 fired 01:25Z); primary and backup use explicit UTC.
-  assert.deepEqual([...workflow.matchAll(/^\s+- cron: '([^']+)'\s*$/gm)].map(m => m[1]), ['8 9,21 * * *', '8 11,23 * * *']);
+  assert.deepEqual([...workflow.matchAll(/^\s+- cron: '([^']+)'\s*$/gm)].map(m => m[1]), ['8 9 * * *', '8 11 * * *']);
   assert.equal([...workflow.matchAll(/^\s*-?\s*cron:/gm)].length, 2);
   assert.doesNotMatch(workflow, /^\s+timezone:/m);
   assert.match(workflow, /2027-03-14/);
   assert.match(workflow, /hour=\$\(TZ=America\/Los_Angeles date \+%H\)/);
   const ptHour = iso => Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', hour: '2-digit', hourCycle: 'h23' }).format(new Date(iso)));
-  const slotOf = iso => ptHour(iso) < 12 ? 'morning' : 'evening';
-  // PST now and PDT after 2027-03-14 (unchanged crons): primary, backup and +3h delay keep the same slots.
-  for (const [iso, hour, slot] of [
-    ['2026-11-14T09:08:00Z', 1, 'morning'], ['2026-11-14T21:08:00Z', 13, 'evening'],
-    ['2026-11-14T11:08:00Z', 3, 'morning'], ['2026-11-14T23:08:00Z', 15, 'evening'],
-    ['2027-07-01T09:08:00Z', 2, 'morning'], ['2027-07-01T21:08:00Z', 14, 'evening'],
-    ['2027-07-01T11:08:00Z', 4, 'morning'], ['2027-07-01T23:08:00Z', 16, 'evening'],
-    ['2026-11-14T12:08:00Z', 4, 'morning'], ['2026-11-15T00:08:00Z', 16, 'evening'],
+  for (const [iso, hour] of [
+    ['2026-11-14T09:08:00Z', 1], ['2026-11-14T11:08:00Z', 3],
+    ['2027-07-01T09:08:00Z', 2], ['2027-07-01T11:08:00Z', 4],
+  ]) assert.equal(ptHour(iso), hour, iso);
+  // Execute the workflow's slot and timestamp output shell, including the midnight skip.
+  const selection = workflow.match(/          slot="\$\{INPUT_SLOT:-auto\}"[\s\S]*?          } >> "\$GITHUB_OUTPUT"/)[0];
+  for (const [event, input, hour, expected] of [
+    ['schedule', '', '00', 'skip=true'], ['schedule', '', '12', 'slot=morning'], ['schedule', '', '04', 'slot=morning'],
+    ['workflow_dispatch', 'auto', '00', 'slot=morning'], ['workflow_dispatch', 'auto', '11', 'slot=morning'], ['workflow_dispatch', 'auto', '12', 'slot=evening'],
+    ['workflow_dispatch', 'evening', '04', 'slot=evening'], ['workflow_dispatch', 'morning', '15', 'slot=morning'],
   ]) {
-    assert.equal(ptHour(iso), hour, iso); assert.equal(slotOf(iso), slot, iso);
+    const result = spawnSync('bash', ['-c', `date() { printf '%s\\n' '2026-11-15T08:15:00Z'; }\nGITHUB_OUTPUT=$(mktemp); trap 'rm -f "$GITHUB_OUTPUT"' EXIT; export GITHUB_OUTPUT; sha=test\n( ${selection}\n); cat "$GITHUB_OUTPUT"`], { encoding: 'utf8', env: { ...process.env, GITHUB_EVENT_NAME: event, INPUT_SLOT: input, hour } });
+    assert.equal(result.status, 0); assert.match(result.stdout, new RegExp(expected));
+    if (expected === 'skip=true') assert.doesNotMatch(result.stdout, /slot=|now=/);
+    else assert.match(result.stdout, /now=2026-11-15T08:15:00Z/);
   }
+  assert.equal((workflow.match(/if: steps\.ctx\.outputs\.skip != 'true'/g) || []).length, 2);
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /permissions:\n\s+contents: read\n/);
   assert.match(workflow, /group: news-publish\n\s+cancel-in-progress: false/);
