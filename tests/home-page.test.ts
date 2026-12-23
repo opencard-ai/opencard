@@ -38,3 +38,22 @@ test("real homepage prerender fallback includes all default card links beyond si
     }
   }
 });
+
+test("homepage reminder links to My Cards with localized copy", async () => {
+  const { t } = await import("../lib/i18n");
+  for (const { lang } of await generateStaticParams()) {
+    const page = await HomePage({ params: Promise.resolve({ lang }) });
+    const section = Children.toArray(page.props.children).find(child =>
+      isValidElement<{ "aria-labelledby"?: string }>(child) && child.props["aria-labelledby"] === "benefit-reminder-title"
+    );
+    assert.ok(section);
+    const html = parse(renderToStaticMarkup(section));
+    for (const key of ["home.reminderTitle", "home.reminderDescription", "home.reminderReassurance", "home.reminderCta"]) {
+      assert.notEqual(t(key, lang), key);
+      assert.ok(html.text.includes(t(key, lang)));
+    }
+    const href = html.querySelector("a")?.getAttribute("href");
+    assert.equal(href, `/${lang}/my-cards`);
+    assert.ok(!href.includes("?"));
+  }
+});

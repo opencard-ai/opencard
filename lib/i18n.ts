@@ -45,6 +45,10 @@ export interface CardLabels {
 }
 
 const zh: Record<string, string> = {
+  "home.reminderTitle": "別讓信用卡回饋和抵用金白白過期",
+  "home.reminderDescription": "加入你的卡片，免費收到電子郵件提醒，掌握可使用、快到期或即將重置的抵用金和福利。",
+  "home.reminderReassurance": "免費 · 不需設定密碼 · 隨時可取消訂閱",
+  "home.reminderCta": "設定提醒",
   "site.title": "AI 幫你選對卡",
   "site.metaTitle": "美國信用卡比較 2026：年費、回饋、開卡禮 | OpenCard",
   "site.metaDescription": "比較 200 多張美國信用卡的年費、回饋和開卡禮，資料對照發卡銀行官網。依消費習慣篩選，或用 AI 找適合你的卡。",
@@ -182,6 +186,10 @@ const zh: Record<string, string> = {
 };
 
 const en: Record<string, string> = {
+  "home.reminderTitle": "Don’t let card credits expire unused",
+  "home.reminderDescription": "Add your cards for free email reminders about credits and benefits that are available, expiring soon, or resetting.",
+  "home.reminderReassurance": "Free · No password needed · Unsubscribe anytime",
+  "home.reminderCta": "Set up reminders",
   "site.title": "AI-Powered Credit Card Selection",
   "site.metaTitle": "Credit Cards 2026: Compare Fees & Rewards | OpenCard",
   "site.metaDescription": "Compare 200+ US credit cards: annual fees, rewards and welcome offers, checked against issuer pages. Filter by spending or find a card with AI.",
@@ -319,6 +327,10 @@ const en: Record<string, string> = {
 };
 
 const es: Record<string, string> = {
+  "home.reminderTitle": "No dejes vencer tus créditos sin usarlos",
+  "home.reminderDescription": "Añade tus tarjetas y recibe recordatorios gratis por correo sobre créditos y beneficios disponibles, próximos a vencer o a renovarse.",
+  "home.reminderReassurance": "Gratis · Sin contraseña · Cancela la suscripción cuando quieras",
+  "home.reminderCta": "Configurar recordatorios",
   "site.title": "Selección de Tarjetas con IA",
   "site.metaTitle": "Tarjetas de crédito de EE. UU.: compara recompensas y cuotas | OpenCard",
   "site.metaDescription": "Compara más de 200 tarjetas de crédito de EE. UU.: cuotas anuales, bonos de bienvenida, recompensas y beneficios, con datos de los emisores. Deja que la IA elija por ti.",
@@ -456,6 +468,10 @@ const es: Record<string, string> = {
 };
 
 const zhCn: Record<string, string> = {
+  "home.reminderTitle": "别让信用卡抵扣额度白白过期",
+  "home.reminderDescription": "添加你的卡片，免费接收邮件提醒，了解可使用、即将到期或重置的抵扣额度和权益。",
+  "home.reminderReassurance": "免费 · 无需设置密码 · 随时取消订阅",
+  "home.reminderCta": "设置提醒",
   "site.title": "AI 帮你选对卡",
   "site.metaTitle": "美国信用卡对比：返现、年费、开卡礼一次看 | OpenCard",
   "site.metaDescription": "200 多张美国信用卡一次对比：年费、开卡礼、返现比例和权益整理，数据对照发卡银行官网。用 AI 帮你找到最适合你的那张卡。",
