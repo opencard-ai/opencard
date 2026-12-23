@@ -69,6 +69,15 @@ export default async function HomePage({ params }: Props) {
         </div>
       </div>
 
+      <section aria-labelledby="benefit-reminder-title" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
+        <div>
+          <h2 id="benefit-reminder-title" className="text-sm font-bold text-slate-900 dark:text-slate-100">{t("home.reminderTitle", locale)}</h2>
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{t("home.reminderDescription", locale)}</p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("home.reminderReassurance", locale)}</p>
+        </div>
+        <a href={`/${lang}/my-cards`} className="text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300">{t("home.reminderCta", locale)} →</a>
+      </section>
+
       {/* Elevated Offers Banner */}
       <div className="mb-4">
         <a
