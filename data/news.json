@@ -1,6 +1,39 @@
 {
   "items": [
     {
+      "title": "Apple Card $300 Signup Bonus",
+      "url": "https://www.doctorofcredit.com/targeted-apple-card-300-signup-bonus/",
+      "source": "Doctor of Credit",
+      "categories": [
+        "Credit Cards",
+        "apple card"
+      ],
+      "ts": "2026-12-23T20:30:21.000Z",
+      "title_en": "Apple Card $300 Signup Bonus",
+      "summary_en": "",
+      "title_zh": "Apple Card 新申請獎勵 300 美元",
+      "summary_zh": "Apple Card 新申請用戶可獲得 300 美元獎勵。",
+      "title_es": "Bono de 300 USD por apertura de Apple Card",
+      "summary_es": "Apple ofrece un bono de 300 dólares a quienes se inscriben en una Apple Card."
+    },
+    {
+      "title": "Fidelity: Free TurboTax Premier For Some",
+      "url": "https://www.doctorofcredit.com/fidelity-free-turbotax-premiere-for-some/",
+      "source": "Doctor of Credit",
+      "categories": [
+        "Deals",
+        "fidelity",
+        "turbotax"
+      ],
+      "ts": "2026-12-23T17:00:59.000Z",
+      "title_en": "Fidelity: Free TurboTax Premier For Some",
+      "summary_en": "",
+      "title_zh": "富達：部分用戶可免費使用 TurboTax Premier",
+      "summary_zh": "富達為部分客戶提供免費的 TurboTax Premier 報稅軟體。",
+      "title_es": "Fidelity: TurboTax Premier gratis para algunos clientes",
+      "summary_es": "Fidelity ofrece acceso gratuito a TurboTax Premier a determinados clientes."
+    },
+    {
       "title": "ExpressVPN: 120%-135% Back on TCB/Shopback",
       "url": "https://www.doctorofcredit.com/topcashback-120-back-on-expressvpn/",
       "source": "Doctor of Credit",
@@ -220,40 +253,7 @@
       "summary_zh": "使用 Capital One 購物或優惠方案於 Ace Hardware 消費，最高可享 40% 現金回饋。",
       "title_es": "Capital One Shopping/Ofertas: hasta un 40% de reembolso en Ace Hardware",
       "summary_es": "Obtén hasta un 40% de reembolso en compras elegibles de Ace Hardware mediante Capital One Shopping u otras ofertas compatibles."
-    },
-    {
-      "title": "Bank Of America Partners With Shell To Offer Gold Status (10¢ Off Per Gallon)",
-      "url": "https://www.doctorofcredit.com/bank-of-america-partners-with-shell-to-offer-gold-status-10%c2%a2-off-per-gallon/",
-      "source": "Doctor of Credit",
-      "categories": [
-        "Deals",
-        "bank of america",
-        "shell"
-      ],
-      "ts": "2026-12-22T17:00:58.000Z",
-      "title_en": "Bank Of America Partners With Shell To Offer Gold Status (10¢ Off Per Gallon)",
-      "summary_en": "",
-      "title_zh": "美國銀行攜手 Shell 提供金級會員方案（每加侖汽油省 10 美分）",
-      "summary_zh": "於 Shell 加油站消費可享美國銀行金級會員方案，每加侖汽油可節省 10 美分。",
-      "title_es": "Bank of America se asocia con Shell para ofrecer el estado Gold (10 centavos de descuento por galón)",
-      "summary_es": "Los clientes de Bank of America con estado Gold pueden ahorrar 10 centavos por galón al comprar gasolina en Shell."
-    },
-    {
-      "title": "Lowe’s: Purchase $100+ eGiftcard & Get 20% Bonus Card (Up to $40 Bonus)",
-      "url": "https://www.doctorofcredit.com/lowes-purchase-100-egiftcard-get-20-bonus-card-up-to-40-bonus/",
-      "source": "Doctor of Credit",
-      "categories": [
-        "Deals",
-        "lowes"
-      ],
-      "ts": "2026-12-22T16:38:34.000Z",
-      "title_en": "Lowe’s: Purchase $100+ eGiftcard & Get 20% Bonus Card (Up to $40 Bonus)",
-      "summary_en": "",
-      "title_zh": "Lowe’s：購買滿 $100 eGiftCard 可獲 20% 獎勵卡（獎勵金最高 $40）",
-      "summary_zh": "Lowe’s 推出 eGiftCard 促銷，購買滿 $100 可獲得價值最高 $40 的 20% 獎勵卡。",
-      "title_es": "Lowe’s: Compra una tarjeta de regalo electrónica de $100 o más y recibe una tarjeta de bonificación del 20% (hasta $40 de bonificación)",
-      "summary_es": "Lowe’s ofrece un 20% de bonificación en compras de tarjetas de regalo electrónicas de $100 o más, con un máximo de $40."
     }
   ],
-  "fetched": "2026-12-23T16:29:24.000Z"
+  "fetched": "2026-12-24T16:22:27.000Z"
 }
