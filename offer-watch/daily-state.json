@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-23T23:58:41.199Z",
+  "updated": "2026-12-24T23:53:38.306Z",
   "fetch_failures": {
-    "amex-gold": [
-      "issuer_error_or_block_page"
-    ],
-    "amex-platinum": [
-      "issuer_error_or_block_page"
-    ],
     "barclays-jetblue-premier": [
+      "http_403"
+    ],
+    "boa-student-customized-cash-rewards": [
+      "http_403"
+    ],
+    "boa-customized-cash-rewards": [
       "http_403"
     ],
     "amex-blue-cash-preferred": [
