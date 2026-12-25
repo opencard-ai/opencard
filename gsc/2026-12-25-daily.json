@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-25",
+  "period": {
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-23"
+  },
+  "previousPeriod": {
+    "startDate": "2026-12-10",
+    "endDate": "2026-12-16",
+    "clicks": 6,
+    "impressions": 22120,
+    "ctr": 0.027124773960217,
+    "position": 13.109584086799277
+  },
+  "clicks": 0,
+  "impressions": 27,
+  "ctr": 0,
+  "position": 19.40740740740741,
+  "sitemap": {
+    "submitted": 430,
+    "indexed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "lastDownloaded": "2026-12-25T12:26:44.409Z"
+  },
+  "cohortBaseline": "2026-09-15T02:54:38.789Z",
+  "cohorts": {
+    "retained": {
+      "current": {
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 17.0625,
+        "pages": 9
+      },
+      "previous": {
+        "clicks": 1,
+        "impressions": 954,
+        "ctr": 0.10482180293501049,
+        "position": 21.654088050314467,
+        "pages": 20
+      }
+    },
+    "excluded": {
+      "current": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pages": 0
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 99,
+        "ctr": 0,
+        "position": 13.06060606060606,
+        "pages": 1
+      }
+    },
+    "new": {
+      "current": {
+        "clicks": 0,
+        "impressions": 37,
+        "ctr": 0,
+        "position": 18.56756756756757,
+        "pages": 33
+      },
+      "previous": {
+        "clicks": 5,
+        "impressions": 21689,
+        "ctr": 0.02305316058831666,
+        "position": 12.80483194245931,
+        "pages": 220
+      }
+    },
+    "unknown": {
+      "current": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pages": 0
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 236,
+        "ctr": 0,
+        "position": 17.385593220338983,
+        "pages": 3
+      }
+    }
+  },
+  "pageCoverage": {
+    "current": 42,
+    "previous": 244,
+    "rowLimit": 50000
+  },
+  "topPages": [
+    {
+      "url": "https://opencardai.com/zh",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4.2
+    },
+    {
+      "url": "https://opencardai.com/en",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 22.75
+    },
+    {
+      "url": "https://opencardai.com/en/cards/harbor-freight-credit-card",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 37
+    },
+    {
+      "url": "https://opencardai.com/en/cards/us-bank-altitude-connect",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "url": "https://opencardai.com/en/best",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    }
+  ],
+  "opportunities": [
+    {
+      "query": "u.s. bank no foreign transaction fee credit card",
+      "url": "https://opencardai.com/en/cards/us-bank-altitude-connect",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+    }
+  ],
+  "inspections": [
+    {
+      "inspectionUrl": "https://opencardai.com/en",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:02:51.027Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-23T05:05:18Z",
+      "googleCanonical": "https://opencardai.com/en",
+      "userCanonical": "https://opencardai.com/en"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/zh",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:02:57.317Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-21T21:14:02Z",
+      "googleCanonical": "https://opencardai.com/zh",
+      "userCanonical": "https://opencardai.com/zh"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/zh-cn",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:03:03.522Z",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-25T07:29:18Z",
+      "googleCanonical": "https://opencardai.com/zh-cn",
+      "userCanonical": "https://opencardai.com/zh-cn"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/es",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:03:09.669Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-20T04:52:30Z",
+      "googleCanonical": "https://opencardai.com/es",
+      "userCanonical": "https://opencardai.com/es"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/compare",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:03:15.974Z",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/developers",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:03:22.282Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-11-02T16:20:19Z",
+      "googleCanonical": "https://opencardai.com/en/developers",
+      "userCanonical": "https://opencardai.com/en/developers"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/harbor-freight-credit-card",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:03:28.695Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-03T09:17:34Z",
+      "googleCanonical": "https://opencardai.com/en/cards/harbor-freight-credit-card",
+      "userCanonical": "https://opencardai.com/en/cards/harbor-freight-credit-card"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/us-bank-altitude-connect",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:03:34.956Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-03T02:59:01Z",
+      "googleCanonical": "https://opencardai.com/en/cards/us-bank-altitude-connect",
+      "userCanonical": "https://opencardai.com/en/cards/us-bank-altitude-connect"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/amazon-prime-visa",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:03:41.277Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-03T05:04:28Z",
+      "googleCanonical": "https://opencardai.com/en/cards/amazon-prime-visa",
+      "userCanonical": "https://opencardai.com/en/cards/amazon-prime-visa"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/amazon-visa",
+      "reportDate": "2026-12-25",
+      "inspectedAt": "2026-12-25T22:03:47.556Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-11-27T17:11:15Z",
+      "googleCanonical": "https://opencardai.com/en/cards/amazon-visa",
+      "userCanonical": "https://opencardai.com/en/cards/amazon-visa"
+    }
+  ],
+  "alerts": [
+    "⚠️ Sitewide impressions dropped 100% (22120 → 27); assess policy cohorts before attributing this to SEO regression."
+  ]
+}
