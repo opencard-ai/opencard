@@ -118,7 +118,7 @@ export async function extractSchumerBox(pdfText: string): Promise<SchumerBoxExtr
   const { value, raw } = await callMiniMaxJson<SchumerBoxRaw>({
     prompt: USER_PROMPT_TEMPLATE(pdfText),
     systemPrompt: SYSTEM_PROMPT,
-    model: "MiniMax-M2",
+    model: "MiniMax-M3.1-Flash",
     // M2 is a reasoning model — chain-of-thought eats completion tokens before
     // the JSON output. 4000 leaves headroom for ~3000 reasoning + ~500 JSON.
     maxTokens: 4000,

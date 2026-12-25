@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import path from "node:path";
 
 const API_URL = "https://api.minimax.io/anthropic/v1/messages";
-const MODEL = "MiniMax-M2.7";
+const MODEL = "MiniMax-M3.1-Flash";
 const ROOT = process.cwd();
 
 const guides = [

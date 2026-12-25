@@ -57,7 +57,7 @@ function fetchWithTimeout(url: string, timeoutMs = 15000): Promise<string> {
 }
 
 // ============ AI EXTRACTION PROMPTS ============
-const AI_MODEL = 'minimax/MiniMax-M2.7';
+const AI_MODEL = 'minimax/MiniMax-M3.1-Flash';
 
 function buildFullExtractionPrompt(cardName: string, cardId: string, rawText: string): string {
   return `You are extracting structured credit card data for "${cardName}" (${cardId}).
@@ -212,7 +212,7 @@ async function callAI(prompt: string): Promise<any> {
   }
   
   const postData = JSON.stringify({
-    model: 'MiniMax-M2',
+    model: 'MiniMax-M3.1-Flash',
     messages: [{ role: 'user', content: prompt }],
     max_tokens: 4000
   });

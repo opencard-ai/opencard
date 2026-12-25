@@ -33,6 +33,11 @@ test("travel recommendations ignore empty benefit entries but count meaningful l
   assert.equal(scores.size, 3);
   assert.equal(scores.get("padded"), scores.get("clean"));
   assert.equal(scores.get("clean")! - scores.get("empty")!, 0.5);
+  const withoutArrays: UserPreferences = { annualFeeTolerance: 0, travelFrequency: 3, creditScore: "excellent" };
+  assert.deepEqual(
+    recommend.scoreCards(withoutArrays).map(item => item.score),
+    recommend.scoreCards({ ...withoutArrays, rewardTypes: [], topCategories: [] }).map(item => item.score),
+  );
   const infrequent = recommend.scoreCards({ ...prefs, travelFrequency: 2 });
   assert.equal(new Set(infrequent.map(item => item.score)).size, 1);
 });

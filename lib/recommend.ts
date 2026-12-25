@@ -4,8 +4,8 @@ import { knownNoForeignFee } from "@/lib/foreign-fee";
 import { normalizeOtherBenefits } from "@/lib/other-benefits";
 
 export interface UserPreferences {
-  rewardTypes: string[];       // ["travel", "cashback", "points"]
-  topCategories: string[];       // ["dining", "groceries", "travel", "gas", "online"]
+  rewardTypes?: string[];       // ["travel", "cashback", "points"]
+  topCategories?: string[];       // ["dining", "groceries", "travel", "gas", "online"]
   annualFeeTolerance: number;    // 0 = no fee, 300 = up to $300
   travelFrequency: number;       // 1-5, how often they travel
   creditScore: string;           // "excellent" | "good" | "fair" | "building"
@@ -45,9 +45,12 @@ function evaluateCard(card: CreditCard, prefs: UserPreferences): { score: number
   const reasons: string[] = [];
   const matchTags: string[] = [];
 
+  const rewardTypes = prefs.rewardTypes ?? [];
+  const topCategories = prefs.topCategories ?? [];
+
   // === 1. REWARD TYPE MATCH (weight: 30%) ===
-  if (prefs.rewardTypes.length > 0) {
-    const rewardScore = getRewardTypeScore(card, prefs.rewardTypes);
+  if (rewardTypes.length > 0) {
+    const rewardScore = getRewardTypeScore(card, rewardTypes);
     score += rewardScore * 0.30;
 
     if (rewardScore > 60) {
@@ -56,11 +59,11 @@ function evaluateCard(card: CreditCard, prefs: UserPreferences): { score: number
   }
 
   // === 2. CATEGORY EARNING RATES (weight: 35%) ===
-  const categoryScore = getCategoryScore(card, prefs.topCategories);
+  const categoryScore = getCategoryScore(card, topCategories);
   score += categoryScore * 0.35;
 
   if (categoryScore > 20) {
-    const topCats = prefs.topCategories.slice(0, 2);
+    const topCats = topCategories.slice(0, 2);
     const matched = topCats
       .map(cat => card.earning_rates.find(r => r.category === cat))
       .filter(Boolean);

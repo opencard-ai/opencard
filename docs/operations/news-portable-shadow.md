@@ -20,7 +20,7 @@ GitHub/Vercel readers and writers, with no live publication.
   env-file read errors now fail explicitly. Merging this refactor later **will**
   affect the Mac wrapper that fetches latest main and runs this entrypoint; it is
   not an unwired change. Symlink entrypoints are covered by mocked-network tests.
-- `news-provider.mjs` supplies the actual MiniMax-M2.7 HTTP adapter with explicit
+- `news-provider.mjs` supplies the actual MiniMax-M3.1-Flash HTTP adapter with explicit
   credential/fetch/deadline injection. It consumes the whole JSON response within
   its deadline, validates each translation index/title/summary, and reports only
   generic errors, never keys or upstream response bodies. There is no live-model

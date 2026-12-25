@@ -9,7 +9,7 @@ import type { Card } from "./cards-loader";
 import { CONFIG } from "./config";
 
 const MINIMAX_API_URL = "https://api.minimax.io/v1/chat/completions";
-const MINIMAX_MODEL = "MiniMax-M2.7";
+const MINIMAX_MODEL = "MiniMax-M3.1-Flash";
 
 export interface ExtractedData {
   welcome_offer: {

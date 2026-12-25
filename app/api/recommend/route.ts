@@ -127,7 +127,7 @@ Respond conversationally, like a helpful friend who knows credit cards well.`;
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "MiniMax-M2.7",
+        model: "MiniMax-M3.1-Flash",
         messages: [
           { role: "system", content: systemPrompt },
           ...historyMessages,
@@ -136,7 +136,7 @@ Respond conversationally, like a helpful friend who knows credit cards well.`;
         temperature: 0.7,
         // Skip M2.7's reasoning pass — recommend replies are short and don't
         // benefit enough from chain-of-thought to justify the 10-15s latency.
-        internal_thought: false,
+        reasoning_effort: "low",
       }),
       signal: AbortSignal.timeout(90_000),
     });

@@ -6,7 +6,7 @@ name: News cloud publish
 #   (either would park the scheduled run waiting for a human and the slot would be missed).
 #   Do not change protection of existing acceptance environments (opencard-migration-sandbox etc.).
 # - NEWS_EPOCH below must equal ops/runner-owner.json news.epoch exactly (it is passed as --owner-epoch).
-# - Cost: uses the existing repo-level MINIMAX_API_KEY; normally 2 MiniMax-M2.7 requests per run
+# - Cost: uses the existing repo-level MINIMAX_API_KEY; normally 2 MiniMax-M3.1-Flash requests per run
 #   (zh + es, uncached titles only), at most 4 (one retry per locale after a retryable failure),
 #   hard-capped in scripts/automation/news-portable.mjs.
 on:
@@ -95,7 +95,7 @@ jobs:
             echo "slot=$slot"
             echo "now=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           } >> "$GITHUB_OUTPUT"
-      - name: Build news plan (public RSS + MiniMax-M2.7, max 4 requests)
+      - name: Build news plan (public RSS + MiniMax-M3.1-Flash, max 4 requests)
         id: shadow
         if: steps.ctx.outputs.skip != 'true'
         env:

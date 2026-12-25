@@ -120,13 +120,13 @@ User question:`;
         "Authorization": `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: "MiniMax-M2.7",
+        model: "MiniMax-M3.1-Flash",
         messages: chatMessages,
         temperature: 0.7,
         // Skip M2.7's reasoning pass — chat needs to feel snappy. Without
         // this the assistant takes 30-60s per turn vs Text-01's near-instant
         // reply. Re-enable per request if a particular tool needs reasoning.
-        internal_thought: false,
+        reasoning_effort: "low",
       })
     });
 
