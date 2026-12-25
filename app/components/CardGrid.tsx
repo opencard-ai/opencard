@@ -325,6 +325,17 @@ function FilterBar({ issuers, tags, locale, selectedSort, setSelectedSort }: { i
             <option key={value} value={value}>{label}</option>
           ))}
         </select>
+        <select
+          aria-label={l("allAf", locale)}
+          value={selectedAf}
+          onChange={(e) => updateParam("af", e.target.value)}
+          className="border border-slate-200 rounded-lg px-3 py-2.5 text-sm bg-white flex-1 min-w-[120px]"
+        >
+          <option value="">{l("allAf", locale)}</option>
+          <option value="no">{l("noFee", locale)}</option>
+          <option value="lt95">{l("afUnder95", locale)}</option>
+          <option value="ge95">{l("afOver95", locale)}</option>
+        </select>
       </div>
     </div>
   );

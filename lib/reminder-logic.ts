@@ -57,6 +57,15 @@ const EXPIRING_WINDOW_DAYS = 14;
 export function parseOpenDate(input: unknown): Date | undefined {
   if (!input) return undefined;
   if (typeof input === "string") {
+    // The reminders cron passes calendar dates as `YYYY-MM-DDT00:00:00Z`
+    // (openDateForCard); treat those as date-only too so the day does not
+    // shift in time zones west of UTC.
+    const dateOnly = /^(\d{4})-(\d{2})-(\d{2})(?:T00:00(?::00(?:\.0+)?)?Z)?$/.exec(input);
+    if (dateOnly) {
+      const [, y, m, day] = dateOnly;
+      const d = new Date(Number(y), Number(m) - 1, Number(day));
+      return d.getFullYear() === Number(y) && d.getMonth() === Number(m) - 1 && d.getDate() === Number(day) ? d : undefined;
+    }
     const d = new Date(input);
     return Number.isNaN(d.getTime()) ? undefined : d;
   }
@@ -110,8 +119,8 @@ export function periodBoundaries(
 
     case "annual": {
       // Calendar year by default; anniversary if reset_type asks for it
-      if (input.reset_type === "anniversary" && cardOpenDate) {
-        return anniversaryPeriod(cardOpenDate, now, 1);
+      if (input.reset_type === "anniversary") {
+        return cardOpenDate ? anniversaryPeriod(cardOpenDate, now, 1) : null;
       }
       return {
         start: new Date(year, 0, 1),
