@@ -9,7 +9,7 @@
  *   import { callMiniMax } from "@/lib/llm-minimax";
  *   const text = await callMiniMax({
  *     prompt: "...",
- *     model: "MiniMax-M2",
+ *     model: "MiniMax-M3.1-Flash",
  *     responseFormat: "json",
  *   });
  *
@@ -22,7 +22,7 @@ const ENDPOINT = "https://api.minimax.io/v1/chat/completions";
 export interface MiniMaxOptions {
   prompt: string;
   systemPrompt?: string;
-  model?: "MiniMax-M2" | "MiniMax-M2.7" | string;
+  model?: "MiniMax-M3.1-Flash" | string;
   maxTokens?: number;
   temperature?: number;
   /** "json" sets response_format to json_object — model returns valid JSON only. */
@@ -76,7 +76,7 @@ export async function callMiniMax(opts: MiniMaxOptions): Promise<MiniMaxResponse
   const {
     prompt,
     systemPrompt,
-    model = "MiniMax-M2",
+    model = "MiniMax-M3.1-Flash",
     maxTokens = 2000,
     temperature = 0.1,
     responseFormat = "text",
@@ -188,7 +188,7 @@ export async function callMiniMax(opts: MiniMaxOptions): Promise<MiniMaxResponse
 /**
  * Strip wrappers that reasoning/instruction-tuned models add despite
  * response_format=json_object. Handles:
- *   - <think>...</think> chain-of-thought (MiniMax-M2, DeepSeek-R1, o1-style)
+ *   - <think>...</think> chain-of-thought (MiniMax-M3.1-Flash, DeepSeek-R1, o1-style)
  *   - ```json ... ``` markdown fence
  *   - leading/trailing prose around an embedded JSON object
  */

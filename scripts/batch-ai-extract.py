@@ -24,7 +24,7 @@ def call_minimax(prompt: str) -> str | None:
     cmd = f'''curl -s "https://api.minimax.io/v1/chat/completions" \
       -H "Authorization: Bearer {API_KEY}" \
       -H "Content-Type: application/json" \
-      -d '{{"model":"MiniMax-M2","messages":[{{"role":"user","content":"{escaped}"}}],"max_tokens":1500}}' 2>&1'''
+      -d '{{"model":"MiniMax-M3.1-Flash","messages":[{{"role":"user","content":"{escaped}"}}],"max_tokens":1500}}' 2>&1'''
     
     result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=90)
     try:
