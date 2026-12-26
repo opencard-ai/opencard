@@ -971,27 +971,27 @@
     },
     {
       "path": "offer-watch/daily-state.json",
-      "sha256": "5cf7bb92699dcd184482233e3599ccd7619310a8be4c1f6a3171de73076e6576",
-      "size": 269
+      "sha256": "2a344175f99dd8da8302327600e1fee5ee2a14cf9bd16bb40cad63d4ca6a95a8",
+      "size": 204
     },
     {
       "path": "offer-watch/history.jsonl",
-      "sha256": "cba1ea2d7c096e40ce7501c391346161fe5f1a637ca24f87c93bd07ad3d082c6",
-      "size": 73746
+      "sha256": "d36cf69b5c7d3e6ad5f449db1cba78b5be8925cdffcc98dbd6650f08835d9a6a",
+      "size": 74889
     },
     {
       "path": "offer-watch/ledger.json",
-      "sha256": "cd328fef42bdda73379dc62fb7ef0e7adfad48992e58025676f831be0835820c",
+      "sha256": "51115d6b6c371b9861b5fb75c1633109af5527affc9f4c7571020af9cf062432",
       "size": 36370
     }
   ],
   "runs": {
     "offer": {
-      "last_run_id": "51864762652",
+      "last_run_id": "52021627760",
       "last_run_attempt": "1",
-      "pt_date": "2026-12-25",
+      "pt_date": "2026-12-26",
       "writer_epoch": "offer-20261115-1",
-      "base_sha": "930e03228c795c6e2799c3add8ef8120e6825bc0"
+      "base_sha": "1eb2f625eb420685a875c1cd2c9c738b9f5e92d3"
     },
     "gsc": {
       "last_run_id": "52007973958",
