@@ -108,7 +108,8 @@ export default function MyCardsWidget({ lang = "en", expanded = true }: { lang?:
 
       if (email) {
         try {
-          const res = await fetch(`/api/my-cards?email=${encodeURIComponent(email)}`);
+          const res = await fetch(`/api/my-cards`);
+          if (res.status === 401) { localStorage.removeItem(SUBSCRIBED_EMAIL_KEY); setSubscribedEmail(null); }
           if (res.ok) {
             const data = await res.json();
             const cloudCards = normalizeCardInstances(data.card_instances, data.cards);

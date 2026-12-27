@@ -3,6 +3,7 @@ import { bucketCredit } from "../../../../lib/reminder-logic";
 import { hiltonAnniversaryHint, hiltonEmailSection, openingMonthText, reminderInstances, type HiltonEmailHint } from "@/lib/hilton-anniversary";
 import { sendEmail } from "@/lib/email";
 import { resolveCardId } from "@/lib/card-aliases";
+import { isCronAuthorized } from "@/lib/cron-auth";
 
 const RedisClass = (await import("@upstash/redis")).Redis;
 const redis = new RedisClass({
@@ -10,12 +11,10 @@ const redis = new RedisClass({
   token: process.env.UPSTASH_KV_REST_API_TOKEN!,
 }) as unknown as Record<string, (...args: unknown[]) => Promise<unknown>>;
 
-const CRON_SECRET = process.env.CRON_SECRET!;
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://opencardai.com";
 
 function isAuthorized(req: NextRequest): boolean {
-  const authHeader = req.headers.get("authorization");
-  return authHeader === `Bearer ${CRON_SECRET}`;
+  return isCronAuthorized(req.headers.get("authorization"), process.env.CRON_SECRET);
 }
 
 async function hashEmail(email: string): Promise<string> {

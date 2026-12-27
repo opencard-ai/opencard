@@ -1,3 +1,4 @@
+import { sessionHash } from "@/lib/my-cards-session";
 import { NextRequest, NextResponse } from "next/server";
 
 const Redis = (await import("@upstash/redis")).Redis;
@@ -9,26 +10,14 @@ const redis = new Redis({
 
 const USER_PREFIX = "opencard:user:";
 
-async function hashEmail(email: string): Promise<string> {
-  const normalized = email.toLowerCase().trim();
-  const { createHash } = await import("node:crypto");
-  return createHash("sha256").update(normalized).digest("hex");
-}
-
 /**
  * DELETE /api/my-cards/delete?email=xxx
  * Permanently deletes all user data. GDPR/CCPA compliant.
  */
 export async function DELETE(req: NextRequest) {
+  const emailHash = sessionHash(req);
+  if (!emailHash) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   try {
-    const { searchParams } = new URL(req.url);
-    const email = searchParams.get("email");
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.toLowerCase().trim())) {
-      return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
-    }
-
-    const emailHash = await hashEmail(email);
     const userKey = `${USER_PREFIX}${emailHash}`;
 
     await redis.del(userKey);

@@ -1,3 +1,4 @@
+import { sessionHash } from "@/lib/my-cards-session";
 import { NextRequest, NextResponse } from "next/server";
 
 const Redis = (await import("@upstash/redis")).Redis;
@@ -14,12 +15,9 @@ function getRedis() {
 
 const USER_PREFIX = "opencard:user:";
 
-async function hashEmail(email: string): Promise<string> {
-  const { createHash } = await import("node:crypto");
-  return createHash("sha256").update(email.toLowerCase()).digest("hex");
-}
-
 export async function POST(req: NextRequest) {
+  const emailHash = sessionHash(req);
+  if (!emailHash) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   let redis;
   try {
     redis = getRedis();
@@ -29,23 +27,16 @@ export async function POST(req: NextRequest) {
   }
   
   try {
-    const { email, card_id, month, year } = await req.json();
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      return NextResponse.json({ error: "Valid email required" }, { status: 400 });
-    }
+    const { card_id, month, year } = await req.json();
     if (!card_id) {
       return NextResponse.json({ error: "card_id required" }, { status: 400 });
     }
     if (month === undefined || !year) {
       return NextResponse.json({ error: "month and year required" }, { status: 400 });
     }
-
-    const emailHash = await hashEmail(email.toLowerCase().trim());
     const openDatesKey = `${USER_PREFIX}${emailHash}:open_dates`;
     
     const existing = await redis.get(openDatesKey);
-    console.log("POST: existing raw value=", existing, "type=", typeof existing);
     const dates: { [key: string]: any } = existing ? existing : {}; // Add type annotation
     
     dates[card_id] = { month: Number(month), year: Number(year), updated_at: Date.now() };
@@ -55,11 +46,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, card_id, month, year });
   } catch (err: any) {
     console.error("set-open-date error:", err);
-    return NextResponse.json({ error: err.message || "Failed to set open date" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to set open date" }, { status: 500 });
   }
 }
 
 export async function GET(req: NextRequest) {
+  const emailHash = sessionHash(req);
+  if (!emailHash) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   let redis;
   try {
     redis = getRedis();
@@ -69,23 +62,14 @@ export async function GET(req: NextRequest) {
   }
   
   try {
-    const { searchParams } = new URL(req.url);
-    const email = searchParams.get("email");
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      return NextResponse.json({ error: "Valid email required" }, { status: 400 });
-    }
-
-    const emailHash = await hashEmail(email.toLowerCase().trim());
     const openDatesKey = `${USER_PREFIX}${emailHash}:open_dates`;
     
     const existing = await redis.get(openDatesKey);
-    console.log("GET: existing raw value=", existing, "type=", typeof existing);
     const dates: { [key: string]: any } = existing ? existing : {}; // Add type annotation
 
     return NextResponse.json({ open_dates: dates });
   } catch (err: any) {
     console.error("get-open-dates error:", err);
-    return NextResponse.json({ error: err.message || "Failed to fetch open dates" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to fetch open dates" }, { status: 500 });
   }
 }

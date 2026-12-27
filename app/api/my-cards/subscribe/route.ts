@@ -1,3 +1,5 @@
+import { sessionHash } from "@/lib/my-cards-session";
+import { emailRequestAllowed } from "@/lib/my-cards-rate-limit";
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail } from "@/lib/email";
 import { normalizeCardInstances, selectCardProducts, cardProductIds } from "@/lib/card-instances";
@@ -11,21 +13,7 @@ const redis = new Redis({
 
 const USER_PREFIX = "opencard:user:";
 const PENDING_PREFIX = "opencard:pending:";
-const SUBSCRIBERS_SET = "opencard:subscribers";
-const RATE_LIMIT_PREFIX = "opencard:ratelimit:";
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://opencardai.com";
-
-async function rateLimit(req: NextRequest): Promise<{ allowed: boolean }> {
-  const ip = req.headers.get("x-forwarded-for") || "unknown";
-  const key = `${RATE_LIMIT_PREFIX}subscribe:${ip}`;
-  try {
-    const count = await redis.get<number>(key);
-    if (count !== null && count >= 5) return { allowed: false };
-    await redis.incr(key);
-    if (count === null) await redis.expire(key, 3600);
-    return { allowed: true };
-  } catch { return { allowed: true }; }
-}
 
 async function hashEmail(email: string): Promise<string> {
   const normalized = email.toLowerCase().trim();
@@ -67,7 +55,6 @@ async function sendVerificationEmail(email: string, token: string): Promise<bool
       console.error("Failed to send verification email", {
         provider: result.provider,
         status: result.status,
-        error: result.error,
       });
     }
     return result.ok;
@@ -78,19 +65,16 @@ async function sendVerificationEmail(email: string, token: string): Promise<bool
 }
 
 export async function POST(req: NextRequest) {
-  const { allowed } = await rateLimit(req);
-  if (!allowed) {
-    return NextResponse.json({ error: "Too many attempts. Please try again later." }, { status: 429 });
-  }
-
   try {
     const { email, cards, card_instances, marketing_optin } = await req.json();
 
-    if (!email || typeof email !== "string" || !isValidEmail(email)) {
+    if (!email || typeof email !== "string" || email.length > 254 || !isValidEmail(email)) {
       return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
     }
 
     const normalizedEmail = email.toLowerCase().trim();
+    if (!process.env.MY_CARDS_SESSION_SECRET) return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
+    if (!await emailRequestAllowed(redis, req, normalizedEmail)) return NextResponse.json({ error: "Too many attempts" }, { status: 429 });
     const emailHash = await hashEmail(normalizedEmail);
     const emailForSend = await encodeEmailForSend(normalizedEmail);
     const userKey = `${USER_PREFIX}${emailHash}`;
@@ -101,23 +85,12 @@ export async function POST(req: NextRequest) {
       : normalizeCardInstances(card_instances, cards);
     const normalizedCards = [...new Set(normalizedInstances.map((x) => x.card_id))];
 
-    // Already confirmed — just update silently
-    if (existing?.status === "confirmed") {
-      const updates: Record<string, unknown> = { updated_at: Date.now() };
-      if (card_instances !== undefined || cards !== undefined) {
-        updates.cards = normalizedCards;
-        updates.card_instances = normalizedInstances;
-      }
-      if (marketing_optin !== undefined) updates.marketing_optin = marketing_optin;
-      await redis.hset(userKey, updates);
-      return NextResponse.json({ success: true, already_confirmed: true });
-    }
-
     // Pending or new — generate token and send verification email
     const token = await generateToken();
     const pendingKey = `${PENDING_PREFIX}${token}`;
 
     await redis.set(pendingKey, JSON.stringify({
+      intent: "subscribe",
       email_hash: emailHash,
       email_for_send: emailForSend,
       email_hint: normalizedEmail.substring(0, 3) + "***@" + normalizedEmail.split("@")[1],
@@ -145,14 +118,12 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PUT(req: NextRequest) {
+  const emailHash = sessionHash(req);
+  if (!emailHash) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+  if (!await emailRequestAllowed(redis, req, emailHash, "update")) return NextResponse.json({ error: "Too many attempts" }, { status: 429 });
   try {
-    const { email, cards, card_instances, marketing_optin } = await req.json();
+    const { cards, card_instances, marketing_optin } = await req.json();
 
-    if (!email || !isValidEmail(email)) {
-      return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
-    }
-
-    const emailHash = await hashEmail(email);
     const userKey = `${USER_PREFIX}${emailHash}`;
 
     const existing = await redis.hgetall(userKey) as Record<string, unknown> | null;

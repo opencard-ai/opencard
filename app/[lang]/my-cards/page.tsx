@@ -355,6 +355,16 @@ export default function MyCardsPage({
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isSubscribing, setIsSubscribing] = useState(false);
   const [subscribeError, setSubscribeError] = useState("");
+  const myCardsFetch = useCallback(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const response = await fetch(input, init);
+    if (response.status === 401) {
+      setIsSubscribed(false);
+      localStorage.removeItem(SUBSCRIBED_EMAIL_KEY);
+      setSubscribeError("Verify your email to access your saved cards.");
+    }
+    return response;
+  }, []);
+
 
   const [loaded, setLoaded] = useState(false);
   const [openDates, setOpenDates] = useState<Record<string, {month: number, year: number}>>({});
@@ -395,16 +405,13 @@ export default function MyCardsPage({
     }
 
     const savedEmail = localStorage.getItem(SUBSCRIBED_EMAIL_KEY);
-    if (!savedEmail) {
-      setLoaded(true);
-      return;
-    }
+    if (savedEmail) setEmail(savedEmail);
 
     let cancelled = false;
-    fetch(`/api/my-cards?email=${encodeURIComponent(savedEmail)}`)
+    myCardsFetch(`/api/my-cards`)
       .then(async (res) => {
         if (cancelled) return;
-        if (res.status === 404) {
+        if (res.status === 401 || res.status === 404) {
           localStorage.removeItem(SUBSCRIBED_EMAIL_KEY);
           return;
         }
@@ -414,13 +421,14 @@ export default function MyCardsPage({
         setCardInstances(cloudInstances);
         setSelectedCards(cloudInstances.map((x) => x.card_id));
         setIsSubscribed(true);
-        setEmail(savedEmail);
+        setEmail(data.email || savedEmail || "");
+        if (data.email) localStorage.setItem(SUBSCRIBED_EMAIL_KEY, data.email);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudInstances));
       })
       .catch(() => {})
       .finally(() => { if (!cancelled) setLoaded(true); });
     return () => { cancelled = true; };
-  }, []);
+  }, [myCardsFetch]);
 
   // Fetch full card data for selectedCards only. Re-runs when the set changes
   // (e.g. user adds a card from /cards page → opencard_cards_updated event).
@@ -447,16 +455,16 @@ export default function MyCardsPage({
   
   // Load open dates after email is set
   useEffect(() => {
-    if (!email) return;
-    fetch('/api/my-cards/set-open-date?email=' + encodeURIComponent(email))
+    if (!isSubscribed) return;
+    myCardsFetch('/api/my-cards/set-open-date')
       .then(r => r.json())
       .then(d => { if (d.open_dates) setOpenDates(d.open_dates); });
-  }, [email]);
+  }, [isSubscribed, myCardsFetch]);
 
   // Load credit-use check-off state once email known.
   useEffect(() => {
-    if (!email) return;
-    fetch('/api/my-cards/credit-uses?email=' + encodeURIComponent(email))
+    if (!isSubscribed) return;
+    myCardsFetch('/api/my-cards/credit-uses')
       .then(r => r.json())
       .then(d => {
         if (!Array.isArray(d.entries)) return;
@@ -471,12 +479,12 @@ export default function MyCardsPage({
         setCreditUses(m);
       })
       .catch(() => {});
-  }, [email]);
+  }, [isSubscribed, myCardsFetch]);
 
   // Load FNA redemption log once email known.
   useEffect(() => {
-    if (!email) return;
-    fetch('/api/my-cards/fna-uses?email=' + encodeURIComponent(email))
+    if (!isSubscribed) return;
+    myCardsFetch('/api/my-cards/fna-uses')
       .then(r => r.json())
       .then(d => {
         if (!Array.isArray(d.entries)) return;
@@ -491,7 +499,7 @@ export default function MyCardsPage({
         setFnaUses(m);
       })
       .catch(() => {});
-  }, [email]);
+  }, [isSubscribed, myCardsFetch]);
 
   // Compute current anniversary_year for a card. Same anchor logic as
   // cardmember_year period_key, but returns the start-year integer.
@@ -539,10 +547,10 @@ export default function MyCardsPage({
     };
 
     const body = wasUsed
-      ? { email, card_id: cardId, credit_key: credit.credit_key, period_key: periodKey }
-      : { email, card_id: cardId, credit_key: credit.credit_key, period_key: periodKey, used_amount: credit.amount || 0 };
+      ? { card_id: cardId, credit_key: credit.credit_key, period_key: periodKey }
+      : { card_id: cardId, credit_key: credit.credit_key, period_key: periodKey, used_amount: credit.amount || 0 };
     try {
-      const res = await fetch('/api/my-cards/credit-use', {
+      const res = await myCardsFetch('/api/my-cards/credit-use', {
         method: wasUsed ? 'DELETE' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
@@ -558,7 +566,7 @@ export default function MyCardsPage({
       revert();
       toast.error(MESSAGES[lang].toastSyncFailed);
     }
-  }, [email, periodKeyFor, lang]);
+  }, [email, periodKeyFor, lang, myCardsFetch]);
 
   // Toggle an FNA redemption for the card's current anniversary year.
   const toggleFnaUse = useCallback(async (cardId: string) => {
@@ -583,10 +591,10 @@ export default function MyCardsPage({
     };
 
     try {
-      const res = await fetch('/api/my-cards/fna-use', {
+      const res = await myCardsFetch('/api/my-cards/fna-use', {
         method: wasUsed ? 'DELETE' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, card_id: cardId, anniversary_year: annYear }),
+        body: JSON.stringify({ card_id: cardId, anniversary_year: annYear }),
       });
       if (!res.ok) {
         revert();
@@ -599,7 +607,7 @@ export default function MyCardsPage({
       revert();
       toast.error(MESSAGES[lang].toastSyncFailed);
     }
-  }, [email, anniversaryYearFor, lang]);
+  }, [email, anniversaryYearFor, lang, myCardsFetch]);
 
 
 
@@ -636,9 +644,9 @@ export default function MyCardsPage({
   const removeInstance = async (instanceId: string) => {
     if (isSubscribed) {
       try {
-        const res = await fetch('/api/my-cards/remove', {
+        const res = await myCardsFetch('/api/my-cards/remove', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, instance_id: instanceId }),
+          body: JSON.stringify({ instance_id: instanceId }),
         });
         if (!res.ok) throw new Error('Remove failed');
       } catch {
@@ -660,62 +668,22 @@ export default function MyCardsPage({
     setIsSubscribing(true);
     setSubscribeError("");
     
-    // Fetch existing user status FIRST (check if already subscribed)
-    let existingCloudInstances: UserCardInstance[] = [];
-    let isAlreadySubscribed = false;
     try {
-      const statusRes = await fetch(`/api/my-cards/subscription-status?email=${encodeURIComponent(email.toLowerCase().trim())}`);
-      if (statusRes.ok) {
-        const statusData = await statusRes.json();
-        isAlreadySubscribed = statusData.subscribed === true;
-        if (isAlreadySubscribed) {
-          // Already subscribed - fetch their existing cards
-          const cloudRes = await fetch(`/api/my-cards?email=${encodeURIComponent(email.toLowerCase().trim())}`);
-          if (cloudRes.ok) {
-            const cloudData = await cloudRes.json();
-            existingCloudInstances = normalizeCardInstances(cloudData.card_instances || cloudData.cards || []);
-          }
-        }
-      }
-    } catch {}
-    
-    // If already subscribed, use cloud instances. Otherwise use local instances or cloud.
-    let finalInstances: UserCardInstance[];
-    if (isAlreadySubscribed && existingCloudInstances.length > 0) {
-      finalInstances = existingCloudInstances; // Keep cloud cards, don't overwrite
-    } else if (cardInstances.length > 0) {
-      finalInstances = cardInstances; // Preserve duplicate card instances (#1/#2)
-    } else if (selectedCards.length > 0) {
-      finalInstances = normalizeCardInstances(selectedCards); // Legacy local fallback
-    } else {
-      finalInstances = existingCloudInstances; // Fallback to cloud
-    }
-    const finalCards = finalInstances.map((x) => x.card_id);
-    
-    try {
+      const finalInstances = cardInstances.length ? cardInstances : normalizeCardInstances(selectedCards);
       const res = await fetch("/api/my-cards/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, cards: [...new Set(finalCards)], card_instances: finalInstances, marketing_optin: marketingOptin }),
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, cards: [...new Set(finalInstances.map(x => x.card_id))], card_instances: finalInstances, marketing_optin: marketingOptin }),
       });
       if (res.ok) {
-        setIsSubscribed(true);
-        // Store email so AddToMyCardsButton and MyCardsWidget know user is subscribed
-        localStorage.setItem('opencard_subscribed_email', email.toLowerCase().trim());
-        setCardInstances(finalInstances);
-        setSelectedCards(finalInstances.map((x) => x.card_id));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(finalInstances));
-        toast.success(m.toastSubscribeOk);
+        localStorage.setItem(SUBSCRIBED_EMAIL_KEY, email.toLowerCase().trim());
+        setSubscribeError("Check your email and open the verification link to access My Cards.");
       } else {
         const data = await res.json();
-        setSubscribeError(data.error || "Failed to subscribe");
+        setSubscribeError(data.error || "Failed to send verification email");
       }
-    } catch {
-      setSubscribeError("Network error");
-    } finally {
-      setIsSubscribing(false);
-    }
-  }, [email, selectedCards, cardInstances, marketingOptin, m.toastSubscribeOk]);
+    } catch { setSubscribeError("Network error"); }
+    finally { setIsSubscribing(false); }
+  }, [email, selectedCards, cardInstances, marketingOptin]);
 
   // Fallback: if cardsData is empty but selectedCards has IDs, cards aren't loaded yet
   // This is just a placeholder until cardsData loads
@@ -768,7 +736,7 @@ export default function MyCardsPage({
         {!isSubscribed ? (
           <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
             <h2 className="font-bold text-slate-800 mb-1">{m.emailSection}</h2>
-            <p className="text-xs text-slate-500 mb-4">{m.emailHint}</p>
+            <p className="text-xs text-slate-500 mb-4">{m.emailHint} Verify your email to access your saved cards.</p>
             <div className="flex gap-2">
               <input
                 type="email"
@@ -777,6 +745,18 @@ export default function MyCardsPage({
                 placeholder={m.emailPlaceholder}
                 className="flex-1 bg-slate-100 border-none rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-slate-900"
               />
+              <button
+                onClick={async () => {
+                  setIsSubscribing(true);
+                  try {
+                    const res = await fetch("/api/my-cards/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+                    setSubscribeError(res.ok ? "Check your email and open the verification link to access My Cards." : "Could not send the link. Please try again later.");
+                  } catch { setSubscribeError("Network error"); }
+                  finally { setIsSubscribing(false); }
+                }}
+                disabled={!email || isSubscribing}
+                className="border border-slate-400 px-4 py-2.5 rounded-lg text-sm disabled:opacity-50"
+              >Sign in</button>
               <button
                 onClick={handleSubscribe}
                 disabled={!email || isSubscribing}
@@ -800,8 +780,14 @@ export default function MyCardsPage({
           </div>
         ) : (
           <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
-            <p className="text-emerald-700 font-medium text-sm inline-flex items-center gap-1.5"><Check className="w-4 h-4" strokeWidth={2.5} /> {m.subscribed}</p>
-            <p className="text-emerald-600 text-xs mt-1">{m.noEmail}</p>
+            <p className="text-emerald-700 font-medium text-sm inline-flex items-center gap-1.5"><Check className="w-4 h-4" strokeWidth={2.5} /> {lang === "en" ? "Signed in" : lang === "es" ? "Sesión iniciada" : lang === "zh-cn" ? "已登录" : "已登入"}</p>
+            <p className="text-emerald-600 text-xs mt-1">{email}</p>
+            <label className="flex items-center gap-2 mt-3 text-xs text-slate-600">
+              <input type="checkbox" checked={marketingOptin} onChange={(e) => setMarketingOptin(e.target.checked)} />
+              {m.marketingLabel}
+            </label>
+            <button type="button" onClick={handleSubscribe} disabled={!email || isSubscribing} className="mt-2 text-sm underline disabled:opacity-50">{m.subscribe}</button>
+            {subscribeError && <p className="text-xs mt-2">{subscribeError}</p>}
           </div>
         )}
 
