@@ -1,3 +1,4 @@
+import { emailRequestAllowed } from "@/lib/my-cards-rate-limit";
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail } from "@/lib/email";
 
@@ -8,7 +9,6 @@ const redis = new Redis({
   token: process.env.UPSTASH_KV_REST_API_TOKEN!,
 });
 
-const USER_PREFIX = "opencard:user:";
 const PENDING_PREFIX = "opencard:pending:";
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://opencardai.com";
 
@@ -37,19 +37,14 @@ export async function POST(req: NextRequest) {
   try {
     const { email } = await req.json();
 
-    if (!email || !isValidEmail(email)) {
+    if (typeof email !== "string" || email.length > 254 || !isValidEmail(email)) {
       return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
     }
 
     const normalizedEmail = email.toLowerCase().trim();
+    if (!process.env.MY_CARDS_SESSION_SECRET) return NextResponse.json({ error: "Service unavailable" }, { status: 503 });
+    if (!await emailRequestAllowed(redis, req, normalizedEmail)) return NextResponse.json({ error: "Too many attempts" }, { status: 429 });
     const emailHash = await hashEmail(normalizedEmail);
-    const userKey = `${USER_PREFIX}${emailHash}`;
-
-    // Check if already confirmed
-    const existing = await redis.hgetall(userKey) as Record<string, unknown> | null;
-    if (existing?.status === "confirmed" && existing?.created_at) {
-      return NextResponse.json({ success: true, already_confirmed: true });
-    }
 
     // Generate verification token
     const token = await generateToken();
@@ -58,6 +53,7 @@ export async function POST(req: NextRequest) {
 
     // Store pending verification data (TTL: 24 hours)
     await redis.set(pendingKey, JSON.stringify({
+      intent: "login",
       email_hash: emailHash,
       email_for_send: emailForSend,
       email_hint: normalizedEmail.substring(0, 3) + "***@" + normalizedEmail.split("@")[1],
@@ -73,7 +69,7 @@ export async function POST(req: NextRequest) {
       </div>
       <div style="border:1px solid #e5e7eb;border-top:none;padding:32px;border-radius:0 0 12px 12px;text-align:center">
         <h2 style="color:#1a1a1a;margin:0 0 16px;font-size:22px;">Confirm your email</h2>
-        <p style="color:#666;font-size:15px;margin:0 0 28px;line-height:1.6;">Click the button below to verify your email address and activate your benefit reminders.</p>
+        <p style="color:#666;font-size:15px;margin:0 0 28px;line-height:1.6;">Click the button below to sign in to My Cards.</p>
         <a href="${verifyLink}" style="display:inline-block;background:#1a1a1a;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;">Verify Email Address</a>
         <p style="color:#9ca3af;font-size:12px;margin:24px 0 0;">This link expires in 24 hours. If you didn't request this, you can safely ignore this email.</p>
       </div>
@@ -85,7 +81,6 @@ export async function POST(req: NextRequest) {
       console.error("Failed to send verification email", {
         provider: result.provider,
         status: result.status,
-        error: result.error,
       });
       return NextResponse.json({ error: "Failed to send verification email" }, { status: 500 });
     }

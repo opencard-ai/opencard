@@ -54,7 +54,7 @@ export default async function PrivacyPage({ params }: Props) {
         },
         {
           heading: "6. Data Retention and Deletion",
-          body: "You have full control over your data:\n\n• Unsubscribe: Click the \"Unsubscribe\" link in any email, or visit /my-cards to update your preferences.\n\n• Delete all data: Send a DELETE request to /api/my-cards/delete with your email. All your data is permanently removed within 30 days.\n\n• Local data: Cards saved in your browser (localStorage) are only on your device. Clear your browser cache to remove them."
+          body: "You have full control over your data:\n\n• Unsubscribe: Click the \"Unsubscribe\" link in any email, or visit /my-cards to update your preferences.\n\n• Delete all data: Send a DELETE request to /api/my-cards/delete after verifying your email and signing in. All your data is permanently removed within 30 days.\n\n• Local data: Cards saved in your browser (localStorage) are only on your device. Clear your browser cache to remove them."
         },
         {
           heading: "7. Third-Party Services",
@@ -101,7 +101,7 @@ export default async function PrivacyPage({ params }: Props) {
         },
         {
           heading: "6. 資料保留與刪除",
-          body: "您對資料擁有完整控制權：\n\n• 取消訂閱：點擊任意郵件中的「取消訂閱」連結，或訪問 /my-cards 更新偏好設定。\n\n• 刪除所有資料：發送 DELETE 請求至 /api/my-cards/delete（附上您的 email）。所有資料將在30天內永久移除。\n\n• 本機資料：儲存在瀏覽器（localStorage）中的卡片資料僅在您的裝置上，清除瀏覽器緩存即可移除。"
+          body: "您對資料擁有完整控制權：\n\n• 取消訂閱：點擊任意郵件中的「取消訂閱」連結，或訪問 /my-cards 更新偏好設定。\n\n• 刪除所有資料：發送 DELETE 請求至 /api/my-cards/delete（請先驗證電子郵件並登入）。所有資料將在30天內永久移除。\n\n• 本機資料：儲存在瀏覽器（localStorage）中的卡片資料僅在您的裝置上，清除瀏覽器緩存即可移除。"
         },
         {
           heading: "7. 第三方服務",
@@ -148,7 +148,7 @@ export default async function PrivacyPage({ params }: Props) {
         },
         {
           heading: "6. 数据保留与删除",
-          body: "您对数据拥有完整控制权：\n\n• 取消订阅：点击任意邮件中的「取消订阅」链接，或访问 /my-cards 更新偏好设置。\n\n• 删除所有数据：发送 DELETE 请求至 /api/my-cards/delete（附上您的 email）。所有数据将在 30 天内永久移除。\n\n• 本地数据：存储在浏览器（localStorage）中的卡片数据仅在您的设备上，清除浏览器缓存即可移除。"
+          body: "您对数据拥有完整控制权：\n\n• 取消订阅：点击任意邮件中的「取消订阅」链接，或访问 /my-cards 更新偏好设置。\n\n• 删除所有数据：发送 DELETE 请求至 /api/my-cards/delete（请先验证电子邮件并登录）。所有数据将在 30 天内永久移除。\n\n• 本地数据：存储在浏览器（localStorage）中的卡片数据仅在您的设备上，清除浏览器缓存即可移除。"
         },
         {
           heading: "7. 第三方服务",
@@ -195,7 +195,7 @@ export default async function PrivacyPage({ params }: Props) {
         },
         {
           heading: "6. Retención y Eliminación de Datos",
-          body: "Tiene control total sobre sus datos:\n\n• Cancelar suscripción: Haga clic en \"Cancelar suscripción\" en cualquier correo, o visite /my-cards.\n\n• Eliminar todos los datos: Envíe una solicitud DELETE a /api/my-cards/delete con su correo. Todos sus datos se eliminan permanentemente en 30 días.\n\n• Datos locales: Las tarjetas guardadas en su navegador (localStorage) solo están en su dispositivo. Borre la caché del navegador para eliminarlas."
+          body: "Tiene control total sobre sus datos:\n\n• Cancelar suscripción: Haga clic en \"Cancelar suscripción\" en cualquier correo, o visite /my-cards.\n\n• Eliminar todos los datos: Envíe una solicitud DELETE a /api/my-cards/delete después de verificar su correo e iniciar sesión. Todos sus datos se eliminan permanentemente en 30 días.\n\n• Datos locales: Las tarjetas guardadas en su navegador (localStorage) solo están en su dispositivo. Borre la caché del navegador para eliminarlas."
         },
         {
           heading: "7. Servicios de Terceros",

@@ -80,6 +80,8 @@ async function route(path: string, user: Record<string, unknown>) {
     '@upstash/redis': { Redis }, '@/lib/card-instances': instances,
     '@/lib/card-aliases': aliases, 'node:crypto': crypto,
     '@/lib/email': { sendEmail: () => { throw new Error('Unexpected email'); } },
+    '@/lib/my-cards-session': { sessionHash: () => 'fixture-hash' },
+    '@/lib/my-cards-rate-limit': { emailRequestAllowed: async () => true },
   };
   const compiled = ts.transpileModule(fs.readFileSync(path, 'utf8'), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
@@ -115,7 +117,7 @@ test('cloud add/load/sync/remove targets instances and preserves legacy rows and
   assert.equal(rows.filter(row => row.card_id === product).length, 3, 'old product-only clients must retain all copies');
   assert.equal(rows[0].nickname, 'preserve');
   assert.deepEqual(JSON.parse(JSON.stringify(rows[0].open_date)), {month: 4, year: 2020});
-  await subscribe.POST(request({ ...payload, card_instances: rows }));
+  await subscribe.PUT(request({ ...payload, card_instances: rows }));
   rows = await load();
   const keep = rows[0].instance_id;
   await remove.POST(request({ email: payload.email, instance_id: rows[1].instance_id }));

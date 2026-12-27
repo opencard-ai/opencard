@@ -1,3 +1,4 @@
+import { sessionHash } from "@/lib/my-cards-session";
 import { NextRequest, NextResponse } from "next/server";
 
 const Redis = (await import("@upstash/redis")).Redis;
@@ -10,13 +11,7 @@ function getRedis() {
 }
 
 const USER_PREFIX = "opencard:user:";
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
-
-async function hashEmail(email: string): Promise<string> {
-  const { createHash } = await import("node:crypto");
-  return createHash("sha256").update(email.toLowerCase().trim()).digest("hex");
-}
 
 function field(card_id: string, anniversary_year: number): string {
   return `${card_id}:${anniversary_year}`;
@@ -28,13 +23,11 @@ function isValidYear(y: unknown): y is number {
 
 /** POST: log an FNA redemption. */
 export async function POST(req: NextRequest) {
+  const emailHash = sessionHash(req);
+  if (!emailHash) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   try {
     const body = await req.json();
-    const { email, card_id, anniversary_year, redeemed_value, note } = body ?? {};
-
-    if (!email || !EMAIL_RE.test(email)) {
-      return NextResponse.json({ error: "Valid email required" }, { status: 400 });
-    }
+    const { card_id, anniversary_year, redeemed_value, note } = body ?? {};
     if (!card_id || !ID_RE.test(card_id)) {
       return NextResponse.json({ error: "Invalid card_id" }, { status: 400 });
     }
@@ -51,8 +44,6 @@ export async function POST(req: NextRequest) {
     if (note !== undefined && (typeof note !== "string" || note.length > 500)) {
       return NextResponse.json({ error: "note must be ≤ 500 chars" }, { status: 400 });
     }
-
-    const emailHash = await hashEmail(email);
     const redis = getRedis();
     const user = await redis.hgetall(`${USER_PREFIX}${emailHash}`) as Record<string, unknown> | null;
     if (!user || !user.created_at) {
@@ -76,21 +67,17 @@ export async function POST(req: NextRequest) {
 
 /** DELETE: undo an FNA log. */
 export async function DELETE(req: NextRequest) {
+  const emailHash = sessionHash(req);
+  if (!emailHash) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   try {
     const body = await req.json();
-    const { email, card_id, anniversary_year } = body ?? {};
-
-    if (!email || !EMAIL_RE.test(email)) {
-      return NextResponse.json({ error: "Valid email required" }, { status: 400 });
-    }
+    const { card_id, anniversary_year } = body ?? {};
     if (!card_id || !ID_RE.test(card_id)) {
       return NextResponse.json({ error: "Invalid card_id" }, { status: 400 });
     }
     if (!isValidYear(anniversary_year)) {
       return NextResponse.json({ error: "anniversary_year must be int in [2000, 2100]" }, { status: 400 });
     }
-
-    const emailHash = await hashEmail(email);
     const redis = getRedis();
     const fnaKey = `${USER_PREFIX}${emailHash}:fna_uses`;
     await redis.hdel(fnaKey, field(card_id, anniversary_year));

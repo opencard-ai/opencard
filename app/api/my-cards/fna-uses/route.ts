@@ -1,3 +1,4 @@
+import { sessionHash } from "@/lib/my-cards-session";
 import { NextRequest, NextResponse } from "next/server";
 
 const Redis = (await import("@upstash/redis")).Redis;
@@ -10,13 +11,7 @@ function getRedis() {
 }
 
 const USER_PREFIX = "opencard:user:";
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
-
-async function hashEmail(email: string): Promise<string> {
-  const { createHash } = await import("node:crypto");
-  return createHash("sha256").update(email.toLowerCase().trim()).digest("hex");
-}
 
 interface FnaUseEntry {
   card_id: string;
@@ -38,19 +33,14 @@ function safeParse(s: string): Record<string, unknown> | null {
  * GET /api/my-cards/fna-uses?email=...&card_id=...
  */
 export async function GET(req: NextRequest) {
+  const emailHash = sessionHash(req);
+  if (!emailHash) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   try {
     const { searchParams } = new URL(req.url);
-    const email = searchParams.get("email");
     const card_id_filter = searchParams.get("card_id");
-
-    if (!email || !EMAIL_RE.test(email)) {
-      return NextResponse.json({ error: "Valid email required" }, { status: 400 });
-    }
     if (card_id_filter && !ID_RE.test(card_id_filter)) {
       return NextResponse.json({ error: "Invalid card_id" }, { status: 400 });
     }
-
-    const emailHash = await hashEmail(email);
     const redis = getRedis();
     const fnaKey = `${USER_PREFIX}${emailHash}:fna_uses`;
     const raw = await redis.hgetall(fnaKey) as Record<string, unknown> | null;
