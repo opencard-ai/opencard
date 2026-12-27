@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
+import { readAiBody, historyField, messageField, textField, localeField, type Message } from "@/lib/ai-input";
 import { getCardById, type CreditCard } from "@/lib/cards";
 import { formatVariableOfferMax, formatWelcomeBonus, isVariableOffer, welcomeBonusKind } from "@/lib/welcome-offer";
 
@@ -47,32 +48,31 @@ function buildCardContext(card: CreditCard): string {
 export async function POST(req: NextRequest) {
   // Rate limit check
   const ip = getClientIp(req);
-  const { allowed, remaining, resetAt } = rateLimit(ip);
+  const { allowed, remaining, resetAt } = await rateLimit(ip);
   if (!allowed) {
     return NextResponse.json(
       { error: "Too many requests. Please slow down." },
-      { status: 429, headers: { "X-RateLimit-Remaining": String(remaining), "X-RateLimit-Reset": String(resetAt) } }
+      { status: 429, headers: { "X-RateLimit-Remaining": String(remaining), "X-RateLimit-Reset": String(resetAt), "Retry-After": String(Math.max(1, Math.ceil((resetAt - Date.now()) / 1000))) } }
     );
   }
 
   let locale = "en";
-  let messages: any[] = [];
+  let messages: Message[] = [];
   let cardName = "";
   let cardId = "";
-
   try {
-    const body = await req.json();
-    // Support both array messages (conversational) and single message string (ChatWidget)
-    if (Array.isArray(body.messages)) {
-      messages = body.messages;
-    } else if (typeof body.message === "string" && body.message.trim()) {
-      messages = [{ role: "user", content: body.message.trim() }];
+    const body = await readAiBody(req);
+    if (body.messages !== undefined) messages = historyField(body.messages);
+    else {
+      const message = messageField(body.message).trim();
+      if (message) messages = [{ role: "user", content: message }];
     }
-    cardName = body.cardName || "";
-    cardId = body.cardId || "";
-    locale = body.locale || "en";
-  } catch {
-    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+    cardName = textField(body.cardName, 200);
+    cardId = textField(body.cardId, 200);
+    locale = localeField(body.locale);
+  } catch (error) {
+    const reason = (error as Error).message;
+    return NextResponse.json({ error: reason === "message" ? "Please keep each message under 4,000 characters." : "Invalid request" }, { status: reason === "size" ? 413 : 400 });
   }
 
   if (messages.length === 0) {
@@ -123,6 +123,7 @@ User question:`;
         model: "MiniMax-M3.1-Flash",
         messages: chatMessages,
         temperature: 0.7,
+        max_tokens: 4096,
         // Skip M2.7's reasoning pass — chat needs to feel snappy. Without
         // this the assistant takes 30-60s per turn vs Text-01's near-instant
         // reply. Re-enable per request if a particular tool needs reasoning.

@@ -3,38 +3,35 @@ import { recommendationFacts, CARD_FACT_RULES } from "@/lib/recommend-facts";
 import { getAllCards, isClosedToNewApplicants } from "@/lib/cards";
 import { scoreCards, generateRecommendationExplanation, type UserPreferences } from "@/lib/recommend";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
+import { readAiBody, historyField, messageField, localeField, cardsField, preferencesField, type Message } from "@/lib/ai-input";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   // Rate limit check
   const ip = getClientIp(req);
-  const { allowed, remaining, resetAt } = rateLimit(ip);
+  const { allowed, remaining, resetAt } = await rateLimit(ip);
   if (!allowed) {
     return NextResponse.json(
       { reply: "Too many requests. Please slow down." },
-      { status: 429, headers: { "X-RateLimit-Remaining": String(remaining), "X-RateLimit-Reset": String(resetAt) } }
+      { status: 429, headers: { "X-RateLimit-Remaining": String(remaining), "X-RateLimit-Reset": String(resetAt), "Retry-After": String(Math.max(1, Math.ceil((resetAt - Date.now()) / 1000))) } }
     );
   }
   let message = "";
   let locale = "en";
-  let preferences: any = null;
-  let conversationHistory: any[] = [];
+  let preferences: (UserPreferences & { locale: string }) | null = null;
+  let conversationHistory: Message[] = [];
   let existingCards: string[] = [];
-
   try {
-    const body = await req.json();
-    message = body.message || "";
-    locale = body.locale || "en";
-    preferences = body.preferences || null;
-    // Accept full conversation history from widget
-    conversationHistory = Array.isArray(body.messages) ? body.messages : [];
-    existingCards = Array.isArray(body.existingCards) ? body.existingCards : [];
-    if (preferences && existingCards.length > 0) {
-      preferences.currentCards = existingCards;
-    }
-  } catch {
-    return NextResponse.json({ reply: "Invalid request" }, { status: 400 });
+    const body = await readAiBody(req);
+    message = messageField(body.message);
+    locale = localeField(body.locale);
+    conversationHistory = historyField(body.messages);
+    existingCards = cardsField(body.existingCards);
+    preferences = preferencesField(body.preferences, existingCards);
+  } catch (error) {
+    const reason = (error as Error).message;
+    return NextResponse.json({ reply: reason === "message" ? "Please keep each message under 4,000 characters." : "Invalid request" }, { status: reason === "size" ? 413 : 400 });
   }
 
   const langMap: Record<string, string> = {
@@ -134,6 +131,7 @@ Respond conversationally, like a helpful friend who knows credit cards well.`;
           { role: "user", content: message }
         ],
         temperature: 0.7,
+        max_tokens: 4096,
         // Skip M2.7's reasoning pass — recommend replies are short and don't
         // benefit enough from chain-of-thought to justify the 10-15s latency.
         reasoning_effort: "low",
@@ -170,7 +168,7 @@ Respond conversationally, like a helpful friend who knows credit cards well.`;
       const scores = scoreCards(params);
       recommendationResult = generateRecommendationExplanation(scores, params);
     }
-  } catch (e) {
+  } catch {
     // Not a JSON response, just return the text
   }
 
