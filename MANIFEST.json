@@ -956,6 +956,26 @@
       "size": 35308
     },
     {
+      "path": "gsc/2026-12-27-daily.json",
+      "sha256": "60733f9596ff976ab5124fd66d68d85f8b42ee46d18cb2dccd5edc1b074ffee4",
+      "size": 7853
+    },
+    {
+      "path": "gsc/2026-12-27-daily.md",
+      "sha256": "9fcf14774e01440b7850d493227cd54aa072eef9a24f91543633f2626bc03563",
+      "size": 3092
+    },
+    {
+      "path": "gsc/2026-12-27-inspections.json",
+      "sha256": "a9bf25d4dd9a19f9b9cae159ea1c611b79a7e02badcad0d657d7ad10b942b779",
+      "size": 3709
+    },
+    {
+      "path": "gsc/2026-12-27-pages.json",
+      "sha256": "7e006c1c3a04696a95fc2c931df6e888cc9c14c57be9a79eb17517c57e89b153",
+      "size": 32637
+    },
+    {
       "path": "gsc/cohort-baseline.json",
       "source": "Mac metrics export 2026-11-23: cohort-baseline.json",
       "mac_sha256": "3d3921934d09d847d09b6a034d66823a3515ebcf1b3cd528e137b4a1551fbb0d",
@@ -966,8 +986,8 @@
     },
     {
       "path": "gsc/history.json",
-      "sha256": "218d58a93d31028fedbda7e60435a26a14b9e5a5ce6d5a2391728772f39b0374",
-      "size": 233604
+      "sha256": "26517cf9ff441b2342939be7720b831f7dad61e44a02fd313d8c736819b0bc75",
+      "size": 237050
     },
     {
       "path": "offer-watch/daily-state.json",
@@ -994,11 +1014,11 @@
       "base_sha": "1eb2f625eb420685a875c1cd2c9c738b9f5e92d3"
     },
     "gsc": {
-      "last_run_id": "52007973958",
+      "last_run_id": "52174435317",
       "last_run_attempt": "1",
-      "pt_date": "2026-12-26",
+      "pt_date": "2026-12-27",
       "writer_epoch": "gsc-20261121-1",
-      "base_sha": "62ffc84705f3aae0f5758551597a149867f61883"
+      "base_sha": "bfb11b6740f5c3a020ba44c6f101038f600fdf00"
     },
     "audit": {
       "last_run_id": "50940600841",

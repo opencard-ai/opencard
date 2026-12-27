@@ -1,187 +1,5 @@
 [
   {
-    "date": "2026-11-26",
-    "period": {
-      "startDate": "2026-11-19",
-      "endDate": "2026-11-25"
-    },
-    "previousPeriod": {
-      "startDate": "2026-11-12",
-      "endDate": "2026-11-18",
-      "clicks": 9,
-      "impressions": 18977,
-      "ctr": 0.047425831269431416,
-      "position": 13.950729830847868
-    },
-    "clicks": 2,
-    "impressions": 19189,
-    "ctr": 0.010422637969670124,
-    "position": 12.675022148105686,
-    "sitemap": {
-      "submitted": 359,
-      "indexed": 0,
-      "errors": 0,
-      "warnings": 0,
-      "lastDownloaded": "2026-11-26T23:45:35.220Z"
-    },
-    "cohortBaseline": "2026-09-15T02:54:38.789Z",
-    "cohorts": {
-      "retained": {
-        "current": {
-          "clicks": 0,
-          "impressions": 671,
-          "ctr": 0,
-          "position": 16.576751117734723,
-          "pages": 20
-        },
-        "previous": {
-          "clicks": 0,
-          "impressions": 1292,
-          "ctr": 0,
-          "position": 13.386996904024768,
-          "pages": 21
-        }
-      },
-      "excluded": {
-        "current": {
-          "clicks": 0,
-          "impressions": 151,
-          "ctr": 0,
-          "position": 14.57615894039735,
-          "pages": 3
-        },
-        "previous": {
-          "clicks": 0,
-          "impressions": 176,
-          "ctr": 0,
-          "position": 11.022727272727273,
-          "pages": 4
-        }
-      },
-      "new": {
-        "current": {
-          "clicks": 2,
-          "impressions": 19223,
-          "ctr": 0.010404203298132445,
-          "position": 12.548561618894032,
-          "pages": 115
-        },
-        "previous": {
-          "clicks": 10,
-          "impressions": 17617,
-          "ctr": 0.05676335357892944,
-          "position": 14.131350400181642,
-          "pages": 117
-        }
-      },
-      "unknown": {
-        "current": {
-          "clicks": 0,
-          "impressions": 427,
-          "ctr": 0,
-          "position": 15.80327868852459,
-          "pages": 11
-        },
-        "previous": {
-          "clicks": 0,
-          "impressions": 484,
-          "ctr": 0,
-          "position": 16.458677685950413,
-          "pages": 12
-        }
-      }
-    },
-    "pageCoverage": {
-      "current": 149,
-      "previous": 154,
-      "rowLimit": 25000
-    },
-    "topPages": [
-      {
-        "url": "https://opencardai.com/en/cards/comenity-ulta-beauty-mastercard",
-        "policy": "indexable",
-        "clicks": 0,
-        "impressions": 6173,
-        "ctr": 0,
-        "position": 4.400453588206707
-      },
-      {
-        "url": "https://opencardai.com/en/cards/barclays-old-navy-navyist-rewards-mastercard",
-        "policy": "indexable",
-        "clicks": 0,
-        "impressions": 2216,
-        "ctr": 0,
-        "position": 11.334386281588447
-      },
-      {
-        "url": "https://opencardai.com/en/guides/old-navy-vs-banana-republic-credit-card",
-        "policy": "indexable",
-        "clicks": 0,
-        "impressions": 1383,
-        "ctr": 0,
-        "position": 9.932754880694143
-      },
-      {
-        "url": "https://opencardai.com/en/cards/chase-ink-biz-unlimited",
-        "policy": "indexable",
-        "clicks": 0,
-        "impressions": 615,
-        "ctr": 0,
-        "position": 22.546341463414635
-      },
-      {
-        "url": "https://opencardai.com/en/cards/capital-one-quicksilver",
-        "policy": "indexable",
-        "clicks": 0,
-        "impressions": 563,
-        "ctr": 0,
-        "position": 11.607460035523978
-      }
-    ],
-    "opportunities": [
-      {
-        "query": "capital 1 cash card",
-        "url": "https://opencardai.com/en/cards/capital-one-quicksilver",
-        "clicks": 0,
-        "impressions": 145,
-        "ctr": 0,
-        "position": 9.075862068965517
-      },
-      {
-        "query": "bank of america business travel rewards",
-        "url": "https://opencardai.com/en/cards/boa-biz-advantage-travel",
-        "clicks": 0,
-        "impressions": 47,
-        "ctr": 0,
-        "position": 4.0212765957446805
-      },
-      {
-        "query": "bank of america business travel rewards",
-        "url": "https://opencardai.com/en/guides/boa-business-advantage-travel-vs-unlimited-cash",
-        "clicks": 0,
-        "impressions": 47,
-        "ctr": 0,
-        "position": 6.085106382978723
-      },
-      {
-        "query": "chase ink business cash",
-        "url": "https://opencardai.com/en/cards/chase-ink-biz-cash",
-        "clicks": 0,
-        "impressions": 45,
-        "ctr": 0,
-        "position": 16.71111111111111
-      },
-      {
-        "query": "bank of america business travel card",
-        "url": "https://opencardai.com/en/cards/boa-biz-advantage-travel",
-        "clicks": 0,
-        "impressions": 43,
-        "ctr": 0,
-        "position": 5.511627906976744
-      }
-    ]
-  },
-  {
     "date": "2026-11-27",
     "period": {
       "startDate": "2026-11-20",
@@ -7508,6 +7326,265 @@
         "lastCrawlTime": "2026-11-27T17:11:15Z",
         "googleCanonical": "https://opencardai.com/en/cards/amazon-visa",
         "userCanonical": "https://opencardai.com/en/cards/amazon-visa"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "period": {
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-25"
+    },
+    "previousPeriod": {
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-18",
+      "clicks": 3,
+      "impressions": 12534,
+      "ctr": 0.023934897079942556,
+      "position": 12.775969363331738
+    },
+    "clicks": 0,
+    "impressions": 26,
+    "ctr": 0,
+    "position": 29.653846153846153,
+    "sitemap": {
+      "submitted": 430,
+      "indexed": 0,
+      "errors": 0,
+      "warnings": 0,
+      "lastDownloaded": "2026-12-27T19:46:46.387Z"
+    },
+    "cohortBaseline": "2026-09-15T02:54:38.789Z",
+    "cohorts": {
+      "retained": {
+        "current": {
+          "clicks": 0,
+          "impressions": 7,
+          "ctr": 0,
+          "position": 41.42857142857143,
+          "pages": 3
+        },
+        "previous": {
+          "clicks": 0,
+          "impressions": 537,
+          "ctr": 0,
+          "position": 20.07262569832402,
+          "pages": 20
+        }
+      },
+      "excluded": {
+        "current": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0,
+          "pages": 0
+        },
+        "previous": {
+          "clicks": 0,
+          "impressions": 49,
+          "ctr": 0,
+          "position": 11.408163265306122,
+          "pages": 1
+        }
+      },
+      "new": {
+        "current": {
+          "clicks": 0,
+          "impressions": 19,
+          "ctr": 0,
+          "position": 25.31578947368421,
+          "pages": 15
+        },
+        "previous": {
+          "clicks": 3,
+          "impressions": 12397,
+          "ctr": 0.02419940308139066,
+          "position": 12.607485682019844,
+          "pages": 211
+        }
+      },
+      "unknown": {
+        "current": {
+          "clicks": 0,
+          "impressions": 0,
+          "ctr": 0,
+          "position": 0,
+          "pages": 0
+        },
+        "previous": {
+          "clicks": 0,
+          "impressions": 107,
+          "ctr": 0,
+          "position": 19.485981308411215,
+          "pages": 3
+        }
+      }
+    },
+    "pageCoverage": {
+      "current": 18,
+      "previous": 235,
+      "rowLimit": 50000
+    },
+    "topPages": [
+      {
+        "url": "https://opencardai.com/en",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 29.666666666666668
+      },
+      {
+        "url": "https://opencardai.com/en/cards/harbor-freight-credit-card",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 44.333333333333336
+      },
+      {
+        "url": "https://opencardai.com/zh",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 35.333333333333336
+      },
+      {
+        "url": "https://opencardai.com/en/cards/bread-cashback-american-express",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 47
+      },
+      {
+        "url": "https://opencardai.com/en/cards/citi-aadvantage-executive",
+        "policy": "indexable",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 6.5
+      }
+    ],
+    "opportunities": [
+      {
+        "query": "\"citi executive card\"",
+        "url": "https://opencardai.com/en/cards/citi-aadvantage-executive",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 6.5
+      }
+    ],
+    "inspections": [
+      {
+        "inspectionUrl": "https://opencardai.com/en",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:31:12.102Z",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-26T03:13:00Z",
+        "googleCanonical": "https://opencardai.com/en",
+        "userCanonical": "https://opencardai.com/en"
+      },
+      {
+        "inspectionUrl": "https://opencardai.com/zh",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:31:18.259Z",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-26T10:13:21Z",
+        "googleCanonical": "https://opencardai.com/zh",
+        "userCanonical": "https://opencardai.com/zh"
+      },
+      {
+        "inspectionUrl": "https://opencardai.com/zh-cn",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:31:24.427Z",
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-25T07:29:18Z",
+        "googleCanonical": "https://opencardai.com/zh-cn",
+        "userCanonical": "https://opencardai.com/zh-cn"
+      },
+      {
+        "inspectionUrl": "https://opencardai.com/es",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:31:32.260Z",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-20T04:52:30Z",
+        "googleCanonical": "https://opencardai.com/es",
+        "userCanonical": "https://opencardai.com/es"
+      },
+      {
+        "inspectionUrl": "https://opencardai.com/en/compare",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:31:38.408Z",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google",
+        "indexingState": "INDEXING_STATE_UNSPECIFIED"
+      },
+      {
+        "inspectionUrl": "https://opencardai.com/en/developers",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:31:44.580Z",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-11-02T16:20:19Z",
+        "googleCanonical": "https://opencardai.com/en/developers",
+        "userCanonical": "https://opencardai.com/en/developers"
+      },
+      {
+        "inspectionUrl": "https://opencardai.com/en/cards/harbor-freight-credit-card",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:31:50.741Z",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-03T09:17:34Z",
+        "googleCanonical": "https://opencardai.com/en/cards/harbor-freight-credit-card",
+        "userCanonical": "https://opencardai.com/en/cards/harbor-freight-credit-card"
+      },
+      {
+        "inspectionUrl": "https://opencardai.com/en/cards/bread-cashback-american-express",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:31:56.902Z",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-23T00:12:34Z",
+        "googleCanonical": "https://opencardai.com/en/cards/bread-cashback-american-express",
+        "userCanonical": "https://opencardai.com/en/cards/bread-cashback-american-express"
+      },
+      {
+        "inspectionUrl": "https://opencardai.com/en/cards/citi-aadvantage-executive",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:32:03.123Z",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-24T21:32:49Z",
+        "googleCanonical": "https://opencardai.com/en/cards/citi-aadvantage-executive",
+        "userCanonical": "https://opencardai.com/en/cards/citi-aadvantage-executive"
+      },
+      {
+        "inspectionUrl": "https://opencardai.com/en/cards/amazon-prime-visa",
+        "reportDate": "2026-12-27",
+        "inspectedAt": "2026-12-27T21:32:09.347Z",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-12-03T05:04:28Z",
+        "googleCanonical": "https://opencardai.com/en/cards/amazon-prime-visa",
+        "userCanonical": "https://opencardai.com/en/cards/amazon-prime-visa"
       }
     ]
   }
