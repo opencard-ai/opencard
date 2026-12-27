@@ -85,22 +85,56 @@ test("verification issues session, preserves existing wallet, and link cannot be
   assert.equal((await verify.POST(req("verify/", "POST", { email: " A@example.invalid " }))).status, 200);
   const token = sent[0].html.match(/token=([a-f0-9]{64})/)![1];
   const confirm = await route("verify-confirm/");
-  const response = await confirm.GET(req(`verify-confirm/?token=${token}`));
+  const page = await confirm.GET(req(`verify-confirm/?token=${token}`));
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get("cache-control"), "no-store");
+  assert.equal(page.headers.get("referrer-policy"), "no-referrer");
+  assert.doesNotMatch(page.headers.get("set-cookie")!, /opencard_session=/);
+  assert(values.has(`opencard:pending:${token}`));
+  const html = await page.text();
+  const csrf = html.match(/name="csrf" value="([a-f0-9]{64})"/)![1];
+  const cookie = page.headers.get("set-cookie")!.split(";")[0];
+  const again = await confirm.GET(req(`verify-confirm/?token=${token}`));
+  assert.equal(again.status, 200);
+  assert(values.has(`opencard:pending:${token}`));
+  const post = (site = "same-origin") => new NextRequest("https://example.invalid/api/my-cards/verify-confirm", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", cookie, origin: "null", "sec-fetch-site": site }, body: new URLSearchParams({ token, csrf }).toString() });
+  assert.equal((await confirm.POST(post("cross-site"))).status, 403);
+  const forged = new NextRequest("https://example.invalid/api/my-cards/verify-confirm", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", origin: "null" }, body: new URLSearchParams({ token, csrf }).toString() });
+  assert.equal((await confirm.POST(forged)).status, 403);
+  assert(values.has(`opencard:pending:${token}`));
+  const response = await confirm.POST(post());
   assert.equal(response.status, 303);
   assert.match(response.headers.get("set-cookie")!, /HttpOnly/i);
   assert.match(response.headers.get("set-cookie")!, /SameSite=lax/i);
   const session = (response as NextResponse).cookies.get(sessions.SESSION_COOKIE)!.value;
   assert.equal(sessions.sessionHash(req("", "GET", undefined, `${sessions.SESSION_COOKIE}=${session}`)), h);
   assert.deepEqual(values.get(`opencard:user:${h}`).cards, ["existing"]);
-  assert.equal((await confirm.GET(req(`verify-confirm/?token=${token}`))).status, 400);
+  assert.equal((await confirm.POST(post())).status, 400);
+});
+
+test("subscription confirmation preserves an existing wallet and legacy links", async () => {
+  for (const intent of ["subscribe", undefined]) {
+    values.clear();
+    const h = hash("subscribe@example.invalid"), token = "a".repeat(64);
+    values.set(`opencard:user:${h}`, { created_at: 1, status: "unsubscribed", cards: ["existing"] });
+    values.set(`opencard:pending:${token}`, { email_hash: h, intent, cards: ["replacement"], marketing_optin: true });
+    const confirm = await route("verify-confirm/");
+    const page = await confirm.GET(req(`verify-confirm/?token=${token}`));
+    const csrf = (await page.text()).match(/name="csrf" value="([a-f0-9]{64})"/)![1];
+    const cookie = page.headers.get("set-cookie")!.split(";")[0];
+    const request = new NextRequest("https://example.invalid/api/my-cards/verify-confirm", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", cookie }, body: new URLSearchParams({ token, csrf }).toString() });
+    assert.equal((await confirm.POST(request)).status, 303);
+    assert.equal(values.get(`opencard:user:${h}`).status, "confirmed");
+    assert.deepEqual(values.get(`opencard:user:${h}`).cards, ["existing"]);
+  }
 });
 
 test("verification and subscription share per-recipient and per-IP limits", async () => {
   values.clear(); sent.length = 0;
   const verify = await route("verify/"), subscribe = await route("subscribe/");
-  for (let i = 0; i < 3; i++) assert.equal((await (i === 1 ? subscribe : verify).POST(req("verify/", "POST", { email: " A@example.invalid " }, undefined, `192.0.2.${i}`))).status, 200);
+  for (let i = 0; i < 5; i++) assert.equal((await (i === 1 ? subscribe : verify).POST(req("verify/", "POST", { email: " A@example.invalid " }, undefined, `192.0.2.${i}`))).status, 200);
   assert.equal((await subscribe.POST(req("subscribe/", "POST", { email: "a@example.invalid" }, undefined, "192.0.2.99"))).status, 429);
-  assert.equal(sent.length, 3);
+  assert.equal(sent.length, 5);
   values.clear();
   for (let i = 0; i < 10; i++) assert.equal((await verify.POST(req("verify/", "POST", { email: `user${i}@example.invalid` }))).status, 200);
   assert.equal((await subscribe.POST(req("subscribe/", "POST", { email: "last@example.invalid" }))).status, 429);

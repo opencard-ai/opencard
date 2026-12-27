@@ -14,6 +14,6 @@ export async function emailRequestAllowed(redis: Redis, request: Request, normal
     const emailKey = `opencard:ratelimit:my-cards:${mode}:recipient:${hash(normalizedEmail)}:${day}`;
     pipeline.incr(ipKey).expire(ipKey, 7200, "NX").incr(emailKey).expire(emailKey, 172800, "NX");
     const result = await pipeline.exec();
-    return Number(result[0]) <= (mode === "email" ? 10 : 200) && Number(result[2]) <= (mode === "email" ? 3 : 300);
+    return Number(result[0]) <= (mode === "email" ? 10 : 200) && Number(result[2]) <= (mode === "email" ? 5 : 300);
   } catch { return false; }
 }
