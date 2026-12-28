@@ -78,7 +78,7 @@
       "notes": "DoC best current sign-up bonus list"
     }
   ],
-  "last_updated": "2026-11-30",
+  "last_updated": "2026-12-28",
   "hotel_program": null,
   "application_rules": {
     "rules": [],
@@ -96,10 +96,10 @@
     }
   ],
   "welcome_offer": {
-    "bonus_points": 0,
+    "bonus_points": 300,
     "spending_requirement": 3000,
     "time_period_months": 6,
-    "description": "Variable welcome offer: up to $300 cash back (\"As High As $300 Cash Back\") after you spend $3,000 in purchases on your new Card within the first 6 months of Card Membership. Welcome offers vary and you may not be eligible for an offer. Cash back is received as Reward Dollars; American Express shows the exact amount after you apply.",
+    "description": "Earn $300 Cash Back after you spend $3,000 in purchases on your new Card within the first 6 months of Card Membership. Cash Back is received as Reward Dollars that can be redeemed for a statement credit or for other select options.",
     "point_program": "Statement Credit",
     "notes": [
       "Official Amex page 2026-10-19 shows $250; referral/targeted offers up to $300 reported by third parties.",
@@ -107,16 +107,16 @@
       "2026-11-02 rendered official Amex page: \"Earn $250 Cash Back after you spend $3,000 in purchases on your new Card within the first 6 months\"; reverting 10/27 auto-apply of 300 (likely variant/targeted).",
       "2026-11-04 offer-watch auto-apply (two independent official fetches): bonus_points 250 -> 300. Sources: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/.",
       "2026-11-10 offer-watch auto-apply (two independent official fetches): bonus_points 300 -> 250. Sources: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/.",
-      "2026-11-30 official Amex product page (rendered GET 200, 2:50:11 PM PST): \"Apply and find out your welcome offer As High As $300 Cash Back\" after $3,000 in purchases within the first 6 months. Welcome offers vary and you may not be eligible for an offer. Following the existing Amex variable-offer convention: bonus_points 0, bonus_value Varies, bonus_points_max 300; no fixed estimated value. Source: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/."
+      "2026-11-30 official Amex product page (rendered GET 200, 2:50:11 PM PST): \"Apply and find out your welcome offer As High As $300 Cash Back\" after $3,000 in purchases within the first 6 months. Welcome offers vary and you may not be eligible for an offer. Following the existing Amex variable-offer convention: bonus_points 0, bonus_value Varies, bonus_points_max 300; no fixed estimated value. Source: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/.",
+      "2026-12-28 official Amex product + terms pages (browser, signed out): \"Earn $300 Cash Back after you spend $3,000 in purchases on your new Card within the first 6 months of Card Membership. Cash Back is received as Reward Dollars that can be redeemed for a statement credit or for other select options.†\" No \"as high as\" wording; changed from as_high_as_ymmv (bonus_points 0, bonus_value Varies, bonus_points_max 300) to fixed public $300. Sources: https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/ ; https://www.americanexpress.com/en-us/credit-cards/apply/terms/personal/blue-cash-preferred-credit-card/25200-10-0?introAprVariant=var-a#offer-terms."
     ],
-    "last_verified": "2026-11-30",
-    "bonus_points_max": 300,
-    "bonus_value": "Varies",
-    "offer_status": "as_high_as_ymmv",
-    "is_elevated": false
+    "last_verified": "2026-12-28",
+    "offer_status": "public",
+    "is_elevated": false,
+    "estimated_value": 300
   },
   "last_scraped": "2026-04-24",
-  "last_verified": "2026-11-30",
+  "last_verified": "2026-12-28",
   "next_review": "2026-12-30T00:00:00.000Z",
   "cfpb_source": "Q3_2025",
   "cash_advance_fee_flat": 5,
