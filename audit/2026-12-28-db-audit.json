@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:34:37.256Z",
+  "generated_at": "2026-12-29T02:07:03.493Z",
   "today": "2026-12-28",
   "cards": 277,
   "popular": [
@@ -2412,7 +2412,7 @@
       "type": "source_redirects_elsewhere",
       "severity": "low",
       "field": "sources",
-      "detail": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html -> https://www.usbank.com/credit-cards.html?from=cardresearch",
+      "detail": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html -> https://www.usbank.com/credit-cards.html",
       "popular": false
     },
     {
@@ -2420,7 +2420,7 @@
       "type": "source_redirects_elsewhere",
       "severity": "low",
       "field": "sources",
-      "detail": "https://www.usbank.com/credit-cards/shopper-cash-rewards-visa-signature-credit-card.html -> https://www.usbank.com/credit-cards.html?c3ch=CONSHP&c3nid=PB_38105&icid=PB_38105",
+      "detail": "https://www.usbank.com/credit-cards/shopper-cash-rewards-visa-signature-credit-card.html -> https://www.usbank.com/credit-cards.html",
       "popular": false
     },
     {

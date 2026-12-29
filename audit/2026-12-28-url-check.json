@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T00:34:36.998Z",
+  "checked_at": "2026-12-29T02:07:03.236Z",
   "count": 531,
   "results": [
     {
@@ -1382,11 +1382,11 @@
     {
       "card_id": "boa-alaska-atmos-biz",
       "url": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards",
-      "status": 403,
+      "status": 200,
       "final_url": "https://business.bankofamerica.com/en/credit-cards/atmos-rewards",
       "same_page": true,
       "soft_404": false,
-      "blocked": true
+      "blocked": false
     },
     {
       "card_id": "boa-alaska-summit",
@@ -1418,11 +1418,11 @@
     {
       "card_id": "boa-biz-advantage-customized-cash",
       "url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards",
-      "status": 403,
+      "status": 200,
       "final_url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-customized-cash-rewards",
       "same_page": true,
       "soft_404": false,
-      "blocked": true
+      "blocked": false
     },
     {
       "card_id": "boa-biz-advantage-customized-cash",
@@ -1436,20 +1436,20 @@
     {
       "card_id": "boa-biz-advantage-travel",
       "url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards",
-      "status": 403,
+      "status": 200,
       "final_url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-travel-rewards",
       "same_page": true,
       "soft_404": false,
-      "blocked": true
+      "blocked": false
     },
     {
       "card_id": "boa-biz-advantage-unlimited-cash",
       "url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards",
-      "status": 403,
+      "status": 200,
       "final_url": "https://business.bankofamerica.com/en/credit-cards/business-advantage-unlimited-cash-rewards",
       "same_page": true,
       "soft_404": false,
-      "blocked": true
+      "blocked": false
     },
     {
       "card_id": "boa-biz-advantage-unlimited-cash",
@@ -1463,11 +1463,11 @@
     {
       "card_id": "boa-customized-cash-rewards",
       "url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
-      "status": 403,
+      "status": 200,
       "final_url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
       "same_page": true,
       "soft_404": false,
-      "blocked": true
+      "blocked": false
     },
     {
       "card_id": "boa-customized-cash-rewards",
@@ -1499,11 +1499,11 @@
     {
       "card_id": "boa-premium-rewards",
       "url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
-      "status": 403,
+      "status": 200,
       "final_url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
       "same_page": true,
       "soft_404": false,
-      "blocked": true
+      "blocked": false
     },
     {
       "card_id": "boa-premium-rewards",
@@ -1643,11 +1643,11 @@
     {
       "card_id": "boa-unlimited-cash-rewards",
       "url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
-      "status": 403,
+      "status": 200,
       "final_url": "https://info.bankofamerica.com/en/rewards/bofa-rewards",
       "same_page": true,
       "soft_404": false,
-      "blocked": true
+      "blocked": false
     },
     {
       "card_id": "boa-unlimited-cash-rewards",
@@ -4386,7 +4386,7 @@
       "card_id": "us-bank-altitude-reserve",
       "url": "https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html",
       "status": 200,
-      "final_url": "https://www.usbank.com/credit-cards.html?from=cardresearch",
+      "final_url": "https://www.usbank.com/credit-cards.html",
       "same_page": false,
       "soft_404": false,
       "blocked": false
@@ -4539,7 +4539,7 @@
       "card_id": "us-bank-shopper-cash-rewards",
       "url": "https://www.usbank.com/credit-cards/shopper-cash-rewards-visa-signature-credit-card.html",
       "status": 200,
-      "final_url": "https://www.usbank.com/credit-cards.html?c3ch=CONSHP&c3nid=PB_38105&icid=PB_38105",
+      "final_url": "https://www.usbank.com/credit-cards.html",
       "same_page": false,
       "soft_404": false,
       "blocked": false
