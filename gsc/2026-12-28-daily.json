@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-28",
+  "period": {
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-26"
+  },
+  "previousPeriod": {
+    "startDate": "2026-12-13",
+    "endDate": "2026-12-19",
+    "clicks": 2,
+    "impressions": 6505,
+    "ctr": 0.030745580322828595,
+    "position": 12.824750192159877
+  },
+  "clicks": 0,
+  "impressions": 26,
+  "ctr": 0,
+  "position": 32.69230769230769,
+  "sitemap": {
+    "submitted": 430,
+    "indexed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "lastDownloaded": "2026-12-28T20:55:32.819Z"
+  },
+  "cohortBaseline": "2026-09-15T02:54:38.789Z",
+  "cohorts": {
+    "retained": {
+      "current": {
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 55.4,
+        "pages": 3
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 289,
+        "ctr": 0,
+        "position": 21.993079584775085,
+        "pages": 18
+      }
+    },
+    "excluded": {
+      "current": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pages": 0
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 30,
+        "ctr": 0,
+        "position": 12.966666666666667,
+        "pages": 1
+      }
+    },
+    "new": {
+      "current": {
+        "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 27.285714285714285,
+        "pages": 16
+      },
+      "previous": {
+        "clicks": 2,
+        "impressions": 6420,
+        "ctr": 0.03115264797507788,
+        "position": 12.653582554517135,
+        "pages": 200
+      }
+    },
+    "unknown": {
+      "current": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pages": 0
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 50,
+        "ctr": 0,
+        "position": 17.820000000000004,
+        "pages": 3
+      }
+    }
+  },
+  "pageCoverage": {
+    "current": 19,
+    "previous": 222,
+    "rowLimit": 50000
+  },
+  "topPages": [
+    {
+      "url": "https://opencardai.com/en",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 29.666666666666668
+    },
+    {
+      "url": "https://opencardai.com/en/cards/harbor-freight-credit-card",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 44.333333333333336
+    },
+    {
+      "url": "https://opencardai.com/en/cards/bread-cashback-american-express",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 47
+    },
+    {
+      "url": "https://opencardai.com/en/cards/capital-one-platinum",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "url": "https://opencardai.com/en/cards/citi-aadvantage-executive",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    }
+  ],
+  "opportunities": [
+    {
+      "query": "\"citi executive card\"",
+      "url": "https://opencardai.com/en/cards/citi-aadvantage-executive",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
+      "query": "capital oneinteret fee anual",
+      "url": "https://opencardai.com/en/cards/capital-one-platinum",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+    }
+  ],
+  "inspections": [
+    {
+      "inspectionUrl": "https://opencardai.com/en",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:33:11.808Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-26T03:13:00Z",
+      "googleCanonical": "https://opencardai.com/en",
+      "userCanonical": "https://opencardai.com/en"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/zh",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:33:17.998Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-26T10:13:21Z",
+      "googleCanonical": "https://opencardai.com/zh",
+      "userCanonical": "https://opencardai.com/zh"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/zh-cn",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:33:24.136Z",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-25T07:29:18Z",
+      "googleCanonical": "https://opencardai.com/zh-cn",
+      "userCanonical": "https://opencardai.com/zh-cn"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/es",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:33:30.330Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-20T04:52:30Z",
+      "googleCanonical": "https://opencardai.com/es",
+      "userCanonical": "https://opencardai.com/es"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/compare",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:33:36.526Z",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/developers",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:33:42.781Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-11-02T16:20:19Z",
+      "googleCanonical": "https://opencardai.com/en/developers",
+      "userCanonical": "https://opencardai.com/en/developers"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/harbor-freight-credit-card",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:33:48.917Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-03T09:17:34Z",
+      "googleCanonical": "https://opencardai.com/en/cards/harbor-freight-credit-card",
+      "userCanonical": "https://opencardai.com/en/cards/harbor-freight-credit-card"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/bread-cashback-american-express",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:33:55.170Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-23T00:12:34Z",
+      "googleCanonical": "https://opencardai.com/en/cards/bread-cashback-american-express",
+      "userCanonical": "https://opencardai.com/en/cards/bread-cashback-american-express"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/capital-one-platinum",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:34:01.294Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-03T07:26:09Z",
+      "googleCanonical": "https://opencardai.com/en/cards/capital-one-platinum",
+      "userCanonical": "https://opencardai.com/en/cards/capital-one-platinum"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/citi-aadvantage-executive",
+      "reportDate": "2026-12-28",
+      "inspectedAt": "2026-12-29T00:34:07.419Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-24T21:32:49Z",
+      "googleCanonical": "https://opencardai.com/en/cards/citi-aadvantage-executive",
+      "userCanonical": "https://opencardai.com/en/cards/citi-aadvantage-executive"
+    }
+  ],
+  "alerts": [
+    "⚠️ Sitewide impressions dropped 100% (6505 → 26); assess policy cohorts before attributing this to SEO regression."
+  ]
+}
