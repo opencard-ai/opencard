@@ -12,6 +12,7 @@ import ToastViewport from "@/app/components/ToastViewport";
 import GuidesDropdown from "@/app/components/GuidesDropdown";
 import { locales, t, type Locale } from "@/lib/i18n";
 import { getGuidesForLocale } from "@/lib/guides";
+import { serializeBrandSchema } from "@/lib/brand-schema";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -66,13 +67,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: canonicalUrl,
-      siteName: "OpenCard.AI",
+      siteName: "OpenCard",
       images: [
         {
           url: `${baseUrl}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: "OpenCard.AI — AI-powered credit card selection",
+          alt: "OpenCard — AI-powered credit card selection",
         },
       ],
       locale: localeMap[lang] || "en_US",
@@ -94,6 +95,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeBrandSchema() }} />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("opencard_theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");}catch(e){}try{if(localStorage.getItem("opencard_cookie_consent"))document.documentElement.classList.add("oc-consent-set");}catch(e){}})();`,

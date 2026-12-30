@@ -96,7 +96,7 @@ const SOCIAL_IMAGE = {
   url: "https://opencardai.com/og-image.png",
   width: 1200,
   height: 630,
-  alt: "OpenCard.AI — AI-powered credit card selection",
+  alt: "OpenCard — AI-powered credit card selection",
 };
 
 const META_LABELS: Record<string, { title: string; prefix: string; locale: string; emptyDescription: string; description: (names: string) => string }> = {
@@ -123,7 +123,7 @@ export function getCompareMetadata(lang: string, value: CardsParam, cards: reado
     description,
     robots: { index: lang === "en" && eligiblePair, follow: true },
     alternates,
-    openGraph: { title, description, url: alternates.canonical, siteName: "OpenCard.AI", type: "website", locale: l.locale, images: [SOCIAL_IMAGE] },
+    openGraph: { title, description, url: alternates.canonical, siteName: "OpenCard", type: "website", locale: l.locale, images: [SOCIAL_IMAGE] },
     twitter: { card: "summary_large_image", title, description, images: [SOCIAL_IMAGE.url] },
   };
 }

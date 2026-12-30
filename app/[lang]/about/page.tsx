@@ -34,6 +34,7 @@ export default async function AboutPage({ params }: Props) {
 
   const content = {
     en: {
+      brandStatement: "OpenCard (also known as OpenCard AI) is a US credit card comparison site at opencardai.com.",
       title: "About OpenCard AI",
       subtitle: "Unlocking Lifestyle Benefits Through Intelligence",
       mission: "At OpenCard AI, we believe everyone deserves to maximize their lifestyle through smarter financial choices. We go beyond simple credit card recommendations to bring you a comprehensive guide to travel perks, shopping rewards, and exclusive lifestyle benefits.",
@@ -46,6 +47,7 @@ export default async function AboutPage({ params }: Props) {
       methodology: "OpenCard combines public issuer pages, official terms, trusted credit card references, and manual review. AI helps organize recommendations, but every guide is written to explain assumptions, trade-offs, and limits. Card terms change often, so readers should verify final details with the issuer before applying.",
     },
     zh: {
+      brandStatement: "OpenCard（也叫 OpenCard AI）是 opencardai.com 上的美國信用卡比較網站。",
       title: "關於 OpenCard AI",
       subtitle: "智慧解鎖生活福利的入口",
       mission: "在 OpenCard AI，我們相信每個人都能透過更聰明的財務選擇來提升生活品質。我們不只提供信用卡推薦，更為您整理全球旅遊特權、購物獎勵以及隱藏的生活福利。",
@@ -58,6 +60,7 @@ export default async function AboutPage({ params }: Props) {
       methodology: "OpenCard 結合發卡銀行公開頁面、官方條款、可信信用卡資料來源與人工審查。AI 協助整理推薦，但每篇指南都會說明假設、取捨與限制。信用卡條款可能變動，申請前仍應以發卡銀行官方資訊為準。",
     },
     "zh-cn": {
+      brandStatement: "OpenCard（也叫 OpenCard AI）是 opencardai.com 上的美国信用卡比较网站。",
       title: "关于 OpenCard AI",
       subtitle: "智能解锁生活福利的入口",
       mission: "在 OpenCard AI，我们相信每个人都能通过更聪明的财务选择来提升生活品质。我们不只提供信用卡推荐，更为您整理全球旅行特权、购物奖励以及隐藏的生活福利。",
@@ -70,6 +73,7 @@ export default async function AboutPage({ params }: Props) {
       methodology: "OpenCard 结合发卡银行公开页面、官方条款、可信信用卡资料来源与人工审查。AI 协助整理推荐，但每篇指南都会说明假设、取舍与限制。信用卡条款可能变动，申请前仍应以发卡银行官方信息为准。",
     },
     es: {
+      brandStatement: "OpenCard (también conocido como OpenCard AI) es un sitio de comparación de tarjetas de crédito de EE. UU. en opencardai.com.",
       title: "Sobre OpenCard AI",
       subtitle: "Desbloqueando beneficios de estilo de vida con inteligencia",
       mission: "En OpenCard AI, creemos que todos merecen maximizar su estilo de vida a través de decisiones financieras más inteligentes. Vamos más allá de las recomendaciones de tarjetas para ofrecerte una guía de beneficios de viaje y compras.",
@@ -90,6 +94,7 @@ export default async function AboutPage({ params }: Props) {
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold text-slate-900 mb-4">{c.title}</h1>
         <p className="text-xl text-blue-600 font-medium">{c.subtitle}</p>
+        <p className="mt-4 text-slate-600">{c.brandStatement}</p>
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-10">

@@ -38,10 +38,10 @@ export function pageMetadata(lang: string, path: string, metadata: Metadata): Me
       title,
       description,
       url: `/${lang}${path}`,
-      siteName: "OpenCard.AI",
+      siteName: "OpenCard",
       locale: ({ en: "en_US", zh: "zh_TW", "zh-cn": "zh_CN", es: "es_ES" } as Record<string, string>)[lang] ?? "en_US",
       type: metadata.openGraph && "type" in metadata.openGraph && metadata.openGraph.type === "article" ? "article" : "website",
-      images: [{ url: image, width: 1200, height: 630, alt: "OpenCard.AI — AI-powered credit card selection" }],
+      images: [{ url: image, width: 1200, height: 630, alt: "OpenCard — AI-powered credit card selection" }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
