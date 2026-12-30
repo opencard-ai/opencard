@@ -145,8 +145,8 @@ test("all compare states provide complete social metadata with localized locale"
       assert.ok(meta.description);
       assert.deepEqual(meta.openGraph, {
         title, description: meta.description, url: meta.alternates?.canonical,
-        siteName: "OpenCard.AI", type: "website", locale,
-        images: [{ url: "https://opencardai.com/og-image.png", width: 1200, height: 630, alt: "OpenCard.AI — AI-powered credit card selection" }],
+        siteName: "OpenCard", type: "website", locale,
+        images: [{ url: "https://opencardai.com/og-image.png", width: 1200, height: 630, alt: "OpenCard — AI-powered credit card selection" }],
       });
       assert.deepEqual(meta.twitter, { card: "summary_large_image", title, description: meta.description, images: ["https://opencardai.com/og-image.png"] });
     }

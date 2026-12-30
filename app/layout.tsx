@@ -8,19 +8,19 @@ const baseUrl = "https://opencardai.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "AI-Powered Credit Card Selection | OpenCard.AI",
+  title: "AI-Powered Credit Card Selection | OpenCard",
   description: "Find the best credit card for your lifestyle.",
   openGraph: {
     title: "AI-Powered Credit Card Selection",
     description: "Find the best credit card for your lifestyle.",
     url: baseUrl,
-    siteName: "OpenCard.AI",
+    siteName: "OpenCard",
     images: [
       {
         url: `${baseUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "OpenCard.AI — AI-powered credit card selection",
+        alt: "OpenCard — AI-powered credit card selection",
       },
     ],
     locale: "en_US",
