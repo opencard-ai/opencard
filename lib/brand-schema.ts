@@ -12,7 +12,7 @@ export const brandSchema = {
       alternateName: alternateNames,
       url: "https://opencardai.com/",
       logo: { "@type": "ImageObject", url: "https://opencardai.com/brand/icon-512.png", width: 512, height: 512 },
-      sameAs: ["https://github.com/opencard-ai/opencard"],
+      sameAs: ["https://github.com/opencard-ai/opencard", "https://www.instagram.com/opencard.ai/"],
     },
     {
       "@type": "WebSite",

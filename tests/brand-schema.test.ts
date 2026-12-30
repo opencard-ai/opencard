@@ -14,7 +14,7 @@ test("brand JSON-LD describes OpenCard and its website", () => {
   assert.deepEqual(organization.alternateName, ["OpenCard AI", "OpenCard.AI", "opencardai.com"]);
   assert.equal(organization.url, "https://opencardai.com/");
   assert.deepEqual(organization.logo, { "@type": "ImageObject", url: "https://opencardai.com/brand/icon-512.png", width: 512, height: 512 });
-  assert.deepEqual(organization.sameAs, ["https://github.com/opencard-ai/opencard"]);
+  assert.deepEqual(organization.sameAs, ["https://github.com/opencard-ai/opencard", "https://www.instagram.com/opencard.ai/"]);
   assert.equal(website["@id"], "https://opencardai.com/#website");
   assert.equal(website.name, "OpenCard");
   assert.deepEqual(website.alternateName, organization.alternateName);
