@@ -155,7 +155,7 @@
       "amount": 150,
       "frequency": "annual",
       "category": "shopping",
-      "description": "$150/year on US Dell Technologies purchases.",
+      "description": "Up to $150 in statement credits per calendar year on eligible U.S. purchases directly with Dell Technologies. Enrollment required.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
     },
@@ -165,8 +165,8 @@
       "amount": 90,
       "frequency": "quarterly",
       "category": "digital",
-      "description": "$90/quarter ($360/year) on Indeed purchases.",
-      "reset_type": "quarterly",
+      "description": "Up to $90 in statement credits per quarter ($360 per year) on purchases with Indeed. Enrollment required.",
+      "reset_type": "calendar_quarter",
       "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
     },
     {
@@ -205,7 +205,7 @@
       "amount": 300,
       "frequency": "annual",
       "category": "digital",
-      "description": "Up to $300 in statement credits per calendar year on U.S. purchases of ChatGPT Business made directly with OpenAI. Enrollment required. Subject to auto-renewal.",
+      "description": "Up to $300 in statement credits per calendar year on U.S. purchases of two or more ChatGPT Business seats in a single transaction on the Card. Enrollment required. Subject to auto-renewal.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
     },
