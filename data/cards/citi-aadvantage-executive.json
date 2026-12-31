@@ -175,8 +175,8 @@
       "amount": 500,
       "frequency": "annual",
       "category": "travel",
-      "description": "Up to $500/calendar year in statement credits on eligible AA Vacations packages/experiences: up to $250 Jan-Jun and up to $250 Jul-Dec.",
-      "reset_type": "semi_annual",
+      "description": "Up to $250 January–June and $250 July–December in statement credits on eligible American Airlines Vacations packages or experiences, up to $500 per calendar year.",
+      "reset_type": "calendar_half",
       "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard"
     },
     {
