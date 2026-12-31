@@ -166,3 +166,20 @@ test("missing session secret fails closed and production cookie is secure", () =
   assert.match(response.headers.get("set-cookie")!, /Secure/i);
   Object.assign(process.env, { NODE_ENV: original });
 });
+
+test("stale Aspire usage can be read, posted, and deleted without affecting current credits", async () => {
+  values.clear();
+  const h = hash("aspire@example.invalid");
+  values.set(`opencard:user:${h}`, { created_at: 1 });
+  const cookie = `${sessions.SESSION_COOKIE}=${sessions.createSession(h)!}`;
+  const body = { card_id: "amex-hilton-honors-aspire", credit_key: "global-entry-tsa-precheck", period_key: "CMY-2024", used_amount: 120 };
+  const key = `opencard:user:${h}:credit_uses`;
+  values.set(key, { [`${body.card_id}:${body.credit_key}:${body.period_key}`]: JSON.stringify({ used_amount: 120, used_at: "2026-01-01" }) });
+  const list = await route("credit-uses/");
+  assert.equal((await (await list.GET(req("credit-uses/", "GET", undefined, cookie))).json()).entries[0].credit_key, body.credit_key);
+  const use = await route("credit-use/");
+  assert.equal((await use.POST(req("credit-use/", "POST", body, cookie))).status, 200);
+  assert.equal((await (await list.GET(req("credit-uses/", "GET", undefined, cookie))).json()).entries[0].used_amount, 120);
+  assert.equal((await use.DELETE(req("credit-use/", "DELETE", body, cookie))).status, 200);
+  assert.equal((await (await list.GET(req("credit-uses/", "GET", undefined, cookie))).json()).entries.length, 0);
+});

@@ -4,7 +4,7 @@ import card from '../data/cards/amex-hilton-honors-aspire.json';
 import { computePeriodKey, isCreditActive, isCheckoffable } from '../lib/credit-periods';
 
 test('browser-verified credit terms and existing tracking identities', () => {
-  const existing = [["hilton-resort-credit", "semi_annual"], ["flight-credit", "quarterly"], ["clear-plus-credit", "annual"], ["hilton-annual-free-night-reward", "cardmember_year"], ["global-entry-tsa-precheck", "every_4_years"]];
+  const existing = [["hilton-resort-credit", "semi_annual"], ["flight-credit", "quarterly"], ["clear-plus-credit", "annual"], ["hilton-annual-free-night-reward", "cardmember_year"]];
   const expected = [{"credit_key": "hilton-resort-credit", "name": "Hilton Resort Credit", "amount": 200, "frequency": "semi_annual", "category": "hotel", "description": "Up to $200 semi-annually (January–June and July–December), $400 annually, on eligible purchases (room + incidentals) directly with participating Hilton Resorts. Excludes SLH and advance-purchase/non-refundable rates.", "reset_type": "calendar_year", "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"}];
   for (const [key, frequency] of existing) {
     const credit = card.recurring_credits.find(c => c.credit_key === key)!;
