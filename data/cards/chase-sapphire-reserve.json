@@ -143,7 +143,8 @@
       "category": "travel",
       "description": "Up to $300 in automatic statement credits for eligible travel-category purchases each account anniversary year; eligible purchases are not limited to Chase Travel.",
       "reset_type": "anniversary",
-      "source": "https://account.chase.com/sapphire/reserve/benefits"
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "the-edit-hotel-credit",
@@ -153,7 +154,8 @@
       "category": "hotel",
       "description": "Starting 1/1/2026 a statement credit of up to $250 will be automatically applied to your account for qualifying purchases with The Edit by Chase Travel, for a total maximum accumulation of $500 in statement credits each calendar year. Calendar year means January 1 through December 31 of that same year. Qualifying purchases are when you or an authorized user of the account use the card for pre-paid “Pay Now” stays of 2 nights or more.",
       "reset_type": "calendar_year",
-      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "exclusive-tables-dining-credit",
@@ -163,7 +165,8 @@
       "category": "dining",
       "description": "Up to $150 every six months ($150 H1 / $150 H2) at Sapphire Reserve Exclusive Tables restaurants.",
       "reset_type": "calendar_half",
-      "source": "https://thepointsguy.com/credit-cards/chase-sapphire-reserve-credits/"
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "stubhub-viagogo-credit",
@@ -173,7 +176,8 @@
       "category": "entertainment",
       "description": "Up to $150 in statement credits January–June and $150 July–December for eligible StubHub or viagogo purchases through December 31, 2027. One-time activation required.",
       "reset_type": "calendar_half",
-      "source": "https://account.chase.com/sapphire/reserve/benefits",
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31",
         "expires_at": "2027-12-31"
       },
     {
@@ -185,6 +189,7 @@
       "description": "DashPass members receive up to $35/month ($420/year): a $15 monthly promo on any qualifying DoorDash order and two $10 monthly promos for groceries, daily essentials, and more. Available through December 31, 2029.",
       "reset_type": "monthly",
       "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31",
       "expires_at": "2029-12-31"
     },
     {
@@ -196,6 +201,7 @@
       "description": "Up to $10/month in Lyft in-app ride credits through September 30, 2027.",
       "reset_type": "monthly",
       "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31",
       "expires_at": "2027-09-30"
     },
     {
@@ -207,6 +213,7 @@
       "description": "Up to $10/month ($120/year maximum) in statement credits on eligible Peloton memberships through December 31, 2027. Activation required.",
       "reset_type": "monthly",
       "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31",
       "expires_at": "2027-12-31"
     },
     {
@@ -217,7 +224,8 @@
       "category": "travel",
       "description": "One statement credit of up to $120 every 4 years for the first Global Entry, TSA PreCheck, or NEXUS application fee charged to your card by you or an authorized user.",
       "reset_type": "every_4_years",
-      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     }
   ],
   "last_scraped": "2026-04-24T17:26:36.116494",
