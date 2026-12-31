@@ -95,12 +95,12 @@
             {
                 "credit_key": "digital-entertainment-credit",
                 "name": "Digital Entertainment Credit",
-                "amount": 20,
+                "amount": 25,
                 "frequency": "monthly",
                 "category": "entertainment",
-                "description": "$20/month ($240/yr) on eligible digital entertainment (Disney+, Hulu, ESPN+, NYT, WSJ, Peacock).",
+                "description": "Up to $25/month ($300/yr) in statement credits on eligible purchases at participating partners. Enrollment required.",
                 "reset_type": "monthly",
-                "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+                "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38"
             },
             {
                 "credit_key": "resy-dining-credit",
@@ -136,7 +136,8 @@
     },
     "citations": {
         "recurring_credits": [
-            "sources/*usccg*.md: $200/yr Oura Ring credit, $100/quarter Resy dining, $75/quarter lululemon"
+            "sources/*usccg*.md: $200/yr Oura Ring credit, $100/quarter Resy dining, $75/quarter lululemon",
+            "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38: up to $25/month digital entertainment credit; enrollment required"
         ]
     },
     "open_questions": [],
