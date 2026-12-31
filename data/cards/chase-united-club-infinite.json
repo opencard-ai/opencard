@@ -167,9 +167,10 @@
       "amount": 20,
       "frequency": "monthly",
       "category": "groceries",
-      "description": "Up to $20/month (2x $10) in Instacart+ credits when paying with the card. Includes complimentary Instacart+ membership through Dec 31, 2027.",
+      "description": "Two $10 Instacart credits monthly, up to $240 per calendar year. Activation and active Instacart+ membership required; no rollover and $10 minimum. Benefits end December 31, 2027.",
       "reset_type": "monthly",
-      "source": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+      "source": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+      "expires_at": "2027-12-31"
     },
     {
       "credit_key": "doordash-non-restaurant-credit",
@@ -190,6 +191,15 @@
       "description": "Up to $120 statement credit for Global Entry, TSA PreCheck or NEXUS, every 4 years.",
       "reset_type": "every_4_years",
       "source": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
+    },
+    {
+      "credit_key": "jsx-credit",
+      "name": "JSX Credit",
+      "amount": 200,
+      "frequency": "annual",
+      "category": "airline",
+      "description": "Up to $200 in automatic statement credits each anniversary year on flights purchased directly with JSX.",
+      "reset_type": "anniversary"
     }
   ],
   "last_scraped": "2026-04-24",

@@ -249,6 +249,15 @@
       "description": "$120 statement credit for Global Entry or up to $85 for TSA PreCheck through an official enrollment provider, every 4 years. Pay the application fee with your Platinum Card.",
       "reset_type": "every_4_years",
       "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+    },
+    {
+      "credit_key": "hotel-credit-fhr-hotel-collection",
+      "name": "Hotel Credit (FHR + Hotel Collection)",
+      "amount": 300,
+      "frequency": "semi_annual",
+      "category": "hotel",
+      "description": "Up to $300 in statement credits semi-annually ($600 per calendar year) on prepaid Fine Hotels + Resorts or The Hotel Collection bookings through American Express Travel. The Hotel Collection requires a minimum two-night stay. Effective January 1, 2027, Fine Hotels + Resorts bookings also require a minimum two-night stay to be eligible.",
+      "reset_type": "calendar_year"
     }
   ],
   "welcome_bonus": {

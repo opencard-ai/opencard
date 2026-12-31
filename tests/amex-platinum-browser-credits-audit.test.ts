@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import card from '../data/cards/amex-platinum.json';
+import { computePeriodKey, isCreditActive, isCheckoffable } from '../lib/credit-periods';
+
+test('browser-verified credit terms and existing tracking identities', () => {
+  const existing = [["uber-cash", "monthly"], ["uber-one-membership", "annual"], ["walmart-credit", "monthly"], ["clear-plus-credit", "annual"], ["airline-fee-credit", "annual"], ["equinox-credit", "annual"], ["digital-entertainment-credit", "monthly"], ["resy-dining-credit", "quarterly"], ["lululemon-credit", "quarterly"], ["oura-ring-credit", "annual"], ["global-entry-tsa-precheck", "every_4_years"]];
+  const expected = [{"credit_key": "hotel-credit-fhr-hotel-collection", "name": "Hotel Credit (FHR + Hotel Collection)", "amount": 300, "frequency": "semi_annual", "category": "hotel", "description": "Up to $300 in statement credits semi-annually ($600 per calendar year) on prepaid Fine Hotels + Resorts or The Hotel Collection bookings through American Express Travel. The Hotel Collection requires a minimum two-night stay. Effective January 1, 2027, Fine Hotels + Resorts bookings also require a minimum two-night stay to be eligible.", "reset_type": "calendar_year"}];
+  for (const [key, frequency] of existing) {
+    const credit = card.recurring_credits.find(c => c.credit_key === key)!;
+    assert.ok(credit, key);
+    assert.equal(credit.frequency, frequency);
+    for (const date of [new Date('2026-06-30T12:00:00Z'), new Date('2026-07-01T12:00:00Z'), new Date('2027-01-01T00:00:00Z')])
+      assert.equal(computePeriodKey(credit.frequency, date), computePeriodKey(frequency, date));
+  }
+  for (const snapshot of expected) assert.deepEqual(card.recurring_credits.find(c => c.credit_key === snapshot.credit_key), snapshot);
+  for (const credit of expected.filter(c => c.frequency === 'per_stay')) {
+    assert.equal(computePeriodKey(credit.frequency, new Date('2026-12-31T12:00:00Z')), null);
+    assert.equal(isCheckoffable(credit.frequency), false);
+  }
+});

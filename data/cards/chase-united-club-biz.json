@@ -143,8 +143,9 @@
       "amount": 20,
       "frequency": "monthly",
       "category": "groceries",
-      "description": "$20/month ($240/year) on Instacart purchases.",
-      "reset_type": "monthly"
+      "description": "Two $10 Instacart credits monthly, up to $240 per calendar year. Activation and active Instacart+ membership required; no rollover and $10 minimum. Benefits end December 31, 2027.",
+      "reset_type": "monthly",
+      "expires_at": "2027-12-31"
     },
     {
       "credit_key": "jsx-credit",

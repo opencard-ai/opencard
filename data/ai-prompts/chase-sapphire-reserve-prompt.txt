@@ -47,12 +47,12 @@ Extract ALL fields from the content below. Return ONLY valid JSON (no markdown, 
     {
       "credit_key": "the-edit-hotel-credit",
       "name": "The Edit Hotel Credit",
-      "amount": 250,
-      "frequency": "semi_annual",
+      "amount": 500,
+      "frequency": "annual",
       "category": "hotel",
-      "description": "Up to $250 per half (2 × $250 = $500/year) on prepaid hotels via The Edit by Chase Travel.",
+      "description": "Up to $500 per calendar year in automatic statement credits on prepaid The Edit by Chase Travel bookings, with up to $250 per transaction and a two-night minimum.",
       "reset_type": "calendar_year",
-      "source": "https://account.chase.com/sapphire/reserve/benefits"
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
     },
     {
       "credit_key": "exclusive-tables-dining-credit",

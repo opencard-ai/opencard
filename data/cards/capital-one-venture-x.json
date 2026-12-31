@@ -110,6 +110,24 @@
       "description": "Up to $120 per account for a Global Entry or TSA PreCheck application fee; the four-year period begins when the reimbursement credit posts.",
       "reset_type": "every_4_years",
       "source": "https://www.capitalone.com/help-center/credit-cards/tsa-precheck-global-entry-benefits/"
+    },
+    {
+      "credit_key": "premier-collection-experience-credit",
+      "name": "Premier Collection Experience Credit",
+      "amount": 100,
+      "frequency": "per_stay",
+      "category": "hotel",
+      "description": "$100 experience credit per Premier Collection stay booked through Capital One Travel.",
+      "reset_type": "anniversary"
+    },
+    {
+      "credit_key": "lifestyle-collection-experience-credit",
+      "name": "Lifestyle Collection Experience Credit",
+      "amount": 50,
+      "frequency": "per_stay",
+      "category": "hotel",
+      "description": "$50 experience credit per Lifestyle Collection stay booked through Capital One Travel.",
+      "reset_type": "anniversary"
     }
   ],
   "last_scraped": "2026-04-24T17:26:36.116494",
