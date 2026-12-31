@@ -23,24 +23,7 @@
       "method": "get"
     }
   ],
-  "candidate": {
-    "welcome_offer": {
-      "bonus_points": 120000,
-      "spending_requirement": 6000,
-      "time_period_months": 4,
-      "description": "Earn up to 120,000 Wyndham Rewards points: 90,000 points after spending $6,000 in the first 120 days, plus 30,000 points after spending $750 on Hotels by Wyndham in the first 180 days.",
-      "point_program": "Wyndham Rewards",
-      "estimated_value": 960,
-      "offer_status": "public_new_card",
-      "confidence": "high",
-      "notes": [
-        "Premier offer corroborated by Wyndham/Barclays search-visible sources and secondary coverage; do not use the Earner Business official page as the Premier source.",
-        "Estimated value intentionally conservative because Wyndham adds a new 45,000-point top redemption tier on 2026-09-15."
-      ],
-      "source_conflicts": [],
-      "last_verified": "AUTO_DATE"
-    }
-  },
+  "candidate": {},
   "citations": {
     "welcome_offer": [
       "sources/*usccg*.md:120k",
@@ -83,5 +66,13 @@
         "confidence": "high_if_present"
       }
     ]
+  },
+  "candidate_from_card": [
+    "welcome_offer"
+  ],
+  "candidate_card_overrides": {
+    "welcome_offer": {
+      "last_verified": "AUTO_DATE"
+    }
   }
 }

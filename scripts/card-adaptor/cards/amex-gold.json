@@ -43,66 +43,7 @@
       "method": "get"
     }
   ],
-  "candidate": {
-    "annual_fee": 325,
-    "foreign_transaction_fee": 0,
-    "welcome_offer": {
-      "bonus_points": 0,
-      "bonus_value": "Varies",
-      "bonus_points_max": 100000,
-      "spending_requirement": 8000,
-      "time_period_months": 6,
-      "description": "Variable welcome offer: up to 100,000 Membership Rewards® points (\"apply and find out your welcome offer, as high as 100,000\") after you spend $8,000 in purchases on your new Card within the first 6 months of Card Membership. Welcome offers vary and you may not be eligible for an offer; American Express shows the exact amount after you apply. No fixed public offer amount is published.",
-      "point_program": "Amex Membership Rewards",
-      "offer_status": "as_high_as_ymmv",
-      "confidence": "high",
-      "notes": [
-        "Issuer page is canonical; community/secondary sources may show stale or targeted spend requirements.",
-        "2026-07-17 verification: issuer/search result still shows as-high-as 100,000 after $8,000/6 months after the 2026-07-15 watcher date; no current public expiry was visible, so stale expires marker was removed.",
-        "2026-11-13 as-high-as policy (lead decision after #95): official Amex product page (rendered GET 200, 9:18:41 PM PST): \"Apply and find out your welcome offer AS HIGH AS 100,000 Membership Rewards® points after you spend $8,000 in purchases on your new Card within the first 6 months of Card Membership. Welcome offers vary and you may not be eligible for an offer.\" Offer terms page (GET 200, 9:19:07 PM PST): \"As High As 100,000 Membership Rewards® points Welcome Offer\" No 'Offer ends' date or limited-time/increased-offer language on the page. The 'as high as' amount is targeted/variable, so it is not stored as a fixed bonus: bonus_points 100000 -> 0 with bonus_value 'Varies', estimated_value 1700 removed, is_elevated true -> false (current page copy has no elevated-offer language). Spend/months unchanged (stated as fixed terms on the page).",
-        "2026-11-13 bonus_points_max 100,000 added (lead decision; display shows 'up to X / varies'). Re-confirmed on the official Amex page (rendered GET 200, 9:38:31 PM PST): \"AS HIGH AS 100,000 Membership Rewards® points after you spend $8,000 in purchases on your new Card within the first 6 months of Card Membership\". bonus_points stays 0 / Varies; sorting unaffected."
-      ],
-      "source_conflicts": [],
-      "last_verified": "2026-11-13",
-      "is_elevated": false
-    },
-    "earning_rates": [
-      {
-        "category": "Dining",
-        "rate": 4,
-        "notes": "Restaurants worldwide, up to $50,000 per calendar year, then 1X"
-      },
-      {
-        "category": "Groceries",
-        "rate": 4,
-        "notes": "U.S. supermarkets, up to $25,000 per calendar year, then 1X"
-      },
-      {
-        "category": "Prepaid Hotels",
-        "rate": 5,
-        "notes": "Prepaid hotels booked through AmexTravel.com or Amex Travel App"
-      },
-      {
-        "category": "Flights",
-        "rate": 3,
-        "notes": "Flights booked through AmexTravel.com, Amex Travel App, or directly with airlines"
-      },
-      {
-        "category": "Prepaid Car Rentals and Cruises",
-        "rate": 2,
-        "notes": "Prepaid car rentals through AmexTravel.com / Amex Travel App and cruises booked and paid through AmexTravel.com"
-      },
-      {
-        "category": "Other",
-        "rate": 1,
-        "notes": null
-      }
-    ],
-    "fhr_thc": {
-      "fhr_eligible": false,
-      "thc_eligible": true
-    }
-  },
+  "candidate": {},
   "citations": {
     "annual_fee": [
       "sources/*issuer*.md:Annual Fee $325"
@@ -187,5 +128,12 @@
         "confidence": "medium_low"
       }
     ]
-  }
+  },
+  "candidate_from_card": [
+    "annual_fee",
+    "foreign_transaction_fee",
+    "welcome_offer",
+    "earning_rates",
+    "fhr_thc"
+  ]
 }

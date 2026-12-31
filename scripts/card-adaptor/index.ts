@@ -1,4 +1,5 @@
 #!/usr/bin/env tsx
+import { resolveCandidateSource } from './candidate-source';
 import { preserveCreditMetadata } from './credit-metadata';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createHash } from 'crypto';
@@ -113,7 +114,7 @@ function configForCard(cardId: string | undefined): CardConfig {
   if (!cardId) usage();
   const file = path.join(CONFIG_DIR, `${cardId}.json`);
   if (!existsSync(file)) usage();
-  return readJson<CardConfig>(file);
+  return resolveCandidateSource(readJson<CardConfig & { candidate_from_card?: string[] }>(file));
 }
 
 function configFromRun(runDir: string): CardConfig {

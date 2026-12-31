@@ -18,7 +18,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import type { Candidate } from './gate';
-import { allFetchesFailed, buildDailySummary, isMonday, newFetchFailures, newHolds, type StepFailure } from './daily-core';
+import { allFetchesFailed, buildDailySummary, holdObservations, isMonday, newFetchFailures, newHolds, type StepFailure, type ReviewAck } from './daily-core';
 import { DEFAULT_HISTORY, DEFAULT_LEDGER, laToday, loadLedger, readHistory } from './state';
 
 const argv = process.argv.slice(2);
@@ -45,6 +45,7 @@ if (stateDirArg) {
     if (link) { console.error(`offer-watch daily: --state-dir/${f} must not be a symlink`); process.exit(2); }
   }
 }
+const acks = JSON.parse(fs.readFileSync(path.join(__dirname, 'review-acks.json'), 'utf8')) as ReviewAck[];
 const today = arg('--today') || laToday();
 const dir = 'artifacts/offer-watch';
 fs.mkdirSync(dir, { recursive: true });
@@ -130,13 +131,13 @@ function main(): number {
   }
 
   const candidates = readJson<Candidate[]>(cand) || [];
-  const state = readJson<{ fetch_failures?: Record<string, string[]> }>(stateFile) || {};
+  const state = readJson<{ fetch_failures?: Record<string, string[]>; hold_observations?: Record<string, string> }>(stateFile) || {};
   const failingNow = allFetchesFailed(candidates);
-  if (!dryRun && candidates.length) fs.writeFileSync(stateFile, `${JSON.stringify({ updated: new Date().toISOString(), fetch_failures: failingNow }, null, 2)}\n`);
+  if (!dryRun && candidates.length) fs.writeFileSync(stateFile, `${JSON.stringify({ updated: new Date().toISOString(), fetch_failures: failingNow, hold_observations: plan ? holdObservations(plan, candidates, acks) : state.hold_observations }, null, 2)}\n`);
   const events = readHistory(historyFile).filter(e => e.ts >= runStart);
   const summary = buildDailySummary({
     today, events, stepFailures: failures,
-    holds: newHolds(plan, ledgerBefore),
+    holds: newHolds(plan, ledgerBefore, candidates, acks, state.hold_observations),
     fetchFailures: newFetchFailures(failingNow, state.fetch_failures || {}), digest,
     planned: dryRun ? (plan?.applied || []) : undefined,
   });

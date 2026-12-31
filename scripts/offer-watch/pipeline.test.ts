@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { assessCandidate, expiryReport, emptyLedger, normalizeDate, updateLedger, isClosedToNewApplicants, DEFAULT_OFFICIAL_DOMAINS, type Candidate, type Confirmation } from './gate';
 import { applyPlanToCard, confirmationsFor, planApply, sanityCheck, schemaCheck } from './apply-core';
-import { autoExpiringEntries, buildCandidate, currentBonusVisible, extractValues, htmlToText, isErrorPage, renderPollFinished, reviewSignals, samePage, stripQuery, type WatchEntry } from './collect';
+import { autoExpiringEntries, buildCandidate, currentBonusVisible, extractValues, fetchContentFailure, htmlToText, isErrorPage, renderPollFinished, shouldRender, reviewSignals, reviewedSignalText, stableContentHash, samePage, stripQuery, type WatchEntry } from './collect';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { commitMessage, expectedLiveStrings, pageText, parseVercelState, publish, type PublishConfig, type PublishDeps } from './publish-core';
 import { buildDigest, laEndOfDay } from './digest-core';
-import { allFetchesFailed, buildDailySummary, holdKey, isMonday, newFetchFailures, newHolds } from './daily-core';
+import { ackMatches, allFetchesFailed, buildDailySummary, holdObservations, holdKey, isMonday, newFetchFailures, newHolds } from './daily-core';
 import { upsertLedger, heldHistoryEvent, appendHistory, readHistory } from './state';
 
 const runAt = Date.parse('2026-09-30T06:00:00Z');
@@ -26,6 +26,15 @@ const built = buildCandidate({ card_id: 'x', sources: [] }, [conf(MS, 1, { 'welc
 assert.deepEqual(built.fields, { 'welcome_offer.bonus_points': 80000, 'welcome_offer.spending_requirement': 12000 });
 assert.equal(built.evidence.conflicts, false);
 assert.equal(buildCandidate({ card_id: 'x', sources: [] }, [conf(MS, 1, { 'welcome_offer.bonus_points': 80000 }), conf(AMEX, 1, { 'welcome_offer.bonus_points': 90000 })], 'now').evidence.conflicts, true);
+
+// A detect-only offer must reopen if its reviewed amount or nearby terms change.
+{
+  const source = { url: AMEX, patterns: [], review_signals: [{ regex: 'as high as\\s*[\\d,]+\\s*Bonus Miles', reason: 'variable' }] };
+  const hash = (text: string) => stableContentHash({}, [], reviewSignals(text, source, {}), reviewedSignalText(text, source));
+  assert.equal(hash('AS HIGH AS 90,000 Bonus Miles after spending $6,000'), hash('as high as 90,000 Bonus Miles after spending $6,000'));
+  assert.notEqual(hash('AS HIGH AS 90,000 Bonus Miles after spending $6,000'), hash('AS HIGH AS 100,000 Bonus Miles after spending $6,000'));
+  assert.notEqual(hash('AS HIGH AS 90,000 Bonus Miles after spending $6,000'), hash('AS HIGH AS 90,000 Bonus Miles after spending $7,000'));
+}
 
 // ---------- guards
 const two = [conf(MS, 1, { 'welcome_offer.bonus_points': 80000 }), conf(MS, 2, { 'welcome_offer.bonus_points': 80000 })];
@@ -133,6 +142,11 @@ assert.deepEqual(sanityCheck('welcome_offer.time_period_months', 3, 30, today), 
 
 // A slow Amex shell must not become a failed fetch at the old five-second cutoff.
 {
+  const source = { url: 'https://example.com', patterns: [{ regex: 'offer (\\d+)', groups: { 'welcome_offer.bonus_points': 1 } }] };
+  assert.equal(fetchContentFailure('Access Denied', source, {}, []), 'blocked_page');
+  assert.equal(fetchContentFailure('Loading', source, {}, []), 'empty_page');
+  assert.equal(fetchContentFailure('Ordinary page '.repeat(100), source, {}, []), 'parse_failed');
+  assert.equal(fetchContentFailure('Ordinary page '.repeat(100), source, { 'welcome_offer.bonus_points': 100 }, []), undefined);
   const patterns = [/AS HIGH AS 175,000/, /after you spend \$12,000/];
   assert.equal(renderPollFinished('Loading', patterns, 6000, 25000), false);
   assert.equal(renderPollFinished('', patterns, 24000, 25000), false);
@@ -414,16 +428,8 @@ const noForce = (calls: string[][]) => assert.ok(!calls.some(c => c.join(' ').in
   const W = (card: string, host: string) => { const s = watch.find(w => w.card_id === card)!.sources.find(x => new URL(x.url).host.includes(host)); assert.ok(s, `${card} ${host}`); return s!; };
   const ex = (card: string, host: string, text: string) => { const r = extractValues(text, W(card, host)); assert.deepEqual(r.ambiguous, [], `${card} ${host} ambiguous`); return r.values; };
   const B = 'welcome_offer.bonus_points', SPD = 'welcome_offer.spending_requirement', MON = 'welcome_offer.time_period_months', CR = 'welcome_offer.statement_credit', EXP = 'welcome_offer.expiry';
-  // marriott.com hub
-  assert.deepEqual(ex('amex-marriott-bevy', 'marriott.com', 'Marriott Bonvoy Bevy® American Express® Card Earn 125,000 Bonus Points plus a $150 statement credit $250 Annual Fee'), { [B]: 125000, [CR]: 150, annual_fee: 250 });
-  assert.deepEqual(ex('amex-marriott-bevy', 'marriott.com', 'Marriott Bonvoy Bevy® American Express® Card Earn 85,000 Bonus Points † $250 Annual Fee'), { [B]: 85000, [CR]: null, annual_fee: 250 });
+  assert.deepEqual(watch.find(w => w.card_id === 'amex-marriott-bevy')!.sources.map(s => new URL(s.url).hostname), ['www.americanexpress.com']);
   assert.deepEqual(ex('amex-marriott-brilliant', 'marriott.com', 'Marriott Bonvoy Brilliant® American Express® Card Earn 100,000 Bonus Points † $650 Annual Fee'), { [B]: 100000, [CR]: null, annual_fee: 650 });
-  // marriott.com card page
-  const mp = watch.find(w => w.card_id === 'amex-marriott-bevy')!.sources.filter(x => x.url.includes('marriott.com'))[1];
-  assert.deepEqual(extractValues('Earn 125k Bonus Points plus a $150 statement credit after you use your new Card to make $5k in purchases within the first 6 months. Offer ends 9/30/2026. $250 Annual Fee*.', mp).values,
-    { [B]: 125000, [CR]: 150, [SPD]: 5000, [MON]: 6, [EXP]: '2026-09-30', annual_fee: 250 });
-  assert.deepEqual(extractValues('Earn 85k Bonus Points after you use your new Card to make $5K in purchases within the first 6 months of Card Membership.† $250 Annual Fee*.', mp).values,
-    { [B]: 85000, [CR]: null, [SPD]: 5000, [MON]: 6, annual_fee: 250 }); // no credit, no "Offer ends": matched, credit null, expiry untouched
   // americanexpress.com Marriott
   assert.deepEqual(ex('amex-marriott-bevy', 'americanexpress.com', 'Earn 125,000 Marriott Bonvoy® Bonus Points Plus A $150 Statement Creditafter you use your new Card to make $5,000 in purchases within the first 6 months of Card Membership. Offer ends 09/30/26.'),
     { [B]: 125000, [CR]: 150, [SPD]: 5000, [MON]: 6, [EXP]: '2026-09-30' });
@@ -546,7 +552,7 @@ const noForce = (calls: string[][]) => assert.ok(!calls.some(c => c.join(' ').in
   assert.deepEqual(ex('chase-sapphire-reserve-biz', 'chase.com', 'Earn 200,000 points after you spend $30,000 on purchases in your first 6 months from account opening.'), { [B]: 200000, [SPD]: 30000, [MON]: 6 });
   assert.deepEqual(ex('chase-sapphire-preferred', 'chase.com', 'Earn more than ever, same low annual fee. † opens pricing and terms in new window Earn 75,000 points after you spend $5,000 in purchases in the first 3 months from account opening.* Chase Sapphire Reserve Credit Card Earn 100,000 bonus points after you spend $6,000 on purchases in the first 3 months'), { [B]: 75000, [SPD]: 5000, [MON]: 3 });
   // days -> months
-  assert.deepEqual(ex('barclays-jetblue-premier', 'barclaycardus.com', '$499 annual fee ($150 for each authorized user)1 Rewards Earn 90,000 bonus points after spending $5,000 on purchases and paying the annual fee in full, both within the first 90 days2'), { [B]: 90000, [SPD]: 5000, [MON]: 3, annual_fee: 499 });
+  assert.deepEqual(ex('barclays-jetblue-premier', 'barclaycardus.com', '$499 annual fee ($150 for each authorized user)1 Rewards Earn 90,000 bonus TrueBlue points after spending $5,000 on purchases, less credits, returns, and adjustments and paying the annual fee in full, both within the first 90 days2'), { [B]: 90000, [SPD]: 5000, [MON]: 3, annual_fee: 499 });
   assert.deepEqual(ex('us-bank-cash-plus', 'usbank.com', 'For a limited time, earn a $200 rewards bonus after you spend $1,000 in eligible purchases within the first 90 days of account opening.'), { [B]: 200, [SPD]: 1000, [MON]: 3 });
   const odd = extractValues('earn a $200 rewards bonus after you spend $1,000 in eligible purchases within the first 100 days of account opening.', W('us-bank-cash-plus', 'usbank.com'));
   assert.ok(odd.ambiguous.includes(MON) && !(MON in odd.values));
@@ -618,3 +624,57 @@ const noForce = (calls: string[][]) => assert.ok(!calls.some(c => c.join(' ').in
   assert.ok(!watch.some(w => w.card_id === 'us-bank-altitude-reserve'));
   console.log('offer-watch pipeline: passed');
 })().catch(error => { console.error(error); process.exit(1); });
+
+// Acknowledgements only suppress the exact reviewed content and rule.
+{
+  const hold = { card_id: 'ack-card', field: null, reasons: ['manual'] };
+  const ack = { ...hold, kind: 'expiry_review' as const, sources: [{ url: 'https://example.com', sha256: 'abc', rule_sha256: 'rule' }] };
+  const candidate = { card_id: 'ack-card', fields: {}, evidence: { url: 'https://example.com', checked_at: '', official: true, audience: 'public', confirmations: [{ url: 'https://example.com', fetch_id: '1', checked_at: '', ok: true, official_domain: true, values: { annual_fee: 99 }, content_sha256: 'abc', rule_sha256: 'rule' }] } };
+  assert.equal(ackMatches(hold, 'expiry_review', candidate, ack), true);
+  const timeoutHold = { card_id: 'ack-card', field: null, reasons: ['not_marked_official'] };
+  const timeoutAck = { ...timeoutHold, reviewed_at: new Date().toISOString(), kind: 'held' as const, sources: [{ url: 'https://example.com', failure: 'timeout', rule_sha256: 'rule' }] };
+  const failed = { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], ok: false, error: 'Timeout 60000ms exceeded' }] } };
+  assert.equal(ackMatches(timeoutHold, 'held', failed, timeoutAck), true);
+  assert.equal(ackMatches(timeoutHold, 'held', candidate, timeoutAck), false);
+  assert.equal(ackMatches(timeoutHold, 'held', { ...failed, evidence: { ...failed.evidence, confirmations: [{ ...failed.evidence.confirmations[0], rule_sha256: 'changed' }] } }, timeoutAck), false);
+  assert.equal(ackMatches(timeoutHold, 'held', { ...failed, evidence: { ...failed.evidence, confirmations: [{ ...failed.evidence.confirmations[0], error: 'blocked_page' }] } }, timeoutAck), false);
+  assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], rule_sha256: 'changed' }] } }, ack), false);
+  assert.equal(ackMatches({ ...hold, reasons: ['changed'] }, 'expiry_review', candidate, ack), false);
+  assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], content_sha256: 'changed' }] } }, ack), false);
+  assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], ok: false }] } }, ack), false);
+}
+
+// A changed acknowledgement reopens once, then the ledger suppresses identical observations.
+{
+  const hold = { card_id: 'ack-integration', field: null, reasons: ['manual'], fingerprint: 'ack-key' };
+  const ack = { ...hold, kind: 'held' as const, sources: [{ url: 'https://example.com', sha256: 'old', rule_sha256: 'rule' }] };
+  const candidate: Candidate = { card_id: hold.card_id, fields: {}, evidence: { url: 'https://example.com', checked_at: '', official: true, audience: 'public', confirmations: [{ url: 'https://example.com', fetch_id: '1', checked_at: '', ok: true, official_domain: true, values: { annual_fee: 1 }, content_sha256: 'old', rule_sha256: 'rule' }] } };
+  const plan = { held: [hold] };
+  const ledger = upsertLedger(emptyLedger(), [{ key: 'ack-key', card_id: hold.card_id, field: null, value: null, status: 'needs_verification', reasons: hold.reasons }], 'now');
+  const oldState = holdObservations(plan, [candidate], [ack]);
+  assert.deepEqual(newHolds(plan, ledger, [candidate], [ack], oldState), []);
+  const changed = structuredClone(candidate); changed.evidence.confirmations![0].content_sha256 = 'new';
+  assert.equal(newHolds(plan, ledger, [changed], [ack], oldState).length, 1);
+  const changedState = holdObservations(plan, [changed], [ack]);
+  assert.deepEqual(newHolds(plan, ledger, [changed], [ack], changedState), []);
+  changed.evidence.confirmations![0].content_sha256 = 'newer';
+  assert.equal(newHolds(plan, ledger, [changed], [ack], changedState).length, 1);
+  const expired = { ...ack, reviewed_at: '2000-01-01T00:00:00Z', sources: [{ url: 'https://example.com', failure: 'timeout', rule_sha256: 'rule' }] };
+  assert.equal(ackMatches(hold, 'held', candidate, expired), false);
+  const failed = structuredClone(candidate); failed.evidence.confirmations![0].ok = false; failed.evidence.confirmations![0].error = 'timeout';
+  const active = { ...expired, reviewed_at: new Date().toISOString() };
+  const activeState = holdObservations(plan, [failed], [active]);
+  assert.deepEqual(newHolds(plan, ledger, [failed], [active], activeState), []);
+  assert.equal(newHolds(plan, ledger, [failed], [expired], activeState).length, 1);
+  assert.deepEqual(newHolds(plan, ledger, [failed], [expired], holdObservations(plan, [failed], [expired])), []);
+}
+// Existing and auto-added render flags are passed through, independent of card priority.
+{
+  const watch: WatchEntry[] = JSON.parse(readFileSync('scripts/offer-watch/watchlist.json', 'utf8')).cards;
+  for (const id of ['amex-platinum', 'amex-gold']) {
+    assert.ok(watch.find(e => e.card_id === id)?.sources.some(shouldRender), id);
+  }
+  const card = { card_id: 'auto-render', status: 'active', welcome_offer: { bonus_points: 50000, expires: '2026-10-05', is_elevated: true }, sources: [{ url: 'https://www.americanexpress.com/example' }] };
+  assert.equal(shouldRender(autoExpiringEntries([], [card], today, DEFAULT_OFFICIAL_DOMAINS)[0].sources[0]), true);
+  assert.equal(shouldRender({ url: 'https://example.com', patterns: [] }), false);
+}

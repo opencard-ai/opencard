@@ -23,23 +23,7 @@
       "method": "get"
     }
   ],
-  "candidate": {
-    "welcome_offer": {
-      "bonus_points": 75000,
-      "spending_requirement": 4000,
-      "time_period_months": 3,
-      "description": "Earn 75,000 bonus miles once you spend $4,000 on purchases within the first 3 months from account opening.",
-      "point_program": "Capital One Miles",
-      "estimated_value": 1125,
-      "offer_status": "public",
-      "confidence": "high",
-      "notes": [
-        "Official Capital One/search-visible page supports 75,000 miles after $4,000 / 3 months; local data card 50k is stale."
-      ],
-      "source_conflicts": [],
-      "last_verified": "AUTO_DATE"
-    }
-  },
+  "candidate": {},
   "citations": {
     "welcome_offer": [
       "sources/*issuer*.md:50,000",
@@ -76,5 +60,13 @@
         "confidence": "high"
       }
     ]
+  },
+  "candidate_from_card": [
+    "welcome_offer"
+  ],
+  "candidate_card_overrides": {
+    "welcome_offer": {
+      "last_verified": "AUTO_DATE"
+    }
   }
 }

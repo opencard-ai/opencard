@@ -36,7 +36,6 @@
     }
   ],
   "candidate": {
-    "annual_fee": 795,
     "authorized_user_fee": 195,
     "welcome_offer": {
       "bonus_points": 100000,
@@ -53,33 +52,6 @@
       "source_conflicts": [],
       "last_verified": "AUTO_DATE"
     },
-    "earning_rates": [
-      {
-        "category": "Chase Travel / The Edit",
-        "rate": 8,
-        "notes": "All purchases through Chase Travel, including The Edit"
-      },
-      {
-        "category": "Flights",
-        "rate": 4,
-        "notes": "Booked direct"
-      },
-      {
-        "category": "Hotels",
-        "rate": 4,
-        "notes": "Booked direct"
-      },
-      {
-        "category": "Dining",
-        "rate": 3,
-        "notes": "Worldwide"
-      },
-      {
-        "category": "Other",
-        "rate": 1,
-        "notes": null
-      }
-    ],
     "caveats": [
       "Caveat to monitor/apply: Chase may claw back hotel/resort statement credits when an eligible booking is cancelled or refunded; model as benefit caveat, not welcome-offer change."
     ]
@@ -161,5 +133,9 @@
         "confidence": "medium_low"
       }
     ]
-  }
+  },
+  "candidate_from_card": [
+    "annual_fee",
+    "earning_rates"
+  ]
 }

@@ -25,7 +25,6 @@
     }
   ],
   "candidate": {
-    "annual_fee": 95,
     "welcome_offer": {
       "bonus_points": 75000,
       "spending_requirement": 5000,
@@ -93,5 +92,8 @@
         "confidence": "high"
       }
     ]
-  }
+  },
+  "candidate_from_card": [
+    "annual_fee"
+  ]
 }

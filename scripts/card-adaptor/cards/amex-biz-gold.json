@@ -29,26 +29,7 @@
       "method": "get"
     }
   ],
-  "candidate": {
-    "welcome_offer": {
-      "bonus_points": 0,
-      "bonus_value": "Varies",
-      "bonus_points_max": 200000,
-      "spending_requirement": 15000,
-      "time_period_months": 3,
-      "description": "Variable welcome offer: up to 200,000 Membership Rewards® points (\"apply and find out your welcome offer, as high as 200,000\") after you spend $15,000 in purchases on your new Card within the first 3 months of Card Membership. Welcome offers vary and you may not be eligible for an offer; American Express shows the exact amount after you apply. No fixed public offer amount is published.",
-      "point_program": "MR",
-      "offer_status": "as_high_as_ymmv",
-      "confidence": "high",
-      "notes": [
-        "2026-11-13 as-high-as policy (lead decision): official Amex page (rendered GET 200, 9:36:08 PM PST): \"APPLY AND FIND OUT YOUR WELCOME OFFER AS HIGH AS 200,000 Membership Rewards® Points after you spend $15,000 in purchases on your new Card within the first 3 months of Card Membership. Welcome offers vary and you may not be eligible for an offer.\" (Annual Fee: $375, unchanged). Offer terms page (GET 200, 9:36:34 PM PST): \"As High As 200,000 Membership Rewards® points Welcome Offer ... which will be an amount as high as 200,000 points ... after you spend $15,000 (the \"Threshold Amount\")\". Variable amount, so not stored as a fixed bonus: bonus_points 200000 -> 0 with bonus_value 'Varies', bonus_points_max 200000, estimated_value 3400 removed, offer_status -> as_high_as_ymmv, is_elevated -> false (no limited-time/increased-offer wording for this card; the 'Limited Time Offer' tag on the page belongs to the Marriott Bonvoy Business nav item). Spend/months unchanged.",
-        "Previous description claimed a fixed 200,000 ('highest available sign-up bonus'); the official page shows only 'as high as 200,000'."
-      ],
-      "source_conflicts": [],
-      "last_verified": "2026-11-13",
-      "is_elevated": false
-    }
-  },
+  "candidate": {},
   "citations": {
     "welcome_offer": [
       "sources/*issuer*.md:WELCOME OFFER AS HIGH AS 200,000 Membership Rewards Points",
@@ -69,7 +50,11 @@
     },
     "confidence": "medium_high_due_to_amex_as_high_as_language",
     "ymmv_or_targeted_possible": true,
-    "conflictStanceIncludes": ["175k", "150k", "100k"],
+    "conflictStanceIncludes": [
+      "175k",
+      "150k",
+      "100k"
+    ],
     "observations": [
       {
         "sourceType": "issuer",
@@ -83,5 +68,8 @@
         "confidence": "high_if_present_but_eligibility_varies"
       }
     ]
-  }
+  },
+  "candidate_from_card": [
+    "welcome_offer"
+  ]
 }
