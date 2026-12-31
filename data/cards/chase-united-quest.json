@@ -125,7 +125,7 @@
       "amount": 200,
       "frequency": "annual",
       "category": "airline",
-      "description": "$200/year United TravelBank credit, posts annually on account anniversary. Usable on flights, vacations, seat upgrades, checked bags.",
+      "description": "One $200 United TravelBank cash credit is added automatically each account anniversary year. Chase says TravelBank cash must be used for a booking on a United- or United Express-operated flight or as otherwise permitted by United.",
       "reset_type": "anniversary"
     },
     {
@@ -143,7 +143,7 @@
       "amount": 80,
       "frequency": "annual",
       "category": "travel",
-      "description": "$40 per rental in United TravelBank cash, up to $80/year (2 rentals max), for Avis/Budget rentals booked through cars.united.com.",
+      "description": "Up to $80 in United TravelBank cash per account anniversary year: $40 on each of the first two eligible Avis or Budget rentals booked directly through MileagePlus Travel.",
       "reset_type": "cardmember_year",
       "source": "https://creditcards.chase.com/travel-credit-cards/united/united-quest"
     },
@@ -162,7 +162,7 @@
       "amount": 100,
       "frequency": "annual",
       "category": "ride",
-      "description": "Up to $100/year on rideshare purchases (requires yearly opt-in).",
+      "description": "Up to $8 per month January–November and $12 in December in statement credits on rideshare purchases, up to $100 per calendar year. Enrollment required.",
       "reset_type": "calendar_year"
     },
     {
