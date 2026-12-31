@@ -61,12 +61,15 @@ function main(): number {
     // Write into a scratch dir and only promote to artifacts/ once the run is
     // known-good, so an aborted run never leaves half-updated reports behind.
     let cur: Finding[] | null = null;
+    let creditSeverity: { high: number; medium: number; low: number } | undefined;
     const before = sha('data/cards');
     const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'opencard-audit-'));
     try {
       const urlOut = `${stage}/${today}-url-check.json`;
-      run(['scripts/audit/url-check.ts', '--official-only', '--out', urlOut]);
+      if (process.env.OPENCARD_AUDIT_OFFLINE === '1') fs.writeFileSync(urlOut, JSON.stringify({ results: [] }));
+      else run(['scripts/audit/url-check.ts', '--official-only', '--out', urlOut]);
       run(['scripts/audit/db-audit.ts', '--today', today, '--urls', urlOut, '--out-dir', stage]);
+      creditSeverity = JSON.parse(fs.readFileSync(path.join(stage, `${today}-db-audit.json`), 'utf8')).credit_audit?.by_severity;
       if (sha('data/cards') !== before) throw new DataChangedError('data/cards changed during audit; aborting without updating artifacts (rerun when no edits are in progress)');
       fs.mkdirSync(DIR, { recursive: true });
       // Reruns on the same day keep the first saved report so artifacts stay
@@ -84,7 +87,7 @@ function main(): number {
 
     if (!cur) cur = JSON.parse(fs.readFileSync(`${DIR}/${today}-db-audit.json`, 'utf8')).findings as Finding[];
     if (!prev) { console.log('NO_REPLY'); console.error(`audit:weekly: no earlier report; baseline is ${DIR}/${today}-db-audit.json`); return 0; }
-    const msg = renderWeeklySummary(prev, cur, today, prevFile!.slice(0, 10), DIR);
+    const msg = renderWeeklySummary(prev, cur, today, prevFile!.slice(0, 10), DIR, creditSeverity);
     console.log(msg);
     return 0;
   } catch (e) {
