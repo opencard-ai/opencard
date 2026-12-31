@@ -107,8 +107,8 @@
       "amount": 120,
       "frequency": "every_4_years",
       "category": "travel",
-      "description": "Up to $120 statement credit every 4 years for Global Entry or TSA PreCheck application fee.",
-      "reset_type": "anniversary",
+      "description": "Up to $120 per account for a Global Entry or TSA PreCheck application fee; the four-year period begins when the reimbursement credit posts.",
+      "reset_type": "every_4_years",
       "source": "https://www.capitalone.com/help-center/credit-cards/tsa-precheck-global-entry-benefits/"
     }
   ],
