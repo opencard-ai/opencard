@@ -137,7 +137,8 @@
       "category": "ride",
       "description": "$15/month ($180/yr) + $20 December bonus = $200/yr total. Card must be added to Uber app.",
       "reset_type": "monthly",
-      "source": "https://global.americanexpress.com/card-benefits/detail/uber-cash/platinum"
+      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "uber-one-membership",
@@ -147,7 +148,8 @@
       "category": "ride",
       "description": "$120/yr on auto-renewing Uber One membership.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "walmart-credit",
@@ -157,7 +159,8 @@
       "category": "groceries",
       "description": "One monthly Walmart+ membership credit (~$12.95/month plus tax, ~$155/yr).",
       "reset_type": "monthly",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "clear-plus-credit",
@@ -167,7 +170,8 @@
       "category": "travel",
       "description": "Up to $219 in statement credits per calendar year for an auto-renewing CLEAR+ membership, excluding applicable taxes and fees.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "airline-fee-credit",
@@ -177,7 +181,8 @@
       "category": "airline",
       "description": "$200/yr on incidental fees with one selected airline (baggage, food/drinks, etc.).",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "equinox-credit",
@@ -187,7 +192,8 @@
       "category": "fitness",
       "description": "Up to $300/calendar year statement credit on Equinox club membership or Equinox+ digital subscription. Issued as single lump sum (changed from $25/monthly per 2026 refresh). Enrollment required.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      "source": "https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/msb/morgan-stanley-platinum-card/ep-msb-mcs-58?print=false#benefit-terms",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "digital-entertainment-credit",
@@ -197,7 +203,8 @@
       "category": "entertainment",
       "description": "Up to $25/month ($300/yr) in statement credits on eligible purchases at participating partners. Enrollment required.",
       "reset_type": "monthly",
-      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38"
+      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "resy-dining-credit",
@@ -207,7 +214,8 @@
       "category": "dining",
       "description": "Up to $100 in statement credits each calendar quarter ($400 per year) on eligible Resy purchases, including eligible U.S. Resy restaurant purchases. Enrollment required.",
       "reset_type": "calendar_quarter",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "lululemon-credit",
@@ -217,7 +225,8 @@
       "category": "shopping",
       "description": "Up to $75 in statement credits each calendar quarter ($300 per year) for eligible purchases at U.S. lululemon retail stores excluding outlets and at lululemon.com. Enrollment required.",
       "reset_type": "calendar_quarter",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "oura-ring-credit",
@@ -227,7 +236,8 @@
       "category": "shopping",
       "description": "Up to $200 per calendar year on eligible Oura Ring purchases at ouraring.com. Enrollment required.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+      "source": "https://www.americanexpress.com/us/credit-cards/card-application/apply/partner/print/personal-card/msb/morgan-stanley-platinum-card/ep-msb-mcs-58?print=false#benefit-terms",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "hotel-credit-fhr-hotel-collection",
@@ -236,7 +246,9 @@
       "frequency": "semi_annual",
       "category": "hotel",
       "description": "Up to $300 in statement credits semi-annually ($600 per calendar year) on prepaid Fine Hotels + Resorts or The Hotel Collection bookings through American Express Travel. The Hotel Collection requires a minimum two-night stay. Effective January 1, 2027, Fine Hotels + Resorts bookings also require a minimum two-night stay to be eligible.",
-      "reset_type": "calendar_year"
+      "reset_type": "calendar_year",
+      "source": "https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=38",
+      "last_verified": "2026-12-31"
     }
   ],
   "last_verified": "2026-11-09",
