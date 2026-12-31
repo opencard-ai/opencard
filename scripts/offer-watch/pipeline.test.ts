@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { assessCandidate, expiryReport, emptyLedger, normalizeDate, updateLedger, isClosedToNewApplicants, DEFAULT_OFFICIAL_DOMAINS, type Candidate, type Confirmation } from './gate';
 import { applyPlanToCard, confirmationsFor, planApply, sanityCheck, schemaCheck } from './apply-core';
-import { autoExpiringEntries, buildCandidate, currentBonusVisible, extractValues, htmlToText, isErrorPage, renderPollFinished, reviewSignals, samePage, stripQuery, type WatchEntry } from './collect';
+import { autoExpiringEntries, buildCandidate, currentBonusVisible, extractValues, fetchContentFailure, htmlToText, isErrorPage, renderPollFinished, reviewSignals, samePage, stripQuery, type WatchEntry } from './collect';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { commitMessage, expectedLiveStrings, pageText, parseVercelState, publish, type PublishConfig, type PublishDeps } from './publish-core';
 import { buildDigest, laEndOfDay } from './digest-core';
-import { allFetchesFailed, buildDailySummary, holdKey, isMonday, newFetchFailures, newHolds } from './daily-core';
+import { ackMatches, allFetchesFailed, buildDailySummary, holdKey, isMonday, newFetchFailures, newHolds } from './daily-core';
 import { upsertLedger, heldHistoryEvent, appendHistory, readHistory } from './state';
 
 const runAt = Date.parse('2026-09-30T06:00:00Z');
@@ -133,6 +133,11 @@ assert.deepEqual(sanityCheck('welcome_offer.time_period_months', 3, 30, today), 
 
 // A slow Amex shell must not become a failed fetch at the old five-second cutoff.
 {
+  const source = { url: 'https://example.com', patterns: [{ regex: 'offer (\\d+)', groups: { 'welcome_offer.bonus_points': 1 } }] };
+  assert.equal(fetchContentFailure('Access Denied', source, {}, []), 'blocked_page');
+  assert.equal(fetchContentFailure('Loading', source, {}, []), 'empty_page');
+  assert.equal(fetchContentFailure('Ordinary page '.repeat(100), source, {}, []), 'parse_failed');
+  assert.equal(fetchContentFailure('Ordinary page '.repeat(100), source, { 'welcome_offer.bonus_points': 100 }, []), undefined);
   const patterns = [/AS HIGH AS 175,000/, /after you spend \$12,000/];
   assert.equal(renderPollFinished('Loading', patterns, 6000, 25000), false);
   assert.equal(renderPollFinished('', patterns, 24000, 25000), false);
@@ -546,7 +551,7 @@ const noForce = (calls: string[][]) => assert.ok(!calls.some(c => c.join(' ').in
   assert.deepEqual(ex('chase-sapphire-reserve-biz', 'chase.com', 'Earn 200,000 points after you spend $30,000 on purchases in your first 6 months from account opening.'), { [B]: 200000, [SPD]: 30000, [MON]: 6 });
   assert.deepEqual(ex('chase-sapphire-preferred', 'chase.com', 'Earn more than ever, same low annual fee. † opens pricing and terms in new window Earn 75,000 points after you spend $5,000 in purchases in the first 3 months from account opening.* Chase Sapphire Reserve Credit Card Earn 100,000 bonus points after you spend $6,000 on purchases in the first 3 months'), { [B]: 75000, [SPD]: 5000, [MON]: 3 });
   // days -> months
-  assert.deepEqual(ex('barclays-jetblue-premier', 'barclaycardus.com', '$499 annual fee ($150 for each authorized user)1 Rewards Earn 90,000 bonus points after spending $5,000 on purchases and paying the annual fee in full, both within the first 90 days2'), { [B]: 90000, [SPD]: 5000, [MON]: 3, annual_fee: 499 });
+  assert.deepEqual(ex('barclays-jetblue-premier', 'barclaycardus.com', '$499 annual fee ($150 for each authorized user)1 Rewards Earn 90,000 bonus TrueBlue points after spending $5,000 on purchases, less credits, returns, and adjustments and paying the annual fee in full, both within the first 90 days2'), { [B]: 90000, [SPD]: 5000, [MON]: 3, annual_fee: 499 });
   assert.deepEqual(ex('us-bank-cash-plus', 'usbank.com', 'For a limited time, earn a $200 rewards bonus after you spend $1,000 in eligible purchases within the first 90 days of account opening.'), { [B]: 200, [SPD]: 1000, [MON]: 3 });
   const odd = extractValues('earn a $200 rewards bonus after you spend $1,000 in eligible purchases within the first 100 days of account opening.', W('us-bank-cash-plus', 'usbank.com'));
   assert.ok(odd.ambiguous.includes(MON) && !(MON in odd.values));
@@ -618,3 +623,15 @@ const noForce = (calls: string[][]) => assert.ok(!calls.some(c => c.join(' ').in
   assert.ok(!watch.some(w => w.card_id === 'us-bank-altitude-reserve'));
   console.log('offer-watch pipeline: passed');
 })().catch(error => { console.error(error); process.exit(1); });
+
+// Acknowledgements only suppress the exact reviewed content and rule.
+{
+  const hold = { card_id: 'ack-card', field: null, reasons: ['manual'] };
+  const ack = { ...hold, kind: 'expiry_review' as const, sources: [{ url: 'https://example.com', sha256: 'abc', rule_sha256: 'rule' }] };
+  const candidate = { card_id: 'ack-card', fields: {}, evidence: { url: 'https://example.com', checked_at: '', official: true, audience: 'public', confirmations: [{ url: 'https://example.com', fetch_id: '1', checked_at: '', ok: true, official_domain: true, values: {}, content_sha256: 'abc', rule_sha256: 'rule' }] } };
+  assert.equal(ackMatches(hold, 'expiry_review', candidate, ack), true);
+  assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], rule_sha256: 'changed' }] } }, ack), false);
+  assert.equal(ackMatches({ ...hold, reasons: ['changed'] }, 'expiry_review', candidate, ack), false);
+  assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], content_sha256: 'changed' }] } }, ack), false);
+  assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], ok: false }] } }, ack), false);
+}

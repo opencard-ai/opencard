@@ -35,7 +35,8 @@ test('the screenshot subtraction is exact in cents', () => {
 test('Morgan Stanley entertainment credit preserves usage and resets at the UTC month boundary', async () => {
   const { readFile } = await import('node:fs/promises');
   const card = JSON.parse(await readFile('data/cards/amex-morgan-stanley-platinum.json', 'utf8'));
-  const adaptor = JSON.parse(await readFile('scripts/card-adaptor/cards/amex-morgan-stanley-platinum.json', 'utf8'));
+  const { resolveCandidateSource } = await import('../scripts/card-adaptor/candidate-source');
+  const adaptor = resolveCandidateSource(JSON.parse(await readFile('scripts/card-adaptor/cards/amex-morgan-stanley-platinum.json', 'utf8')));
   const credit = card.recurring_credits.find((c: { credit_key: string }) => c.credit_key === 'digital-entertainment-credit');
   const candidate = adaptor.candidate.recurring_credits.find((c: { credit_key: string }) => c.credit_key === 'digital-entertainment-credit');
   assert.ok(credit);

@@ -99,7 +99,7 @@ export function autoExpiringEntries(watched: WatchEntry[], cards: CardRecord[], 
     if (!unique.length) continue;
     have.add(item.card_id);
     out.push({ card_id: item.card_id, hold_only: true, hold_reason: 'auto_added_expiring_no_card_specific_extractor', auto_added: `expiry ${item.expiry} (${item.days_left} days)`,
-      sources: unique.map(url => ({ url, render: /americanexpress\.com/.test(url), patterns: [] })) });
+      sources: unique.map(url => ({ url, patterns: [] })) });
   }
   return out;
 }
@@ -113,6 +113,14 @@ export const htmlToText = (html: string) => html.replace(/<!--[\s\S]*?-->/g, ' '
 /** Issuer bot-block / outage pages (served with HTTP 200 by some issuers). Only consulted when nothing was extracted. */
 export const ERROR_PAGE = /Sorry, we are unable to load this page|Access Denied|Request unsuccessful|unusual (?:activity|traffic)|are you a robot|verify you are (?:a )?human|temporarily unavailable/i;
 export const isErrorPage = (text: string) => ERROR_PAGE.test(text) || text.trim().length < 400;
+/** A failed extraction is evidence of a monitoring failure, never an absent offer. */
+export function fetchContentFailure(text: string, source: WatchSource, values: Record<string, unknown>, ambiguous: string[]): string | undefined {
+  if (ERROR_PAGE.test(text)) return 'blocked_page';
+  if (text.trim().length < 400) return 'empty_page';
+  const signals = reviewSignals(text, source, values);
+  if (source.patterns.length && !Object.keys(values).length && !ambiguous.length && !signals.length) return 'parse_failed';
+  return undefined;
+}
 /** A short body can still be a client-rendered loading shell. Give it the full settle budget;
  * only an explicit issuer error may end polling early. Final validation still rejects short pages. */
 export function renderPollFinished(text: string, regexes: RegExp[], elapsedMs: number, maxMs: number): boolean {
@@ -133,15 +141,14 @@ async function fetchHttp(url: string) {
 }
 let browserPromise: Promise<any> | null = null;
 async function fetchRendered(source: WatchSource) {
-  const { default: puppeteer } = await import('puppeteer');
+  const { chromium } = await import('playwright');
   const systemChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const executablePath = process.env.OFFER_WATCH_CHROME || (fs.existsSync(systemChrome) ? systemChrome : undefined);
-  browserPromise ||= puppeteer.launch({ headless: true, executablePath });
+  browserPromise ||= chromium.launch({ headless: true, executablePath });
   const browser = await browserPromise;
-  const page = await browser.newPage();
+  const page = await browser.newPage({ userAgent: UA });
   try {
-    await page.setUserAgent(UA);
-    const res = await page.goto(source.url, { waitUntil: source.wait ?? 'domcontentloaded', timeout: 60000 });
+    const res = await page.goto(source.url, { waitUntil: source.wait === 'networkidle2' ? 'networkidle' : 'domcontentloaded', timeout: 60000 });
     const readText = (): Promise<string> => page.evaluate(() => {
       const clone = document.body.cloneNode(true) as HTMLElement;
       clone.querySelectorAll('script,style,noscript,template').forEach(el => el.remove());
@@ -169,6 +176,9 @@ async function politeGap(url: string, gapMs = 3000) {
   lastHit.set(host, Date.now());
 }
 
+// Only the seven held, JS-heavy cards and the requested Barclays terms use a browser.
+export const RENDER_CORE = new Set(['amex-marriott-bevy', 'amex-blue-cash-preferred', 'amex-delta-reserve', 'amex-delta-gold-biz', 'amex-delta-skymiles-platinum-biz', 'amex-delta-skymiles-reserve-biz', 'barclays-jetblue-premier']);
+
 async function fetchOnce(source: WatchSource, attempt: number, domains: string[], card?: CardRecord): Promise<Confirmation> {
   await politeGap(source.url);
   const checked_at = new Date().toISOString();
@@ -177,11 +187,12 @@ async function fetchOnce(source: WatchSource, attempt: number, domains: string[]
   try {
     const { status, text, finalUrl } = source.render ? await fetchRendered(source) : await fetchHttp(source.url);
     const base = { url: source.url, fetch_id, checked_at, status, official_domain, final_url: finalUrl };
-    if (status < 200 || status >= 400) return { ...base, ok: false, error: `http_${status}`, values: {} };
+    if (status < 200 || status >= 400) return { ...base, ok: false, error: [401, 403, 429].includes(status) ? `blocked_http_${status}` : `http_${status}`, values: {} };
     if (!samePage(source.url, finalUrl)) return { ...base, ok: false, error: `redirected_to_other_page: ${stripQuery(finalUrl)}`, values: {} };
     const { values, ambiguous } = extractValues(text, source);
-    if (!Object.keys(values).length && !ambiguous.length && isErrorPage(text)) return { ...base, ok: false, error: 'issuer_error_or_block_page', values: {} };
-    return { ...base, ok: true, values, ambiguous_fields: ambiguous, content_sha256: createHash('sha256').update(text).digest('hex'), observed: { current_bonus_visible: currentBonusVisible(text, card), ...(source.review_signals || source.review_if_no_bonus ? { review_signals: reviewSignals(text, source, values) } : {}) } };
+    const failure = fetchContentFailure(text, source, values, ambiguous);
+    if (failure) return { ...base, ok: false, error: failure, values: {} };
+    return { ...base, ok: true, values, ambiguous_fields: ambiguous, content_sha256: createHash('sha256').update(text).digest('hex'), rule_sha256: createHash('sha256').update(JSON.stringify({ patterns: source.patterns, review_signals: source.review_signals, review_if_no_bonus: source.review_if_no_bonus })).digest('hex'), observed: { current_bonus_visible: currentBonusVisible(text, card), ...(source.review_signals || source.review_if_no_bonus ? { review_signals: reviewSignals(text, source, values) } : {}) } };
   } catch (error) {
     return { url: source.url, fetch_id, checked_at, ok: false, error: String((error as Error)?.message || error).slice(0, 200), official_domain, values: {} };
   }
@@ -211,7 +222,7 @@ async function main() {
   const candidates: Candidate[] = [];
   for (const entry of entries) {
     const confirmations: Confirmation[] = [];
-    for (const source of entry.sources) for (const attempt of [1, 2]) confirmations.push(await fetchOnce(source, attempt, domains, cardById.get(entry.card_id)));
+    for (const source of entry.sources) for (const attempt of [1, 2]) confirmations.push(await fetchOnce({ ...source, render: Boolean(source.render && RENDER_CORE.has(entry.card_id)) }, attempt, domains, cardById.get(entry.card_id)));
     candidates.push(buildCandidate(entry, confirmations, runAt));
   }
   if (browserPromise) await (await browserPromise).close();

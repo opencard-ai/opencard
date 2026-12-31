@@ -13,12 +13,26 @@ export const holdKey = (h: HeldLike, kind: 'held' | 'expiry_review') => kind ===
   ? (h.fingerprint ?? changeFingerprint(h.card_id, h.field ?? 'card', h.value ?? null, 'public'))
   : changeFingerprint(h.card_id, `expiry_review:${h.field}`, h.reasons.join(','), 'public');
 
+export interface ReviewAck { card_id: string; kind: 'held' | 'expiry_review'; field: string | null; reasons: string[]; sources: Array<{ url: string; sha256: string; rule_sha256: string }> }
+/** All successful source content and the complete rule identity must match; failures always reopen. */
+export function ackMatches(h: HeldLike, kind: 'held' | 'expiry_review', candidate: Candidate | undefined, ack: ReviewAck): boolean {
+  if (ack.card_id !== h.card_id || ack.kind !== kind || ack.field !== h.field || JSON.stringify(ack.reasons) !== JSON.stringify(h.reasons)) return false;
+  const fetches = candidate?.evidence?.confirmations || [];
+  if (!fetches.length || fetches.some(f => !f.ok || !f.content_sha256 || !f.rule_sha256)) return false;
+  const sources = [...new Set(fetches.map(f => JSON.stringify({ url: f.url, sha256: f.content_sha256, rule_sha256: f.rule_sha256 })))].sort();
+  return JSON.stringify(sources) === JSON.stringify(ack.sources.map(s => JSON.stringify(s)).sort());
+}
+
 /** Held / expiry-review items that were not already held with the same reasons before this run started. */
-export function newHolds(apply: ApplyLike | null, before: Ledger): NewHold[] {
+export function newHolds(apply: ApplyLike | null, before: Ledger, candidates: Candidate[] = [], acks: ReviewAck[] = []): NewHold[] {
   if (!apply) return [];
   const out: NewHold[] = [];
   for (const [kind, items] of [['held', apply.held || []], ['expiry_review', apply.expiry_review || []]] as const) {
     for (const h of items) {
+      const relevant = acks.filter(a => a.card_id === h.card_id && a.kind === kind && a.field === h.field);
+      if (relevant.some(a => ackMatches(h, kind, candidates.find(c => c.card_id === h.card_id), a))) continue;
+      // A previously acknowledged item must reopen on changed content, rule, or fetch failure.
+      if (relevant.length) { out.push({ card_id: h.card_id, field: h.field, value: h.value, reasons: h.reasons, kind }); continue; }
       const prev = before.entries?.[holdKey(h, kind)];
       if (prev && prev.status === 'needs_verification' && JSON.stringify(prev.reasons ?? null) === JSON.stringify(h.reasons)) continue;
       out.push({ card_id: h.card_id, field: h.field, value: h.value, reasons: h.reasons, kind });

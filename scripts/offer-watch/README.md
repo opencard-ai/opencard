@@ -110,3 +110,9 @@ npx tsx scripts/offer-watch/publish.ts --plan artifacts/offer-watch/apply-$D.jso
 ```
 
 State files (all gitignored): `ledger.json`, `history.jsonl`, `daily-state.json`, `daily.lock`, and the per-day `candidates-*`, `review-*`, `apply-*`, `digest-*` and `daily-*.log` files.
+
+## Manual review acknowledgements
+
+`scripts/offer-watch/review-acks.json` is version-controlled, so acknowledgements are reviewable in a PR and do not write ops-state. To acknowledge a reviewed hold, record its card ID, kind, field, exact ordered reasons, and every successful confirmation's distinct URL and `content_sha256` and `rule_sha256` from the current candidates output. All fetches must succeed and hashes must correspond to content the reviewer actually checked. A matching acknowledgement suppresses the daily hold notification only; apply guards and recorded holds remain unchanged. Changed content, reasons, source URLs or a failed fetch reopen the hold. Do not acknowledge a block or empty page.
+
+Browser rendering is limited to Bevy, Blue Cash Preferred, Delta Reserve, the three Delta business cards in the 12/31 review, and JetBlue Premier. Other sources use HTTP even if older watchlist entries specify rendering. The browser uses Playwright with `OFFER_WATCH_CHROME` in the offer-watch CI job. HTTP blocks, empty bodies and parse failures are reported separately and cannot establish an absent offer.

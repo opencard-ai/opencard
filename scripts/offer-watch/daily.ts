@@ -18,7 +18,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import type { Candidate } from './gate';
-import { allFetchesFailed, buildDailySummary, isMonday, newFetchFailures, newHolds, type StepFailure } from './daily-core';
+import { allFetchesFailed, buildDailySummary, isMonday, newFetchFailures, newHolds, type StepFailure, type ReviewAck } from './daily-core';
 import { DEFAULT_HISTORY, DEFAULT_LEDGER, laToday, loadLedger, readHistory } from './state';
 
 const argv = process.argv.slice(2);
@@ -136,7 +136,7 @@ function main(): number {
   const events = readHistory(historyFile).filter(e => e.ts >= runStart);
   const summary = buildDailySummary({
     today, events, stepFailures: failures,
-    holds: newHolds(plan, ledgerBefore),
+    holds: newHolds(plan, ledgerBefore, candidates, readJson<ReviewAck[]>('scripts/offer-watch/review-acks.json') || []),
     fetchFailures: newFetchFailures(failingNow, state.fetch_failures || {}), digest,
     planned: dryRun ? (plan?.applied || []) : undefined,
   });
