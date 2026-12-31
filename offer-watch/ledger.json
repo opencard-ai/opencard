@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-31T00:47:00.877Z",
+  "updated_at": "2026-12-31T20:10:49.581Z",
   "entries": {
     "327642fe7d1ae8e053c08ef0623beece1084c4037c82b142ea1920d3961a80a8": {
       "card_id": "amex-morgan-stanley-platinum",
@@ -249,7 +249,7 @@
       "audience": "public",
       "status": "unchanged",
       "first_seen": "2026-10-20T18:36:50.467Z",
-      "last_seen": "2026-12-31T00:47:00.404Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-10-20T18:36:50.467Z"
     },
     "405c794fd7c330e4241d5b542586f1bbb45aee0b2aba60b2df018312bd627824": {
@@ -259,7 +259,7 @@
       "audience": "public",
       "status": "unchanged",
       "first_seen": "2026-10-20T18:36:50.467Z",
-      "last_seen": "2026-12-31T00:47:00.404Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-10-20T18:36:50.467Z"
     },
     "9d84f0c3427681972d4626e51783732cd14db8341b40bc8e2d9f876698d4bdb7": {
@@ -289,7 +289,7 @@
       "audience": "public",
       "status": "unchanged",
       "first_seen": "2026-10-20T18:36:50.467Z",
-      "last_seen": "2026-12-31T00:47:00.404Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-10-20T18:36:50.467Z"
     },
     "54b5293902b5e3db0994366285055d51e0fe94e85ba35149d3110db538580e4d": {
@@ -299,7 +299,7 @@
       "audience": "public",
       "status": "unchanged",
       "first_seen": "2026-10-20T18:36:50.467Z",
-      "last_seen": "2026-12-31T00:47:00.404Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-10-20T18:36:50.467Z"
     },
     "db4599fe9e3e0652670c5329e82e88e4bd58b59c5fec4692c69fef5cca87a6b6": {
@@ -407,7 +407,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-10-24T18:36:13.886Z",
-      "last_seen": "2026-12-31T00:47:00.404Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-10-24T18:36:13.886Z"
     },
     "f6b5e924bea7f84e6f8381a026d118fb5cecbee261a62f11e3e3640170abe95e": {
@@ -417,7 +417,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-10-24T18:36:14.107Z",
-      "last_seen": "2026-12-31T00:47:00.877Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "not_marked_official"
@@ -511,7 +511,7 @@
       "audience": "public",
       "status": "unchanged",
       "first_seen": "2026-11-02T19:36:52.200Z",
-      "last_seen": "2026-12-31T00:47:00.404Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-11-02T19:36:52.200Z"
     },
     "6858d7058ae6da1cc0bc92bb42501e0e2edb7907f780decb6b6a91664ffb7b07": {
@@ -521,7 +521,7 @@
       "audience": "public",
       "status": "unchanged",
       "first_seen": "2026-11-02T19:36:52.200Z",
-      "last_seen": "2026-12-31T00:47:00.404Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-11-02T19:36:52.200Z"
     },
     "462eee32636883b9f88be0cbbeca14f0e8d520f0b54323481c40746392c5daaf": {
@@ -531,7 +531,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-11-04T00:52:44.520Z",
-      "last_seen": "2026-12-23T23:58:40.757Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-11-04T00:52:44.520Z"
     },
     "db4b8f6592db95cbb17e978c449965d1857ab9a30735f0e8b41dee9601ad8215": {
@@ -541,7 +541,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-11-04T00:52:44.520Z",
-      "last_seen": "2026-12-27T23:22:00.240Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-11-04T00:52:44.520Z"
     },
     "8a0c698dc628e32900d6ac77da7cf70e98a49438b5d6d2593b8d0305bdb15186": {
@@ -551,7 +551,7 @@
       "audience": "public",
       "status": "unchanged",
       "first_seen": "2026-11-04T00:52:44.520Z",
-      "last_seen": "2026-12-31T00:47:00.404Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-11-04T00:52:44.520Z"
     },
     "a7f3088113eedd2aba110f74e744fc09f1688619a571b09a4c7e555921f05702": {
@@ -574,7 +574,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-11-04T00:52:44.759Z",
-      "last_seen": "2026-12-23T23:58:41.102Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "not_marked_official"
@@ -590,7 +590,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-11-04T00:52:44.759Z",
-      "last_seen": "2026-12-27T23:22:00.591Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "not_marked_official"
@@ -812,7 +812,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-11-11T19:39:29.688Z",
-      "last_seen": "2026-12-31T00:47:00.877Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "welcome_offer_detect_only_manual_review",
@@ -845,7 +845,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-11-16T19:36:57.214Z",
-      "last_seen": "2026-12-31T00:47:00.877Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "welcome_offer_detect_only_manual_review",
@@ -862,7 +862,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-11-16T19:36:57.214Z",
-      "last_seen": "2026-12-31T00:47:00.877Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "welcome_offer_detect_only_manual_review",
@@ -879,7 +879,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-11-16T19:36:57.214Z",
-      "last_seen": "2026-12-31T00:47:00.877Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "welcome_offer_detect_only_manual_review",
@@ -939,7 +939,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-12-19T22:41:08.820Z",
-      "last_seen": "2026-12-24T23:53:37.845Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-12-19T22:41:08.820Z"
     },
     "f38f0ecda581b1206f04008acac16fec10d9d12b63a8b9fbe42a4e9b1f915a2c": {
@@ -949,7 +949,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-12-19T22:41:08.820Z",
-      "last_seen": "2026-12-24T23:53:37.845Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-12-19T22:41:08.820Z"
     },
     "24c7515f9b4a6c8e58fd6c65182c4674d4454c50750999d6e2b51db276c74184": {
@@ -959,7 +959,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-12-19T22:41:09.176Z",
-      "last_seen": "2026-12-24T23:53:38.218Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "not_marked_official"
@@ -975,7 +975,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-12-19T22:41:09.176Z",
-      "last_seen": "2026-12-24T23:53:38.218Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "not_marked_official"
@@ -991,7 +991,7 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-12-23T23:58:40.757Z",
-      "last_seen": "2026-12-31T00:47:00.404Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
       "last_notified": "2026-12-23T23:58:40.757Z"
     },
     "97249488ef461afe5760f94479ac8461d4e501680135730150e57a4f4a5c4a60": {
@@ -1001,7 +1001,215 @@
       "audience": "public",
       "status": "needs_verification",
       "first_seen": "2026-12-23T23:58:41.102Z",
-      "last_seen": "2026-12-31T00:47:00.877Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
+      "last_notified": null,
+      "reasons": [
+        "not_marked_official"
+      ],
+      "commit": null,
+      "published_at": null,
+      "failure": null
+    },
+    "3d4290b2387cb532f8c7d226b9ab36cdf0834d71187a722f0c3be14b8bde02b6": {
+      "card_id": "bilt-palladium",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.149Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
+      "last_notified": "2026-12-31T20:10:49.149Z"
+    },
+    "481acbef1b886dc98d24d9d27dbfd6de1297219e68c1ba001d9ccfd9e39c3413": {
+      "card_id": "amex-biz-gold",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.149Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
+      "last_notified": "2026-12-31T20:10:49.149Z"
+    },
+    "c0643405ac315559f84524e0d24d0d8543cdcd9078bc24fb9f203a07cd02fd7a": {
+      "card_id": "amex-biz-platinum",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.149Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
+      "last_notified": "2026-12-31T20:10:49.149Z"
+    },
+    "4886615aff82023c756ae9bbb5dfa88762674ff6cd27d13d83cbd64aa5a07794": {
+      "card_id": "amex-blue-biz-plus",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.149Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
+      "last_notified": "2026-12-31T20:10:49.149Z"
+    },
+    "6cdf77a7fd35364d50e642c418e805fa6565a8a520a6c63d9b799841dc278005": {
+      "card_id": "capital-one-venture",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.149Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
+      "last_notified": "2026-12-31T20:10:49.149Z"
+    },
+    "8bf920d4d3de240a12ffed05b7d254ea6ed5e40345056034050749544f50fc94": {
+      "card_id": "citi-strata-elite",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.149Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
+      "last_notified": "2026-12-31T20:10:49.149Z"
+    },
+    "e4d9d63c2358a7571e2501e8509985bbdb108a1bd963b79e12ffee43155bb500": {
+      "card_id": "amex-marriott-bonvoy-biz",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.149Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
+      "last_notified": "2026-12-31T20:10:49.149Z"
+    },
+    "59cd9602dfa6d387943544cf2830fed9878ccd6e807fcf1b0778626d2506cb0b": {
+      "card_id": "capital-one-venture-x-biz",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.149Z",
+      "last_seen": "2026-12-31T20:10:49.149Z",
+      "last_notified": "2026-12-31T20:10:49.149Z"
+    },
+    "69bf59fb8c49042e4536e6f01650d364d28946134ee8c656f4577b839de41ba2": {
+      "card_id": "bilt-palladium",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.581Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
+      "last_notified": null,
+      "reasons": [
+        "not_marked_official"
+      ],
+      "commit": null,
+      "published_at": null,
+      "failure": null
+    },
+    "2be26b251d0f0a18dc681331a6ace1f10ee3f9fd1e98d1a174d52f2073c52783": {
+      "card_id": "amex-biz-gold",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.581Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
+      "last_notified": null,
+      "reasons": [
+        "not_marked_official"
+      ],
+      "commit": null,
+      "published_at": null,
+      "failure": null
+    },
+    "84b0d88a05134fea9518722a9a73a634133f01435f4b6a5ba57cfc7bfcf8421c": {
+      "card_id": "amex-biz-platinum",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.581Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
+      "last_notified": null,
+      "reasons": [
+        "not_marked_official"
+      ],
+      "commit": null,
+      "published_at": null,
+      "failure": null
+    },
+    "3dad9aaf13e609365f467a959c6fd8a6cfcd989a95067ea48991011a95808e41": {
+      "card_id": "amex-blue-biz-plus",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.581Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
+      "last_notified": null,
+      "reasons": [
+        "not_marked_official"
+      ],
+      "commit": null,
+      "published_at": null,
+      "failure": null
+    },
+    "037a88fa214083f173b6ba5282ff393866b7d7534fb34964a7f644ec279794bc": {
+      "card_id": "capital-one-venture",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.581Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
+      "last_notified": null,
+      "reasons": [
+        "not_marked_official"
+      ],
+      "commit": null,
+      "published_at": null,
+      "failure": null
+    },
+    "3468e6b5a4006dc54e904a5b47006028b0e07df0c9ade51b2bf8a65674410fc5": {
+      "card_id": "citi-strata-elite",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.581Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
+      "last_notified": null,
+      "reasons": [
+        "not_marked_official"
+      ],
+      "commit": null,
+      "published_at": null,
+      "failure": null
+    },
+    "a2fb9f5f2de0ef3eb8b8b1c080ee5603f4ce17b2dd049361f37a91f3fed32c81": {
+      "card_id": "amex-marriott-bonvoy-biz",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.581Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
+      "last_notified": null,
+      "reasons": [
+        "not_marked_official"
+      ],
+      "commit": null,
+      "published_at": null,
+      "failure": null
+    },
+    "4173cbc593eef0600789edfacfbc757735e3dc094d60f20bd3ec266d37793ae0": {
+      "card_id": "capital-one-venture-x-biz",
+      "field": null,
+      "value": null,
+      "audience": "public",
+      "status": "needs_verification",
+      "first_seen": "2026-12-31T20:10:49.581Z",
+      "last_seen": "2026-12-31T20:10:49.581Z",
       "last_notified": null,
       "reasons": [
         "not_marked_official"
