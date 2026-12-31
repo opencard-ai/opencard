@@ -224,3 +224,15 @@ recurring_credits 跟一般卡片資料不同——銀行**隨時可能調整福
 - ✅ `description` — 限制條件說明（如 "Enrollment required"）
 
 *本文件隨專案演化持續更新。*
+
+### Verification dates and weekly credit audit
+
+Card-level `last_verified` is the most recent verification of any part of the card, not proof that every benefit was checked. Offer-watch records welcome-offer verification in `welcome_offer.last_verified`; a fee-only update does not refresh that date. When a credit is independently verified, record its own `last_verified` (calendar date) and official `source` URL; never copy a card-level date to an unchecked credit. Both fields are optional for existing data.
+
+The weekly audit saves a separate report-only `credit_audit` summary and findings in the database audit JSON, with counts also in Markdown. Counts are findings, and one credit may have several. Popular/high-fee credits use 90 days; others use 180. `PRIORITY_CARD_IDS` and the empty `HELD_CARD_IDS` in `scripts/audit/credit-audit.ts` are static review lists; no user data is read. The official-domain allowlist covers issuers and relevant co-brand sites, not arbitrary merchants. HTTP(S) sources must have no credentials and match a whole hostname or subdomain. Missing or unofficial sources need review, not automatic replacement. Expiry is inclusive: past dates are high severity, the next 30 days medium. The audit excludes discontinued/transferred cards and `discontinued: true`, matching the existing closed-card predicate; other statuses are included. It does not fetch credit sources or change card data or notification thresholds.
+
+For a local run without URL requests, set `OPENCARD_AUDIT_OFFLINE=1` and `OPENCARD_AUDIT_DIR` to a scratch directory. The legacy `amex-green` non-URL source is a validation warning pending a sourced catalog correction.
+
+The credit source allowlist includes issuer domains (including citicards.com and jpmorgan.com) and catalog-relevant airline and hotel co-brands. General retail sites are restricted to the catalog's specific Apple Card, Costco credit card, Amazon Store Card, and Expedia One Key card paths; arbitrary merchant pages do not qualify. `mycardgtb.com` remains unofficial pending KC's decision and evidence of U.S. Bank ownership. The discontinued `amex-green` credit source label `Amex官网` is temporarily a validation warning, not a valid URL; replace it with an issuer-sourced URL when the curated card is corrected. Future per-credit verification dates are reported as unknown using the audit's supplied calendar date.
+
+The recurring-credit staging overwrite matches unique names (or an explicit key), preserving keys, expiry and source; verification dates survive only unchanged benefit content or an explicitly supplied valid date. Ambiguous matches do not inherit metadata.
