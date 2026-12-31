@@ -1,10 +1,10 @@
 /** Read-time projection of legacy uses. Raw entries remain in storage. */
 export type CreditUse = { used_amount: number; used_at: string };
-const EDIT_CARD = "chase-sapphire-reserve";
+const EDIT_CARDS = new Set(["chase-sapphire-reserve", "jpmorgan-reserve"]);
 const EDIT_CREDIT = "the-edit-hotel-credit";
 
 export function isMigratedEditCredit(cardId: string, creditKey?: string): boolean {
-  return cardId === EDIT_CARD && creditKey === EDIT_CREDIT;
+  return EDIT_CARDS.has(cardId) && creditKey === EDIT_CREDIT;
 }
 
 /** An explicit zero overrides projected legacy halves when undoing this credit. */
