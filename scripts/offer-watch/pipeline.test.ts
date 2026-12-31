@@ -226,7 +226,7 @@ assert.deepEqual(extractValues('Sign-up bonus 50,000 points and Gold Status Afte
 assert.deepEqual(extractValues('Sign-up bonus 1 50,000 points and Gold Status After you spend $4,000 on purchases (excluding rent or mortgage) in your first 45 days.', bilt).ambiguous, ['welcome_offer.time_period_months']); // 45 days is not whole months
 assert.deepEqual(extractValues('Earn 125k Bonus Points after $5k', { url: 'x', patterns: [{ regex: 'Earn (\\d+k) Bonus Points after \\$(\\d+k)', groups: { 'welcome_offer.bonus_points': 1, 'welcome_offer.spending_requirement': 2 } }] }).values, { 'welcome_offer.bonus_points': 125000, 'welcome_offer.spending_requirement': 5000 });
 assert.equal(normalizeDate('November 4, 2026'), '2026-11-04'); assert.equal(normalizeDate('9/30/2026'), '2026-09-30'); assert.equal(normalizeDate('1/13/27'), '2027-01-13');
-assert.equal(htmlToText('<p>Delta SkyMiles &#174; Reserve&#x27;s Card\u200b</p><b>$650</b>&nbsp;&curren;'), " Delta SkyMiles ® Reserve's Card $650 ¤");
+assert.equal(htmlToText('<p>Delta SkyMiles &#174; Reserve&#x27;s Card\u200b</p><b>$650</b>&nbsp;&curren;'), "Delta SkyMiles® Reserve's Card $650 ¤");
 assert.ok(samePage('https://www.bilt.com/card', 'https://www.bilt.com/card/')); assert.ok(samePage(AMEX, 'https://apply.americanexpress.com/amex-morgan-stanley-credit-cards/?page_url=99'));
 assert.ok(!samePage('https://www.usbank.com/credit-cards/altitude-reserve-visa-infinite-credit-card.html', 'https://www.usbank.com/credit-cards.html'));
 assert.equal(currentBonusVisible('Earn 150,000 Membership Rewards points', msCard), true); assert.equal(currentBonusVisible('Earn 150K Bonus Points', msCard), true);
