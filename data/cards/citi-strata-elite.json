@@ -117,8 +117,8 @@
       "amount": 300,
       "frequency": "annual",
       "category": "travel",
-      "description": "$300 annual hotel credit via Citi Travel.",
-      "reset_type": "cardmember_year"
+      "description": "Up to $300 off a hotel stay of at least two nights booked through Citi Travel, once per calendar year.",
+      "reset_type": "calendar_year"
     },
     {
       "credit_key": "splurge-credit",
