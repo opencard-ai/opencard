@@ -35,22 +35,21 @@
   "citations": {
     "welcome_offer": [
       "sources/*issuer*.md:150,000 bonus miles",
-      "sources/*issuer*.md:$30,000 in the first 3 months",
-      "sources/*tpg*.md:Earn 150,000 bonus miles"
+      "sources/*issuer*.md:Spend $40,000 in the first four months",
+      "sources/*issuer*.md:Spend $120,000 in the first four months"
     ]
   },
   "open_questions": [
-    "Monitor for any return of higher tiered Venture X Business offers; current issuer-visible offer is 150k / $30k / 3mo.",
-    "Review whether 150k Venture X Business is still limited-time or baseline public; local candidate currently marks public.",
-    "Monitor for return of higher tiered business offers."
+    "Monitor the limited-time tiered offer for changes or a published end date.",
+    "Confirm the standard non-elevated offer when the issuer publishes it."
   ],
   "community": {
-    "summary": "Capital One issuer and secondary sources support Venture X Business at 150k miles after $30k in 3 months. Added 2026-06-30 caveat/refresh monitoring notes.",
+    "summary": "2026-12-31 rendered issuer page supports a limited-time offer of 150k miles after $40k in four months, plus 150k miles and a $1,000 Capital One Business Travel credit after $120k in four months.",
     "recommended_production_value": {
       "offer_amount": 150000,
-      "spend_requirement": 30000,
-      "spend_window_months": 3,
-      "status": "public"
+      "spend_requirement": 40000,
+      "spend_window_months": 4,
+      "status": "public_limited_time"
     },
     "confidence": "high_when_capital_one_issuer_page_present",
     "ymmv_or_targeted_possible": false,
@@ -62,12 +61,12 @@
       {
         "sourceType": "issuer",
         "source": "Capital One Venture X Business page",
-        "regex": "150,000|\\$30,000|first 3 months",
-        "stance": "supports_150k_public",
+        "regex": "150,000|\\$40,000|\\$120,000|first four months",
+        "stance": "supports_150k_tiered_public",
         "offer_amount": 150000,
-        "spend_requirement": 30000,
-        "spend_window_months": 3,
-        "excerpt": "Capital One issuer page describes 150,000 miles after $30,000 in the first 3 months.",
+        "spend_requirement": 40000,
+        "spend_window_months": 4,
+        "excerpt": "Capital One issuer page describes 150,000 miles after $40,000 in the first four months, plus 150,000 miles and a $1,000 Capital One Business Travel credit after $120,000 in the first four months.",
         "confidence": "high_if_present"
       }
     ]

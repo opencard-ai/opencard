@@ -6,19 +6,21 @@
   "annual_fee": 395,
   "annual_fee_description": "$395 annual fee",
   "welcome_offer": {
-    "spending_requirement": 30000,
-    "time_period_months": 3,
+    "spending_requirement": 40000,
+    "time_period_months": 4,
     "bonus_points": 150000,
     "estimated_value": 2250,
-    "description": "Earn 150,000 bonus miles after spending $30,000 on purchases in the first 3 months from account opening.",
+    "description": "Limited-time offer: Earn 150,000 bonus miles after spending $40,000 in the first 4 months from account opening, plus an additional 150,000 bonus miles and a $1,000 Capital One Business Travel credit after spending $120,000 in the first 4 months, for up to 300,000 bonus miles.",
     "point_program": "Capital One Venture Miles",
-    "offer_status": "public",
+    "offer_status": "public_limited_time",
     "confidence": "high",
     "notes": [
-      "Capital One issuer page is canonical for the current 150,000-mile Venture X Business offer."
+      "Capital One issuer page was canonical for the previous 150,000-mile offer after $30,000 in three months, recorded before 2026-12-31.",
+      "2026-12-31 rendered official issuer page check (https://www.capitalone.com/small-business/credit-cards/venture-x-business/): \"Spend $40,000 in the first four months and earn 150,000 miles. Spend $120,000 in the first four months and earn an additional 150,000 bonus miles as well as a $1,000 Capital One Business Travel credit\"; \"Earn up to 300,000 bonus miles and a $1,000 Capital One Business Travel Credit.\" No offer end date published."
     ],
     "source_conflicts": [],
-    "last_verified": "2026-07-05"
+    "last_verified": "2026-12-31",
+    "is_elevated": true
   },
   "earning_rates": [
     {
@@ -58,7 +60,7 @@
   "sources": [
     {
       "url": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
-      "notes": "Official card page: \"Pay zero foreign transaction fees on purchases made outside of the United States\" (checked 2026-10-19)."
+      "notes": "Official card page: \"Pay zero foreign transaction fees on purchases made outside of the United States\" (checked 2026-10-19). 2026-12-31 rendered official page check: limited-time offer of up to 300,000 miles and a $1,000 Capital One Business Travel credit, with $40,000 and $120,000 spending tiers in the first four months."
     },
     {
       "url": "https://www.dailydrop.com/credit-cards/capital-one-venture-x-business"
@@ -71,7 +73,7 @@
       "notes": "2026-12-05 official check: added Global Entry / TSA PreCheck recurring credit."
     }
   ],
-  "last_updated": "2026-12-05",
+  "last_updated": "2026-12-31",
   "travel_benefits": {
     "hotel_status": [],
     "lounge_access": [],
