@@ -23,6 +23,8 @@
  */
 import * as fs from "fs";
 import * as path from "path";
+import { isValidCreditExpiry } from "../lib/credit-periods";
+import { validHttpUrl } from "./audit/credit-audit";
 
 interface StagingCredit {
   name: string;
@@ -33,6 +35,10 @@ interface StagingCredit {
   reset_type?: string;
   source_url?: string;
   source_excerpt?: string;
+  source?: string;
+  credit_key?: string;
+  expires_at?: string;
+  last_verified?: string;
 }
 
 interface StagingCard {
@@ -65,7 +71,8 @@ function transformCredit(c: StagingCredit) {
   if (c.category) out.category = c.category;
   if (c.description) out.description = c.description;
   if (c.reset_type) out.reset_type = c.reset_type;
-  if (c.source_url) out.source = c.source_url;
+  if (c.source_url || c.source) out.source = c.source_url || c.source;
+  for (const key of ["credit_key", "expires_at", "last_verified"] as const) if (c[key] !== undefined) out[key] = c[key];
   return out;
 }
 
@@ -75,7 +82,31 @@ function validateCredit(c: StagingCredit, cardId: string): string[] {
   if (typeof c.amount !== "number" || !Number.isFinite(c.amount)) errs.push(`${cardId}: amount not numeric`);
   if (c.amount < 0) errs.push(`${cardId}: amount negative`);
   if (!VALID_FREQUENCIES.has(c.frequency)) errs.push(`${cardId}: invalid frequency '${c.frequency}'`);
+  if (c.credit_key !== undefined && (typeof c.credit_key !== "string" || !c.credit_key.trim())) errs.push(`${cardId}: invalid credit_key`);
+  if (c.expires_at !== undefined && !isValidCreditExpiry(c.expires_at)) errs.push(`${cardId}: invalid expires_at`);
+  if (c.last_verified !== undefined && (!isValidCreditExpiry(c.last_verified) || c.last_verified > new Date().toISOString().slice(0, 10))) errs.push(`${cardId}: invalid last_verified`);
+  for (const source of [c.source, c.source_url]) if (source !== undefined && !validHttpUrl(source)) errs.push(`${cardId}: invalid source`);
   return errs;
+}
+
+/** Match only unique identities on both sides; keep verification dates only for unchanged benefits. */
+export function mergeCreditMetadata(existing: Record<string, unknown>[], incoming: StagingCredit[]): Record<string, unknown>[] {
+  const identity = (c: { name?: unknown; credit_key?: unknown }) => typeof c.name === "string" ? c.name.trim().toLowerCase() : "";
+  const names = incoming.map(identity);
+  return incoming.map((credit, index) => {
+    const next = transformCredit(credit);
+    const candidates = existing.filter(old => credit.credit_key ? old.credit_key === credit.credit_key : identity(old) === names[index]);
+    if (!names[index] || names.filter(n => n === names[index]).length !== 1 || candidates.length !== 1 || (credit.credit_key && incoming.filter(item => item.credit_key === credit.credit_key).length !== 1)) return next;
+    const old = candidates[0];
+    const oldName = identity(old);
+    if (existing.filter(item => identity(item) === oldName).length !== 1) return next;
+    const metadata = new Set(["credit_key", "expires_at", "last_verified", "source"]);
+    const content = (item: Record<string, unknown>) => JSON.stringify(Object.entries(item).filter(([key]) => !metadata.has(key)).sort(([a], [b]) => a.localeCompare(b)));
+    const preserved: Record<string, unknown> = {};
+    for (const key of ["credit_key", "expires_at", "source"]) if (old[key] !== undefined) preserved[key] = old[key];
+    if (content(old) === content(next) && old.last_verified !== undefined) preserved.last_verified = old.last_verified;
+    return { ...preserved, ...next };
+  });
 }
 
 function main() {
@@ -178,7 +209,7 @@ function main() {
       card_id: staging.card_id,
       staging_file: f,
       target_file: targetPath,
-      new_credits: credits.map(transformCredit),
+      new_credits: mergeCreditMetadata(Array.isArray(existingRC) ? existingRC : [], credits),
       old_credits: existingRC ?? [],
     });
   }
@@ -230,4 +261,4 @@ function main() {
   console.log(`   Run \`git diff data/cards/\` to verify, then commit.`);
 }
 
-main();
+if (process.argv[1]?.endsWith("/merge-recurring-credits-staging.ts")) main();
