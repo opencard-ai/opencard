@@ -30,23 +30,7 @@
       "method": "get"
     }
   ],
-  "candidate": {
-    "welcome_offer": {
-      "bonus_points": 90000,
-      "spending_requirement": 5000,
-      "time_period_months": 4,
-      "description": "Limited-time offer: Earn 90,000 American Airlines AAdvantage bonus miles after spending $5,000 in purchases in the first 4 months of account opening.",
-      "point_program": "American Airlines AAdvantage",
-      "estimated_value": 1485,
-      "offer_status": "public_limited_time",
-      "confidence": "high",
-      "notes": [
-        "Citi and AA issuer pages show the current Globe public limited-time offer as 90k after $5k/4mo; production previously had the older 60k/$4k/3mo offer."
-      ],
-      "source_conflicts": [],
-      "last_verified": "AUTO_DATE"
-    }
-  },
+  "candidate": {},
   "citations": {
     "welcome_offer": [
       "sources/*issuer-citi*.md:Earn 90,000 AAdvantage",
@@ -68,7 +52,10 @@
     },
     "confidence": "high_when_issuer_pages_present",
     "ymmv_or_targeted_possible": false,
-    "conflictStanceIncludes": ["60k", "60,000"],
+    "conflictStanceIncludes": [
+      "60k",
+      "60,000"
+    ],
     "observations": [
       {
         "sourceType": "issuer",
@@ -93,5 +80,13 @@
         "confidence": "high_for_secondary"
       }
     ]
+  },
+  "candidate_from_card": [
+    "welcome_offer"
+  ],
+  "candidate_card_overrides": {
+    "welcome_offer": {
+      "last_verified": "AUTO_DATE"
+    }
   }
 }

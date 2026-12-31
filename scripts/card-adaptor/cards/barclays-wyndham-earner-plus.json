@@ -30,21 +30,6 @@
     }
   ],
   "candidate": {
-    "welcome_offer": {
-      "bonus_points": 75000,
-      "spending_requirement": 2000,
-      "time_period_months": 3,
-      "description": "Earn 75,000 Wyndham Rewards bonus points after spending $2,000 on purchases in the first 90 days.",
-      "point_program": "Wyndham Rewards",
-      "estimated_value": 750,
-      "offer_status": "public",
-      "confidence": "medium",
-      "notes": [
-        "P1 adaptor added because Wyndham/Caesars status-match value can make this niche card decision-relevant. Verify issuer page before applying future changes."
-      ],
-      "source_conflicts": [],
-      "last_verified": "AUTO_DATE"
-    },
     "caveats": [
       "Caveat: Wyndham Rewards award-chart/devaluation changes around 2026-09-30 may reduce redemption value; re-check estimated_value before ranking this card."
     ]
@@ -88,5 +73,13 @@
         "confidence": "high_if_present"
       }
     ]
+  },
+  "candidate_from_card": [
+    "welcome_offer"
+  ],
+  "candidate_card_overrides": {
+    "welcome_offer": {
+      "last_verified": "AUTO_DATE"
+    }
   }
 }

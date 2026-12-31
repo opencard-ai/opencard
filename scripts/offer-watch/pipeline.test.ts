@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { assessCandidate, expiryReport, emptyLedger, normalizeDate, updateLedger, isClosedToNewApplicants, DEFAULT_OFFICIAL_DOMAINS, type Candidate, type Confirmation } from './gate';
 import { applyPlanToCard, confirmationsFor, planApply, sanityCheck, schemaCheck } from './apply-core';
-import { autoExpiringEntries, buildCandidate, currentBonusVisible, extractValues, fetchContentFailure, htmlToText, isErrorPage, renderPollFinished, reviewSignals, samePage, stripQuery, type WatchEntry } from './collect';
+import { autoExpiringEntries, buildCandidate, currentBonusVisible, extractValues, fetchContentFailure, htmlToText, isErrorPage, renderPollFinished, reviewSignals, reviewedSignalText, stableContentHash, samePage, stripQuery, type WatchEntry } from './collect';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -26,6 +26,15 @@ const built = buildCandidate({ card_id: 'x', sources: [] }, [conf(MS, 1, { 'welc
 assert.deepEqual(built.fields, { 'welcome_offer.bonus_points': 80000, 'welcome_offer.spending_requirement': 12000 });
 assert.equal(built.evidence.conflicts, false);
 assert.equal(buildCandidate({ card_id: 'x', sources: [] }, [conf(MS, 1, { 'welcome_offer.bonus_points': 80000 }), conf(AMEX, 1, { 'welcome_offer.bonus_points': 90000 })], 'now').evidence.conflicts, true);
+
+// A detect-only offer must reopen if its reviewed amount or nearby terms change.
+{
+  const source = { url: AMEX, patterns: [], review_signals: [{ regex: 'as high as\\s*[\\d,]+\\s*Bonus Miles', reason: 'variable' }] };
+  const hash = (text: string) => stableContentHash({}, [], reviewSignals(text, source, {}), reviewedSignalText(text, source));
+  assert.equal(hash('AS HIGH AS 90,000 Bonus Miles after spending $6,000'), hash('as high as 90,000 Bonus Miles after spending $6,000'));
+  assert.notEqual(hash('AS HIGH AS 90,000 Bonus Miles after spending $6,000'), hash('AS HIGH AS 100,000 Bonus Miles after spending $6,000'));
+  assert.notEqual(hash('AS HIGH AS 90,000 Bonus Miles after spending $6,000'), hash('AS HIGH AS 90,000 Bonus Miles after spending $7,000'));
+}
 
 // ---------- guards
 const two = [conf(MS, 1, { 'welcome_offer.bonus_points': 80000 }), conf(MS, 2, { 'welcome_offer.bonus_points': 80000 })];
@@ -419,16 +428,8 @@ const noForce = (calls: string[][]) => assert.ok(!calls.some(c => c.join(' ').in
   const W = (card: string, host: string) => { const s = watch.find(w => w.card_id === card)!.sources.find(x => new URL(x.url).host.includes(host)); assert.ok(s, `${card} ${host}`); return s!; };
   const ex = (card: string, host: string, text: string) => { const r = extractValues(text, W(card, host)); assert.deepEqual(r.ambiguous, [], `${card} ${host} ambiguous`); return r.values; };
   const B = 'welcome_offer.bonus_points', SPD = 'welcome_offer.spending_requirement', MON = 'welcome_offer.time_period_months', CR = 'welcome_offer.statement_credit', EXP = 'welcome_offer.expiry';
-  // marriott.com hub
-  assert.deepEqual(ex('amex-marriott-bevy', 'marriott.com', 'Marriott Bonvoy Bevy® American Express® Card Earn 125,000 Bonus Points plus a $150 statement credit $250 Annual Fee'), { [B]: 125000, [CR]: 150, annual_fee: 250 });
-  assert.deepEqual(ex('amex-marriott-bevy', 'marriott.com', 'Marriott Bonvoy Bevy® American Express® Card Earn 85,000 Bonus Points † $250 Annual Fee'), { [B]: 85000, [CR]: null, annual_fee: 250 });
+  assert.deepEqual(watch.find(w => w.card_id === 'amex-marriott-bevy')!.sources.map(s => new URL(s.url).hostname), ['www.americanexpress.com']);
   assert.deepEqual(ex('amex-marriott-brilliant', 'marriott.com', 'Marriott Bonvoy Brilliant® American Express® Card Earn 100,000 Bonus Points † $650 Annual Fee'), { [B]: 100000, [CR]: null, annual_fee: 650 });
-  // marriott.com card page
-  const mp = watch.find(w => w.card_id === 'amex-marriott-bevy')!.sources.filter(x => x.url.includes('marriott.com'))[1];
-  assert.deepEqual(extractValues('Earn 125k Bonus Points plus a $150 statement credit after you use your new Card to make $5k in purchases within the first 6 months. Offer ends 9/30/2026. $250 Annual Fee*.', mp).values,
-    { [B]: 125000, [CR]: 150, [SPD]: 5000, [MON]: 6, [EXP]: '2026-09-30', annual_fee: 250 });
-  assert.deepEqual(extractValues('Earn 85k Bonus Points after you use your new Card to make $5K in purchases within the first 6 months of Card Membership.† $250 Annual Fee*.', mp).values,
-    { [B]: 85000, [CR]: null, [SPD]: 5000, [MON]: 6, annual_fee: 250 }); // no credit, no "Offer ends": matched, credit null, expiry untouched
   // americanexpress.com Marriott
   assert.deepEqual(ex('amex-marriott-bevy', 'americanexpress.com', 'Earn 125,000 Marriott Bonvoy® Bonus Points Plus A $150 Statement Creditafter you use your new Card to make $5,000 in purchases within the first 6 months of Card Membership. Offer ends 09/30/26.'),
     { [B]: 125000, [CR]: 150, [SPD]: 5000, [MON]: 6, [EXP]: '2026-09-30' });
@@ -628,8 +629,15 @@ const noForce = (calls: string[][]) => assert.ok(!calls.some(c => c.join(' ').in
 {
   const hold = { card_id: 'ack-card', field: null, reasons: ['manual'] };
   const ack = { ...hold, kind: 'expiry_review' as const, sources: [{ url: 'https://example.com', sha256: 'abc', rule_sha256: 'rule' }] };
-  const candidate = { card_id: 'ack-card', fields: {}, evidence: { url: 'https://example.com', checked_at: '', official: true, audience: 'public', confirmations: [{ url: 'https://example.com', fetch_id: '1', checked_at: '', ok: true, official_domain: true, values: {}, content_sha256: 'abc', rule_sha256: 'rule' }] } };
+  const candidate = { card_id: 'ack-card', fields: {}, evidence: { url: 'https://example.com', checked_at: '', official: true, audience: 'public', confirmations: [{ url: 'https://example.com', fetch_id: '1', checked_at: '', ok: true, official_domain: true, values: { annual_fee: 99 }, content_sha256: 'abc', rule_sha256: 'rule' }] } };
   assert.equal(ackMatches(hold, 'expiry_review', candidate, ack), true);
+  const timeoutHold = { card_id: 'ack-card', field: null, reasons: ['not_marked_official'] };
+  const timeoutAck = { ...timeoutHold, kind: 'held' as const, sources: [{ url: 'https://example.com', failure: 'timeout', rule_sha256: 'rule' }] };
+  const failed = { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], ok: false, error: 'Timeout 60000ms exceeded' }] } };
+  assert.equal(ackMatches(timeoutHold, 'held', failed, timeoutAck), true);
+  assert.equal(ackMatches(timeoutHold, 'held', candidate, timeoutAck), false);
+  assert.equal(ackMatches(timeoutHold, 'held', { ...failed, evidence: { ...failed.evidence, confirmations: [{ ...failed.evidence.confirmations[0], rule_sha256: 'changed' }] } }, timeoutAck), false);
+  assert.equal(ackMatches(timeoutHold, 'held', { ...failed, evidence: { ...failed.evidence, confirmations: [{ ...failed.evidence.confirmations[0], error: 'blocked_page' }] } }, timeoutAck), false);
   assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], rule_sha256: 'changed' }] } }, ack), false);
   assert.equal(ackMatches({ ...hold, reasons: ['changed'] }, 'expiry_review', candidate, ack), false);
   assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], content_sha256: 'changed' }] } }, ack), false);

@@ -30,23 +30,6 @@
     }
   ],
   "candidate": {
-    "welcome_offer": {
-      "spending_requirement": 8000,
-      "time_period_months": 3,
-      "bonus_points": 100000,
-      "description": "Earn 100,000 bonus points after you spend $8,000 on purchases in the first 3 months from account opening.",
-      "point_program": "Chase Ultimate Rewards",
-      "estimated_value": 1700,
-      "is_elevated": true,
-      "elevated_until": "2027-09-30",
-      "offer_status": "public",
-      "confidence": "high",
-      "notes": [
-        "Chase issuer page and business-card comparison page support the 100,000-point offer."
-      ],
-      "source_conflicts": [],
-      "last_verified": "AUTO_DATE"
-    },
     "caveats": []
   },
   "citations": {
@@ -87,5 +70,13 @@
         "confidence": "high_if_present"
       }
     ]
+  },
+  "candidate_from_card": [
+    "welcome_offer"
+  ],
+  "candidate_card_overrides": {
+    "welcome_offer": {
+      "last_verified": "AUTO_DATE"
+    }
   }
 }

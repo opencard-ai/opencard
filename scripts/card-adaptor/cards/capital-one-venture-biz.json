@@ -30,25 +30,7 @@
       "method": "get"
     }
   ],
-  "candidate": {
-    "welcome_offer": {
-      "bonus_points": 100000,
-      "spending_requirement": 10000,
-      "time_period_months": 3,
-      "description": "Earn 100,000 Capital One miles once you spend $10,000 on purchases within the first 3 months from account opening.",
-      "point_program": "Capital One Miles",
-      "estimated_value": 1000,
-      "offer_status": "public",
-      "confidence": "high",
-      "is_elevated": false,
-      "notes": [
-        "2026-07-24 refresh: Capital One issuer snippet and multiple secondary sources show 100k/$10k/3mo current offer.",
-        "Replaces stale 150k/$25k limited-time tiered offer."
-      ],
-      "source_conflicts": [],
-      "last_verified": "AUTO_DATE"
-    }
-  },
+  "candidate": {},
   "citations": {
     "welcome_offer": [
       "sources/*issuer*.md:Earn up to 150,000 bonus miles",
@@ -96,5 +78,13 @@
         "confidence": "high_for_secondary"
       }
     ]
+  },
+  "candidate_from_card": [
+    "welcome_offer"
+  ],
+  "candidate_card_overrides": {
+    "welcome_offer": {
+      "last_verified": "AUTO_DATE"
+    }
   }
 }

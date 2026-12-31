@@ -13,13 +13,18 @@ export const holdKey = (h: HeldLike, kind: 'held' | 'expiry_review') => kind ===
   ? (h.fingerprint ?? changeFingerprint(h.card_id, h.field ?? 'card', h.value ?? null, 'public'))
   : changeFingerprint(h.card_id, `expiry_review:${h.field}`, h.reasons.join(','), 'public');
 
-export interface ReviewAck { card_id: string; kind: 'held' | 'expiry_review'; field: string | null; reasons: string[]; sources: Array<{ url: string; sha256: string; rule_sha256: string }> }
-/** All successful source content and the complete rule identity must match; failures always reopen. */
+export interface ReviewAck { card_id: string; kind: 'held' | 'expiry_review'; field: string | null; reasons: string[]; sources: Array<{ url: string; sha256?: string; failure?: string; rule_sha256: string }> }
+/** Reviewed content or an explicit timeout condition and the complete rule identity must match. */
 export function ackMatches(h: HeldLike, kind: 'held' | 'expiry_review', candidate: Candidate | undefined, ack: ReviewAck): boolean {
   if (ack.card_id !== h.card_id || ack.kind !== kind || ack.field !== h.field || JSON.stringify(ack.reasons) !== JSON.stringify(h.reasons)) return false;
   const fetches = candidate?.evidence?.confirmations || [];
-  if (!fetches.length || fetches.some(f => !f.ok || !f.content_sha256 || !f.rule_sha256)) return false;
-  const sources = [...new Set(fetches.map(f => JSON.stringify({ url: f.url, sha256: f.content_sha256, rule_sha256: f.rule_sha256 })))].sort();
+  if (!fetches.length || fetches.some(f => !f.official_domain || !f.rule_sha256)) return false;
+  const sources = [...new Set(fetches.map(f => {
+    if (!f.ok) return /timeout/i.test(f.error || '') ? JSON.stringify({ url: f.url, failure: 'timeout', rule_sha256: f.rule_sha256 }) : '';
+    if (!f.content_sha256 || (!Object.keys(f.values).length && !f.observed?.review_signals?.length) || f.ambiguous_fields?.length) return '';
+    return JSON.stringify({ url: f.url, sha256: f.content_sha256, rule_sha256: f.rule_sha256 });
+  }))].sort();
+  if (sources.includes('')) return false;
   return JSON.stringify(sources) === JSON.stringify(ack.sources.map(s => JSON.stringify(s)).sort());
 }
 

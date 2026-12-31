@@ -295,43 +295,6 @@
       "card_id": "amex-marriott-bevy",
       "sources": [
         {
-          "url": "https://www.marriott.com/credit-cards.mi",
-          "render": false,
-          "patterns": [
-            {
-              "regex": "Marriott Bonvoy Bevy\\W{0,4}American Express\\W{0,4}Card\\s*Earn ([\\d,]+) Bonus Points(?:\\s*(?:plus|\\+|and)\\s+an?\\s+\\$([\\d,]+) statement credit)?\\W{0,6}\\$([\\d,]+) Annual Fee",
-              "groups": {
-                "welcome_offer.bonus_points": 1,
-                "welcome_offer.statement_credit": 2,
-                "annual_fee": 3
-              },
-              "absent": {
-                "welcome_offer.statement_credit": null
-              }
-            }
-          ]
-        },
-        {
-          "url": "https://www.marriott.com/credit-cards/marriott-bonvoy-bevy-american-express-card.mi",
-          "render": false,
-          "patterns": [
-            {
-              "regex": "Earn (\\d+k|[\\d,]{5,}) Bonus Points(?:\\s*(?:plus|\\+|and)\\s+an?\\s+\\$([\\d,]+) statement credit)? after you use your new Card to make \\$(\\d+k|[\\d,]+) in purchases within the first (\\d+) months(?: of Card Membership)?\\.\\W{0,4}(?:Offer ends (\\d{1,2}/\\d{1,2}/\\d{2,4})\\.\\W{0,4})?\\$([\\d,]+) Annual Fee",
-              "groups": {
-                "welcome_offer.bonus_points": 1,
-                "welcome_offer.statement_credit": 2,
-                "welcome_offer.spending_requirement": 3,
-                "welcome_offer.time_period_months": 4,
-                "welcome_offer.expiry": 5,
-                "annual_fee": 6
-              },
-              "absent": {
-                "welcome_offer.statement_credit": null
-              }
-            }
-          ]
-        },
-        {
           "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
           "render": true,
           "patterns": [
@@ -760,7 +723,7 @@
           "render": true,
           "patterns": [
             {
-              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards\u00ae? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
+              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards®? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
               "groups": {
                 "welcome_offer.bonus_points": 1,
                 "welcome_offer.spending_requirement": 2,
@@ -779,7 +742,7 @@
           "render": true,
           "patterns": [
             {
-              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards\u00ae? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
+              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards®? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
               "groups": {
                 "welcome_offer.bonus_points": 1,
                 "welcome_offer.spending_requirement": 2,
@@ -798,7 +761,7 @@
           "render": true,
           "patterns": [
             {
-              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards\u00ae? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
+              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards®? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
               "groups": {
                 "welcome_offer.bonus_points": 1,
                 "welcome_offer.spending_requirement": 2,
@@ -817,7 +780,7 @@
           "render": true,
           "patterns": [
             {
-              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards\u00ae? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
+              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards®? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
               "groups": {
                 "welcome_offer.bonus_points": 1,
                 "welcome_offer.spending_requirement": 2,
@@ -836,7 +799,7 @@
           "render": true,
           "patterns": [
             {
-              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards\u00ae? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
+              "regex": "Apply and find out your welcome offer\\s*(?:WELCOME OFFER\\s*)?(?:AS HIGH AS|Earn) \\$?([\\d,]+)\\s*Membership Rewards®? Points\\s*after you spend \\$([\\d,]+) in purchases on your new Card within the first (\\d+) months of Card Membership",
               "groups": {
                 "welcome_offer.bonus_points": 1,
                 "welcome_offer.spending_requirement": 2,
@@ -1050,7 +1013,7 @@
           "render": true,
           "patterns": [
             {
-              "regex": "Citi Strata Elite\u00ae? Card\\s*(?:Bonus Offer\\s*)?Earn ([\\d,]+) bonus points after spending \\$([\\d,]+) in the first (\\d+) months",
+              "regex": "Citi Strata Elite®? Card\\s*(?:Bonus Offer\\s*)?Earn ([\\d,]+) bonus points after spending \\$([\\d,]+) in the first (\\d+) months",
               "groups": {
                 "welcome_offer.bonus_points": 1,
                 "welcome_offer.spending_requirement": 2,
@@ -1267,7 +1230,7 @@
           "render": true,
           "patterns": [
             {
-              "regex": "Welcome Offer\\s*(?:Limited Time Offer\\s*)?(?:AS HIGH AS|Earn) ([\\d,]+) Marriott Bonvoy\u00ae? Bonus Points(?: and \\d+ Free Night Awards?)?\\s*after you spend \\$([\\d,]+) in purchases on the Card within the first (\\d+) months",
+              "regex": "Welcome Offer\\s*(?:Limited Time Offer\\s*)?(?:AS HIGH AS|Earn) ([\\d,]+) Marriott Bonvoy®? Bonus Points(?: and \\d+ Free Night Awards?)?\\s*after you spend \\$([\\d,]+) in purchases on the Card within the first (\\d+) months",
               "groups": {
                 "welcome_offer.bonus_points": 1,
                 "welcome_offer.spending_requirement": 2,
@@ -1275,7 +1238,7 @@
               }
             },
             {
-              "regex": "Marriott Bonvoy Business\u00ae? Card\\s*Annual Fee: \\$([\\d,]+)",
+              "regex": "Marriott Bonvoy Business®? Card\\s*Annual Fee: \\$([\\d,]+)",
               "groups": {
                 "annual_fee": 1
               }
@@ -1317,7 +1280,7 @@
           "render": false,
           "patterns": [
             {
-              "regex": "Earn \\$([\\d,]+) in OneKeyCash\\s*(?:registered)?\\s*\u00ae?\\s*after you spend \\$([\\d,]+) on purchases in the first (\\d+) months",
+              "regex": "Earn \\$([\\d,]+) in OneKeyCash\\s*(?:registered)?\\s*®?\\s*after you spend \\$([\\d,]+) on purchases in the first (\\d+) months",
               "groups": {
                 "welcome_offer.bonus_points": 1,
                 "welcome_offer.spending_requirement": 2,

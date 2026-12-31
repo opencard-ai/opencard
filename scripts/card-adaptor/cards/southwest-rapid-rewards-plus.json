@@ -30,24 +30,7 @@
       "method": "get"
     }
   ],
-  "candidate": {
-    "welcome_offer": {
-      "bonus_points": 50000,
-      "spending_requirement": 1000,
-      "time_period_months": 3,
-      "description": "Earn 50,000 Southwest Rapid Rewards points after spending $1,000 in purchases in the first 3 months from account opening.",
-      "point_program": "Southwest Rapid Rewards",
-      "estimated_value": 700,
-      "offer_status": "public",
-      "confidence": "high",
-      "notes": [
-        "Issuer source check on 2026-07-05 detected live offer at 50,000 points; prior 80,000-point limited-time offer is stale."
-      ],
-      "source_conflicts": [],
-      "last_verified": "AUTO_DATE",
-      "expires": null
-    }
-  },
+  "candidate": {},
   "citations": {
     "welcome_offer": [
       "sources/*issuer-southwest*.md:Earn 80,000 bonus points after you spend $1,000 in the first 3 months",
@@ -92,5 +75,13 @@
         "confidence": "high_for_secondary"
       }
     ]
+  },
+  "candidate_from_card": [
+    "welcome_offer"
+  ],
+  "candidate_card_overrides": {
+    "welcome_offer": {
+      "last_verified": "AUTO_DATE"
+    }
   }
 }
