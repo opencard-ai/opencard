@@ -187,16 +187,6 @@
       "reset_type": "cardmember_year",
       "source": "https://global.americanexpress.com/card-benefits/detail/complimentary-free-weekend-night/hilton-aspire",
       "is_free_night": true
-    },
-    {
-      "credit_key": "global-entry-tsa-precheck",
-      "name": "Global Entry / TSA PreCheck Credit",
-      "amount": 120,
-      "frequency": "every_4_years",
-      "category": "travel",
-      "description": "$120 statement credit for Global Entry or up to $85 for TSA PreCheck through an official enrollment provider, every 4 years. Pay the application fee with your Card.",
-      "reset_type": "every_4_years",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
     }
   ],
   "last_scraped": "2026-04-24T17:26:36.116494",

@@ -53,8 +53,8 @@ const NOTES: Record<string, EditorNote> = {
     note: "With a 1x base rate, the Preferred earns most of its value in its 3x categories — dining, gas and EV charging, streaming, and online groceries — and 5x on Chase Travel. The $100 hotel credit only applies to hotel stays booked through Chase Travel, so count it only if you'd book there anyway. Correction: our record previously showed Priority Pass for this card; the official Chase page lists no lounge benefit, so we removed it.",
   },
   "chase-sapphire-reserve": {
-    reviewed: "2026-10-18",
-    note: "At $795, the Reserve's math leans on the $300 Chase Travel credit and the 8x rate on Chase Travel and The Edit. Most of the other credits — The Edit hotel credit, Exclusive Tables dining, StubHub — are semiannual or monthly and tied to specific merchants. Compare it with the Preferred, not with having no card: the $700 fee difference has to be covered by benefits you'd really use, such as Priority Pass and Sapphire Lounge access.",
+    reviewed: "2026-12-31",
+    note: "At $795, the Reserve's math leans on the $300 Chase Travel credit and the 8x rate on Chase Travel and The Edit. The Edit hotel credit: Starting 1/1/2026 a statement credit of up to $250 will be automatically applied to your account for qualifying purchases with The Edit by Chase Travel, for a total maximum accumulation of $500 in statement credits each calendar year. Calendar year means January 1 through December 31 of that same year. Qualifying purchases are when you or an authorized user of the account use the card for pre-paid “Pay Now” stays of 2 nights or more. The other credits — Exclusive Tables dining, StubHub — are semiannual or monthly and tied to specific merchants. Compare it with the Preferred, not with having no card: the $700 fee difference has to be covered by benefits you'd really use, such as Priority Pass and Sapphire Lounge access.",
   },
   "capital-one-venture-x": {
     reviewed: "2026-10-18",
