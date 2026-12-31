@@ -225,9 +225,18 @@
       "amount": 200,
       "frequency": "annual",
       "category": "shopping",
-      "description": "$200/yr on Oura Ring direct purchases (oura.com).",
+      "description": "Up to $200 per calendar year on eligible Oura Ring purchases at ouraring.com. Enrollment required.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
+    },
+    {
+      "credit_key": "hotel-credit-fhr-hotel-collection",
+      "name": "Hotel Credit (FHR + Hotel Collection)",
+      "amount": 300,
+      "frequency": "semi_annual",
+      "category": "hotel",
+      "description": "Up to $300 in statement credits semi-annually ($600 per calendar year) on prepaid Fine Hotels + Resorts or The Hotel Collection bookings through American Express Travel. The Hotel Collection requires a minimum two-night stay. Effective January 1, 2027, Fine Hotels + Resorts bookings also require a minimum two-night stay to be eligible.",
+      "reset_type": "calendar_year"
     }
   ],
   "last_verified": "2026-11-09",
