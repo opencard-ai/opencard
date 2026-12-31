@@ -110,7 +110,8 @@
       "category": "hotel",
       "description": "$100 off a single hotel stay of $500+ (excluding taxes/fees) when booked through cititravel.com. Once per calendar year, applied at booking.",
       "reset_type": "calendar_year",
-      "source": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card"
+      "source": "https://www.citi.com/credit-cards/citi-strata-premier-credit-card",
+      "last_verified": "2026-12-31"
     }
   ],
   "last_verified": "2026-04-25T16:03:58.265Z",
