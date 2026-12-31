@@ -117,7 +117,9 @@
       "frequency": "annual",
       "category": "hotel",
       "description": "$200/year on prepaid hotels through Renowned Hotels and Resorts.",
-      "reset_type": "anniversary"
+      "reset_type": "anniversary",
+      "source": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "rideshare-credit",
@@ -126,7 +128,9 @@
       "frequency": "annual",
       "category": "ride",
       "description": "Up to $12 per month January–November and $18 in December in statement credits on rideshare purchases, up to $150 per calendar year. Enrollment required.",
-      "reset_type": "calendar_year"
+      "reset_type": "calendar_year",
+      "source": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "avis-budget-car-rental-credit",
@@ -135,7 +139,9 @@
       "frequency": "annual",
       "category": "travel",
       "description": "Up to $100 in United TravelBank cash per account anniversary year: $50 on each of the first two eligible Avis or Budget rentals booked directly through MileagePlus Travel.",
-      "reset_type": "anniversary"
+      "reset_type": "anniversary",
+      "source": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "instacart-credit",
@@ -145,7 +151,9 @@
       "category": "groceries",
       "description": "Two $10 Instacart credits monthly, up to $240 per calendar year. Activation and active Instacart+ membership required; no rollover and $10 minimum. Benefits end December 31, 2027.",
       "reset_type": "monthly",
-      "expires_at": "2027-12-31"
+      "expires_at": "2027-12-31",
+      "source": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "jsx-credit",
@@ -154,7 +162,9 @@
       "frequency": "annual",
       "category": "airline",
       "description": "$200/year on flights purchased directly through JSX.",
-      "reset_type": "anniversary"
+      "reset_type": "anniversary",
+      "source": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "farelock-credit",
@@ -163,7 +173,9 @@
       "frequency": "annual",
       "category": "airline",
       "description": "$50/year FareLock credit (United fare hold).",
-      "reset_type": "anniversary"
+      "reset_type": "anniversary",
+      "source": "https://creditcards.chase.com/business-credit-cards/united/united-club-business",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "doordash-non-restaurant-credit",
