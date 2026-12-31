@@ -7,12 +7,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { parse } from 'node-html-parser';
 import { createHash } from 'node:crypto';
 import { expiryReport, isClosedToNewApplicants, isOfficialUrl, normalizeField, normalizeNumber, DEFAULT_OFFICIAL_DOMAINS, type Candidate, type CardRecord, type Confirmation } from './gate';
 
 /** groups: capture group -> tracked field. absent: value to record when the pattern matched but an optional group did not
  * participate (e.g. no "plus a $250 statement credit" -> statement_credit null = no credit). transforms: days_to_months. */
-export interface WatchPattern { regex: string; groups: Record<string, number>; transforms?: Record<string, 'days_to_months'>; absent?: Record<string, unknown> }
+export interface WatchPattern { regex: string; groups: Record<string, number>; transforms?: Record<string, 'days_to_months' | 'month_words'>; absent?: Record<string, unknown> }
 /** Detect-only welcome offers: review_signals regexes (e.g. variable "as high as" copy) and review_if_no_bonus record a manual-review
  * reason on the fetch (observed.review_signals) instead of extracting a number. apply-core turns them into expiry_review items. */
 export interface WatchReviewSignal { regex: string; reason: string }
@@ -20,6 +21,11 @@ export interface WatchSource { url: string; render?: boolean; wait?: 'networkidl
 export interface WatchEntry { card_id: string; audience?: string; hold_only?: boolean; hold_reason?: string; auto_added?: string; sources: WatchSource[] }
 
 function transform(kind: string | undefined, raw: string): string | undefined {
+  if (kind === 'month_words') {
+    const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+    const index = words.indexOf(raw.toLowerCase());
+    return index >= 0 ? String(index + 1) : /^\d+$/.test(raw) ? raw : undefined;
+  }
   if (kind !== 'days_to_months') return raw;
   const days = Number(String(raw).replace(/,/g, ''));
   return Number.isInteger(days) && days > 0 && days % 30 === 0 ? String(days / 30) : undefined;
@@ -123,12 +129,24 @@ export function autoExpiringEntries(watched: WatchEntry[], cards: CardRecord[], 
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36';
 const ENTITIES: Record<string, string> = { nbsp: ' ', amp: '&', reg: '®', trade: '™', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', mdash: '—', ndash: '–', dagger: '†', curren: '¤', quot: '"', apos: "'", lt: '<', gt: '>' };
-export const htmlToText = (html: string) => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|noscript|template)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-  .replace(/<[^>]+>/g, ' ')
-  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-  .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m).replace(/[\u200b\u00a0]/g, ' ').replace(/\s+/g, ' ');
-/** Issuer bot-block / outage pages (served with HTTP 200 by some issuers). Only consulted when nothing was extracted. */
-export const ERROR_PAGE = /Sorry, we are unable to load this page|Access Denied|Request unsuccessful|unusual (?:activity|traffic)|are you a robot|verify you are (?:a )?human|temporarily unavailable/i;
+export const htmlToText = (html: string) => {
+  const root = parse(html);
+  for (const el of root.querySelectorAll('script, style, noscript, template, [hidden], [aria-hidden="true"], [style], .hide')) {
+    if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'].includes(el.tagName) || el.hasAttribute('hidden') || el.classList.contains('hide') || el.getAttribute('aria-hidden')?.toLowerCase() === 'true' || /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/i.test(el.getAttribute('style') || '')) el.remove();
+  }
+  // Join a complete markup-split token only when its thousands grouping is valid.
+  // Whitespace and non-numeric markup (including footnotes) end the token.
+  const joined = root.toString().replace(/[$\d,]+(?:(?:<\/?(?:span|b|strong|font|u)\b[^>]*>)+[$\d,]+)+/gi, token => {
+    const number = token.replace(/<[^>]+>/g, '');
+    return /^\$?\d{1,3}(?:,\d{3})+$/.test(number) ? number : token;
+  });
+  return joined.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ')
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m).replace(/[\u200b\u00a0]/g, ' ')
+    .replace(/\s*([®™])\s*/g, '$1 ').replace(/\$\s+(?=\d)/g, '$').replace(/\s+/g, ' ').trim();
+};
+/** Explicit interstitial signatures; ordinary account-security copy is not a block. */
+export const ERROR_PAGE = /Sorry, we are unable to load this page|Access Denied|Request unsuccessful|unusual traffic|unusual activity (?:from your (?:network|computer|browser)|detected from your)|are you a robot|verify you are (?:a )?human|(?:this page is )?temporarily unavailable/i;
 export const isErrorPage = (text: string) => ERROR_PAGE.test(text) || text.trim().length < 400;
 /** A failed extraction is evidence of a monitoring failure, never an absent offer. */
 export function fetchContentFailure(text: string, source: WatchSource, values: Record<string, unknown>, ambiguous: string[]): string | undefined {
@@ -154,7 +172,8 @@ export function samePage(requested: string, final: string): boolean {
 
 async function fetchHttp(url: string) {
   const res = await fetch(url, { headers: { 'user-agent': UA, 'cache-control': 'no-cache', accept: 'text/html' }, signal: AbortSignal.timeout(45000), redirect: 'follow' });
-  return { status: res.status, text: htmlToText(await res.text()), finalUrl: res.url || url };
+  const html = await res.text();
+  return { status: res.status, text: htmlToText(html), htmlBytes: Buffer.byteLength(html), finalUrl: res.url || url };
 }
 let browserPromise: Promise<any> | null = null;
 async function fetchRendered(source: WatchSource) {
@@ -169,9 +188,11 @@ async function fetchRendered(source: WatchSource) {
     // Read the rendered DOM through Chrome's protocol: some issuer pages disable window.eval.
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('DOM.enable');
+    let htmlBytes = 0;
     const readText = async (): Promise<string> => {
       const { root } = await cdp.send('DOM.getDocument');
       const { outerHTML } = await cdp.send('DOM.getOuterHTML', { nodeId: root.nodeId });
+      htmlBytes = Buffer.byteLength(outerHTML);
       return htmlToText(outerHTML);
     };
     // Client-rendered offers load late: poll until one of this source's own extractors matches (max settle_ms, default 25 s).
@@ -184,7 +205,7 @@ async function fetchRendered(source: WatchSource) {
       await new Promise(resolve => setTimeout(resolve, 1000));
       text = await readText();
     }
-    return { status: res?.status() ?? 0, text, finalUrl: page.url() as string };
+    return { status: res?.status() ?? 0, text, htmlBytes, finalUrl: page.url() as string };
   } finally { await page.close(); }
 }
 
@@ -205,13 +226,17 @@ async function fetchOnce(source: WatchSource, attempt: number, domains: string[]
   const official_domain = isOfficialUrl(source.url, domains);
   const rule_sha256 = sourceRuleHash(source);
   try {
-    const { status, text, finalUrl } = shouldRender(source) ? await fetchRendered(source) : await fetchHttp(source.url);
-    const base = { url: source.url, fetch_id, checked_at, status, official_domain, final_url: finalUrl, rule_sha256 };
+    const { status, text, htmlBytes, finalUrl } = shouldRender(source) ? await fetchRendered(source) : await fetchHttp(source.url);
+    const base = { url: source.url, fetch_id, checked_at, status, official_domain, final_url: finalUrl, rule_sha256, diagnostics: { html_bytes: htmlBytes, text_bytes: Buffer.byteLength(text) } };
     if (status < 200 || status >= 400) return { ...base, ok: false, error: [401, 403, 429].includes(status) ? `blocked_http_${status}` : `http_${status}`, values: {} };
     if (!samePage(source.url, finalUrl)) return { ...base, ok: false, error: `redirected_to_other_page: ${stripQuery(finalUrl)}`, values: {} };
     const { values, ambiguous } = extractValues(text, source);
     const failure = fetchContentFailure(text, source, values, ambiguous);
-    if (failure) return { ...base, ok: false, error: failure, values: {} };
+    if (failure) {
+      const match = ERROR_PAGE.exec(text);
+      const diagnostics = { html_bytes: htmlBytes, text_bytes: Buffer.byteLength(text), ...(match ? { block_pattern: match[0], block_context: text.slice(Math.max(0, match.index - 60), match.index + match[0].length + 60) } : {}) };
+      return { ...base, ok: false, error: failure, values: {}, diagnostics };
+    }
     return { ...base, ok: true, values, ambiguous_fields: ambiguous, content_sha256: stableContentHash(values, ambiguous, reviewSignals(text, source, values), reviewedSignalText(text, source)), rule_sha256, observed: { current_bonus_visible: currentBonusVisible(text, card), ...(source.review_signals || source.review_if_no_bonus ? { review_signals: reviewSignals(text, source, values) } : {}) } };
   } catch (error) {
     return { url: source.url, fetch_id, checked_at, ok: false, error: String((error as Error)?.message || error).slice(0, 200), official_domain, rule_sha256, values: {} };

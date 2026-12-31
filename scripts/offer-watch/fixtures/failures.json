@@ -1,0 +1,145 @@
+[
+  {
+    "id": "amex-gold",
+    "html": "<p>Apply and find out your welcome offer AS HIGH AS 100,000 Membership Rewards <span>®</span> points after you spend $8,000 in purchases on your new Card within the first 6 months of Card Membership</p>",
+    "values": {
+      "welcome_offer.bonus_points": 100000,
+      "welcome_offer.spending_requirement": 8000,
+      "welcome_offer.time_period_months": 6
+    },
+    "signals": []
+  },
+  {
+    "id": "amex-platinum",
+    "html": "<p>Apply and find out your welcome offer AS HIGH AS 175,000 Membership Rewards <span>®</span> points after you spend $12,000 in purchases on your new Card within the first 6 months of Card Membership</p>",
+    "values": {
+      "welcome_offer.bonus_points": 175000,
+      "welcome_offer.spending_requirement": 12000,
+      "welcome_offer.time_period_months": 6
+    },
+    "signals": []
+  },
+  {
+    "id": "amex-biz-gold",
+    "html": "<p>Apply and find out your welcome offer AS HIGH AS 200,000 Membership Rewards <span>®</span> Points after you spend $15,000 in purchases on your new Card within the first 3 months of Card Membership</p>",
+    "values": {
+      "welcome_offer.bonus_points": 200000,
+      "welcome_offer.spending_requirement": 15000,
+      "welcome_offer.time_period_months": 3
+    },
+    "signals": []
+  },
+  {
+    "id": "amex-biz-platinum",
+    "html": "<p>Apply and find out your welcome offer AS HIGH AS 300,000 Membership Rewards <span>®</span> Points after you spend $20,000 in purchases on your new Card within the first 3 months of Card Membership</p>",
+    "values": {
+      "welcome_offer.bonus_points": 300000,
+      "welcome_offer.spending_requirement": 20000,
+      "welcome_offer.time_period_months": 3
+    },
+    "signals": []
+  },
+  {
+    "id": "amex-blue-biz-plus",
+    "html": "<p>Apply and find out your welcome offer AS HIGH AS 50,000 Membership Rewards <span>®</span> Points after you spend $5,000 in purchases on your new Card within the first 3 months of Card Membership</p>",
+    "values": {
+      "welcome_offer.bonus_points": 50000,
+      "welcome_offer.spending_requirement": 5000,
+      "welcome_offer.time_period_months": 3
+    },
+    "signals": []
+  },
+  {
+    "id": "bilt-palladium",
+    "html": "<p>Bilt Palladium Card Our most rewarding premium card $495 annual fee † Welcome bonus 1 $300 of Bilt Cash Spend Bilt Cash where you want: hotels, Lyft rides, Walgreens purchases, and more. Learn more 50,000 points and Gold Status After you spend $4,000 on purchases (excluding rent or mortgage) in your first 90 days</p>",
+    "values": {
+      "annual_fee": 495,
+      "welcome_offer.bonus_points": 50000,
+      "welcome_offer.spending_requirement": 4000,
+      "welcome_offer.time_period_months": 3
+    },
+    "signals": []
+  },
+  {
+    "id": "capital-one-venture",
+    "html": "<p>eligible Venture primary account holders earn 75,000 bonus miles after spending $4,000 on purchases within the first 3 months from account opening</p>",
+    "values": {
+      "welcome_offer.bonus_points": 75000,
+      "welcome_offer.spending_requirement": 4000,
+      "welcome_offer.time_period_months": 3
+    },
+    "signals": []
+  },
+  {
+    "id": "citi-strata-elite",
+    "html": "<p>Citi Strata Elite® Card Bonus Offer Earn 75,000 bonus points after spending $ 6,000 in the first 3 months</p><p>Apply now $595 Annual fee</p><p>Citi will alert you if we see unusual activity on your account.</p>",
+    "values": {
+      "welcome_offer.bonus_points": 75000,
+      "welcome_offer.spending_requirement": 6000,
+      "welcome_offer.time_period_months": 3,
+      "annual_fee": 595
+    },
+    "signals": []
+  },
+  {
+    "id": "barclays-jetblue-premier",
+    "html": "<p>Earn 8<span>0</span>,000 bonus TrueBlue points after spending $ <span>5</span>,000 on purchases, less credits, returns, and adjustments and paying the annual fee in full, both within the first 90 days</p>",
+    "values": {
+      "welcome_offer.bonus_points": 80000,
+      "welcome_offer.spending_requirement": 5000,
+      "welcome_offer.time_period_months": 3
+    },
+    "signals": []
+  },
+  {
+    "id": "boa-student-customized-cash-rewards",
+    "html": "<p>Online $200 cash rewards bonus after making at least $1,000 in purchases in the first 90 days of your account opening</p><div class=\"hide\">We're sorry, this page is temporarily unavailable.</div>",
+    "values": {
+      "welcome_offer.bonus_points": 200,
+      "welcome_offer.spending_requirement": 1000,
+      "welcome_offer.time_period_months": 3
+    },
+    "signals": []
+  },
+  {
+    "id": "boa-customized-cash-rewards",
+    "html": "<p>Online $200 cash rewards bonus after making at least $1,000 in purchases in the first 90 days of your account opening</p><div class=\"hide\">We're sorry, this page is temporarily unavailable.</div>",
+    "values": {
+      "welcome_offer.bonus_points": 200,
+      "welcome_offer.spending_requirement": 1000,
+      "welcome_offer.time_period_months": 3
+    },
+    "signals": []
+  },
+  {
+    "id": "amex-marriott-bonvoy-biz",
+    "html": "<p>Welcome Offer Earn 75,000 Marriott Bonvoy <span>®</span> Bonus Points after you use your new Card to make $6,000 in purchases within the first 6 months</p><p>Marriott Bonvoy Business® Card Annual Fee: $125</p>",
+    "values": {
+      "welcome_offer.bonus_points": 75000,
+      "welcome_offer.spending_requirement": 6000,
+      "welcome_offer.time_period_months": 6,
+      "annual_fee": 125
+    },
+    "signals": []
+  },
+  {
+    "id": "amex-blue-cash-preferred",
+    "html": "<p>Annual Fee: $0 intro annual fee for the first year, then $95</p><p>Earn $300 Cash Back after you spend $3,000</p>",
+    "values": {
+      "annual_fee": 95
+    },
+    "signals": [
+      "variable_as_high_as_offer"
+    ]
+  },
+  {
+    "id": "capital-one-venture-x-biz",
+    "html": "<p>Limited Time Offer: Earn up to 300,000 bonus miles and a $1,000 Capital One Business Travel Credit. Spend $40,000 in the first four months and earn 150,000 miles. Spend $120,000 in the first four months and earn an additional 150,000 bonus miles</p>",
+    "values": {
+      "welcome_offer.spending_requirement": 40000,
+      "welcome_offer.time_period_months": 4,
+      "welcome_offer.bonus_points": 150000
+    },
+    "signals": []
+  }
+]
