@@ -90,7 +90,7 @@ function expiredDateFields(offer: any, today = todayUtcDay()): string[] {
 
 // ============ SCHEMA VALIDATION ============
 
-function validateSchema(card: any, fileName: string): ValidationIssue[] {
+export function validateSchema(card: any, fileName: string): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const cardName = card.name || card.card_id || fileName;
 
@@ -647,4 +647,4 @@ function main() {
   process.exit(errors.length > 0 ? 1 : 0);
 }
 
-main();
+if (process.argv[1]?.endsWith('/validate-all.ts')) main();

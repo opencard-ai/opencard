@@ -222,8 +222,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const base = `${outDir}/${today}-db-audit`;
 fs.writeFileSync(`${base}.json`, `${JSON.stringify(out, null, 2)}\n`);
 const md: string[] = [`# Card database audit (${today})`, '', `${cards.length} cards, ${findings.length} findings. "Popular" = curated indexable + featured + cards with GSC impressions.`, '', '| Issue type | High | Medium | Low |', '|---|---|---|---|'];
-md.push(`Recurring-credit audit (findings; ${creditAudit.unique_credits} unique credits): high ${creditAudit.by_severity.high}, medium ${creditAudit.by_severity.medium}, low ${creditAudit.by_severity.low}.`, '', ...Object.entries(creditAudit.by_type).map(([type, count]) => `- ${type}: ${count}`), '');
 for (const [t, c] of Object.entries(counts).sort((a, b) => (b[1].high * 100 + b[1].medium * 10 + b[1].low) - (a[1].high * 100 + a[1].medium * 10 + a[1].low))) md.push(`| ${t} | ${c.high} | ${c.medium} | ${c.low} |`);
+md.push('', `Recurring-credit audit (findings; ${creditAudit.unique_credits} unique credits): high ${creditAudit.by_severity.high}, medium ${creditAudit.by_severity.medium}, low ${creditAudit.by_severity.low}.`, '', ...Object.entries(creditAudit.by_type).map(([type, count]) => `- ${type}: ${count}`));
 for (const sev of ['high', 'medium'] as Sev[]) {
   md.push('', `## ${sev === 'high' ? 'High' : 'Medium'} severity`, '');
   for (const f of findings.filter(x => x.severity === sev)) md.push(`- ${popular.has(f.card_id) ? '**[popular]** ' : ''}\`${f.card_id}\` ${f.type}${f.field ? ` (${f.field})` : ''}: ${f.detail.replace(/\|/g, '\\|')}`);

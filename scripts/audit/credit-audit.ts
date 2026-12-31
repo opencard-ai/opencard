@@ -2,7 +2,7 @@ import { isValidCreditExpiry } from '../../lib/credit-periods';
 
 // Issuer and co-brand official sites represented in the credit catalog. This is
 // deliberately independent of the broader card-level source allowlist.
-export const CREDIT_DOMAINS = ['americanexpress.com', 'chase.com', 'citi.com', 'capitalone.com', 'bankofamerica.com', 'usbank.com', 'wellsfargo.com', 'barclaycardus.com', 'barclays.com', 'discover.com', 'bilt.com', 'biltrewards.com', 'morganstanley.com', 'aa.com', 'united.com', 'southwest.com', 'delta.com', 'hilton.com', 'marriott.com', 'hyatt.com', 'ihg.com', 'jetblue.com', 'alaskaair.com', 'synchrony.com', 'mysynchrony.com', 'breadfinancial.com', 'comenity.net', 'navyfederal.org', 'penfed.org', 'usaa.com', 'pnc.com', 'td.com', 'tdbank.com', 'truist.com', 'sofi.com', 'fnbo.com', 'firstbankcard.com', 'cardless.com', 'imprint.co', 'robinhood.com', 'apple.com', 'amazon.com', 'costco.com', 'wyndhamhotels.com', 'choicehotels.com', 'hsbc.com', 'luxurycard.com'];
+export const CREDIT_DOMAINS = ['americanexpress.com', 'chase.com', 'citi.com', 'capitalone.com', 'bankofamerica.com', 'usbank.com', 'wellsfargo.com', 'barclaycardus.com', 'barclays.com', 'discover.com', 'bilt.com', 'biltrewards.com', 'morganstanley.com', 'aa.com', 'united.com', 'southwest.com', 'delta.com', 'hilton.com', 'marriott.com', 'hyatt.com', 'ihg.com', 'jetblue.com', 'alaskaair.com', 'synchrony.com', 'mysynchrony.com', 'breadfinancial.com', 'comenity.net', 'navyfederal.org', 'penfed.org', 'usaa.com', 'pnc.com', 'td.com', 'tdbank.com', 'truist.com', 'sofi.com', 'fnbo.com', 'firstbankcard.com', 'cardless.com', 'imprint.co', 'robinhood.com', 'citicards.com', 'jpmorgan.com', 'wyndhamhotels.com', 'choicehotels.com', 'hsbc.com', 'luxurycard.com'];
 // Explicit priorities, including a place to add card IDs selected outside user data.
 export const PRIORITY_CARD_IDS = ['amex-platinum', 'amex-gold', 'amex-biz-platinum', 'chase-sapphire-reserve', 'chase-sapphire-preferred', 'capital-one-venture-x', 'citi-strata-elite'];
 export const HELD_CARD_IDS: string[] = [];
@@ -13,7 +13,12 @@ export function validHttpUrl(value: unknown): boolean {
 export function officialCreditSource(value: unknown): boolean {
   if (!validHttpUrl(value)) return false;
   const host = new URL(value as string).hostname.toLowerCase();
-  return CREDIT_DOMAINS.some(d => host === d || host.endsWith(`.${d}`));
+  if (CREDIT_DOMAINS.some(d => host === d || host.endsWith(`.${d}`))) return true;
+  const url = new URL(value as string);
+  return (host === 'www.apple.com' && /^\/apple-card(?:\/|$)/.test(url.pathname)) ||
+    (host === 'www.costco.com' && /^\/f\/-\/credit-card(?:\/|$)/.test(url.pathname)) ||
+    (host === 'www.amazon.com' && /^\/Synchrony-Bank-Amazon-com-Store-Card\/dp\/B008A0GNA8(?:\/|$)/.test(url.pathname)) ||
+    (host === 'www.expedia.com' && /^\/one-key-cards(?:\/|$)/.test(url.pathname));
 }
 type CreditFinding = { card_id: string; credit_key: string; field: string; type: string; severity: 'high' | 'medium' | 'low'; detail: string };
 type Credit = { credit_key?: string; last_verified?: string; source?: string; expires_at?: string };
@@ -23,12 +28,12 @@ export function auditCredits(cards: Card[], today: string) {
   for (const card of cards) {
     // Match the existing audit's closed-card predicate.
     if (card.status === 'discontinued' || card.status === 'transferred' || card.discontinued === true) continue;
-    const priority = PRIORITY_CARD_IDS.includes(card.card_id) || HELD_CARD_IDS.includes(card.card_id) || (Number(card.annual_fee) >= 95 && /american express|amex|chase|capital one|citi/i.test(String(card.issuer)));
+    const priority = PRIORITY_CARD_IDS.includes(card.card_id) || HELD_CARD_IDS.includes(card.card_id) || (Number(card.annual_fee) >= 95 && /\b(?:american express|amex|chase|capital one|citi(?:bank)?)\b/i.test(String(card.issuer)));
     const limit = priority ? 90 : 180;
     (Array.isArray(card.recurring_credits) ? card.recurring_credits : []).forEach((credit: Credit, i: number) => {
       const field = `recurring_credits[${i}]`;
       const add = (type: string, severity: CreditFinding['severity'], detail: string) => findings.push({card_id: card.card_id, credit_key: credit.credit_key || `index:${i}`, field, type, severity, detail});
-      if (!isValidCreditExpiry(credit.last_verified)) add('verification_unknown', priority ? 'medium' : 'low', 'No valid per-credit verification date');
+      if (!isValidCreditExpiry(credit.last_verified) || credit.last_verified! > today) add('verification_unknown', priority ? 'medium' : 'low', 'No valid per-credit verification date');
       else if ((Date.parse(today) - Date.parse(credit.last_verified)) / 86400000 > limit) add('verification_stale', priority ? 'medium' : 'low', `Verification older than ${limit} days`);
       if (!credit.source) add('source_missing', 'low', 'No per-credit source');
       else if (!officialCreditSource(credit.source)) add('source_unofficial', 'medium', 'Source is not an allowed official URL');

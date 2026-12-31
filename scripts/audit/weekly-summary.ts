@@ -14,7 +14,7 @@ const TYPE_ZH: Record<string, string> = {
   stale_last_verified: '資料久未驗證', past_next_review: '已過預定審查日期',
 };
 
-export function renderWeeklySummary(previous: Finding[] | null, current: Finding[], today: string, baselineDate: string, dir: string): string {
+export function renderWeeklySummary(previous: Finding[] | null, current: Finding[], today: string, baselineDate: string, dir: string, creditSeverity?: { high: number; medium: number; low: number }): string {
   if (!previous) return 'NO_REPLY';
   const changes = classifyFindings(previous, current);
   const fresh = changes.new.filter(f => f.severity === 'high' || f.severity === 'medium');
@@ -27,6 +27,7 @@ export function renderWeeklySummary(previous: Finding[] | null, current: Finding
   const escalatedHigh = escalated.filter(e => e.to === 'high').length;
   if (escalated.length) counts.push(`升級 ${escalated.length} 項問題 (→高 ${escalatedHigh}、→中 ${escalated.length - escalatedHigh})`);
   const lines = [`📋 OpenCard 每週資料庫稽核 (${today})：${counts.join('、')}，對比 ${baselineDate}。`];
+  if (creditSeverity) lines.push(`禮遇稽核（問題數）：高 ${creditSeverity.high}、中 ${creditSeverity.medium}、低 ${creditSeverity.low}。`);
   const byType = new Map<string, Finding[]>();
   for (const f of fresh) (byType.get(f.type) || byType.set(f.type, []).get(f.type)!).push(f);
   const sorted = [...byType.entries()].sort((a, b) => Number(b[1][0].severity === 'high') - Number(a[1][0].severity === 'high') || b[1].length - a[1].length);
