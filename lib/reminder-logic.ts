@@ -24,6 +24,13 @@
  *   per_stay       — no scheduled reminder (returns null)
  */
 
+import { isCreditActive } from "./credit-periods";
+
+/** Only active credits should be considered for reminder buckets. */
+export function activeReminderCredits<T extends { expires_at?: string }>(credits: T[], now: Date): T[] {
+  return credits.filter(credit => isCreditActive(credit, now));
+}
+
 export type Frequency =
   | "monthly"
   | "quarterly"

@@ -1,4 +1,6 @@
-type Credit = { credit_key?: string; amount?: number; frequency: string; is_free_night?: boolean };
+import { isCreditActive } from "./credit-periods";
+
+type Credit = { credit_key?: string; amount?: number; frequency: string; is_free_night?: boolean; expires_at?: string };
 
 /** Current-period tracked credit balances in cents, not monthly/annualized value. */
 export function creditBalance(
@@ -6,12 +8,13 @@ export function creditBalance(
   credits: Credit[],
   uses: ReadonlyMap<string, { used_amount: number }>,
   periodKey: (frequency: string) => string | null,
+  now: Date = new Date(),
 ) {
   let totalCents = 0;
   let remainingCents = 0;
   const cents = (value: number) => Number.isFinite(value) ? Math.max(0, Math.round(value * 100)) : 0;
   for (const credit of credits) {
-    if (credit.is_free_night || !credit.credit_key) continue;
+    if (!isCreditActive(credit, now) || credit.is_free_night || !credit.credit_key) continue;
     const period = periodKey(credit.frequency);
     if (!period) continue;
     const amount = cents(credit.amount || 0);

@@ -64,6 +64,8 @@ export interface RecurringCredit {
   frequency: "monthly" | "quarterly" | "semi_annual" | "annual" | "per_stay" | "cardmember_year" | "every_4_years" | string;
   category: string;
   description: string;
+  /** Inclusive date through which this recurring benefit is available (YYYY-MM-DD). */
+  expires_at?: string;
   reset_type?: "calendar_year" | "cardmember_year" | "every_4_years" | "anniversary" | "monthly" | "calendar_quarter" | "calendar_half" | string;
   source?: string;
   /** True for Free Night Awards (FNA) — amount=0 by convention; downstream UI should show "Free Night Award" instead of "$0". */

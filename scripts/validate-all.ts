@@ -10,6 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import { isValidAffiliateUrl } from '../lib/affiliate';
+import { isValidCreditExpiry } from '../lib/credit-periods';
 
 // ============ CONSTANTS ============
 
@@ -151,6 +152,13 @@ function validateSchema(card: any, fileName: string): ValidationIssue[] {
   // recurring_credits validation
   if (card.recurring_credits && Array.isArray(card.recurring_credits)) {
     card.recurring_credits.forEach((rc: any, i: number) => {
+      if (rc.expires_at !== undefined && !isValidCreditExpiry(rc.expires_at)) {
+        issues.push({
+          card: cardName, severity: 'error', source: 'schema',
+          message: `expires_at must be a valid YYYY-MM-DD calendar date`,
+          field: `recurring_credits[${i}].expires_at`
+        });
+      }
       if (!rc.name) {
         issues.push({
           card: cardName, severity: 'error', source: 'schema',
