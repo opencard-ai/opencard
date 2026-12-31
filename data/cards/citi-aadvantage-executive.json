@@ -188,6 +188,15 @@
       "description": "Up to $100/calendar year in statement credits on inflight and eligible Admirals Club purchases.",
       "reset_type": "calendar_year",
       "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard"
+    },
+    {
+      "credit_key": "inkind-dining-credit",
+      "name": "inKind Dining Credit",
+      "amount": 100,
+      "frequency": "semi_annual",
+      "category": "dining",
+      "description": "Up to $100 January–June and $100 July–December ($200 annually) at inKind network restaurants. Add the eligible card to the inKind app and pay through the app.",
+      "reset_type": "calendar_half"
     }
   ],
   "last_verified": "2026-11-10",
