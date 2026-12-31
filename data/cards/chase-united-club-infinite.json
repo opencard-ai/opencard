@@ -137,8 +137,8 @@
       "amount": 200,
       "frequency": "annual",
       "category": "hotel",
-      "description": "Up to $200/year statement credit on prepaid bookings through Renowned Hotels and Resorts via Chase Travel.",
-      "reset_type": "calendar_year",
+      "description": "Up to $200 in automatic statement credits per account anniversary year for prepaid bookings made directly through Renowned Hotels and Resorts for United Cardmembers via Chase Travel.",
+      "reset_type": "anniversary",
       "source": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
     },
     {
@@ -147,8 +147,8 @@
       "amount": 100,
       "frequency": "annual",
       "category": "travel",
-      "description": "Up to $100/year ($50 per rental, up to 2 rentals) in United TravelBank cash for eligible Avis and Budget rentals booked through cars.united.com.",
-      "reset_type": "calendar_year",
+      "description": "Up to $100 in United TravelBank cash per account anniversary year: $50 on each of the first two eligible Avis or Budget rentals booked directly through MileagePlus Travel.",
+      "reset_type": "anniversary",
       "source": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
     },
     {
@@ -157,7 +157,7 @@
       "amount": 150,
       "frequency": "annual",
       "category": "ride",
-      "description": "Up to $150/year in rideshare credits, distributed monthly ($12 Jan-Nov, $18 Dec).",
+      "description": "Up to $12 per month January–November and $18 in December in statement credits on rideshare purchases, up to $150 per calendar year. Enrollment required; benefit starts the day after enrollment.",
       "reset_type": "calendar_year",
       "source": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite"
     },
