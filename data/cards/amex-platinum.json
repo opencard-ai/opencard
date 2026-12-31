@@ -203,10 +203,10 @@
     {
       "credit_key": "digital-entertainment-credit",
       "name": "Digital Entertainment Credit",
-      "amount": 20,
+      "amount": 25,
       "frequency": "monthly",
       "category": "entertainment",
-      "description": "$20/month ($240/yr) on eligible digital entertainment (Disney+, Hulu, ESPN+, NYT, WSJ, Peacock).",
+      "description": "Up to $25/month ($300/year) in statement credits on eligible purchases at Disney+, Disney+ bundles, ESPN streaming services, Hulu, The New York Times, Paramount+, Peacock, The Wall Street Journal, YouTube Premium, and YouTube TV. Enrollment required.",
       "reset_type": "monthly",
       "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
     },
