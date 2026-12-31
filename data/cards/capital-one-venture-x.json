@@ -99,7 +99,8 @@
       "category": "travel",
       "description": "$300/year on bookings through Capital One Travel.",
       "reset_type": "anniversary",
-      "source": "https://www.capitalone.com/credit-cards/venture-x/"
+      "source": "https://www.capitalone.com/credit-cards/venture-x/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "global-entry-tsa-precheck",
@@ -109,7 +110,8 @@
       "category": "travel",
       "description": "Up to $120 per account for a Global Entry or TSA PreCheck application fee; the four-year period begins when the reimbursement credit posts.",
       "reset_type": "every_4_years",
-      "source": "https://www.capitalone.com/help-center/credit-cards/tsa-precheck-global-entry-benefits/"
+      "source": "https://www.capitalone.com/help-center/credit-cards/tsa-precheck-global-entry-benefits/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "premier-collection-experience-credit",
@@ -118,7 +120,9 @@
       "frequency": "per_stay",
       "category": "hotel",
       "description": "$100 experience credit per Premier Collection stay booked through Capital One Travel.",
-      "reset_type": "anniversary"
+      "reset_type": "anniversary",
+      "source": "https://www.capitalone.com/credit-cards/venture-x/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "lifestyle-collection-experience-credit",
@@ -127,7 +131,9 @@
       "frequency": "per_stay",
       "category": "hotel",
       "description": "$50 experience credit per Lifestyle Collection stay booked through Capital One Travel.",
-      "reset_type": "anniversary"
+      "reset_type": "anniversary",
+      "source": "https://www.capitalone.com/credit-cards/venture-x/",
+      "last_verified": "2026-12-31"
     }
   ],
   "last_scraped": "2026-04-24T17:26:36.116494",
