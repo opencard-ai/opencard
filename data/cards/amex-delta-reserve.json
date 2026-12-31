@@ -190,8 +190,8 @@
       "amount": 120,
       "frequency": "every_4_years",
       "category": "travel",
-      "description": "Up to $120 statement credit every 4 years for Global Entry or TSA PreCheck application fee.",
-      "reset_type": "anniversary",
+      "description": "One statement credit every four years for the first application fee charged: $120 for Global Entry or up to $85 for a five-year TSA PreCheck membership through an official enrollment provider.",
+      "reset_type": "every_4_years",
       "source": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
     }
   ],

@@ -158,8 +158,8 @@
       "amount": 50,
       "frequency": "semi_annual",
       "category": "dining",
-      "description": "$50/half ($100/year) at US Resy restaurants or eligible Resy purchases.",
-      "reset_type": "calendar_year",
+      "description": "$50/half ($100/year) at US Resy restaurants or eligible Resy purchases. Enrollment required.",
+      "reset_type": "calendar_half",
       "source": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
     }
   ],

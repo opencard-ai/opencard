@@ -125,7 +125,7 @@
       "amount": 150,
       "frequency": "annual",
       "category": "ride",
-      "description": "$150/year on rideshare purchases.",
+      "description": "Up to $12 per month January–November and $18 in December in statement credits on rideshare purchases, up to $150 per calendar year. Enrollment required.",
       "reset_type": "calendar_year"
     },
     {
@@ -134,8 +134,8 @@
       "amount": 100,
       "frequency": "annual",
       "category": "travel",
-      "description": "$100/year United travel credit on Avis or Budget car rentals booked through cars.united.com.",
-      "reset_type": "calendar_year"
+      "description": "Up to $100 in United TravelBank cash per account anniversary year: $50 on each of the first two eligible Avis or Budget rentals booked directly through MileagePlus Travel.",
+      "reset_type": "anniversary"
     },
     {
       "credit_key": "instacart-credit",

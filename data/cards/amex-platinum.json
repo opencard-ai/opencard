@@ -173,10 +173,10 @@
     {
       "credit_key": "clear-plus-credit",
       "name": "CLEAR Plus Credit",
-      "amount": 209,
+      "amount": 219,
       "frequency": "annual",
       "category": "travel",
-      "description": "$209/yr on CLEAR Plus Membership (auto-renewal required).",
+      "description": "Up to $219 in statement credits per calendar year for an auto-renewing CLEAR+ membership, excluding applicable taxes and fees.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
     },
@@ -216,7 +216,7 @@
       "amount": 100,
       "frequency": "quarterly",
       "category": "dining",
-      "description": "$100/quarter ($400/yr) at US Resy restaurants and eligible Resy purchases.",
+      "description": "Up to $100 in statement credits each calendar quarter ($400 per year) on eligible Resy purchases, including eligible U.S. Resy restaurant purchases. Enrollment required.",
       "reset_type": "quarterly",
       "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
     },
@@ -226,7 +226,7 @@
       "amount": 75,
       "frequency": "quarterly",
       "category": "shopping",
-      "description": "$75/quarter ($300/yr) on lululemon.com or US lululemon stores.",
+      "description": "Up to $75 in statement credits each calendar quarter ($300 per year) for eligible purchases at U.S. lululemon retail stores excluding outlets and at lululemon.com. Enrollment required.",
       "reset_type": "quarterly",
       "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
     },
@@ -236,7 +236,7 @@
       "amount": 200,
       "frequency": "annual",
       "category": "shopping",
-      "description": "$200/yr on Oura Ring direct purchases (oura.com).",
+      "description": "Up to $200 in statement credits each calendar year for an Oura Ring purchased at ouraring.com. Enrollment required.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/card/platinum/"
     },
