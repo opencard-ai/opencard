@@ -161,6 +161,15 @@
       "description": "$100/year on hotels booked through Chase Travel portal.",
       "reset_type": "anniversary",
       "source": "https://www.chase.com/SapphirePreferred"
+    },
+    {
+      "credit_key": "global-entry-tsa-precheck-nexus",
+      "name": "Global Entry / TSA PreCheck / NEXUS Credit",
+      "amount": 120,
+      "frequency": "every_4_years",
+      "category": "travel",
+      "description": "One statement credit up to $120 every four years for the first Global Entry, TSA PreCheck, or NEXUS application fee charged to the card by you or an authorized user.",
+      "reset_type": "every_4_years"
     }
   ],
   "last_scraped": "2026-04-24T17:26:36.116494",

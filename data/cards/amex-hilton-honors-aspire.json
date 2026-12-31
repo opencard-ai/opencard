@@ -153,7 +153,7 @@
       "amount": 200,
       "frequency": "semi_annual",
       "category": "hotel",
-      "description": "$200/half ($400/year) on eligible Hilton Resort purchases (room + incidentals).",
+      "description": "Up to $200 semi-annually (January–June and July–December), $400 annually, on eligible purchases (room + incidentals) directly with participating Hilton Resorts. Excludes SLH and advance-purchase/non-refundable rates.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
     },

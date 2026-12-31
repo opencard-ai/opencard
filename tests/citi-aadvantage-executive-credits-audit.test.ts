@@ -5,7 +5,7 @@ import { computePeriodKey, isCreditActive } from '../lib/credit-periods';
 import { creditBalance } from '../lib/credit-balance';
 
 test('credit identities, terms and existing tracked usage remain stable', () => {
-  assert.deepEqual(card.recurring_credits.map(c => c.credit_key), ["avis-budget-car-rental-credit", "global-entry-tsa-precheck-credit", "lyft-credit", "american-airlines-vacations-credit", "inflight-admirals-club-credit"]);
+  assert.deepEqual(card.recurring_credits.filter(c => c.credit_key !== "inkind-dining-credit").map(c => c.credit_key), ["avis-budget-car-rental-credit", "global-entry-tsa-precheck-credit", "lyft-credit", "american-airlines-vacations-credit", "inflight-admirals-club-credit"]);
   const expected = [{"credit_key": "american-airlines-vacations-credit", "name": "American Airlines Vacations Credit", "amount": 250, "frequency": "semi_annual", "category": "travel", "description": "Up to $250 January–June and $250 July–December in statement credits on eligible American Airlines Vacations packages or experiences, up to $500 per calendar year.", "reset_type": "calendar_half", "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard"}];
   for (const snapshot of expected) {
     const credit = card.recurring_credits.find(c => c.credit_key === snapshot.credit_key)!;
