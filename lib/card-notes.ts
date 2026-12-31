@@ -54,7 +54,7 @@ const NOTES: Record<string, EditorNote> = {
   },
   "chase-sapphire-reserve": {
     reviewed: "2026-10-18",
-    note: "At $795, the Reserve's math leans on the $300 Chase Travel credit and the 8x rate on Chase Travel and The Edit. Most of the other credits — The Edit hotel credit, Exclusive Tables dining, StubHub — are semiannual or monthly and tied to specific merchants. Compare it with the Preferred, not with having no card: the $700 fee difference has to be covered by benefits you'd really use, such as Priority Pass and Sapphire Lounge access.",
+    note: "At $795, the Reserve's math leans on the $300 Chase Travel credit and the 8x rate on Chase Travel and The Edit. The Edit hotel credit is up to $250 per qualifying stay, for a total maximum of $500 each calendar year, while the other credits — Exclusive Tables dining, StubHub — are semiannual or monthly and tied to specific merchants. Compare it with the Preferred, not with having no card: the $700 fee difference has to be covered by benefits you'd really use, such as Priority Pass and Sapphire Lounge access.",
   },
   "capital-one-venture-x": {
     reviewed: "2026-10-18",

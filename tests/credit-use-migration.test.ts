@@ -7,6 +7,7 @@ const instances = [
   { instance_id: 'biz-copy', card_id: 'chase-sapphire-reserve-biz' },
   { instance_id: 'aa-copy', card_id: 'citi-aadvantage-executive' },
   { instance_id: 'reserve-copy', card_id: 'chase-sapphire-reserve' },
+  { instance_id: 'jpm-copy', card_id: 'jpmorgan-reserve' },
 ];
 const use = (used_amount: number, used_at = '2026-12-01T00:00:00Z') => ({ used_amount, used_at });
 
@@ -72,5 +73,33 @@ test('invalid legacy amounts cannot produce negative or NaN projected usage', ()
 test('toggle actions use zero POST for migrated Edit undo and DELETE for other credits', () => {
   assert.deepEqual(creditToggleAction('chase-sapphire-reserve', 'the-edit-hotel-credit', true, 500), { method: 'POST', usedAmount: 0 });
   assert.deepEqual(creditToggleAction('chase-sapphire-reserve', 'the-edit-hotel-credit', false, 500), { method: 'POST', usedAmount: 500 });
-  assert.deepEqual(creditToggleAction('jpmorgan-reserve', 'the-edit-hotel-credit', true, 250), { method: 'DELETE', usedAmount: 0 });
+  assert.deepEqual(creditToggleAction('jpmorgan-reserve', 'the-edit-hotel-credit', true, 500), { method: 'POST', usedAmount: 0 });
+  assert.deepEqual(creditToggleAction('jpmorgan-reserve', 'other-credit', true, 500), { method: 'DELETE', usedAmount: 0 });
+});
+
+
+test('J.P. Morgan Reserve projects both legacy halves independently, preserving history and annual overrides', () => {
+  const prefix = 'jpm-copy:the-edit-hotel-credit:';
+  const raw = new Map([[prefix + '2026-H1', use(250, '')], [prefix + '2026-H2', use(100)], [prefix + '2025-H2', use(250)]]);
+  const credit = [{ credit_key: 'the-edit-hotel-credit', amount: 500, frequency: 'annual' }];
+  const balance = () => creditBalance('jpm-copy', credit, normalizeCreditUses(raw, instances), () => '2026').remainingCents;
+  const projected = normalizeCreditUses(raw, instances);
+  assert.equal(projected.get(prefix + '2026')?.used_amount, 350);
+  assert.equal(projected.get(prefix + '2025')?.used_amount, 250);
+  assert.equal(balance(), 15000);
+  assert.deepEqual(normalizeCreditUses(projected, instances), projected);
+  assert.equal(raw.size, 3);
+  for (const [amount, remaining] of [[125, 37500], [0, 50000], [500, 0], [0, 50000]]) {
+    raw.set(prefix + '2026', use(amount));
+    assert.equal(balance(), remaining);
+  }
+  assert.equal(raw.get(prefix + '2026-H1')?.used_amount, 250);
+  assert.equal(raw.get(prefix + '2026-H2')?.used_amount, 100);
+});
+
+test('J.P. Morgan Reserve legacy halves cap at the annual limit per instance', () => {
+  const raw = new Map([['jpm-copy:the-edit-hotel-credit:2026-H1', use(300)], ['jpm-copy:the-edit-hotel-credit:2026-H2', use(300)], ['reserve-copy:the-edit-hotel-credit:2026-H1', use(100)]]);
+  const result = normalizeCreditUses(raw, instances);
+  assert.equal(result.get('jpm-copy:the-edit-hotel-credit:2026')?.used_amount, 500);
+  assert.equal(result.get('reserve-copy:the-edit-hotel-credit:2026')?.used_amount, 100);
 });
