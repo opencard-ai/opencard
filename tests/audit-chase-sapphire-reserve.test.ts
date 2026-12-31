@@ -4,7 +4,7 @@ import card from '../data/cards/chase-sapphire-reserve.json';
 import { computePeriodKey, isCreditActive } from '../lib/credit-periods';
 import { creditBalance } from '../lib/credit-balance';
 
-const fixtures = [{"key": "travel-credit-chase-travel", "frequency": "annual", "amount": 300, "expires": null}, {"key": "the-edit-hotel-credit", "frequency": "semi_annual", "amount": 250, "expires": null}, {"key": "stubhub-viagogo-credit", "frequency": "semi_annual", "amount": 150, "expires": "2027-12-31"}];
+const fixtures = [{"key": "travel-credit-chase-travel", "frequency": "annual", "amount": 300, "expires": null}, {"key": "the-edit-hotel-credit", "frequency": "annual", "amount": 500, "expires": null}, {"key": "stubhub-viagogo-credit", "frequency": "semi_annual", "amount": 150, "expires": "2027-12-31"}];
 test('changed credits retain keys and stored usage across their existing reset periods', () => {
   const now = new Date('2026-12-31T12:00:00Z');
   for (const f of fixtures) {

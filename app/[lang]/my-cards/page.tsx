@@ -1,5 +1,7 @@
 "use client";
 
+import { normalizeCreditUses } from "@/lib/credit-use-migration";
+
 import { useState, useEffect, useCallback, useRef } from "react";
 import { hiltonAnniversaryHint, hiltonCopy, openingMonthText } from "@/lib/hilton-anniversary";
 import { creditBalance } from "@/lib/credit-balance";
@@ -464,7 +466,7 @@ export default function MyCardsPage({
 
   // Load credit-use check-off state once email known.
   useEffect(() => {
-    if (!isSubscribed) return;
+    if (!isSubscribed || cardInstances.length === 0) return;
     myCardsFetch('/api/my-cards/credit-uses')
       .then(r => r.json())
       .then(d => {
@@ -476,11 +478,12 @@ export default function MyCardsPage({
             used_at: String(e.used_at || ""),
           });
         }
-        creditUsesRef.current = m;
-        setCreditUses(m);
+        const normalized = normalizeCreditUses(m, cardInstances);
+        creditUsesRef.current = normalized;
+        setCreditUses(normalized);
       })
       .catch(() => {});
-  }, [isSubscribed, myCardsFetch]);
+  }, [isSubscribed, myCardsFetch, cardInstances]);
 
   // Load FNA redemption log once email known.
   useEffect(() => {
@@ -521,6 +524,11 @@ export default function MyCardsPage({
     return computePeriodKey(frequency, new Date(), anchor);
   }, [openDates]);
 
+  const creditIsUsed = useCallback((uses: ReadonlyMap<string, { used_amount: number }>, fullKey: string, cardId: string, creditKey?: string) => {
+    const isEdit = creditKey === "the-edit-hotel-credit" && cardInstances.some(instance => instance.instance_id === cardId && instance.card_id === "chase-sapphire-reserve");
+    return isEdit ? (uses.get(fullKey)?.used_amount ?? 0) > 0 : uses.has(fullKey);
+  }, [cardInstances]);
+
   // Toggle a credit's used state for the current period. Optimistic.
   // Uses creditUsesRef instead of state-via-closure so rapid clicks each see
   // the latest map and don't clobber each other.
@@ -529,12 +537,14 @@ export default function MyCardsPage({
     const periodKey = periodKeyFor(cardId, credit.frequency);
     if (!periodKey) return;
     const fullKey = `${cardId}:${credit.credit_key}:${periodKey}`;
-    const wasUsed = creditUsesRef.current.has(fullKey);
+    const wasUsed = creditIsUsed(creditUsesRef.current, fullKey, cardId, credit.credit_key);
+    const isEdit = credit.credit_key === "the-edit-hotel-credit" && cardInstances.some(instance => instance.instance_id === cardId && instance.card_id === "chase-sapphire-reserve");
     const restoreEntry = creditUsesRef.current.get(fullKey);
 
     // Optimistic: update ref + state synchronously.
     const next = new Map(creditUsesRef.current);
-    if (wasUsed) next.delete(fullKey);
+    if (wasUsed && isEdit) next.set(fullKey, { used_amount: 0, used_at: new Date().toISOString() });
+    else if (wasUsed) next.delete(fullKey);
     else next.set(fullKey, { used_amount: credit.amount || 0, used_at: new Date().toISOString() });
     creditUsesRef.current = next;
     setCreditUses(next);
@@ -547,12 +557,10 @@ export default function MyCardsPage({
       setCreditUses(r);
     };
 
-    const body = wasUsed
-      ? { card_id: cardId, credit_key: credit.credit_key, period_key: periodKey }
-      : { card_id: cardId, credit_key: credit.credit_key, period_key: periodKey, used_amount: credit.amount || 0 };
+    const body = { card_id: cardId, credit_key: credit.credit_key, period_key: periodKey, used_amount: wasUsed ? 0 : credit.amount || 0 };
     try {
       const res = await myCardsFetch('/api/my-cards/credit-use', {
-        method: wasUsed ? 'DELETE' : 'POST',
+        method: wasUsed && !isEdit ? 'DELETE' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
@@ -567,7 +575,7 @@ export default function MyCardsPage({
       revert();
       toast.error(MESSAGES[lang].toastSyncFailed);
     }
-  }, [email, periodKeyFor, lang, myCardsFetch]);
+  }, [email, periodKeyFor, lang, myCardsFetch, creditIsUsed, cardInstances]);
 
   // Toggle an FNA redemption for the card's current anniversary year.
   const toggleFnaUse = useCallback(async (cardId: string) => {
@@ -984,7 +992,7 @@ export default function MyCardsPage({
                                 ? periodKeyFor(instanceId, credit.frequency)
                                 : null;
                               const fullKey = pk ? `${instanceId}:${credit.credit_key}:${pk}` : null;
-                              const isUsed = fullKey ? creditUses.has(fullKey) : false;
+                              const isUsed = fullKey ? creditIsUsed(creditUses, fullKey, instanceId, credit.credit_key) : false;
                               const canToggle = !!fullKey;
                               const fnaKey = credit.is_free_night ? `${instanceId}:${anniversaryYearFor(instanceId)}` : null;
                               const fnaRedeemed = fnaKey ? fnaUses.has(fnaKey) : false;
@@ -1062,7 +1070,7 @@ export default function MyCardsPage({
                                 ? periodKeyFor(instanceId, credit.frequency)
                                 : null;
                               const fullKey = pk ? `${instanceId}:${credit.credit_key}:${pk}` : null;
-                              const isUsed = fullKey ? creditUses.has(fullKey) : false;
+                              const isUsed = fullKey ? creditIsUsed(creditUses, fullKey, instanceId, credit.credit_key) : false;
                               const canToggle = !!fullKey;
                               const fnaKey = credit.is_free_night ? `${instanceId}:${anniversaryYearFor(instanceId)}` : null;
                               const fnaRedeemed = fnaKey ? fnaUses.has(fnaKey) : false;
