@@ -144,11 +144,11 @@
     },
     {
       "credit_key": "dining-credit-grubhub-cheesecake-factory-goldbelly-wine-com-five-guys",
-      "name": "Dining Credit (Grubhub / Cheesecake Factory / Goldbelly / Wine.com / Five Guys)",
+      "name": "Dining Credit",
       "amount": 10,
       "frequency": "monthly",
       "category": "dining",
-      "description": "Up to $10/month statement credit at Grubhub, The Cheesecake Factory, Goldbelly, Wine.com, and Five Guys (US locations). Enrollment required.",
+      "description": "Up to $10/month ($120/year) in statement credits at Grubhub (including Seamless), Buffalo Wild Wings, Five Guys, The Cheesecake Factory, and Wonder. Enrollment required.",
       "reset_type": "monthly",
       "source": "https://www.americanexpress.com/us/credit-cards/card/gold-card/"
     },
