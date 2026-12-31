@@ -1,13 +1,26 @@
 /** Read-time projection of legacy uses. Raw entries remain in storage. */
 export type CreditUse = { used_amount: number; used_at: string };
+const EDIT_CARD = "chase-sapphire-reserve";
+const EDIT_CREDIT = "the-edit-hotel-credit";
+
+export function isMigratedEditCredit(cardId: string, creditKey?: string): boolean {
+  return cardId === EDIT_CARD && creditKey === EDIT_CREDIT;
+}
+
+/** An explicit zero overrides projected legacy halves when undoing this credit. */
+export function creditToggleAction(cardId: string, creditKey: string, wasUsed: boolean, amount: number) {
+  const writeZero = wasUsed && isMigratedEditCredit(cardId, creditKey);
+  return { method: wasUsed && !writeZero ? "DELETE" as const : "POST" as const,
+    usedAmount: wasUsed ? 0 : amount };
+}
 export function normalizeCreditUses(
   uses: ReadonlyMap<string, CreditUse>,
   instances: ReadonlyArray<{ instance_id: string; card_id: string }>,
 ): Map<string, CreditUse> {
   const result = new Map(uses);
   for (const instance of instances) {
-    if (instance.card_id !== "chase-sapphire-reserve") continue;
-    const prefix = `${instance.instance_id}:the-edit-hotel-credit:`;
+    if (!isMigratedEditCredit(instance.card_id, EDIT_CREDIT)) continue;
+    const prefix = `${instance.instance_id}:${EDIT_CREDIT}:`;
     const years = new Map<string, CreditUse[]>();
     for (const [key, value] of uses) {
       if (!key.startsWith(prefix)) continue;

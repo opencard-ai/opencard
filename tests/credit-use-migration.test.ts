@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeCreditUses } from '../lib/credit-use-migration';
+import { normalizeCreditUses, creditToggleAction } from '../lib/credit-use-migration';
 import { creditBalance } from '../lib/credit-balance';
 
 const instances = [
@@ -49,4 +49,28 @@ test('Edit partial check-off can be undone, marked fully used, and undone again 
   raw.set(annual, use(0));
   assert.equal(balance(raw), 50000);
   assert.equal(raw.get('reserve-copy:the-edit-hotel-credit:2026-H1')?.used_amount, 250);
+});
+
+
+test('Reserve instances are projected independently and late instances are included', () => {
+  const two = [...instances, { instance_id: 'reserve-second', card_id: 'chase-sapphire-reserve' }];
+  const raw = new Map([['reserve-copy:the-edit-hotel-credit:2026-H1', use(100)], ['reserve-second:the-edit-hotel-credit:2026-H2', use(250)]]);
+  assert.equal(normalizeCreditUses(raw, []).has('reserve-copy:the-edit-hotel-credit:2026'), false);
+  const projected = normalizeCreditUses(raw, two);
+  assert.equal(projected.get('reserve-copy:the-edit-hotel-credit:2026')?.used_amount, 100);
+  assert.equal(projected.get('reserve-second:the-edit-hotel-credit:2026')?.used_amount, 250);
+  assert.deepEqual(normalizeCreditUses(projected, two), projected);
+});
+
+test('invalid legacy amounts cannot produce negative or NaN projected usage', () => {
+  const raw = new Map([['reserve-copy:the-edit-hotel-credit:2026-H1', use(-250)], ['reserve-copy:the-edit-hotel-credit:2026-H2', use(Number.NaN)], ['reserve-copy:the-edit-hotel-credit:2027-H1', use('invalid' as unknown as number)]]);
+  const output = normalizeCreditUses(raw, instances);
+  assert.equal(output.get('reserve-copy:the-edit-hotel-credit:2026')?.used_amount, 0);
+  assert.equal(output.get('reserve-copy:the-edit-hotel-credit:2027')?.used_amount, 0);
+});
+
+test('toggle actions use zero POST for migrated Edit undo and DELETE for other credits', () => {
+  assert.deepEqual(creditToggleAction('chase-sapphire-reserve', 'the-edit-hotel-credit', true, 500), { method: 'POST', usedAmount: 0 });
+  assert.deepEqual(creditToggleAction('chase-sapphire-reserve', 'the-edit-hotel-credit', false, 500), { method: 'POST', usedAmount: 500 });
+  assert.deepEqual(creditToggleAction('jpmorgan-reserve', 'the-edit-hotel-credit', true, 250), { method: 'DELETE', usedAmount: 0 });
 });
