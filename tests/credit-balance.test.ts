@@ -31,3 +31,20 @@ test('the screenshot subtraction is exact in cents', () => {
     new Map([['card:sum:2026', { used_amount: 795 }]]), () => '2026');
   assert.equal(result.remainingCents, 45695);
 });
+
+test('Morgan Stanley entertainment credit preserves usage and resets at the UTC month boundary', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const card = JSON.parse(await readFile('data/cards/amex-morgan-stanley-platinum.json', 'utf8'));
+  const adaptor = JSON.parse(await readFile('scripts/card-adaptor/cards/amex-morgan-stanley-platinum.json', 'utf8'));
+  const credit = card.recurring_credits.find((c: { credit_key: string }) => c.credit_key === 'digital-entertainment-credit');
+  const candidate = adaptor.candidate.recurring_credits.find((c: { credit_key: string }) => c.credit_key === 'digital-entertainment-credit');
+  assert.ok(credit);
+  assert.equal(credit.amount, 25);
+  assert.equal(credit.frequency, 'monthly');
+  assert.equal(credit.reset_type, 'monthly');
+  assert.deepEqual(candidate, credit);
+  const uses = new Map([['copy1:digital-entertainment-credit:2026-12', { used_amount: 20 }]]);
+  const balanceAt = (date: string) => creditBalance('copy1', [credit], uses, frequency => computePeriodKey(frequency, new Date(date)));
+  assert.deepEqual(balanceAt('2026-12-31T23:59:59Z'), { totalCents: 2500, remainingCents: 500 });
+  assert.deepEqual(balanceAt('2027-01-01T00:00:00Z'), { totalCents: 2500, remainingCents: 2500 });
+});
