@@ -13,10 +13,11 @@ export const holdKey = (h: HeldLike, kind: 'held' | 'expiry_review') => kind ===
   ? (h.fingerprint ?? changeFingerprint(h.card_id, h.field ?? 'card', h.value ?? null, 'public'))
   : changeFingerprint(h.card_id, `expiry_review:${h.field}`, h.reasons.join(','), 'public');
 
-export interface ReviewAck { card_id: string; kind: 'held' | 'expiry_review'; field: string | null; reasons: string[]; sources: Array<{ url: string; sha256?: string; failure?: string; rule_sha256: string }> }
+export interface ReviewAck { reviewed_at?: string; card_id: string; kind: 'held' | 'expiry_review'; field: string | null; reasons: string[]; sources: Array<{ url: string; sha256?: string; failure?: string; rule_sha256: string }> }
 /** Reviewed content or an explicit timeout condition and the complete rule identity must match. */
 export function ackMatches(h: HeldLike, kind: 'held' | 'expiry_review', candidate: Candidate | undefined, ack: ReviewAck): boolean {
   if (ack.card_id !== h.card_id || ack.kind !== kind || ack.field !== h.field || JSON.stringify(ack.reasons) !== JSON.stringify(h.reasons)) return false;
+  if (ack.sources.some(s => s.failure) && (!ack.reviewed_at || !Number.isFinite(Date.parse(ack.reviewed_at)) || Date.now() >= Date.parse(ack.reviewed_at) + 30 * 86400000)) return false;
   const fetches = candidate?.evidence?.confirmations || [];
   if (!fetches.length || fetches.some(f => !f.official_domain || !f.rule_sha256)) return false;
   const sources = [...new Set(fetches.map(f => {
@@ -29,15 +30,27 @@ export function ackMatches(h: HeldLike, kind: 'held' | 'expiry_review', candidat
 }
 
 /** Held / expiry-review items that were not already held with the same reasons before this run started. */
-export function newHolds(apply: ApplyLike | null, before: Ledger, candidates: Candidate[] = [], acks: ReviewAck[] = []): NewHold[] {
+export function holdObservations(apply: ApplyLike | null, candidates: Candidate[], acks: ReviewAck[] = []): Record<string, string> {
+  const observations: Record<string, string> = {};
+  for (const [kind, items] of [['held', apply?.held || []], ['expiry_review', apply?.expiry_review || []]] as const) {
+    for (const h of items) {
+      const fetches = candidates.find(c => c.card_id === h.card_id)?.evidence?.confirmations || [];
+      observations[holdKey(h, kind)] = JSON.stringify({ acknowledged: acks.some(a => ackMatches(h, kind, candidates.find(c => c.card_id === h.card_id), a)), reasons: h.reasons, sources: [...new Set(fetches.map(f => JSON.stringify({ url: f.url, ok: f.ok, error: /timeout/i.test(f.error || '') ? 'timeout' : f.error, hash: f.content_sha256, rule: f.rule_sha256, ambiguous: f.ambiguous_fields })))].sort() });
+    }
+  }
+  return observations;
+}
+
+export function newHolds(apply: ApplyLike | null, before: Ledger, candidates: Candidate[] = [], acks: ReviewAck[] = [], previousObservations: Record<string, string> = {}): NewHold[] {
   if (!apply) return [];
   const out: NewHold[] = [];
+  const observations = holdObservations(apply, candidates, acks);
   for (const [kind, items] of [['held', apply.held || []], ['expiry_review', apply.expiry_review || []]] as const) {
     for (const h of items) {
       const relevant = acks.filter(a => a.card_id === h.card_id && a.kind === kind && a.field === h.field);
       if (relevant.some(a => ackMatches(h, kind, candidates.find(c => c.card_id === h.card_id), a))) continue;
       // A previously acknowledged item must reopen on changed content, rule, or fetch failure.
-      if (relevant.length) { out.push({ card_id: h.card_id, field: h.field, value: h.value, reasons: h.reasons, kind }); continue; }
+      if (relevant.length && previousObservations[holdKey(h, kind)] !== observations[holdKey(h, kind)]) { out.push({ card_id: h.card_id, field: h.field, value: h.value, reasons: h.reasons, kind }); continue; }
       const prev = before.entries?.[holdKey(h, kind)];
       if (prev && prev.status === 'needs_verification' && JSON.stringify(prev.reasons ?? null) === JSON.stringify(h.reasons)) continue;
       out.push({ card_id: h.card_id, field: h.field, value: h.value, reasons: h.reasons, kind });

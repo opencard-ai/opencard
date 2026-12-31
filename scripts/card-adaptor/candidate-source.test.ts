@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { resolveCandidateSource } from './candidate-source';
@@ -15,3 +15,8 @@ try {
   assert.deepEqual((withOverride.candidate as Record<string, unknown>).welcome_offer, { bonus_points: 50000, last_verified: 'AUTO_DATE' });
   assert.throws(() => resolveCandidateSource({ ...config, candidate_from_card: ['annual_fee'] }));
 } finally { rmSync(dir, { recursive: true, force: true }); }
+
+for (const file of readdirSync('scripts/card-adaptor/cards').filter(f => f.endsWith('.json'))) {
+  const config = JSON.parse(readFileSync(join('scripts/card-adaptor/cards', file), 'utf8'));
+  assert.doesNotThrow(() => resolveCandidateSource(config), file);
+}

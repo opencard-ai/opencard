@@ -116,7 +116,7 @@ export function autoExpiringEntries(watched: WatchEntry[], cards: CardRecord[], 
     if (!unique.length) continue;
     have.add(item.card_id);
     out.push({ card_id: item.card_id, hold_only: true, hold_reason: 'auto_added_expiring_no_card_specific_extractor', auto_added: `expiry ${item.expiry} (${item.days_left} days)`,
-      sources: unique.map(url => ({ url, patterns: [] })) });
+      sources: unique.map(url => ({ url, render: /americanexpress\.com/.test(url), patterns: [] })) });
   }
   return out;
 }
@@ -196,8 +196,7 @@ async function politeGap(url: string, gapMs = 3000) {
   lastHit.set(host, Date.now());
 }
 
-// Only the seven held, JS-heavy cards and the requested Barclays terms use a browser.
-export const RENDER_CORE = new Set(['amex-marriott-bevy', 'amex-blue-cash-preferred', 'amex-delta-reserve', 'amex-delta-gold-biz', 'amex-delta-skymiles-platinum-biz', 'amex-delta-skymiles-reserve-biz', 'barclays-jetblue-premier']);
+export const shouldRender = (source: WatchSource) => source.render === true;
 
 async function fetchOnce(source: WatchSource, attempt: number, domains: string[], card?: CardRecord): Promise<Confirmation> {
   await politeGap(source.url);
@@ -206,7 +205,7 @@ async function fetchOnce(source: WatchSource, attempt: number, domains: string[]
   const official_domain = isOfficialUrl(source.url, domains);
   const rule_sha256 = sourceRuleHash(source);
   try {
-    const { status, text, finalUrl } = source.render ? await fetchRendered(source) : await fetchHttp(source.url);
+    const { status, text, finalUrl } = shouldRender(source) ? await fetchRendered(source) : await fetchHttp(source.url);
     const base = { url: source.url, fetch_id, checked_at, status, official_domain, final_url: finalUrl, rule_sha256 };
     if (status < 200 || status >= 400) return { ...base, ok: false, error: [401, 403, 429].includes(status) ? `blocked_http_${status}` : `http_${status}`, values: {} };
     if (!samePage(source.url, finalUrl)) return { ...base, ok: false, error: `redirected_to_other_page: ${stripQuery(finalUrl)}`, values: {} };
@@ -243,7 +242,7 @@ async function main() {
   const candidates: Candidate[] = [];
   for (const entry of entries) {
     const confirmations: Confirmation[] = [];
-    for (const source of entry.sources) for (const attempt of [1, 2]) confirmations.push(await fetchOnce({ ...source, render: Boolean(source.render && RENDER_CORE.has(entry.card_id)) }, attempt, domains, cardById.get(entry.card_id)));
+    for (const source of entry.sources) for (const attempt of [1, 2]) confirmations.push(await fetchOnce(source, attempt, domains, cardById.get(entry.card_id)));
     candidates.push(buildCandidate(entry, confirmations, runAt));
   }
   if (browserPromise) await (await browserPromise).close();

@@ -12,7 +12,8 @@
         "failure": "timeout",
         "rule_sha256": "464927fe41426206f5a7ac8df7dc9d47f196be0c16caa3baed5499c3813866a9"
       }
-    ]
+    ],
+    "reviewed_at": "2026-12-31T00:00:00Z"
   },
   {
     "card_id": "amex-delta-gold-biz",
@@ -25,7 +26,7 @@
     "sources": [
       {
         "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/",
-        "sha256": "1914b2484797247a61d6905997825dc47e08340daf8a86032936702b89987cfa",
+        "sha256": "38d2a85d8004f3cffa1db3df510bc39ab918acf38d4d927d129bf5b69c34b83d",
         "rule_sha256": "6c12df9cbb7791303029181328c132793868671c7afa1f331f4b91c74886cad3"
       },
       {
@@ -67,7 +68,7 @@
     "sources": [
       {
         "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/",
-        "sha256": "9e4f5db6e1bdcc4e0150ec791495509d07233b6b2f5bf65b6d486ad0b87b663a",
+        "sha256": "b92d2023f1588b8bdd87c4bd17d53709fe42e001259258d6615075b6dba00e32",
         "rule_sha256": "9fe928c466fe2e801c6b50a9b876e69cc2a79046849f15159408c1f04acd040b"
       },
       {
@@ -88,43 +89,13 @@
     "sources": [
       {
         "url": "https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-reserve/",
-        "sha256": "10841203e80e3e295553210af183a86a357f25a1a3291103450f32501dbac4ee",
+        "sha256": "1897e5078a8c4531f5940edb99173387d4935632be585b707ffa54e051eaf08e",
         "rule_sha256": "e28383cc3d108e0e8c532e5d2c83f45a3111805030817f2edaba60e9ca409018"
       },
       {
         "url": "https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-business-cards",
         "sha256": "eb528c730ac35fa6f7e3dd833d52d1b3acc547d802ab6900587add201a7e4701",
         "rule_sha256": "b4926ae905bd42e14b3b9e17638b6c3757b2ec881dcb7ef1d38f6b989348341c"
-      }
-    ]
-  },
-  {
-    "card_id": "amex-marriott-bevy",
-    "kind": "held",
-    "field": "welcome_offer.expiry",
-    "reasons": [
-      "source_conflicts"
-    ],
-    "sources": [
-      {
-        "url": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-bevy/",
-        "sha256": "868592a565352699ff7f91238144734dd450ae60aefa4ed653549de63fa80c53",
-        "rule_sha256": "1d45708139c3a346d2b54bcf472033f241e74e395c1200bf5d85d834e93dd64d"
-      }
-    ]
-  },
-  {
-    "card_id": "barclays-jetblue-premier",
-    "kind": "held",
-    "field": null,
-    "reasons": [
-      "not_marked_official"
-    ],
-    "sources": [
-      {
-        "url": "https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48905",
-        "sha256": "69a339b6f74a8a68433758f071c3d13f35931a4c2f6dd967bb1b32323a9a98f8",
-        "rule_sha256": "8a003d6c0b355a5a70fccfaf97209cbc9e9cc5744ea68e10ccf9927b6346704d"
       }
     ]
   }

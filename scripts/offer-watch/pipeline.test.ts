@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { assessCandidate, expiryReport, emptyLedger, normalizeDate, updateLedger, isClosedToNewApplicants, DEFAULT_OFFICIAL_DOMAINS, type Candidate, type Confirmation } from './gate';
 import { applyPlanToCard, confirmationsFor, planApply, sanityCheck, schemaCheck } from './apply-core';
-import { autoExpiringEntries, buildCandidate, currentBonusVisible, extractValues, fetchContentFailure, htmlToText, isErrorPage, renderPollFinished, reviewSignals, reviewedSignalText, stableContentHash, samePage, stripQuery, type WatchEntry } from './collect';
+import { autoExpiringEntries, buildCandidate, currentBonusVisible, extractValues, fetchContentFailure, htmlToText, isErrorPage, renderPollFinished, shouldRender, reviewSignals, reviewedSignalText, stableContentHash, samePage, stripQuery, type WatchEntry } from './collect';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { commitMessage, expectedLiveStrings, pageText, parseVercelState, publish, type PublishConfig, type PublishDeps } from './publish-core';
 import { buildDigest, laEndOfDay } from './digest-core';
-import { ackMatches, allFetchesFailed, buildDailySummary, holdKey, isMonday, newFetchFailures, newHolds } from './daily-core';
+import { ackMatches, allFetchesFailed, buildDailySummary, holdObservations, holdKey, isMonday, newFetchFailures, newHolds } from './daily-core';
 import { upsertLedger, heldHistoryEvent, appendHistory, readHistory } from './state';
 
 const runAt = Date.parse('2026-09-30T06:00:00Z');
@@ -632,7 +632,7 @@ const noForce = (calls: string[][]) => assert.ok(!calls.some(c => c.join(' ').in
   const candidate = { card_id: 'ack-card', fields: {}, evidence: { url: 'https://example.com', checked_at: '', official: true, audience: 'public', confirmations: [{ url: 'https://example.com', fetch_id: '1', checked_at: '', ok: true, official_domain: true, values: { annual_fee: 99 }, content_sha256: 'abc', rule_sha256: 'rule' }] } };
   assert.equal(ackMatches(hold, 'expiry_review', candidate, ack), true);
   const timeoutHold = { card_id: 'ack-card', field: null, reasons: ['not_marked_official'] };
-  const timeoutAck = { ...timeoutHold, kind: 'held' as const, sources: [{ url: 'https://example.com', failure: 'timeout', rule_sha256: 'rule' }] };
+  const timeoutAck = { ...timeoutHold, reviewed_at: new Date().toISOString(), kind: 'held' as const, sources: [{ url: 'https://example.com', failure: 'timeout', rule_sha256: 'rule' }] };
   const failed = { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], ok: false, error: 'Timeout 60000ms exceeded' }] } };
   assert.equal(ackMatches(timeoutHold, 'held', failed, timeoutAck), true);
   assert.equal(ackMatches(timeoutHold, 'held', candidate, timeoutAck), false);
@@ -642,4 +642,39 @@ const noForce = (calls: string[][]) => assert.ok(!calls.some(c => c.join(' ').in
   assert.equal(ackMatches({ ...hold, reasons: ['changed'] }, 'expiry_review', candidate, ack), false);
   assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], content_sha256: 'changed' }] } }, ack), false);
   assert.equal(ackMatches(hold, 'expiry_review', { ...candidate, evidence: { ...candidate.evidence, confirmations: [{ ...candidate.evidence.confirmations[0], ok: false }] } }, ack), false);
+}
+
+// A changed acknowledgement reopens once, then the ledger suppresses identical observations.
+{
+  const hold = { card_id: 'ack-integration', field: null, reasons: ['manual'], fingerprint: 'ack-key' };
+  const ack = { ...hold, kind: 'held' as const, sources: [{ url: 'https://example.com', sha256: 'old', rule_sha256: 'rule' }] };
+  const candidate: Candidate = { card_id: hold.card_id, fields: {}, evidence: { url: 'https://example.com', checked_at: '', official: true, audience: 'public', confirmations: [{ url: 'https://example.com', fetch_id: '1', checked_at: '', ok: true, official_domain: true, values: { annual_fee: 1 }, content_sha256: 'old', rule_sha256: 'rule' }] } };
+  const plan = { held: [hold] };
+  const ledger = upsertLedger(emptyLedger(), [{ key: 'ack-key', card_id: hold.card_id, field: null, value: null, status: 'needs_verification', reasons: hold.reasons }], 'now');
+  const oldState = holdObservations(plan, [candidate], [ack]);
+  assert.deepEqual(newHolds(plan, ledger, [candidate], [ack], oldState), []);
+  const changed = structuredClone(candidate); changed.evidence.confirmations![0].content_sha256 = 'new';
+  assert.equal(newHolds(plan, ledger, [changed], [ack], oldState).length, 1);
+  const changedState = holdObservations(plan, [changed], [ack]);
+  assert.deepEqual(newHolds(plan, ledger, [changed], [ack], changedState), []);
+  changed.evidence.confirmations![0].content_sha256 = 'newer';
+  assert.equal(newHolds(plan, ledger, [changed], [ack], changedState).length, 1);
+  const expired = { ...ack, reviewed_at: '2000-01-01T00:00:00Z', sources: [{ url: 'https://example.com', failure: 'timeout', rule_sha256: 'rule' }] };
+  assert.equal(ackMatches(hold, 'held', candidate, expired), false);
+  const failed = structuredClone(candidate); failed.evidence.confirmations![0].ok = false; failed.evidence.confirmations![0].error = 'timeout';
+  const active = { ...expired, reviewed_at: new Date().toISOString() };
+  const activeState = holdObservations(plan, [failed], [active]);
+  assert.deepEqual(newHolds(plan, ledger, [failed], [active], activeState), []);
+  assert.equal(newHolds(plan, ledger, [failed], [expired], activeState).length, 1);
+  assert.deepEqual(newHolds(plan, ledger, [failed], [expired], holdObservations(plan, [failed], [expired])), []);
+}
+// Existing and auto-added render flags are passed through, independent of card priority.
+{
+  const watch: WatchEntry[] = JSON.parse(readFileSync('scripts/offer-watch/watchlist.json', 'utf8')).cards;
+  for (const id of ['amex-platinum', 'amex-gold']) {
+    assert.ok(watch.find(e => e.card_id === id)?.sources.some(shouldRender), id);
+  }
+  const card = { card_id: 'auto-render', status: 'active', welcome_offer: { bonus_points: 50000, expires: '2026-10-05', is_elevated: true }, sources: [{ url: 'https://www.americanexpress.com/example' }] };
+  assert.equal(shouldRender(autoExpiringEntries([], [card], today, DEFAULT_OFFICIAL_DOMAINS)[0].sources[0]), true);
+  assert.equal(shouldRender({ url: 'https://example.com', patterns: [] }), false);
 }
