@@ -225,7 +225,7 @@ export function applyPlanToCard(card: CardRecord, plan: CardPlan, today: string)
   const notes = Array.isArray(offer.notes) ? offer.notes : offer.notes ? [String(offer.notes)] : [];
   notes.push(`${today} offer-watch auto-apply (two independent official fetches): ${summary}. Sources: ${plan.sources.join(', ')}.`, ...plan.notes);
   offer.notes = notes;
-  offer.last_verified = today;
+  if (plan.changes.some(c => c.field.startsWith('welcome_offer.'))) offer.last_verified = today;
   next.sources = Array.isArray(next.sources) ? next.sources : [];
   for (const url of [...plan.sources].reverse()) if (!next.sources.some((s: any) => s?.url === url)) next.sources.unshift({ url, notes: `Official page confirmed by offer-watch on ${today}.` });
   next.last_updated = `${today}T12:00:00.000Z`;

@@ -11,6 +11,7 @@ import fs from 'fs';
 import path from 'path';
 import { isValidAffiliateUrl } from '../lib/affiliate';
 import { isValidCreditExpiry } from '../lib/credit-periods';
+import { validHttpUrl } from './audit/credit-audit';
 
 // ============ CONSTANTS ============
 
@@ -89,7 +90,7 @@ function expiredDateFields(offer: any, today = todayUtcDay()): string[] {
 
 // ============ SCHEMA VALIDATION ============
 
-function validateSchema(card: any, fileName: string): ValidationIssue[] {
+export function validateSchema(card: any, fileName: string): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
   const cardName = card.name || card.card_id || fileName;
 
@@ -152,6 +153,12 @@ function validateSchema(card: any, fileName: string): ValidationIssue[] {
   // recurring_credits validation
   if (card.recurring_credits && Array.isArray(card.recurring_credits)) {
     card.recurring_credits.forEach((rc: any, i: number) => {
+      if (rc.last_verified !== undefined && !isValidCreditExpiry(rc.last_verified)) {
+        issues.push({ card: cardName, severity: 'error', source: 'schema', message: 'last_verified must be a valid YYYY-MM-DD calendar date', field: `recurring_credits[${i}].last_verified` });
+      }
+      if (rc.source !== undefined && !validHttpUrl(rc.source)) {
+        issues.push({ card: cardName, severity: card.card_id === 'amex-green' && rc.source === 'Amex官网' ? 'warning' : 'error', source: 'schema', message: 'source must be an HTTP(S) URL without credentials', field: `recurring_credits[${i}].source` });
+      }
       if (rc.expires_at !== undefined && !isValidCreditExpiry(rc.expires_at)) {
         issues.push({
           card: cardName, severity: 'error', source: 'schema',
@@ -640,4 +647,4 @@ function main() {
   process.exit(errors.length > 0 ? 1 : 0);
 }
 
-main();
+if (process.argv[1]?.endsWith('/validate-all.ts')) main();
