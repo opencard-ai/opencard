@@ -160,7 +160,7 @@
       "amount": 20,
       "frequency": "monthly",
       "category": "dining",
-      "description": "$20/month ($240/year) at US Resy restaurants or eligible Resy purchases.",
+      "description": "Up to $20/month ($240 per calendar year) on eligible purchases at U.S. Resy restaurants, Resy Pay, and Tock. Enrollment required.",
       "reset_type": "monthly",
       "source": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
     },
@@ -170,7 +170,7 @@
       "amount": 10,
       "frequency": "monthly",
       "category": "ride",
-      "description": "$10/month ($120/year) on US rideshare with select providers (Uber, Lyft, Curb, Revel, Alto).",
+      "description": "Up to $10/month ($120/year) on U.S. rideshare with Uber, Lyft, Curb, and Alto. Enrollment required.",
       "reset_type": "monthly",
       "source": "https://global.americanexpress.com/card-benefits/detail/rideshare-statement-credit/delta-reserve"
     },
@@ -180,7 +180,7 @@
       "amount": 200,
       "frequency": "annual",
       "category": "hotel",
-      "description": "Up to $200/year on prepaid hotels via Delta Stays on delta.com.",
+      "description": "Up to $200 per calendar year on a new Delta Stays prepaid hotel or vacation rental booking at delta.com/stays.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"
     },
