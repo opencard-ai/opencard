@@ -137,11 +137,11 @@
   "recurring_credits": [
     {
       "credit_key": "travel-credit-chase-travel",
-      "name": "Travel Credit (Chase Travel)",
+      "name": "Travel Credit",
       "amount": 300,
       "frequency": "annual",
       "category": "travel",
-      "description": "$300 annual travel credit for purchases through Chase Travel.",
+      "description": "Up to $300 in automatic statement credits for eligible travel-category purchases each account anniversary year; eligible purchases are not limited to Chase Travel.",
       "reset_type": "anniversary",
       "source": "https://account.chase.com/sapphire/reserve/benefits"
     },
@@ -151,7 +151,7 @@
       "amount": 250,
       "frequency": "semi_annual",
       "category": "hotel",
-      "description": "Up to $250 per half (2 × $250 = $500/year) on prepaid hotels via The Edit by Chase Travel.",
+      "description": "Up to $500 per calendar year in automatic statement credits on prepaid The Edit by Chase Travel bookings, with up to $250 per transaction and a two-night minimum.",
       "reset_type": "calendar_year",
       "source": "https://account.chase.com/sapphire/reserve/benefits"
     },
@@ -171,10 +171,11 @@
       "amount": 150,
       "frequency": "semi_annual",
       "category": "entertainment",
-      "description": "Up to $150 in statement credits twice per year ($150 H1 / $150 H2) on StubHub or viagogo event ticket purchases.",
+      "description": "Up to $150 in statement credits January–June and $150 July–December for eligible StubHub or viagogo purchases through December 31, 2027. One-time activation required.",
       "reset_type": "calendar_half",
-      "source": "https://account.chase.com/sapphire/reserve/benefits"
-    },
+      "source": "https://account.chase.com/sapphire/reserve/benefits",
+        "expires_at": "2027-12-31"
+      },
     {
       "credit_key": "doordash-credit",
       "name": "DoorDash Promos",
