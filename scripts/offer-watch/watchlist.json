@@ -697,10 +697,10 @@
       "sources": [
         {
           "url": "https://www.bilt.com/card",
-          "render": false,
+          "render": true,
           "patterns": [
             {
-              "regex": "Bilt Palladium Card\\s*Our most rewarding premium card\\s*\\$([\\d,]+) annual fee\\W{0,4}Sign-up bonus\\s*(?:\\d )?([\\d,]+) points(?: and Gold Status)?\\s*After you spend \\$([\\d,]+) on purchases \\(excluding rent or mortgage\\) in your first (\\d+) days",
+              "regex": "Bilt Palladium Card\\s*Our most rewarding premium card\\s*\\$([\\d,]+) annual fee\\W{0,4}(?:Sign-up|Welcome) bonus\\s*(?:\\d )?(?:\\$[\\d,]+ of Bilt Cash Spend Bilt Cash where you want: hotels, Lyft rides, Walgreens purchases, and more\\. Learn more )?([\\d,]+) points(?: and Gold Status)?\\s*After you spend \\$([\\d,]+) on purchases \\(excluding rent or mortgage\\) in your first (\\d+) days",
               "groups": {
                 "annual_fee": 1,
                 "welcome_offer.bonus_points": 2,
@@ -966,7 +966,7 @@
       "sources": [
         {
           "url": "https://www.capitalone.com/credit-cards/venture/",
-          "render": false,
+          "render": true,
           "patterns": [
             {
               "regex": "eligible Venture primary account holders earn ([\\d,]+) bonus miles after spending \\$([\\d,]+) on purchases within the first (\\d+) months from account opening",
@@ -1238,6 +1238,14 @@
               }
             },
             {
+              "regex": "Welcome Offer\\s*(?:Limited Time Offer\\s*)?(?:AS HIGH AS|Earn) ([\\d,]+) Marriott Bonvoy®? Bonus Points\\s*after you use your new Card to make \\$([\\d,]+) in purchases within the first (\\d+) months",
+              "groups": {
+                "welcome_offer.bonus_points": 1,
+                "welcome_offer.spending_requirement": 2,
+                "welcome_offer.time_period_months": 3
+              }
+            },
+            {
               "regex": "Marriott Bonvoy Business®? Card\\s*Annual Fee: \\$([\\d,]+)",
               "groups": {
                 "annual_fee": 1
@@ -1324,10 +1332,23 @@
                 "welcome_offer.spending_requirement": 2,
                 "welcome_offer.time_period_months": 3
               }
+            },
+            {
+              "regex": "Limited Time Offer: Earn up to [\\d,]+ bonus miles and a \\$[\\d,]+ Capital One Business Travel Credit\\. Spend \\$([\\d,]+) in the first (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\d+) months and earn ([\\d,]+) miles\\. Spend \\$[\\d,]+ in the first (?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\\d+) months and earn an additional [\\d,]+ bonus miles",
+              "groups": {
+                "welcome_offer.spending_requirement": 1,
+                "welcome_offer.time_period_months": 2,
+                "welcome_offer.bonus_points": 3
+              },
+              "transforms": {
+                "welcome_offer.time_period_months": "month_words"
+              }
             }
           ]
         }
-      ]
+      ],
+      "hold_only": true,
+      "hold_reason": "tiered_offer_requires_manual_review"
     },
     {
       "card_id": "chase-united-explorer",
