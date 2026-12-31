@@ -5,7 +5,7 @@ import { computePeriodKey, isCreditActive, isCheckoffable } from '../lib/credit-
 
 test('browser-verified credit terms and existing tracking identities', () => {
   const existing = [["united-travelbank-cash", "annual"], ["renowned-hotels-resorts-credit", "annual"], ["avis-budget-travelbank-credit", "annual"], ["jsx-credit", "annual"], ["rideshare-credit", "annual"], ["instacart-credit", "monthly"], ["doordash-non-restaurant-credit", "quarterly"], ["global-entry-tsa-precheck-nexus", "every_4_years"]];
-  const expected = [{"credit_key": "instacart-credit", "name": "Instacart Credit", "amount": 15, "frequency": "monthly", "category": "groceries", "description": "One $10 and one $5 Instacart credit monthly, up to $180 per calendar year. Activation required. Benefits end December 31, 2027.", "reset_type": "monthly", "expires_at": "2027-12-31"}];
+  const expected = [{"credit_key": "instacart-credit", "name": "Instacart Credit", "amount": 15, "frequency": "monthly", "category": "groceries", "description": "One $10 and one $5 Instacart credit monthly, up to $180 per calendar year. Activation required. Benefits end December 31, 2027.", "reset_type": "monthly", "expires_at": "2027-12-31", "source": "https://creditcards.chase.com/travel-credit-cards/united/united-quest", "last_verified": "2026-12-31"}];
   for (const [key, frequency] of existing) {
     const credit = card.recurring_credits.find(c => c.credit_key === key)!;
     assert.ok(credit, key);

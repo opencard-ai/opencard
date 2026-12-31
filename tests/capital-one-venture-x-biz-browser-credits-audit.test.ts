@@ -5,7 +5,7 @@ import { computePeriodKey, isCreditActive, isCheckoffable } from '../lib/credit-
 
 test('browser-verified credit terms and existing tracking identities', () => {
   const existing = [["annual-travel-credit", "annual"], ["global-entry-tsa-precheck", "every_4_years"]];
-  const expected = [{"credit_key": "annual-travel-credit", "name": "Annual Travel Credit", "amount": 300, "frequency": "annual", "category": "travel", "description": "$300 per account anniversary year for bookings through Capital One Business Travel.", "reset_type": "anniversary"}];
+  const expected = [{"credit_key": "annual-travel-credit", "name": "Annual Travel Credit", "amount": 300, "frequency": "annual", "category": "travel", "description": "$300 per account anniversary year for bookings through Capital One Business Travel.", "reset_type": "anniversary", "source": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/", "last_verified": "2026-12-31"}];
   for (const [key, frequency] of existing) {
     const credit = card.recurring_credits.find(c => c.credit_key === key)!;
     assert.ok(credit, key);

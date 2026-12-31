@@ -5,7 +5,7 @@ import { computePeriodKey, isCreditActive, isCheckoffable } from '../lib/credit-
 
 test('browser-verified credit terms and existing tracking identities', () => {
   const existing = [["chase-travel-hotel-credit", "annual"]];
-  const expected = [{"credit_key": "global-entry-tsa-precheck-nexus", "name": "Global Entry / TSA PreCheck / NEXUS Credit", "amount": 120, "frequency": "every_4_years", "category": "travel", "description": "One statement credit up to $120 every four years for the first Global Entry, TSA PreCheck, or NEXUS application fee charged to the card by you or an authorized user.", "reset_type": "every_4_years"}];
+  const expected = [{"credit_key": "global-entry-tsa-precheck-nexus", "name": "Global Entry / TSA PreCheck / NEXUS Credit", "amount": 120, "frequency": "every_4_years", "category": "travel", "description": "One statement credit up to $120 every four years for the first Global Entry, TSA PreCheck, or NEXUS application fee charged to the card by you or an authorized user.", "reset_type": "every_4_years", "source": "https://www.chase.com/SapphirePreferred", "last_verified": "2026-12-31"}];
   for (const [key, frequency] of existing) {
     const credit = card.recurring_credits.find(c => c.credit_key === key)!;
     assert.ok(credit, key);

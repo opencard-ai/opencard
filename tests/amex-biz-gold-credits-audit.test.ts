@@ -6,7 +6,7 @@ import { creditBalance } from '../lib/credit-balance';
 
 test('credit identities, terms and existing tracked usage remain stable', () => {
   assert.deepEqual(card.recurring_credits.map(c => c.credit_key), ["flexible-business-credit-fedex-grubhub-office-supply", "walmart-credit", "squarespace-credit", "chatgpt-business-credit"]);
-  const expected = [{"credit_key": "chatgpt-business-credit", "name": "ChatGPT Business Credit", "amount": 300, "frequency": "annual", "category": "digital", "description": "Up to $300 in statement credits per calendar year on U.S. purchases of two or more ChatGPT Business seats made in a single transaction on the Card. Enrollment required. Subject to auto-renewal.", "reset_type": "calendar_year", "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"}];
+  const expected = [{"credit_key": "chatgpt-business-credit", "name": "ChatGPT Business Credit", "amount": 300, "frequency": "annual", "category": "digital", "description": "Up to $300 in statement credits per calendar year on U.S. purchases of two or more ChatGPT Business seats made in a single transaction on the Card. Enrollment required. Subject to auto-renewal.", "reset_type": "calendar_year", "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/", "last_verified": "2026-12-31"}];
   for (const snapshot of expected) {
     const credit = card.recurring_credits.find(c => c.credit_key === snapshot.credit_key)!;
     assert.ok(credit);

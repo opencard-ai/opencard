@@ -16,7 +16,7 @@ import * as cronAuth from '../lib/cron-auth';
 
 test('credit identities, terms and existing tracked usage remain stable', () => {
   assert.deepEqual(card.recurring_credits.map(c => c.credit_key), ["hilton-resort-credit", "flight-credit", "clear-plus-credit", "hilton-annual-free-night-reward"]);
-  const expected = [{"credit_key": "clear-plus-credit", "name": "CLEAR Plus Credit", "amount": 219, "frequency": "annual", "category": "travel", "description": "Up to $219 in statement credits per calendar year for an auto-renewing CLEAR+ membership, excluding applicable taxes and fees.", "reset_type": "calendar_year", "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"}];
+  const expected = [{"credit_key": "clear-plus-credit", "name": "CLEAR Plus Credit", "amount": 219, "frequency": "annual", "category": "travel", "description": "Up to $219 in statement credits per calendar year for an auto-renewing CLEAR+ membership, excluding applicable taxes and fees.", "reset_type": "calendar_year", "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/", "last_verified": "2026-12-31"}];
   for (const snapshot of expected) {
     const credit = card.recurring_credits.find(c => c.credit_key === snapshot.credit_key)!;
     assert.ok(credit);

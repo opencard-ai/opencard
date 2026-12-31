@@ -6,7 +6,7 @@ import { creditBalance } from '../lib/credit-balance';
 
 test('credit identities, terms and existing tracked usage remain stable', () => {
   assert.deepEqual(card.recurring_credits.map(c => c.credit_key), ["resy-credit", "rideshare-credit", "delta-stays-credit", "global-entry-tsa-precheck"]);
-  const expected = [{"credit_key": "global-entry-tsa-precheck", "name": "Global Entry / TSA PreCheck", "amount": 120, "frequency": "every_4_years", "category": "travel", "description": "One statement credit every four years for the first application fee charged: $120 for Global Entry or up to $85 for a five-year TSA PreCheck membership through an official enrollment provider.", "reset_type": "every_4_years", "source": "https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/"}];
+  const expected = [{"credit_key": "global-entry-tsa-precheck", "name": "Global Entry / TSA PreCheck", "amount": 120, "frequency": "every_4_years", "category": "travel", "description": "One statement credit every four years for the first application fee charged: $120 for Global Entry or up to $85 for a five-year TSA PreCheck membership through an official enrollment provider.", "reset_type": "every_4_years", "source": "https://www.americanexpress.com/expeditedtravel", "last_verified": "2026-12-31"}];
   for (const snapshot of expected) {
     const credit = card.recurring_credits.find(c => c.credit_key === snapshot.credit_key)!;
     assert.ok(credit);

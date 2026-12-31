@@ -5,7 +5,7 @@ import { computePeriodKey, isCreditActive, isCheckoffable } from '../lib/credit-
 
 test('browser-verified credit terms and existing tracking identities', () => {
   const existing = [["global-entry-tsa-precheck-application-credit", "every_4_years"], ["capital-one-travel-hotel-experience-credit", "per_stay"]];
-  const expected = [{"credit_key": "capital-one-travel-hotel-experience-credit", "name": "Capital One Travel Hotel Experience Credit", "amount": 50, "frequency": "per_stay", "category": "hotel", "description": "$50 experience credit per Lifestyle Collection stay booked through Capital One Travel, to use toward things like dining, spa treatments or other activities unique to each stay.", "reset_type": "anniversary", "source": "https://www.capitalone.com/credit-cards/venture/"}];
+  const expected = [{"credit_key": "capital-one-travel-hotel-experience-credit", "name": "Capital One Travel Hotel Experience Credit", "amount": 50, "frequency": "per_stay", "category": "hotel", "description": "$50 experience credit per Lifestyle Collection stay booked through Capital One Travel, to use toward things like dining, spa treatments or other activities unique to each stay.", "reset_type": "anniversary", "source": "https://www.capitalone.com/credit-cards/venture/", "last_verified": "2026-12-31"}];
   for (const [key, frequency] of existing) {
     const credit = card.recurring_credits.find(c => c.credit_key === key)!;
     assert.ok(credit, key);

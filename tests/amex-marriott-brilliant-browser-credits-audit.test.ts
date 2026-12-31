@@ -5,7 +5,7 @@ import { computePeriodKey, isCreditActive, isCheckoffable } from '../lib/credit-
 
 test('browser-verified credit terms and existing tracking identities', () => {
   const existing = [["dining-credit", "monthly"], ["free-night-award-marriott-85k", "annual"], ["global-entry-tsa-precheck", "every_4_years"]];
-  const expected = [{"credit_key": "free-night-award-marriott-85k", "name": "Free Night Award (Marriott 85k)", "amount": 0, "frequency": "annual", "category": "hotel", "description": "One Free Night Award each year after card renewal, redeemable for one night at Marriott Bonvoy properties up to 85,000 points. Add up to 25,000 points for a higher-value redemption. Award expires one year after issuance.", "reset_type": "cardmember_year", "is_free_night": true, "source": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"}];
+  const expected = [{"credit_key": "free-night-award-marriott-85k", "name": "Free Night Award (Marriott 85k)", "amount": 0, "frequency": "annual", "category": "hotel", "description": "One Free Night Award each year after card renewal, redeemable for one night at Marriott Bonvoy properties up to 85,000 points. Add up to 25,000 points for a higher-value redemption. Award expires one year after issuance.", "reset_type": "cardmember_year", "is_free_night": true, "source": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-brilliant-card/25330-10-0#offer-terms", "last_verified": "2026-12-31"}];
   for (const [key, frequency] of existing) {
     const credit = card.recurring_credits.find(c => c.credit_key === key)!;
     assert.ok(credit, key);
