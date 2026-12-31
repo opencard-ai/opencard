@@ -4,7 +4,7 @@ import card from '../data/cards/chase-sapphire-reserve-biz.json';
 import { computePeriodKey, isCreditActive } from '../lib/credit-periods';
 import { creditBalance } from '../lib/credit-balance';
 
-const fixtures = [{"key": "the-edit-credit", "frequency": "annual", "amount": 500, "expires": null}, {"key": "lyft-credits", "frequency": "annual", "amount": 120, "expires": "2027-09-30"}, {"key": "google-workspace-credit", "frequency": "annual", "amount": 200, "expires": "2029-12-31"}, {"key": "doordash-promos", "frequency": "monthly", "amount": 25, "expires": "2027-12-31"}, {"key": "ziprecruiter-credit", "frequency": "semi_annual", "amount": 200, "expires": "2027-12-31"}, {"key": "gift-card-credit", "frequency": "semi_annual", "amount": 50, "expires": "2028-10-31"}];
+const fixtures = [{"key": "the-edit-credit", "frequency": "annual", "amount": 500, "expires": null}, {"key": "lyft-credits", "frequency": "monthly", "amount": 10, "expires": "2027-09-30"}, {"key": "google-workspace-credit", "frequency": "annual", "amount": 200, "expires": "2029-12-31"}, {"key": "doordash-promos", "frequency": "monthly", "amount": 25, "expires": "2027-12-31"}, {"key": "ziprecruiter-credit", "frequency": "semi_annual", "amount": 200, "expires": "2027-12-31"}, {"key": "gift-card-credit", "frequency": "semi_annual", "amount": 50, "expires": "2028-10-31"}];
 test('changed credits retain keys and stored usage across their existing reset periods', () => {
   const now = new Date('2026-12-31T12:00:00Z');
   for (const f of fixtures) {

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { normalizeCreditUses, isMigratedEditCredit, creditToggleAction } from "@/lib/credit-use-migration";
 import { hiltonAnniversaryHint, hiltonCopy, openingMonthText } from "@/lib/hilton-anniversary";
 import { creditBalance } from "@/lib/credit-balance";
 import { trackBenefitUsed } from "@/lib/analytics";
@@ -360,6 +361,7 @@ export default function MyCardsPage({
     const response = await fetch(input, init);
     if (response.status === 401) {
       setIsSubscribed(false);
+      setCreditUsesLoaded(false);
       localStorage.removeItem(SUBSCRIBED_EMAIL_KEY);
       setSubscribeError("Verify your email to access your saved cards.");
     }
@@ -369,12 +371,11 @@ export default function MyCardsPage({
 
   const [loaded, setLoaded] = useState(false);
   const [openDates, setOpenDates] = useState<Record<string, {month: number, year: number}>>({});
-  // Map<"card_id:credit_key:period_key", { used_amount, used_at }> — server state for U5 check-off.
-  const [creditUses, setCreditUses] = useState<Map<string, { used_amount: number; used_at: string }>>(new Map());
-  // Mirror creditUses in a ref so rapid sequential clicks read the up-to-date map
-  // before React commits and re-renders. Without this, multiple clicks within one
-  // frame all see the stale closure value and only the last toggle "sticks".
-  const creditUsesRef = useRef(creditUses);
+  // Keep raw records so projections can be recomputed when card instances arrive.
+  const [rawCreditUses, setRawCreditUses] = useState<Map<string, { used_amount: number; used_at: string }>>(new Map());
+  const rawCreditUsesRef = useRef(rawCreditUses);
+  const [creditUsesLoaded, setCreditUsesLoaded] = useState(false);
+  const creditUses = useMemo(() => normalizeCreditUses(rawCreditUses, cardInstances), [rawCreditUses, cardInstances]);
   // Map<"card_id:anniversary_year", { used_at, redeemed_value? }> — FNA redemption log.
   const [fnaUses, setFnaUses] = useState<Map<string, { used_at: string; redeemed_value?: number }>>(new Map());
   const fnaUsesRef = useRef(fnaUses);
@@ -462,13 +463,14 @@ export default function MyCardsPage({
       .then(d => { if (d.open_dates) setOpenDates(d.open_dates); });
   }, [isSubscribed, myCardsFetch]);
 
-  // Load credit-use check-off state once email known.
+  // Load once per subscription; do not allow writes before this snapshot arrives.
   useEffect(() => {
     if (!isSubscribed) return;
+    let cancelled = false;
     myCardsFetch('/api/my-cards/credit-uses')
-      .then(r => r.json())
+      .then(r => { if (!r.ok) throw new Error('Failed to load credit uses'); return r.json(); })
       .then(d => {
-        if (!Array.isArray(d.entries)) return;
+        if (cancelled || !Array.isArray(d.entries)) return;
         const m = new Map<string, { used_amount: number; used_at: string }>();
         for (const e of d.entries) {
           m.set(`${e.card_id}:${e.credit_key}:${e.period_key}`, {
@@ -476,10 +478,12 @@ export default function MyCardsPage({
             used_at: String(e.used_at || ""),
           });
         }
-        creditUsesRef.current = m;
-        setCreditUses(m);
+        rawCreditUsesRef.current = m;
+        setRawCreditUses(m);
+        setCreditUsesLoaded(true);
       })
       .catch(() => {});
+    return () => { cancelled = true; };
   }, [isSubscribed, myCardsFetch]);
 
   // Load FNA redemption log once email known.
@@ -521,38 +525,41 @@ export default function MyCardsPage({
     return computePeriodKey(frequency, new Date(), anchor);
   }, [openDates]);
 
-  // Toggle a credit's used state for the current period. Optimistic.
-  // Uses creditUsesRef instead of state-via-closure so rapid clicks each see
-  // the latest map and don't clobber each other.
+  const creditIsUsed = useCallback((uses: ReadonlyMap<string, { used_amount: number }>, fullKey: string, cardId: string, creditKey?: string) => {
+    const isEdit = cardInstances.some(instance => instance.instance_id === cardId && isMigratedEditCredit(instance.card_id, creditKey));
+    return isEdit ? (uses.get(fullKey)?.used_amount ?? 0) > 0 : uses.has(fullKey);
+  }, [cardInstances]);
+
+  // Toggle against raw records; normalize the current ref for rapid sequential clicks.
   const toggleCreditUse = useCallback(async (cardId: string, credit: RecurringCredit) => {
-    if (!email || !credit.credit_key) return;
+    if (!email || !credit.credit_key || !creditUsesLoaded) return;
     const periodKey = periodKeyFor(cardId, credit.frequency);
     if (!periodKey) return;
     const fullKey = `${cardId}:${credit.credit_key}:${periodKey}`;
-    const wasUsed = creditUsesRef.current.has(fullKey);
-    const restoreEntry = creditUsesRef.current.get(fullKey);
-
-    // Optimistic: update ref + state synchronously.
-    const next = new Map(creditUsesRef.current);
-    if (wasUsed) next.delete(fullKey);
-    else next.set(fullKey, { used_amount: credit.amount || 0, used_at: new Date().toISOString() });
-    creditUsesRef.current = next;
-    setCreditUses(next);
+    const productId = cardInstances.find(instance => instance.instance_id === cardId)?.card_id;
+    if (!productId) return;
+    const current = rawCreditUsesRef.current;
+    const wasUsed = creditIsUsed(normalizeCreditUses(current, cardInstances), fullKey, cardId, credit.credit_key);
+    const action = creditToggleAction(productId, credit.credit_key, wasUsed, credit.amount || 0);
+    const restoreEntry = current.get(fullKey);
+    const next = new Map(current);
+    if (action.method === "DELETE") next.delete(fullKey);
+    else next.set(fullKey, { used_amount: action.usedAmount, used_at: new Date().toISOString() });
+    rawCreditUsesRef.current = next;
+    setRawCreditUses(next);
 
     const revert = () => {
-      const r = new Map(creditUsesRef.current);
-      if (wasUsed && restoreEntry) r.set(fullKey, restoreEntry);
+      const r = new Map(rawCreditUsesRef.current);
+      if (restoreEntry) r.set(fullKey, restoreEntry);
       else r.delete(fullKey);
-      creditUsesRef.current = r;
-      setCreditUses(r);
+      rawCreditUsesRef.current = r;
+      setRawCreditUses(r);
     };
 
-    const body = wasUsed
-      ? { card_id: cardId, credit_key: credit.credit_key, period_key: periodKey }
-      : { card_id: cardId, credit_key: credit.credit_key, period_key: periodKey, used_amount: credit.amount || 0 };
+    const body = { card_id: cardId, credit_key: credit.credit_key, period_key: periodKey, used_amount: action.usedAmount };
     try {
       const res = await myCardsFetch('/api/my-cards/credit-use', {
-        method: wasUsed ? 'DELETE' : 'POST',
+        method: action.method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
@@ -567,7 +574,7 @@ export default function MyCardsPage({
       revert();
       toast.error(MESSAGES[lang].toastSyncFailed);
     }
-  }, [email, periodKeyFor, lang, myCardsFetch]);
+  }, [email, periodKeyFor, lang, myCardsFetch, creditIsUsed, cardInstances, creditUsesLoaded]);
 
   // Toggle an FNA redemption for the card's current anniversary year.
   const toggleFnaUse = useCallback(async (cardId: string) => {
@@ -984,8 +991,8 @@ export default function MyCardsPage({
                                 ? periodKeyFor(instanceId, credit.frequency)
                                 : null;
                               const fullKey = pk ? `${instanceId}:${credit.credit_key}:${pk}` : null;
-                              const isUsed = fullKey ? creditUses.has(fullKey) : false;
-                              const canToggle = !!fullKey;
+                              const isUsed = fullKey ? creditIsUsed(creditUses, fullKey, instanceId, credit.credit_key) : false;
+                              const canToggle = !!fullKey && creditUsesLoaded && cardInstances.some(instance => instance.instance_id === instanceId);
                               const fnaKey = credit.is_free_night ? `${instanceId}:${anniversaryYearFor(instanceId)}` : null;
                               const fnaRedeemed = fnaKey ? fnaUses.has(fnaKey) : false;
                               const dimmed = isUsed || fnaRedeemed;
@@ -1062,8 +1069,8 @@ export default function MyCardsPage({
                                 ? periodKeyFor(instanceId, credit.frequency)
                                 : null;
                               const fullKey = pk ? `${instanceId}:${credit.credit_key}:${pk}` : null;
-                              const isUsed = fullKey ? creditUses.has(fullKey) : false;
-                              const canToggle = !!fullKey;
+                              const isUsed = fullKey ? creditIsUsed(creditUses, fullKey, instanceId, credit.credit_key) : false;
+                              const canToggle = !!fullKey && creditUsesLoaded && cardInstances.some(instance => instance.instance_id === instanceId);
                               const fnaKey = credit.is_free_night ? `${instanceId}:${anniversaryYearFor(instanceId)}` : null;
                               const fnaRedeemed = fnaKey ? fnaUses.has(fnaKey) : false;
                               const dimmed = isUsed || fnaRedeemed;

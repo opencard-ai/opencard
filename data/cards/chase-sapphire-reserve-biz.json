@@ -172,12 +172,13 @@
     {
       "credit_key": "lyft-credits",
       "name": "Lyft Credits",
-      "amount": 120,
-      "frequency": "annual",
+      "amount": 10,
+      "frequency": "monthly",
       "category": "ride",
       "description": "A $10 Lyft in-app ride credit each calendar month (up to $120 in a 12-month period) through September 30, 2027 after the eligible card is added to Lyft.",
       "reset_type": "monthly",
-      "expires_at": "2027-09-30"
+      "expires_at": "2027-09-30",
+      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve"
     },
     {
       "credit_key": "google-workspace-credit",
