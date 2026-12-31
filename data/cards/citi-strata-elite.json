@@ -109,7 +109,8 @@
       "category": "ride",
       "description": "Up to $100/half ($200/year cap) statement credit on Blacklane chauffeured rides. Split: $100 Jan-Jun + $100 Jul-Dec.",
       "reset_type": "calendar_half",
-      "source": "https://www.citi.com/credit-cards/credit-card-rewards/citi-strata-elite-benefits"
+      "source": "https://www.citi.com/credit-cards/credit-card-rewards/citi-strata-elite-benefits",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "hotel-credit",
@@ -118,7 +119,9 @@
       "frequency": "annual",
       "category": "travel",
       "description": "Up to $300 off a hotel stay of at least two nights booked through Citi Travel, once per calendar year.",
-      "reset_type": "calendar_year"
+      "reset_type": "calendar_year",
+      "source": "https://www.citi.com/credit-cards/credit-card-rewards/citi-strata-elite-benefits",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "splurge-credit",
@@ -128,7 +131,8 @@
       "category": "shopping",
       "description": "Up to $200/calendar year statement credit on your choice of up to 2 brands: 1stDibs, American Airlines, Best Buy, Future Personal Training, Live Nation.",
       "reset_type": "calendar_year",
-      "source": "https://www.citi.com/credit-cards/credit-card-rewards/citi-strata-elite-benefits"
+      "source": "https://www.citi.com/credit-cards/credit-card-rewards/citi-strata-elite-benefits",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "global-entry-precheck-credit",
@@ -137,7 +141,9 @@
       "frequency": "every_4_years",
       "category": "travel",
       "description": "Up to $120 every 4 years for Global Entry or TSA PreCheck.",
-      "reset_type": "every_4_years"
+      "reset_type": "every_4_years",
+      "source": "https://www.citi.com/credit-cards/credit-card-rewards/citi-strata-elite-benefits",
+      "last_verified": "2026-12-31"
     }
   ],
   "last_verified": "2026-10-02",
