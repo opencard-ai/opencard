@@ -171,8 +171,9 @@
       "amount": 15,
       "frequency": "monthly",
       "category": "groceries",
-      "description": "$10 + $5 monthly Instacart credits ($15/month, $180/year total).",
-      "reset_type": "monthly"
+      "description": "One $10 and one $5 Instacart credit monthly, up to $180 per calendar year. Activation required. Benefits end December 31, 2027.",
+      "reset_type": "monthly",
+      "expires_at": "2027-12-31"
     },
     {
       "credit_key": "doordash-non-restaurant-credit",
