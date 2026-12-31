@@ -163,7 +163,8 @@
       "category": "dining",
       "description": "$25/month ($300/year) at restaurants worldwide.",
       "reset_type": "monthly",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+      "source": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "free-night-award-marriott-85k",
@@ -174,7 +175,8 @@
       "description": "One Free Night Award each year after card renewal, redeemable for one night at Marriott Bonvoy properties up to 85,000 points. Add up to 25,000 points for a higher-value redemption. Award expires one year after issuance.",
       "reset_type": "cardmember_year",
       "is_free_night": true,
-      "source": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+      "source": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/marriott-bonvoy-brilliant-card/25330-10-0#offer-terms",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "global-entry-tsa-precheck",
@@ -184,7 +186,8 @@
       "category": "travel",
       "description": "$120 statement credit for Global Entry or up to $85 for a TSA PreCheck 5-year plan through an official enrollment provider. Only one credit is given in a 4 year period for whichever application fee is charged to your Card first.",
       "reset_type": "every_4_years",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/marriott-bonvoy-brilliant/"
+      "source": "https://www.americanexpress.com/expeditedtravel",
+      "last_verified": "2026-12-31"
     }
   ],
   "last_scraped": "2026-04-24T17:26:46.246653",

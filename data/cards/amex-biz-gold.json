@@ -83,7 +83,8 @@
       "category": "shopping",
       "description": "Up to $20/month ($240/year) in statement credits on eligible U.S. purchases at Grubhub, U.S. Office Supply Stores, and shipments at UPS.com. Enrollment required.",
       "reset_type": "monthly",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "walmart-credit",
@@ -93,7 +94,8 @@
       "category": "groceries",
       "description": "Monthly Walmart+ membership credit (~$12.95/month, ~$155/yr).",
       "reset_type": "monthly",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "squarespace-credit",
@@ -103,7 +105,8 @@
       "category": "digital",
       "description": "Up to $150 in statement credits per calendar year on U.S. purchases with Squarespace. Enrollment required. Subscriptions subject to auto-renewal.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "chatgpt-business-credit",
@@ -113,7 +116,8 @@
       "category": "digital",
       "description": "Up to $300 in statement credits per calendar year on U.S. purchases of two or more ChatGPT Business seats made in a single transaction on the Card. Enrollment required. Subject to auto-renewal.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/",
+      "last_verified": "2026-12-31"
     }
   ],
   "_excluded": [

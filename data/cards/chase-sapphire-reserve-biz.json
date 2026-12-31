@@ -158,7 +158,9 @@
       "frequency": "annual",
       "category": "travel",
       "description": "$300 annual credit on travel purchases (auto-applied, no enrollment)",
-      "reset_type": "cardmember_year"
+      "reset_type": "cardmember_year",
+      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "the-edit-credit",
@@ -167,7 +169,9 @@
       "frequency": "annual",
       "category": "travel",
       "description": "Up to $500 per calendar year in automatic statement credits for prepaid The Edit by Chase Travel stays, maximum $250 per transaction and two-night minimum. Starting January 1, 2027, this benefit will include an additional $500 in credits per calendar year.",
-      "reset_type": "calendar_year"
+      "reset_type": "calendar_year",
+      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "lyft-credits",
@@ -178,7 +182,8 @@
       "description": "A $10 Lyft in-app ride credit each calendar month (up to $120 in a 12-month period) through September 30, 2027 after the eligible card is added to Lyft.",
       "reset_type": "monthly",
       "expires_at": "2027-09-30",
-      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve"
+      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "google-workspace-credit",
@@ -188,7 +193,9 @@
       "category": "digital",
       "description": "Up to $200 in statement credits per calendar year for purchases made directly with Google Workspace through December 31, 2029.",
       "reset_type": "calendar_year",
-      "expires_at": "2029-12-31"
+      "expires_at": "2029-12-31",
+      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "global-entry-credit",
@@ -197,7 +204,9 @@
       "frequency": "every_4_years",
       "category": "travel",
       "description": "Up to $120 every 4 years for Global Entry, TSA PreCheck, or NEXUS.",
-      "reset_type": "every_4_years"
+      "reset_type": "every_4_years",
+      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "doordash-promos",
@@ -207,7 +216,9 @@
       "category": "dining",
       "description": "With complimentary DashPass (activate by 12/31/27): up to $25 each month on DoorDash: a $5 monthly restaurant promo plus two $10 promos for groceries, retail and more. Available through 12/31/27.",
       "reset_type": "monthly",
-      "expires_at": "2027-12-31"
+      "expires_at": "2027-12-31",
+      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "ziprecruiter-credit",
@@ -217,7 +228,9 @@
       "category": "other",
       "description": "Up to $200 January–June and $200 July–December in automatic statement credits (up to $400 per year) on qualifying ZipRecruiter purchases through December 31, 2027.",
       "reset_type": "calendar_half",
-      "expires_at": "2027-12-31"
+      "expires_at": "2027-12-31",
+      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "gift-card-credit",
@@ -227,7 +240,9 @@
       "category": "shopping",
       "description": "Up to $50 January–June and $50 July–December in automatic statement credits (up to $100 per calendar year) on eligible gift cards from a curated collection at giftcards.com/reservebusiness through October 31, 2028.",
       "reset_type": "calendar_half",
-      "expires_at": "2028-10-31"
+      "expires_at": "2028-10-31",
+      "source": "https://creditcards.chase.com/business-credit-cards/sapphire/reserve",
+      "last_verified": "2026-12-31"
     }
   ],
   "last_verified": "2026-10-02",

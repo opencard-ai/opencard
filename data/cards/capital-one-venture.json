@@ -92,7 +92,8 @@
       "category": "hotel",
       "description": "$50 experience credit per Lifestyle Collection stay booked through Capital One Travel, to use toward things like dining, spa treatments or other activities unique to each stay.",
       "reset_type": "anniversary",
-      "source": "https://www.capitalone.com/credit-cards/venture/"
+      "source": "https://www.capitalone.com/credit-cards/venture/",
+      "last_verified": "2026-12-31"
     }
   ],
   "last_verified": "2026-06-30",

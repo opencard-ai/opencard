@@ -109,7 +109,9 @@
       "frequency": "annual",
       "category": "travel",
       "description": "$300 per account anniversary year for bookings through Capital One Business Travel.",
-      "reset_type": "anniversary"
+      "reset_type": "anniversary",
+      "source": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "global-entry-tsa-precheck",
@@ -119,7 +121,8 @@
       "category": "travel",
       "description": "Up to $120 statement credit per account every 4 years for Global Entry or TSA PreCheck. Use your eligible Capital One card to complete the application and pay the application fee; the credit applies to the application fee charged first.",
       "reset_type": "every_4_years",
-      "source": "https://www.capitalone.com/small-business/credit-cards/venture-x-business/"
+      "source": "https://www.capitalone.com/help-center/credit-cards/tsa-precheck-global-entry-benefits/",
+      "last_verified": "2026-12-31"
     }
   ],
   "foreign_transaction_fee": 0,

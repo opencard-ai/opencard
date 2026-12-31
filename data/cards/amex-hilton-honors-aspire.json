@@ -155,7 +155,8 @@
       "category": "hotel",
       "description": "Up to $200 semi-annually (January–June and July–December), $400 annually, on eligible purchases (room + incidentals) directly with participating Hilton Resorts. Excludes SLH and advance-purchase/non-refundable rates.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      "source": "https://www.americanexpress.com/us/credit-cards/card-application/apply/prospect/terms/hilton-honors-aspire-credit-card/25330-10-0#offer-terms",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "flight-credit",
@@ -165,7 +166,8 @@
       "category": "airline",
       "description": "$50/quarter ($200/year) on flight purchases via airline direct or Amex Travel.",
       "reset_type": "quarterly",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "clear-plus-credit",
@@ -175,7 +177,8 @@
       "category": "travel",
       "description": "Up to $219 in statement credits per calendar year for an auto-renewing CLEAR+ membership, excluding applicable taxes and fees.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
+      "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "hilton-annual-free-night-reward",
