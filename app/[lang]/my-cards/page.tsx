@@ -6,7 +6,7 @@ import { creditBalance } from "@/lib/credit-balance";
 import { trackBenefitUsed } from "@/lib/analytics";
 import Link from "next/link";
 import { Check, CreditCard } from "lucide-react";
-import { computePeriodKey } from "@/lib/credit-periods";
+import { computePeriodKey, isCreditActive } from "@/lib/credit-periods";
 import ReportErrorModal from "@/app/components/ReportErrorModal";
 import OpenDateRow from "@/app/components/OpenDateRow";
 import HelpHint from "@/app/components/HelpHint";
@@ -231,6 +231,7 @@ const MESSAGES = {
 
 interface RecurringCredit {
   credit_key?: string;
+  expires_at?: string;
   name: string;
   amount?: number;
   frequency: string;
@@ -804,7 +805,7 @@ export default function MyCardsPage({
               <div className="text-right">
                 <p className="text-xs text-slate-500">{selectedCardsList.length} {m.cardsLabel}</p>
                 <p className="text-xs text-emerald-600 mt-0.5">
-                  {selectedCardsList.reduce((sum, c) => sum + (c.recurring_credits?.length || 0), 0)} credits
+                  {selectedCardsList.reduce((sum, c) => sum + (c.recurring_credits?.filter(credit => isCreditActive(credit)).length || 0), 0)} credits
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
                   {m.totalAnnualFees}: <span className="font-medium text-slate-700">${totalAnnualFees.toLocaleString()}/yr</span>
@@ -906,7 +907,7 @@ export default function MyCardsPage({
             {selectedCardsList.map((card) => {
               const productCardId = card.product_card_id;
               const instanceId = card.instance_id;
-              const allCredits = card.recurring_credits || [];
+              const allCredits = (card.recurring_credits || []).filter(credit => isCreditActive(credit));
               const credits = allCredits;
               const thisMonth = getBenefitsThisMonth(credits);
               const upcoming = getUpcomingBenefits(credits);

@@ -177,13 +177,14 @@
     },
     {
       "credit_key": "doordash-credit",
-      "name": "DoorDash Credit",
-      "amount": 25,
+      "name": "DoorDash Promos",
+      "amount": 35,
       "frequency": "monthly",
       "category": "dining",
-      "description": "$25/month ($300/year) on DoorDash purchases. (Excludes 1-yr DashPass — promotional, not recurring.)",
+      "description": "DashPass members receive up to $35/month ($420/year): a $15 monthly promo on any qualifying DoorDash order and two $10 monthly promos for groceries, daily essentials, and more. Available through December 31, 2029.",
       "reset_type": "monthly",
-      "source": "https://account.chase.com/sapphire/reserve/benefits"
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "expires_at": "2029-12-31"
     },
     {
       "credit_key": "lyft-credit",
@@ -191,9 +192,10 @@
       "amount": 10,
       "frequency": "monthly",
       "category": "ride",
-      "description": "$10/month ($120/year) on Lyft rides.",
+      "description": "Up to $10/month in Lyft in-app ride credits through September 30, 2027.",
       "reset_type": "monthly",
-      "source": "https://account.chase.com/sapphire/reserve/benefits"
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "expires_at": "2027-09-30"
     },
     {
       "credit_key": "peloton-credit",
@@ -201,9 +203,10 @@
       "amount": 10,
       "frequency": "monthly",
       "category": "fitness",
-      "description": "$10/month ($120/year) on Peloton.",
+      "description": "Up to $10/month ($120/year maximum) in statement credits on eligible Peloton memberships through December 31, 2027. Activation required.",
       "reset_type": "monthly",
-      "source": "https://account.chase.com/sapphire/reserve/benefits"
+      "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+      "expires_at": "2027-12-31"
     },
     {
       "credit_key": "global-entry-tsa-precheck-nexus",

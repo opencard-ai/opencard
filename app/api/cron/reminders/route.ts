@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { bucketCredit } from "../../../../lib/reminder-logic";
+import { activeReminderCredits, bucketCredit } from "../../../../lib/reminder-logic";
 import { hiltonAnniversaryHint, hiltonEmailSection, openingMonthText, reminderInstances, type HiltonEmailHint } from "@/lib/hilton-anniversary";
 import { sendEmail } from "@/lib/email";
 import { resolveCardId } from "@/lib/card-aliases";
@@ -77,6 +77,7 @@ interface RecurringCredit {
   category: string;
   description?: string;
   is_free_night?: boolean;
+  expires_at?: string;
 }
 
 interface CardData {
@@ -157,7 +158,7 @@ function getCreditsThisPeriod(cards: CardData[], openDates: OpenDatesMap, now: D
 
   for (const card of cards) {
     const cardOpenDate = openDateForCard(openDates, card.instance_id || card.card_id);
-    for (const credit of card.recurring_credits || []) {
+    for (const credit of activeReminderCredits(card.recurring_credits || [], now)) {
       const bucket = bucketCredit(
         {
           frequency: credit.frequency,
