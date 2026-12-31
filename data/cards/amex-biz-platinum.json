@@ -147,7 +147,8 @@
       "category": "hotel",
       "description": "Up to $300 in statement credits semi-annually ($600 per calendar year) on prepaid Fine Hotels + Resorts or The Hotel Collection bookings through American Express Travel. The Hotel Collection requires a minimum two-night stay. Effective January 1, 2027, Fine Hotels + Resorts bookings also require a minimum two-night stay to be eligible.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "dell-credit-base",
@@ -157,7 +158,8 @@
       "category": "shopping",
       "description": "Up to $150 in statement credits per calendar year on eligible U.S. purchases directly with Dell Technologies. Enrollment required.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "indeed-credit",
@@ -167,7 +169,8 @@
       "category": "digital",
       "description": "Up to $90 in statement credits per quarter ($360 per year) on purchases with Indeed. Enrollment required.",
       "reset_type": "calendar_quarter",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "airline-fee-credit",
@@ -177,7 +180,8 @@
       "category": "airline",
       "description": "$200/year on baggage fees and other airline incidentals for one selected qualifying airline.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "clear-plus-credit",
@@ -187,7 +191,8 @@
       "category": "travel",
       "description": "Up to $219 in statement credits per calendar year on an auto-renewing CLEAR+ Membership, excluding taxes and fees.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "hilton-for-business-credit",
@@ -197,7 +202,8 @@
       "category": "hotel",
       "description": "Up to $50/quarter ($200/year cap) statement credit for purchases made directly with Hilton portfolio properties. Requires enrollment + Hilton for Business membership.",
       "reset_type": "calendar_quarter",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "chatgpt-business-credit",
@@ -207,7 +213,8 @@
       "category": "digital",
       "description": "Up to $300 in statement credits per calendar year on U.S. purchases of two or more ChatGPT Business seats in a single transaction on the Card. Enrollment required. Subject to auto-renewal.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "adobe-credit",
@@ -217,7 +224,8 @@
       "category": "digital",
       "description": "$250 statement credit per calendar year after $600 or more in eligible U.S. purchases directly with Adobe in a calendar year. Enrollment required.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "wireless-credit",
@@ -227,7 +235,8 @@
       "category": "digital",
       "description": "Up to $10 per month ($120/year) in statement credits for wireless telephone service purchases made directly with a U.S. wireless provider. Enrollment required. Effective February 17, 2027, select merchants only.",
       "reset_type": "monthly",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "dell-credit-bonus",
@@ -237,7 +246,8 @@
       "category": "shopping",
       "description": "Additional $1,000 statement credit after $5,000 or more in eligible U.S. purchases directly with Dell Technologies in a calendar year. Enrollment required.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "global-entry-tsa-precheck",
@@ -247,7 +257,8 @@
       "category": "travel",
       "description": "$120 statement credit for a Global Entry application fee, or up to $85 for a TSA PreCheck application fee through a TSA official enrollment provider, every 4 years, when charged to the Card.",
       "reset_type": "every_4_years",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "zo-event-dining-credit",
@@ -257,7 +268,8 @@
       "category": "other",
       "description": "Up to $500 in statement credits per calendar year toward event space bookings at ZO or Studio locations and/or a Dining Club membership; not a general-purpose credit. Enrollment not required, but access requirements apply.",
       "reset_type": "calendar_year",
-      "source": "https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/"
+      "source": "https://www.americanexpress.com/en-us/credit-cards/apply/terms/business/prospect/business-platinum-charge-card/45094-9-0?key=tncBody&rwdFlag=rwd#offer-terms",
+      "last_verified": "2026-12-31"
     }
   ],
   "welcome_offer": {
