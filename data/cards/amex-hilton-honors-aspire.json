@@ -170,10 +170,10 @@
     {
       "credit_key": "clear-plus-credit",
       "name": "CLEAR Plus Credit",
-      "amount": 209,
+      "amount": 219,
       "frequency": "annual",
       "category": "travel",
-      "description": "Up to $209/year statement credit for CLEAR Plus membership (auto-renewal required).",
+      "description": "Up to $219 in statement credits per calendar year for an auto-renewing CLEAR+ membership, excluding applicable taxes and fees.",
       "reset_type": "calendar_year",
       "source": "https://www.americanexpress.com/us/credit-cards/card/hilton-honors-aspire/"
     },
