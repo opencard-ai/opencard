@@ -67,7 +67,10 @@ export interface RecurringCredit {
   /** Inclusive date through which this recurring benefit is available (YYYY-MM-DD). */
   expires_at?: string;
   reset_type?: "calendar_year" | "cardmember_year" | "every_4_years" | "anniversary" | "monthly" | "calendar_quarter" | "calendar_half" | string;
+  /** Official source for this credit. */
   source?: string;
+  /** Date this specific credit was verified (YYYY-MM-DD). */
+  last_verified?: string;
   /** True for Free Night Awards (FNA) — amount=0 by convention; downstream UI should show "Free Night Award" instead of "$0". */
   is_free_night?: boolean;
 }

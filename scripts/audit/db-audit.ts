@@ -3,6 +3,7 @@
  * URL reachability comes from scripts/audit/url-check.ts (optional input). */
 import fs from 'node:fs';
 import path from 'node:path';
+import { auditCredits } from './credit-audit';
 import { expiryReport } from '../offer-watch/gate';
 import { recomputeEstimatedValue } from '../../lib/cpp-rates';
 import { CURATED_CARD_IDS } from '../../lib/indexable-cards';
@@ -214,12 +215,14 @@ const sevRank: Record<Sev, number> = { high: 0, medium: 1, low: 2 };
 findings.sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || Number(popular.has(b.card_id)) - Number(popular.has(a.card_id)) || a.type.localeCompare(b.type) || a.card_id.localeCompare(b.card_id) || (a.field || '').localeCompare(b.field || '') || a.detail.localeCompare(b.detail));
 const counts: Record<string, Record<Sev, number>> = {};
 for (const f of findings) { (counts[f.type] ||= { high: 0, medium: 0, low: 0 })[f.severity]++; }
-const out = { generated_at: new Date().toISOString(), today, cards: cards.length, popular: [...popular].sort(), counts, url_check: fs.existsSync(urlFile) ? urlFile : null, findings: findings.map(f => ({ ...f, popular: popular.has(f.card_id) })) };
+const creditAudit = auditCredits(cards, today);
+const out = { credit_audit: creditAudit, generated_at: new Date().toISOString(), today, cards: cards.length, popular: [...popular].sort(), counts, url_check: fs.existsSync(urlFile) ? urlFile : null, findings: findings.map(f => ({ ...f, popular: popular.has(f.card_id) })) };
 const outDir = arg('--out-dir') || 'artifacts/audit';
 fs.mkdirSync(outDir, { recursive: true });
 const base = `${outDir}/${today}-db-audit`;
 fs.writeFileSync(`${base}.json`, `${JSON.stringify(out, null, 2)}\n`);
 const md: string[] = [`# Card database audit (${today})`, '', `${cards.length} cards, ${findings.length} findings. "Popular" = curated indexable + featured + cards with GSC impressions.`, '', '| Issue type | High | Medium | Low |', '|---|---|---|---|'];
+md.push(`Recurring-credit audit (findings; ${creditAudit.unique_credits} unique credits): high ${creditAudit.by_severity.high}, medium ${creditAudit.by_severity.medium}, low ${creditAudit.by_severity.low}.`, '', ...Object.entries(creditAudit.by_type).map(([type, count]) => `- ${type}: ${count}`), '');
 for (const [t, c] of Object.entries(counts).sort((a, b) => (b[1].high * 100 + b[1].medium * 10 + b[1].low) - (a[1].high * 100 + a[1].medium * 10 + a[1].low))) md.push(`| ${t} | ${c.high} | ${c.medium} | ${c.low} |`);
 for (const sev of ['high', 'medium'] as Sev[]) {
   md.push('', `## ${sev === 'high' ? 'High' : 'Medium'} severity`, '');

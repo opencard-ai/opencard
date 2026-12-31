@@ -1,4 +1,5 @@
 #!/usr/bin/env tsx
+import { preserveCreditMetadata } from './credit-metadata';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createHash } from 'crypto';
 import { execFileSync } from 'child_process';
@@ -938,8 +939,9 @@ function applyPlan(runDir: string): void {
   const proposedCard = deepClone(existing);
   const patch: any = {};
   for (const diff of changed) {
-    proposedCard[diff.field] = diff.after;
-    patch[diff.field] = diff.after;
+    const after = diff.field === 'recurring_credits' ? preserveCreditMetadata(existing.recurring_credits, diff.after) : diff.after;
+    proposedCard[diff.field] = after;
+    patch[diff.field] = after;
   }
   proposedCard.last_verified = new Date().toISOString().slice(0, 10);
 
@@ -1349,7 +1351,8 @@ function artifactApply(): void {
     return;
   }
   for (const change of changes) {
-    setByPath(patched, change.path, change.after);
+    const after = change.path === 'recurring_credits' ? preserveCreditMetadata(patched.recurring_credits, change.after) : change.after;
+    setByPath(patched, change.path, after);
   }
   patched.last_verified = new Date().toISOString().slice(0, 10);
   const outDir = path.join('artifacts', 'card-updates', 'applied');

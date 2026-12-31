@@ -65,7 +65,8 @@ function main(): number {
     const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'opencard-audit-'));
     try {
       const urlOut = `${stage}/${today}-url-check.json`;
-      run(['scripts/audit/url-check.ts', '--official-only', '--out', urlOut]);
+      if (process.env.OPENCARD_AUDIT_OFFLINE === '1') fs.writeFileSync(urlOut, JSON.stringify({ results: [] }));
+      else run(['scripts/audit/url-check.ts', '--official-only', '--out', urlOut]);
       run(['scripts/audit/db-audit.ts', '--today', today, '--urls', urlOut, '--out-dir', stage]);
       if (sha('data/cards') !== before) throw new DataChangedError('data/cards changed during audit; aborting without updating artifacts (rerun when no edits are in progress)');
       fs.mkdirSync(DIR, { recursive: true });
