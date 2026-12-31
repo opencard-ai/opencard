@@ -137,8 +137,18 @@ export const htmlToText = (html: string) => {
   // Join a complete markup-split token only when its thousands grouping is valid.
   // Whitespace and non-numeric markup (including footnotes) end the token.
   const joined = root.toString().replace(/[$\d,]+(?:(?:<\/?(?:span|b|strong|font|u)\b[^>]*>)+[$\d,]+)+/gi, token => {
-    const number = token.replace(/<[^>]+>/g, '');
-    return /^\$?\d{1,3}(?:,\d{3})+$/.test(number) ? number : token;
+    const pieces = token.split(/(?:<[^>]+>)+/);
+    const number = pieces.join('');
+    const grouped = /^\$?\d{1,3}(?:,\d{3})+$/;
+    // Never add digits to a complete grouped number, including one contained in
+    // a later fragment. A standalone currency prefix does not add digits.
+    let prefix = pieces[0];
+    for (const piece of pieces.slice(1)) {
+      if ((/\d/.test(prefix) && /^\$?\d{1,3}(?:,\d{3})+/.test(piece)) || (grouped.test(prefix) && /\d/.test(piece))) return token;
+      prefix += piece;
+      if (grouped.test(prefix) && prefix.length < number.length) return token;
+    }
+    return grouped.test(number) ? number : token;
   });
   return joined.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ')
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
@@ -146,7 +156,7 @@ export const htmlToText = (html: string) => {
     .replace(/\s*([®™])\s*/g, '$1 ').replace(/\$\s+(?=\d)/g, '$').replace(/\s+/g, ' ').trim();
 };
 /** Explicit interstitial signatures; ordinary account-security copy is not a block. */
-export const ERROR_PAGE = /Sorry, we are unable to load this page|Access Denied|Request unsuccessful|unusual traffic|unusual activity (?:from your (?:network|computer|browser)|detected from your)|are you a robot|verify you are (?:a )?human|(?:this page is )?temporarily unavailable/i;
+export const ERROR_PAGE = /Sorry, we are unable to load this page|Access Denied|Request unsuccessful|unusual traffic|unusual activity (?:from your (?:network|computer|browser)|detected from your)|are you a robot|verify you are (?:a )?human|temporarily unavailable/i;
 export const isErrorPage = (text: string) => ERROR_PAGE.test(text) || text.trim().length < 400;
 /** A failed extraction is evidence of a monitoring failure, never an absent offer. */
 export function fetchContentFailure(text: string, source: WatchSource, values: Record<string, unknown>, ambiguous: string[]): string | undefined {

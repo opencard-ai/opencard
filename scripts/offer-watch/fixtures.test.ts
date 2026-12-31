@@ -18,6 +18,9 @@ assert.equal(fetchContentFailure('Verify you are human ' + 'x'.repeat(400), sour
 assert.equal(fetchContentFailure('Unusual traffic ' + 'x'.repeat(400), source, {}, []), 'blocked_page');
 assert.equal(fetchContentFailure('Unusual activity from your network ' + 'x'.repeat(400), source, {}, []), 'blocked_page');
 assert.equal(fetchContentFailure('No offer here. ' + 'x'.repeat(400), source, {}, []), 'parse_failed');
+const securityText = 'Citi will alert you if we see unusual activity on your account. ' + 'Please review your account information and contact us if you have questions. '.repeat(8);
+const securityResult = extractValues(securityText, source);
+assert.equal(fetchContentFailure(securityText, source, securityResult.values, securityResult.ambiguous), 'parse_failed');
 const a = 'eligible Venture primary account holders earn 75,000 bonus miles after spending $4,000 on purchases within the first 3 months from account opening';
 const b = a.replace('75,000', '80,000');
 assert.deepEqual(extractValues(a + ' ' + b, source).ambiguous, ['welcome_offer.bonus_points']);
@@ -25,6 +28,12 @@ assert.equal(htmlToText('<div hidden>Access Denied</div><div aria-hidden="true">
 assert.equal(htmlToText('<p>60,000<sup>1</sup> points</p>'), '60,000 1 points');
 assert.equal(htmlToText('<b>3</b> <b>5</b>'), '3 5');
 assert.equal(htmlToText('<p>60,000<span>1</span> points</p>'), '60,000 1 points');
+assert.equal(htmlToText('<span>1</span><span>50,000</span>'), '1 50,000');
+assert.equal(htmlToText('<span>8</span><span>0</span>,000'), '80,000');
+assert.equal(htmlToText('<span>$</span><span>6,000</span>'), '$6,000');
+assert.equal(htmlToText('<span>1</span><span>50,000,000</span>'), '1 50,000,000');
+assert.equal(htmlToText('<span>1</span><span>,000</span><span>,000</span>'), '1 ,000 ,000');
+assert.equal(htmlToText('<span>1</span><span>50,0001</span>'), '1 50,0001');
 assert.equal(htmlToText('<div class="hide">Access Denied</div><div style="display:none">unusual traffic</div><p>Visible offer</p>'), 'Visible offer');
 const jetblue = fixtures.find((fixture: { id: string }) => fixture.id === 'barclays-jetblue-premier');
 const jetblueText = htmlToText(jetblue.html);
