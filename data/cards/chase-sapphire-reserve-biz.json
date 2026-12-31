@@ -166,8 +166,8 @@
       "amount": 500,
       "frequency": "annual",
       "category": "travel",
-      "description": "Up to $500 annually for prepaid hotel bookings through The Edit by Chase Travel ($250 max per transaction).",
-      "reset_type": "cardmember_year"
+      "description": "Up to $500 per calendar year in automatic statement credits for prepaid The Edit by Chase Travel stays, maximum $250 per transaction and two-night minimum. Starting January 1, 2027, this benefit will include an additional $500 in credits per calendar year.",
+      "reset_type": "calendar_year"
     },
     {
       "credit_key": "lyft-credits",
@@ -175,8 +175,9 @@
       "amount": 120,
       "frequency": "annual",
       "category": "ride",
-      "description": "$10 monthly in-app Lyft credits ($120/year) through 9/30/27.",
-      "reset_type": "cardmember_year"
+      "description": "A $10 Lyft in-app ride credit each calendar month (up to $120 in a 12-month period) through September 30, 2027 after the eligible card is added to Lyft.",
+      "reset_type": "monthly",
+      "expires_at": "2027-09-30"
     },
     {
       "credit_key": "google-workspace-credit",
@@ -184,8 +185,9 @@
       "amount": 200,
       "frequency": "annual",
       "category": "digital",
-      "description": "$200 annual credit for Google Workspace purchases.",
-      "reset_type": "cardmember_year"
+      "description": "Up to $200 in statement credits per calendar year for purchases made directly with Google Workspace through December 31, 2029.",
+      "reset_type": "calendar_year",
+      "expires_at": "2029-12-31"
     },
     {
       "credit_key": "global-entry-credit",
@@ -203,7 +205,8 @@
       "frequency": "monthly",
       "category": "dining",
       "description": "With complimentary DashPass (activate by 12/31/27): up to $25 each month on DoorDash: a $5 monthly restaurant promo plus two $10 promos for groceries, retail and more. Available through 12/31/27.",
-      "reset_type": "calendar_month"
+      "reset_type": "monthly",
+      "expires_at": "2027-12-31"
     },
     {
       "credit_key": "ziprecruiter-credit",
@@ -211,8 +214,9 @@
       "amount": 200,
       "frequency": "semi_annual",
       "category": "other",
-      "description": "Up to $400 per year in ZipRecruiter statement credits ($200 Jan–Jun and $200 Jul–Dec).",
-      "reset_type": "calendar_year"
+      "description": "Up to $200 January–June and $200 July–December in automatic statement credits (up to $400 per year) on qualifying ZipRecruiter purchases through December 31, 2027.",
+      "reset_type": "calendar_half",
+      "expires_at": "2027-12-31"
     },
     {
       "credit_key": "gift-card-credit",
@@ -220,8 +224,9 @@
       "amount": 50,
       "frequency": "semi_annual",
       "category": "shopping",
-      "description": "Up to $100 per year in statement credits for gift cards purchased from a curated collection ($50 per half-year).",
-      "reset_type": "calendar_year"
+      "description": "Up to $50 January–June and $50 July–December in automatic statement credits (up to $100 per calendar year) on eligible gift cards from a curated collection at giftcards.com/reservebusiness through October 31, 2028.",
+      "reset_type": "calendar_half",
+      "expires_at": "2028-10-31"
     }
   ],
   "last_verified": "2026-10-02",
