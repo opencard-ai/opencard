@@ -149,7 +149,8 @@
       "category": "travel",
       "description": "Up to $120 in statement credits on eligible prepaid Avis and Budget car rentals booked directly on avis.com or budget.com.",
       "reset_type": "calendar_year",
-      "source": "https://creditcards.aa.com/credit-cards/citi-executive-card-american-airlines-direct/"
+      "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "global-entry-tsa-precheck-credit",
@@ -158,7 +159,9 @@
       "frequency": "every_4_years",
       "category": "travel",
       "description": "Up to $120 statement credit for Global Entry or TSA PreCheck application fee, every 4 years.",
-      "reset_type": "every_4_years"
+      "reset_type": "every_4_years",
+      "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "lyft-credit",
@@ -167,7 +170,9 @@
       "frequency": "monthly",
       "category": "travel",
       "description": "$15 Lyft credit after 3 eligible rides in a calendar month (up to $180/year).",
-      "reset_type": "monthly"
+      "reset_type": "monthly",
+      "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "american-airlines-vacations-credit",
@@ -177,7 +182,8 @@
       "category": "travel",
       "description": "Up to $250 January–June and $250 July–December in statement credits on eligible American Airlines Vacations packages or experiences, up to $500 per calendar year.",
       "reset_type": "calendar_half",
-      "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard"
+      "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "inflight-admirals-club-credit",
@@ -187,7 +193,8 @@
       "category": "travel",
       "description": "Up to $100/calendar year in statement credits on inflight and eligible Admirals Club purchases.",
       "reset_type": "calendar_year",
-      "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard"
+      "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-elite-mastercard",
+      "last_verified": "2026-12-31"
     },
     {
       "credit_key": "inkind-dining-credit",
@@ -196,7 +203,9 @@
       "frequency": "semi_annual",
       "category": "dining",
       "description": "Up to $100 January–June and $100 July–December ($200 annually) at inKind network restaurants. Add the eligible card to the inKind app and pay through the app.",
-      "reset_type": "calendar_half"
+      "reset_type": "calendar_half",
+      "source": "https://www.citi.com/credit-cards/citi-aadvantage-executive-world-legend-mastercard",
+      "last_verified": "2026-12-31"
     }
   ],
   "last_verified": "2026-11-10",
