@@ -1,65 +1,16 @@
 {
-  "updated": "2026-12-31T20:10:49.790Z",
+  "updated": "2026-12-31T23:47:01.470Z",
   "fetch_failures": {
-    "bilt-palladium": [
-      "parse_failed"
-    ],
-    "amex-gold": [
-      "parse_failed"
-    ],
-    "amex-platinum": [
-      "parse_failed",
-      "blocked_page"
-    ],
-    "amex-biz-gold": [
-      "parse_failed"
-    ],
-    "amex-biz-platinum": [
-      "parse_failed"
-    ],
-    "amex-blue-biz-plus": [
-      "parse_failed"
-    ],
-    "capital-one-venture": [
-      "parse_failed"
-    ],
-    "citi-strata-elite": [
-      "blocked_page"
-    ],
-    "barclays-jetblue-premier": [
-      "parse_failed"
-    ],
-    "boa-student-customized-cash-rewards": [
-      "blocked_page"
-    ],
-    "boa-customized-cash-rewards": [
-      "blocked_page"
-    ],
-    "amex-marriott-bonvoy-biz": [
-      "parse_failed"
-    ],
     "amex-blue-cash-preferred": [
       "blocked_page"
     ],
-    "capital-one-venture-x-biz": [
+    "pnc-cash-rewards-visa": [
       "parse_failed"
     ]
   },
   "hold_observations": {
-    "69bf59fb8c49042e4536e6f01650d364d28946134ee8c656f4577b839de41ba2": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.bilt.com/card\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"651b23e134934990213fddfaffc2b14627ccac343cc5bafd8e0a625edf7dfbd1\\\"}\"]}",
-    "8ea8258ff4ee5ffe5d9e0556e6cbe8b19b3115f93431649b4a26454766c85eb2": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/us/credit-cards/card/gold-card/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"5624863340e17570038d91172fbe2acc45dc010426798cb5a4c17b8ec98d12af\\\"}\"]}",
-    "ec5157e938049050dd4d31a4ff9e029ca62cf2c196bee7d5a7c946431ce5156c": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/us/credit-cards/card/platinum/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"blocked_page\\\",\\\"rule\\\":\\\"5624863340e17570038d91172fbe2acc45dc010426798cb5a4c17b8ec98d12af\\\"}\",\"{\\\"url\\\":\\\"https://www.americanexpress.com/us/credit-cards/card/platinum/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"5624863340e17570038d91172fbe2acc45dc010426798cb5a4c17b8ec98d12af\\\"}\"]}",
-    "2be26b251d0f0a18dc681331a6ace1f10ee3f9fd1e98d1a174d52f2073c52783": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-gold-card-amex/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"5624863340e17570038d91172fbe2acc45dc010426798cb5a4c17b8ec98d12af\\\"}\"]}",
-    "84b0d88a05134fea9518722a9a73a634133f01435f4b6a5ba57cfc7bfcf8421c": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-business-platinum-credit-card-amex/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"5624863340e17570038d91172fbe2acc45dc010426798cb5a4c17b8ec98d12af\\\"}\"]}",
-    "3dad9aaf13e609365f467a959c6fd8a6cfcd989a95067ea48991011a95808e41": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/american-express-blue-business-plus-credit-card-amex/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"5624863340e17570038d91172fbe2acc45dc010426798cb5a4c17b8ec98d12af\\\"}\"]}",
-    "037a88fa214083f173b6ba5282ff393866b7d7534fb34964a7f644ec279794bc": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.capitalone.com/credit-cards/venture/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"f8d7b19e10200429bcb701921197789cb8bf2caafd7810fb7aed22c0ce478137\\\"}\"]}",
-    "3468e6b5a4006dc54e904a5b47006028b0e07df0c9ade51b2bf8a65674410fc5": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.citi.com/credit-cards/citi-strata-elite-credit-card\\\",\\\"ok\\\":false,\\\"error\\\":\\\"blocked_page\\\",\\\"rule\\\":\\\"6b75c091bb16581815cf39e2bf3965e39eb63399f62034a7e06a22ba0890374e\\\"}\"]}",
-    "97249488ef461afe5760f94479ac8461d4e501680135730150e57a4f4a5c4a60": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.barclaycardus.com/applycontent/TnCs.jsp?tc48905\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"8a003d6c0b355a5a70fccfaf97209cbc9e9cc5744ea68e10ccf9927b6346704d\\\"}\"]}",
-    "24c7515f9b4a6c8e58fd6c65182c4674d4454c50750999d6e2b51db276c74184": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.bankofamerica.com/credit-cards/products/student-cash-back-credit-card/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"blocked_page\\\",\\\"rule\\\":\\\"32762dd5467aa50e58a3fe5a749c0aebc37481987153d48e0357f978cc682a39\\\"}\"]}",
-    "5ac6ca4b43b0961fb053070265025db92d14e9cffe0c93e30f7b31ba4e14e647": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.bankofamerica.com/credit-cards/products/cash-back-credit-card/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"blocked_page\\\",\\\"rule\\\":\\\"32762dd5467aa50e58a3fe5a749c0aebc37481987153d48e0357f978cc682a39\\\"}\"]}",
-    "a2fb9f5f2de0ef3eb8b8b1c080ee5603f4ce17b2dd049361f37a91f3fed32c81": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/us/credit-cards/business/business-credit-cards/amex-marriott-bonvoy-business-credit-card/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"3fb02c279cde3aeaf32ce834e3efcc003f8e06e53a3f0efdf9dd56f1aeffbc57\\\"}\"]}",
     "f6b5e924bea7f84e6f8381a026d118fb5cecbee261a62f11e3e3640170abe95e": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/us/credit-cards/card/blue-cash-preferred/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"blocked_page\\\",\\\"rule\\\":\\\"464927fe41426206f5a7ac8df7dc9d47f196be0c16caa3baed5499c3813866a9\\\"}\"]}",
-    "4173cbc593eef0600789edfacfbc757735e3dc094d60f20bd3ec266d37793ae0": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.capitalone.com/small-business/credit-cards/venture-x-business/\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"9326e538a3ec84e8856d17eb818fc06278006f6926e03bab11f121541ac87931\\\"}\"]}",
+    "612c15719232c4c7201512e9dbb24d71a12eec7533d092ea376cd1204f825cf0": "{\"acknowledged\":false,\"reasons\":[\"not_marked_official\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.pnc.com/en/personal-banking/banking/credit-cards/pnc-cash-rewards-visa-credit-card.html\\\",\\\"ok\\\":false,\\\"error\\\":\\\"parse_failed\\\",\\\"rule\\\":\\\"875d2a19c247293468530fbec479f4fbd68587a47f8c6531993c39b6766ec54b\\\"}\"]}",
     "2bea7e0db7bfe4556da38c9adec689fae8e018e8f8b5c242ea2193f72bedb0f9": "{\"acknowledged\":true,\"reasons\":[\"welcome_offer_detect_only_manual_review\",\"variable_as_high_as_offer\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/us/credit-cards/card/delta-skymiles-reserve-american-express-card/\\\",\\\"ok\\\":true,\\\"hash\\\":\\\"c58792d2ab825bcf4451f9c65f2340e79109816d5336465923d3a453a1ed1f98\\\",\\\"rule\\\":\\\"9ff6760434ebaa919ae9e906614c7eff62a1f832892f16f39486e35b6eb05b00\\\",\\\"ambiguous\\\":[]}\",\"{\\\"url\\\":\\\"https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-personal-cards\\\",\\\"ok\\\":true,\\\"hash\\\":\\\"34d002a3d90a0726f27acebb350e132f57af53191db619fb134d42af99696642\\\",\\\"rule\\\":\\\"8331c2c8ed211e694420237139e3494bbc71268c93e49d78d4974c9c4b151639\\\",\\\"ambiguous\\\":[]}\"]}",
     "f2379c4e5762ae20397429494a2cd6048d1c6ea654a420f9b1f4521cd50f8596": "{\"acknowledged\":true,\"reasons\":[\"welcome_offer_detect_only_manual_review\",\"variable_as_high_as_offer\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-gold/\\\",\\\"ok\\\":true,\\\"hash\\\":\\\"38d2a85d8004f3cffa1db3df510bc39ab918acf38d4d927d129bf5b69c34b83d\\\",\\\"rule\\\":\\\"6c12df9cbb7791303029181328c132793868671c7afa1f331f4b91c74886cad3\\\",\\\"ambiguous\\\":[]}\",\"{\\\"url\\\":\\\"https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-business-cards\\\",\\\"ok\\\":true,\\\"hash\\\":\\\"d018aac90c1b24ee010a7dc94813fb8eecc6030d1f7397256f6fc2b12b8f90ee\\\",\\\"rule\\\":\\\"3b8a38c031ce3ac87f26ba7b4e7d8abab2d36f556572ba87812996cb1462c156\\\",\\\"ambiguous\\\":[]}\"]}",
     "82840f1c1b141b84d4cefd6c20f8d555ed4cd347969e4207dc0258d9c1bb6a8f": "{\"acknowledged\":true,\"reasons\":[\"welcome_offer_detect_only_manual_review\",\"variable_as_high_as_offer\"],\"sources\":[\"{\\\"url\\\":\\\"https://www.americanexpress.com/en-us/business/credit-cards/delta-skymiles-platinum/\\\",\\\"ok\\\":true,\\\"hash\\\":\\\"b92d2023f1588b8bdd87c4bd17d53709fe42e001259258d6615075b6dba00e32\\\",\\\"rule\\\":\\\"9fe928c466fe2e801c6b50a9b876e69cc2a79046849f15159408c1f04acd040b\\\",\\\"ambiguous\\\":[]}\",\"{\\\"url\\\":\\\"https://www.delta.com/us/en/skymiles/airline-credit-cards/american-express-business-cards\\\",\\\"ok\\\":true,\\\"hash\\\":\\\"638d07d0fc9ff7f601572dca6fb732667afc8ed1130b56e785d1310ad53a762e\\\",\\\"rule\\\":\\\"58404a23b72df8eba1b3d9abdc254fd0db4cbd5e5d501cc3db79562dda6b369c\\\",\\\"ambiguous\\\":[]}\"]}",

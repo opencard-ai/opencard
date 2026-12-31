@@ -470,3 +470,9 @@
 {"ts":"2026-12-31T20:10:49.581Z","type":"expiry_review","card_id":"amex-delta-gold-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
 {"ts":"2026-12-31T20:10:49.581Z","type":"expiry_review","card_id":"amex-delta-skymiles-platinum-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
 {"ts":"2026-12-31T20:10:49.581Z","type":"expiry_review","card_id":"amex-delta-skymiles-reserve-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
+{"ts":"2026-12-31T23:47:01.216Z","type":"held","card_id":"amex-blue-cash-preferred","reasons":["not_marked_official"]}
+{"ts":"2026-12-31T23:47:01.216Z","type":"held","card_id":"pnc-cash-rewards-visa","reasons":["not_marked_official"]}
+{"ts":"2026-12-31T23:47:01.216Z","type":"expiry_review","card_id":"amex-delta-reserve","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
+{"ts":"2026-12-31T23:47:01.216Z","type":"expiry_review","card_id":"amex-delta-gold-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
+{"ts":"2026-12-31T23:47:01.216Z","type":"expiry_review","card_id":"amex-delta-skymiles-platinum-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
+{"ts":"2026-12-31T23:47:01.216Z","type":"expiry_review","card_id":"amex-delta-skymiles-reserve-biz","reasons":["welcome_offer_detect_only_manual_review","variable_as_high_as_offer"]}
