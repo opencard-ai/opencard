@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import { Redis } from "@upstash/redis";
+import { getClientIp, normalizeIp } from "./rate-limit";
+import { v1RateLimit } from "./v1/rate-limit";
 
 export type PublicRoute = "mcp" | "cards" | "public-cards" | "public-card-detail" | "public-welcome-offers";
 
@@ -7,15 +9,13 @@ export type PublicRoute = "mcp" | "cards" | "public-cards" | "public-card-detail
 export async function publicApiLimit(request: Request, route: PublicRoute): Promise<number | null> {
   const url = process.env.UPSTASH_KV_REST_API_URL || process.env.KV_REST_API_URL;
   const token = process.env.UPSTASH_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN;
-  if (!url || !token) return null;
   const now = Date.now();
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || request.headers.get("x-real-ip")?.trim()
-    || request.headers.get("cf-connecting-ip")?.trim();
+  const ip = normalizeIp(getClientIp(request));
   const dailyKey = `opencard:api-calls:${route}:${new Date(now).toISOString().slice(0, 10)}`;
   const minute = Math.floor(now / 60000);
-  const rateKey = ip && `opencard:ratelimit:public-api:${route === "mcp" ? "mcp" : "cards"}:${createHash("sha256").update(ip).digest("hex")}:${minute}`;
+  const rateKey = `opencard:ratelimit:public-api:${route === "mcp" ? "mcp" : "cards"}:${createHash("sha256").update(ip).digest("hex")}:${minute}`;
   try {
+    if (!url || !token) throw new Error("Redis unavailable");
     const redis = new Redis({ url, token, retry: false });
     const pipeline = redis.pipeline();
     pipeline.incr(dailyKey).expire(dailyKey, 90 * 86400, "NX");
@@ -31,7 +31,8 @@ export async function publicApiLimit(request: Request, route: PublicRoute): Prom
       if (timer) clearTimeout(timer);
     }
   } catch {
-    // Missing or unavailable Redis must never block the public API.
+    const local = v1RateLimit(`public:${route === "mcp" ? "mcp" : "cards"}:${ip}`, 60, 60_000, now);
+    if (!local.allowed) return Math.max(1, Math.ceil((local.resetAt - now) / 1000));
   }
   return null;
 }
