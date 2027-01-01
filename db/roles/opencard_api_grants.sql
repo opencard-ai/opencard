@@ -26,3 +26,4 @@ DO $$ BEGIN
     EXECUTE 'REVOKE ALL ON v1_schema_migrations FROM opencard_api';
   END IF;
 END $$;
+GRANT EXECUTE ON FUNCTION public.v1_rotate_key(text,text,text,text) TO opencard_api;
