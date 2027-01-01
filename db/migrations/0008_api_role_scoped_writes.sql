@@ -3,26 +3,55 @@
 CREATE TABLE IF NOT EXISTS public.v1_write_policy (
   singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
   signup_grant integer NOT NULL DEFAULT 20 CHECK (signup_grant BETWEEN 0 AND 10000),
-  task_reward integer NOT NULL DEFAULT 1 CHECK (task_reward BETWEEN 0 AND 100)
+  task_reward integer NOT NULL DEFAULT 1 CHECK (task_reward BETWEEN 0 AND 100),
+  open_signup boolean NOT NULL DEFAULT false,
+  daily_cap integer NOT NULL DEFAULT 200 CHECK (daily_cap BETWEEN 1 AND 100000)
 );
 INSERT INTO public.v1_write_policy (singleton) VALUES (true) ON CONFLICT DO NOTHING;
 REVOKE ALL ON public.v1_write_policy FROM PUBLIC;
+CREATE TABLE IF NOT EXISTS public.v1_allowed_invites (code_hash text PRIMARY KEY);
+REVOKE ALL ON public.v1_allowed_invites FROM PUBLIC;
 
-CREATE OR REPLACE FUNCTION public.v1_register_agent(p_id text, p_prefix text, p_hash text, p_name text, p_email text, p_entry text)
-RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public AS $$
-DECLARE grant_amount integer;
+CREATE OR REPLACE FUNCTION public.v1_register_agent(p_id text, p_prefix text, p_hash text, p_name text, p_email text, p_entry text, p_invite text)
+RETURNS TABLE(status text, grant_amount integer, retry_after integer) LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public AS $$
+DECLARE policy public.v1_write_policy%ROWTYPE; used_count bigint; current_time_utc timestamptz;
 BEGIN
   IF p_name !~ '^[A-Za-z0-9 ._-]{1,80}$' OR p_prefix !~ '^ocv_live_[A-Za-z0-9_-]{12}$' OR p_hash !~ '^sha256:[a-f0-9]{64}$' THEN RAISE EXCEPTION 'invalid agent'; END IF;
-  SELECT signup_grant INTO STRICT grant_amount FROM public.v1_write_policy WHERE singleton;
+  SELECT * INTO STRICT policy FROM public.v1_write_policy WHERE singleton;
+  IF p_invite IS NULL AND NOT policy.open_signup THEN status := 'invite_required'; RETURN NEXT; RETURN; END IF;
+  IF p_invite IS NOT NULL THEN
+    IF NOT EXISTS (SELECT 1 FROM public.v1_allowed_invites WHERE code_hash=p_invite) THEN status := 'invite_required'; RETURN NEXT; RETURN; END IF;
+  END IF;
+  IF policy.open_signup THEN
+    PERFORM pg_advisory_xact_lock(182836,1);
+    current_time_utc := clock_timestamp();
+    SELECT count(*) INTO used_count FROM public.agents WHERE created_at >= date_trunc('day', current_time_utc AT TIME ZONE 'UTC') AT TIME ZONE 'UTC';
+    IF used_count >= policy.daily_cap THEN
+      status := 'registration_capped';
+      retry_after := GREATEST(1, CEIL(EXTRACT(EPOCH FROM ((date_trunc('day', current_time_utc AT TIME ZONE 'UTC') + interval '1 day') AT TIME ZONE 'UTC' - current_time_utc))))::int;
+      RETURN NEXT; RETURN;
+    END IF;
+  END IF;
+  IF p_invite IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public.invite_codes WHERE code_hash=p_invite) THEN status := 'invite_used'; RETURN NEXT; RETURN; END IF;
+  END IF;
+  BEGIN
   INSERT INTO public.agents (agent_id,api_key_prefix,api_key_hash,agent_name,contact_email,score,created_at)
-    VALUES (p_id,p_prefix,p_hash,p_name,p_email,0.5,statement_timestamp());
+    VALUES (p_id,p_prefix,p_hash,p_name,p_email,0.5,clock_timestamp());
+  IF p_invite IS NOT NULL THEN
+    INSERT INTO public.invite_codes(code_hash,used_by,used_at) VALUES(p_invite,p_id,now()) ON CONFLICT DO NOTHING;
+    IF NOT FOUND THEN RAISE EXCEPTION 'invite used' USING ERRCODE = 'P0002'; END IF;
+  END IF;
+  EXCEPTION WHEN no_data_found THEN status := 'invite_used'; RETURN NEXT; RETURN;
+  END;
+  grant_amount := policy.signup_grant;
   IF grant_amount > 0 THEN
     INSERT INTO public.credit_ledger (entry_id,agent_id,delta,reason,ref_id,state)
       VALUES (p_entry,p_id,grant_amount,'probation_grant',p_id,'confirmed');
   END IF;
-  RETURN grant_amount;
+  status := 'ok'; RETURN NEXT;
 END $$;
-REVOKE ALL ON FUNCTION public.v1_register_agent(text,text,text,text,text,text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.v1_register_agent(text,text,text,text,text,text,text) FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION public.v1_charge_query(p_entry text, p_agent text, p_ref text)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public AS $$
@@ -41,7 +70,7 @@ RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, 
 DECLARE task_expiry timestamptz; seats integer;
 BEGIN
   SELECT expires_at INTO task_expiry FROM public.tasks WHERE task_id=p_task AND state='open' AND expires_at > now() FOR UPDATE;
-  IF NOT FOUND OR p_expires <= now() OR p_expires > task_expiry OR p_expires > now() + interval '7 days' THEN RETURN false; END IF;
+  IF NOT FOUND OR p_expires <= now() OR p_expires > task_expiry OR p_expires > clock_timestamp() + interval '7 days' THEN RETURN false; END IF;
   IF NOT EXISTS (SELECT 1 FROM public.agents WHERE agent_id=p_agent AND public_tier <> 'restricted') OR EXISTS (SELECT 1 FROM public.votes WHERE task_id=p_task AND agent_id=p_agent) THEN RAISE EXCEPTION 'invalid agent or duplicate'; END IF;
   SELECT (SELECT count(*) FROM public.votes WHERE task_id=p_task AND outcome <> 'unable') +
     (SELECT count(*) FROM public.task_assignments a WHERE a.task_id=p_task AND a.expires_at > now() AND a.agent_id <> p_agent AND NOT EXISTS (SELECT 1 FROM public.votes v WHERE v.task_id=a.task_id AND v.agent_id=a.agent_id)) INTO seats;

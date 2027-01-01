@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { v1Config } from "@/lib/v1/config";
 import { getV1Db } from "@/lib/v1/db";
-import { appendLedger } from "@/lib/v1/credits";
 import { generateApiKey, hashesEqual, newId } from "@/lib/v1/keys";
 import { clientIp, internalError, notEnabled, readJsonBody, v1Error, v1Json } from "@/lib/v1/http";
 import { sharedV1RateLimit } from "@/lib/v1/rate-limit";
@@ -50,7 +49,6 @@ export async function POST(req: Request) {
     const db = await getV1Db();
     const key = generateApiKey();
     const agentId = newId("ag");
-    const grant = v1Config.probationGrant();
     if (inviteHash !== null) {
       const used = await db.query(`SELECT 1 FROM invite_codes WHERE code_hash = $1`, [inviteHash]);
       if (used.rows.length) return v1Error(403, "invite_used", { rateLimit: rl });
@@ -78,24 +76,17 @@ export async function POST(req: Request) {
         );
         if (Number(rows[0].count) >= v1Config.registerDailyCap()) throw new RegistrationCapped(rows[0].retry_after);
       }
-      await tx.query(
-        // Open registrations use statement time: a lock wait may span UTC midnight.
-        `INSERT INTO agents (agent_id, api_key_prefix, api_key_hash, agent_name, contact_email, score, created_at)
-         VALUES ($1, $2, $3, $4, $5, $6, ${open ? "statement_timestamp()" : "now()"})`,
-        [agentId, key.lookup, key.hash, name, (email as string | undefined) ?? null, v1Config.initialScore],
+      const result = await tx.query<{ status: string; grant_amount: number; retry_after: number }>(
+        `SELECT * FROM public.v1_register_agent($1,$2,$3,$4,$5,$6,$7)`,
+        [agentId, key.lookup, key.hash, name, (email as string | undefined) ?? null, newId("cl"), inviteHash],
       );
-      // One-time invite: the code (hashed) is bound to exactly this agent. A concurrent reuse loses here.
-      if (inviteHash !== null) {
-        const inv = await tx.query(
-          `INSERT INTO invite_codes (code_hash, used_by, used_at) VALUES ($1, $2, now()) ON CONFLICT (code_hash) DO NOTHING RETURNING code_hash`,
-          [inviteHash, agentId],
-        );
-        if (!inv.rows.length) throw new InviteUsed();
-      }
-      if (grant > 0) await appendLedger(tx, { agentId, delta: grant, reason: "probation_grant", refId: agentId, state: "confirmed" });
-      return true;
-    }).catch((e) => { if (e instanceof InviteUsed) return false; throw e; });
-    if (!claimed) return v1Error(403, "invite_used", { rateLimit: rl });
+      if (result.rows[0].status === "invite_used") throw new InviteUsed();
+      if (result.rows[0].status === "registration_capped") throw new RegistrationCapped(result.rows[0].retry_after);
+      if (result.rows[0].status !== "ok") throw new Error("database registration policy rejected request");
+      return result.rows[0].grant_amount;
+    }).catch((e) => { if (e instanceof InviteUsed) return null; throw e; });
+    if (claimed === null) return v1Error(403, "invite_used", { rateLimit: rl });
+    const grant = claimed;
     // The plaintext key is returned exactly once, here, and never stored or logged.
     return v1Json(
       { agent_id: agentId, api_key: key.plaintext, tier: "probation", credits: { balance: grant, pending: 0 }, note: "Store this api_key now; it cannot be retrieved again." },

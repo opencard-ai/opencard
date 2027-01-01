@@ -1,4 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { v1Config } from "@/lib/v1/config";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import type { V1Db, Queryable } from "@/lib/v1/db";
@@ -10,6 +12,14 @@ export async function makeTestDb(): Promise<{ db: V1Db; pg: PGlite }> {
   const pg = new PGlite();
   const migDir = path.join(root, "db/migrations");
   for (const f of readdirSync(migDir).filter((x) => x.endsWith(".sql")).sort()) await pg.exec(readFileSync(path.join(migDir, f), "utf8"));
+  // Owner-controlled test policy; production provisions approved hashes separately.
+  await pg.query(`UPDATE v1_write_policy SET open_signup=true, signup_grant=$1, task_reward=$2`, [v1Config.probationGrant(), v1Config.taskReward()]);
+  const codes = ["synthetic-invite", "unused-invite", "concurrent-invite", "invite-a", "invite-b", "fake-invite-code-for-tests", "other-code",
+    ...Array.from({ length: 200 }, (_, i) => `fake-invite-${i}`),
+    ...Array.from({ length: 100 }, (_, i) => `fake-invite-settle-${i}`),
+    ...Array.from({ length: 20 }, (_, i) => `fake-invite-review-${i}`)];
+  const hashes = codes.map((code) => createHash("sha256").update(code).digest("hex"));
+  await pg.query(`INSERT INTO v1_allowed_invites(code_hash) SELECT unnest($1::text[]) ON CONFLICT DO NOTHING`, [hashes]);
   const wrap = (q: { query: PGlite["query"] }): Queryable => ({
     async query<T>(sql: string, params: unknown[] = []) {
       const r = await q.query(sql, params as never[]);

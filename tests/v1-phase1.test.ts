@@ -99,7 +99,8 @@ describe("Phase 1 dispatch, frozen consensus and immutable settlement", () => {
     const count = (await pg.query(`SELECT * FROM credit_ledger`)).rows.length;
     assert.equal((await settle(db)).settled_tasks, 0);
     assert.equal((await pg.query(`SELECT * FROM credit_ledger`)).rows.length, count, "settlement retry is idempotent");
-    assert.equal((await getBalances(db, "a0")).pending, 0);
+    assert.equal(Number((await pg.query<{ pending: string }>(`SELECT coalesce(sum(delta),0) AS pending FROM credit_ledger WHERE agent_id='a0' AND state='provisional'`)).rows[0].pending), 0);
+    assert.ok((await getBalances(db, "a0")).pending > 0, "settlement remains unpublished");
     await assert.rejects(pg.query(`UPDATE credit_ledger SET state = 'confirmed' WHERE state = 'provisional'`), /append-only/);
   });
 
@@ -116,7 +117,8 @@ describe("Phase 1 dispatch, frozen consensus and immutable settlement", () => {
     await quorum("zero", [1, 1, 1], [0, 0, 0]);
     assert.equal((await settle(db)).disputed_tasks, 2);
     assert.equal((await pg.query(`SELECT * FROM consensus_suggestions WHERE task_id IN ('split','zero')`)).rows.length, 0);
-    assert.equal((await getBalances(db, "a0")).pending, 0);
+    assert.equal(Number((await pg.query<{ pending: string }>(`SELECT coalesce(sum(delta),0) AS pending FROM credit_ledger WHERE agent_id='a0' AND state='provisional'`)).rows[0].pending), 0);
+    assert.ok((await getBalances(db, "a0")).pending > 0, "settlement remains unpublished");
     assert.equal((await pg.query(`SELECT 1 FROM votes WHERE task_id IN ('split','zero') AND outcome = 'pending'`)).rows.length, 0);
     assert.equal((await pg.query(`SELECT 1 FROM votes WHERE task_id IN ('split','zero') AND outcome = 'disputed'`)).rows.length, 6);
     const snapshot = await pg.query(`SELECT score, tasks_completed FROM agents ORDER BY agent_id`);
@@ -133,7 +135,8 @@ describe("Phase 1 dispatch, frozen consensus and immutable settlement", () => {
     assert.equal(short.expired_tasks, 1);
     assert.equal(short.expired_votes, 2);
     assert.equal((await pg.query<{ state: string }>(`SELECT state FROM tasks WHERE task_id = 'short'`)).rows[0].state, "expired");
-    assert.equal((await getBalances(db, "a0")).pending, 0);
+    assert.equal(Number((await pg.query<{ pending: string }>(`SELECT coalesce(sum(delta),0) AS pending FROM credit_ledger WHERE agent_id='a0' AND state='provisional'`)).rows[0].pending), 0);
+    assert.ok((await getBalances(db, "a0")).pending > 0, "settlement remains unpublished");
     await quorum("threshold", [1, 1, 2], [1, 1, 1]);
     process.env.V1_CONFIDENCE_PERCENT = "80";
     try { assert.equal((await settle(db)).disputed_tasks, 1); }

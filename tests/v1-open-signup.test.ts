@@ -249,6 +249,7 @@ describe("optional open signup", () => {
 
   it("keeps grants bounded, provisional credits unspendable, free quota disabled and insufficient status configurable", async () => {
     process.env.V1_PROBATION_GRANT = "1";
+    await pg.query(`UPDATE v1_write_policy SET signup_grant=1`);
     process.env.V1_FREE_QUOTA = "100";
     assert.equal(v1Config.freeQuota(), 0);
     const b = await (await signup()).json();
@@ -263,6 +264,7 @@ describe("optional open signup", () => {
     assert.equal((await getCard(b.api_key)).status, 403);
     assert.equal((await pg.query("SELECT * FROM credit_ledger WHERE reason = 'query_cost'")).rows.length, 1);
     process.env.V1_PROBATION_GRANT = "0";
+    await pg.query(`UPDATE v1_write_policy SET signup_grant=0`);
     const zero = await (await signup()).json();
     assert.equal(zero.credits.balance, 0);
     assert.equal((await pg.query("SELECT * FROM credit_ledger WHERE agent_id = $1", [zero.agent_id])).rows.length, 0);

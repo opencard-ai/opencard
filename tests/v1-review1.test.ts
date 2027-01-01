@@ -44,8 +44,8 @@ describe("review 1 regression coverage", () => {
     const rows = (await pg.query<{ task_id: string; is_gold: boolean; blind: boolean; allowed_sources: string[]; current_value: unknown }>(`SELECT * FROM tasks WHERE card_id = $1 ORDER BY is_gold`, [card])).rows;
     return { regular: rows[0].task_id, gold: rows[1].task_id, source, input, rows };
   };
-  const submit = async (key: string, task: string, source: string, result: unknown = answer) => {
-    await assignAll(pg);
+  const submit = async (key: string, task: string, source: string, result: unknown = answer, assign = true) => {
+    if (assign) await assignAll(pg);
     const r = await verify(new Request("http://localhost/api/v1/verify", { method: "POST", headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({ task_id: task, status: "verified", result, evidence: evidence(source) }) }));
     assert.equal(r.status, 202, JSON.stringify(await r.json()));
@@ -260,7 +260,7 @@ describe("review 1 regression coverage", () => {
     } finally { await ownerPg.close(); }
   });
 
-  for (const role of ["opencard_api", "runtime_login", "noinherit_login"]) it(`DB trigger restricts ${role} to open -> quorum and preserves offline settlement`, async () => {
+  for (const role of ["opencard_api", "runtime_login", "noinherit_login"]) it(`DB permissions prevent ${role} from changing task state and preserve offline settlement`, async () => {
     const pair = await taskPair(false);
     await pg.exec(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'opencard_api') THEN CREATE ROLE opencard_api NOLOGIN; END IF; END $$`);
     if (role === "runtime_login") await pg.exec(`CREATE ROLE runtime_login NOLOGIN INHERIT; GRANT opencard_api TO runtime_login`);
@@ -272,10 +272,9 @@ describe("review 1 regression coverage", () => {
         await assert.rejects(pg.query(`UPDATE tasks SET state = 'quorum' WHERE task_id = $1`, [pair.regular]), /permission denied/);
         await pg.exec(`SET ROLE opencard_api`);
       }
-      await pg.query(`SELECT task_id FROM tasks WHERE task_id = $1 FOR UPDATE`, [pair.regular]);
-      for (const state of ["settled", "disputed", "expired", "open"]) await assert.rejects(pg.query(`UPDATE tasks SET state = $2 WHERE task_id = $1`, [pair.regular, state]), /API task transition/);
-      await pg.query(`UPDATE tasks SET state = 'quorum' WHERE task_id = $1`, [pair.regular]);
-      for (const state of ["open", "settled", "disputed", "expired", "quorum"]) await assert.rejects(pg.query(`UPDATE tasks SET state = $2 WHERE task_id = $1`, [pair.regular, state]), /API task transition/);
+      await assert.rejects(pg.query(`SELECT task_id FROM tasks WHERE task_id = $1 FOR UPDATE`, [pair.regular]), /permission denied/);
+      for (const state of ["quorum", "settled", "disputed", "expired", "open"]) await assert.rejects(pg.query(`UPDATE tasks SET state = $2 WHERE task_id = $1`, [pair.regular, state]), /permission denied/);
+      await pg.query(`SELECT * FROM public.v1_lock_task($1)`, [pair.regular]);
     } finally { await pg.exec(`RESET ROLE`); }
     await pg.query(`UPDATE tasks SET state = 'settled' WHERE task_id = $1`, [pair.regular]);
     assert.equal((await pg.query<{ state: string }>(`SELECT state FROM tasks WHERE task_id = $1`, [pair.regular])).rows[0].state, "settled");
@@ -300,7 +299,7 @@ describe("review 1 regression coverage", () => {
       const r = await getCard(new Request(`http://localhost/api/v1/cards/${cardId}`, { headers: { authorization: `Bearer ${a.key}` } }), { params: Promise.resolve({ card_id: cardId }) });
       assert.equal(r.status, 200, JSON.stringify(await r.json()));
       assert.equal((await status(a.key)).credits.balance, 2);
-      await submit(a.key, pair.regular, pair.source);
+      await submit(a.key, pair.regular, pair.source, answer, false);
       assert.equal((await status(a.key)).credits.pending, 1);
     } finally { await pg.exec(`RESET ROLE`); }
   });
