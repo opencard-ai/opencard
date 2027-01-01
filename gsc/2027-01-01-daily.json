@@ -1,0 +1,268 @@
+{
+  "date": "2027-01-01",
+  "period": {
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-30"
+  },
+  "previousPeriod": {
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-23",
+    "clicks": 0,
+    "impressions": 27,
+    "ctr": 0,
+    "position": 19.40740740740741
+  },
+  "clicks": 0,
+  "impressions": 35,
+  "ctr": 0,
+  "position": 30.8,
+  "sitemap": {
+    "submitted": 430,
+    "indexed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "lastDownloaded": "2027-01-01T07:34:45.787Z"
+  },
+  "cohortBaseline": "2026-09-15T02:54:38.789Z",
+  "cohorts": {
+    "retained": {
+      "current": {
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 25,
+        "pages": 3
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 17.0625,
+        "pages": 9
+      }
+    },
+    "excluded": {
+      "current": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pages": 0
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pages": 0
+      }
+    },
+    "new": {
+      "current": {
+        "clicks": 0,
+        "impressions": 45,
+        "ctr": 0,
+        "position": 21.91111111111111,
+        "pages": 23
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 37,
+        "ctr": 0,
+        "position": 18.56756756756757,
+        "pages": 33
+      }
+    },
+    "unknown": {
+      "current": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pages": 0
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": 0,
+        "pages": 0
+      }
+    }
+  },
+  "pageCoverage": {
+    "current": 26,
+    "previous": 42,
+    "rowLimit": 50000
+  },
+  "topPages": [
+    {
+      "url": "https://opencardai.com/en/cards/barclays-gap-good-rewards-mastercard",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 27.166666666666668
+    },
+    {
+      "url": "https://opencardai.com/en/cards/capital-one-platinum",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 10.333333333333334
+    },
+    {
+      "url": "https://opencardai.com/en",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 4.25
+    },
+    {
+      "url": "https://opencardai.com/en/cards/onepay-walmart-spend",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 34.333333333333336
+    },
+    {
+      "url": "https://opencardai.com/zh",
+      "policy": "indexable",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 31.666666666666668
+    }
+  ],
+  "opportunities": [
+    {
+      "query": "capital oneinteret fee anual",
+      "url": "https://opencardai.com/en/cards/capital-one-platinum",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 10.333333333333334
+    },
+    {
+      "query": "\"citi executive card\"",
+      "url": "https://opencardai.com/en/cards/citi-aadvantage-executive",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    }
+  ],
+  "inspections": [
+    {
+      "inspectionUrl": "https://opencardai.com/en",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:50:54.768Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-30T16:28:33Z",
+      "googleCanonical": "https://opencardai.com/en",
+      "userCanonical": "https://opencardai.com/en"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/zh",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:51:01.013Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-31T10:54:29Z",
+      "googleCanonical": "https://opencardai.com/zh",
+      "userCanonical": "https://opencardai.com/zh"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/zh-cn",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:51:07.191Z",
+      "verdict": "NEUTRAL",
+      "coverageState": "Crawled - currently not indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-25T07:29:18Z",
+      "googleCanonical": "https://opencardai.com/zh-cn",
+      "userCanonical": "https://opencardai.com/zh-cn"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/es",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:51:13.367Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-20T04:52:30Z",
+      "googleCanonical": "https://opencardai.com/es",
+      "userCanonical": "https://opencardai.com/es"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/compare",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:51:19.514Z",
+      "verdict": "NEUTRAL",
+      "coverageState": "URL is unknown to Google",
+      "indexingState": "INDEXING_STATE_UNSPECIFIED"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/developers",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:51:25.746Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-11-02T16:20:19Z",
+      "googleCanonical": "https://opencardai.com/en/developers",
+      "userCanonical": "https://opencardai.com/en/developers"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/barclays-gap-good-rewards-mastercard",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:51:31.924Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-11-28T17:36:17Z",
+      "googleCanonical": "https://opencardai.com/en/cards/barclays-gap-good-rewards-mastercard",
+      "userCanonical": "https://opencardai.com/en/cards/barclays-gap-good-rewards-mastercard"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/capital-one-platinum",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:51:38.209Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-03T07:26:09Z",
+      "googleCanonical": "https://opencardai.com/en/cards/capital-one-platinum",
+      "userCanonical": "https://opencardai.com/en/cards/capital-one-platinum"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/onepay-walmart-spend",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:51:44.474Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-09T11:34:24Z",
+      "googleCanonical": "https://opencardai.com/en/cards/onepay-walmart-spend",
+      "userCanonical": "https://opencardai.com/en/cards/onepay-walmart-spend"
+    },
+    {
+      "inspectionUrl": "https://opencardai.com/en/cards/bloomingdales-card",
+      "reportDate": "2027-01-01",
+      "inspectedAt": "2027-01-01T22:51:50.645Z",
+      "verdict": "PASS",
+      "coverageState": "Submitted and indexed",
+      "indexingState": "INDEXING_ALLOWED",
+      "lastCrawlTime": "2026-12-09T18:21:26Z",
+      "googleCanonical": "https://opencardai.com/en/cards/bloomingdales-card",
+      "userCanonical": "https://opencardai.com/en/cards/bloomingdales-card"
+    }
+  ],
+  "alerts": []
+}
