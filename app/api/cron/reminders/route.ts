@@ -1,3 +1,4 @@
+import { unsubscribeSignature } from "@/lib/my-cards-unsubscribe";
 import { NextRequest, NextResponse } from "next/server";
 import { activeReminderCredits, bucketCredit } from "../../../../lib/reminder-logic";
 import { hiltonAnniversaryHint, hiltonEmailSection, openingMonthText, reminderInstances, type HiltonEmailHint } from "@/lib/hilton-anniversary";
@@ -193,7 +194,7 @@ async function sendReminderEmail(to: string, subject: string, html: string): Pro
 }
 
 function buildUnsubscribeLink(emailHash: string): string {
-  return `${BASE_URL}/api/my-cards/unsubscribe?hash=${emailHash}`;
+  return `${BASE_URL}/api/my-cards/unsubscribe?hash=${emailHash}&sig=${unsubscribeSignature(emailHash)}`;
 }
 
 function buildEmailHtml(

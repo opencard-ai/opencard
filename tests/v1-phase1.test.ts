@@ -10,20 +10,22 @@ import { settle, answersMatch } from "@/lib/v1-settle/scoring";
 import { getBalances } from "@/lib/v1/credits";
 import { networkGroup } from "@/lib/v1/network";
 import { evidenceConcerns } from "@/lib/v1/verify-validate";
+import { generateApiKey } from "@/lib/v1/keys";
 import { v1Headers } from "@/lib/v1/http";
 
 describe("Phase 1 dispatch, frozen consensus and immutable settlement", () => {
   let pg: PGlite, db: V1Db;
+  const keys = Array.from({length: 6}, () => generateApiKey());
   before(async () => {
     ({ pg, db } = await makeTestDb());
     await seedFixtures(pg);
     for (let i = 0; i < 6; i++) await pg.query(
-      `INSERT INTO agents (agent_id, api_key_prefix, api_key_hash, agent_name, score) VALUES ($1,$1,'fake',$1,$2)`, [`a${i}`, i === 2 ? 5 : 1]);
+      `INSERT INTO agents (agent_id, api_key_prefix, api_key_hash, agent_name, score) VALUES ($1,$3,$4,$1,$2)`, [`a${i}`, i === 2 ? 5 : 1, keys[i].lookup, keys[i].hash]);
   });
   after(async () => { await pg.close(); });
 
   it("samples gold separately and supplies complete blind tasks without exposing internal metadata", async () => {
-    const tasks = await db.transaction((tx) => pickTasks(tx, "a0", 1, () => 0));
+    const tasks = await db.transaction((tx) => pickTasks(tx, "a0", 1, () => 0, null, keys[0].plaintext));
     assert.equal(tasks.length, 1);
     const t = tasks[0];
     assert.equal(t.task_id, "t_fake_fee_d");
@@ -35,17 +37,17 @@ describe("Phase 1 dispatch, frozen consensus and immutable settlement", () => {
     assert.ok(Date.parse(t.expires_at) > Date.now());
     assert.ok(!JSON.stringify(t).includes("777123"));
     assert.ok(!JSON.stringify(t).includes("is_gold"));
-    const regular = await db.transaction((tx) => pickTasks(tx, "a0", 1, () => 0.99));
+    const regular = await db.transaction((tx) => pickTasks(tx, "a0", 1, () => 0.99, null, keys[0].plaintext));
     assert.equal(regular[0].type, "link_check", "probation prefers a link task");
-    const repeated = await db.transaction((tx) => pickTasks(tx, "a0", 1, () => 0));
+    const repeated = await db.transaction((tx) => pickTasks(tx, "a0", 1, () => 0, null, keys[0].plaintext));
     assert.equal(repeated.length, 0, "do not reissue an active assignment");
   });
 
   it("reserves at most three seats, and expires/reassigns abandoned seats", async () => {
-    for (const a of ["a1", "a2"]) assert.equal((await db.transaction((tx) => pickTasks(tx, a, 1, () => 0))).length, 1);
-    assert.equal((await db.transaction((tx) => pickTasks(tx, "a3", 1, () => 0))).length, 0);
+    for (const a of ["a1", "a2"]) assert.equal((await db.transaction((tx) => pickTasks(tx, a, 1, () => 0, null, keys[Number(a[1])].plaintext))).length, 1);
+    assert.equal((await db.transaction((tx) => pickTasks(tx, "a3", 1, () => 0, null, keys[3].plaintext))).length, 0);
     await pg.query(`UPDATE task_assignments SET expires_at = now() - interval '1 minute' WHERE agent_id = 'a1'`);
-    assert.equal((await db.transaction((tx) => pickTasks(tx, "a3", 1, () => 0))).length, 1);
+    assert.equal((await db.transaction((tx) => pickTasks(tx, "a3", 1, () => 0, null, keys[3].plaintext))).length, 1);
   });
 
   it("honeypot policy is confined to the frozen 10–20% range", () => {
@@ -99,7 +101,8 @@ describe("Phase 1 dispatch, frozen consensus and immutable settlement", () => {
     const count = (await pg.query(`SELECT * FROM credit_ledger`)).rows.length;
     assert.equal((await settle(db)).settled_tasks, 0);
     assert.equal((await pg.query(`SELECT * FROM credit_ledger`)).rows.length, count, "settlement retry is idempotent");
-    assert.equal((await getBalances(db, "a0")).pending, 0);
+    assert.equal(Number((await pg.query<{ pending: string }>(`SELECT coalesce(sum(delta),0) AS pending FROM credit_ledger WHERE agent_id='a0' AND state='provisional'`)).rows[0].pending), 0);
+    assert.ok((await getBalances(db, "a0")).pending > 0, "settlement remains unpublished");
     await assert.rejects(pg.query(`UPDATE credit_ledger SET state = 'confirmed' WHERE state = 'provisional'`), /append-only/);
   });
 
@@ -116,7 +119,8 @@ describe("Phase 1 dispatch, frozen consensus and immutable settlement", () => {
     await quorum("zero", [1, 1, 1], [0, 0, 0]);
     assert.equal((await settle(db)).disputed_tasks, 2);
     assert.equal((await pg.query(`SELECT * FROM consensus_suggestions WHERE task_id IN ('split','zero')`)).rows.length, 0);
-    assert.equal((await getBalances(db, "a0")).pending, 0);
+    assert.equal(Number((await pg.query<{ pending: string }>(`SELECT coalesce(sum(delta),0) AS pending FROM credit_ledger WHERE agent_id='a0' AND state='provisional'`)).rows[0].pending), 0);
+    assert.ok((await getBalances(db, "a0")).pending > 0, "settlement remains unpublished");
     assert.equal((await pg.query(`SELECT 1 FROM votes WHERE task_id IN ('split','zero') AND outcome = 'pending'`)).rows.length, 0);
     assert.equal((await pg.query(`SELECT 1 FROM votes WHERE task_id IN ('split','zero') AND outcome = 'disputed'`)).rows.length, 6);
     const snapshot = await pg.query(`SELECT score, tasks_completed FROM agents ORDER BY agent_id`);
@@ -133,7 +137,8 @@ describe("Phase 1 dispatch, frozen consensus and immutable settlement", () => {
     assert.equal(short.expired_tasks, 1);
     assert.equal(short.expired_votes, 2);
     assert.equal((await pg.query<{ state: string }>(`SELECT state FROM tasks WHERE task_id = 'short'`)).rows[0].state, "expired");
-    assert.equal((await getBalances(db, "a0")).pending, 0);
+    assert.equal(Number((await pg.query<{ pending: string }>(`SELECT coalesce(sum(delta),0) AS pending FROM credit_ledger WHERE agent_id='a0' AND state='provisional'`)).rows[0].pending), 0);
+    assert.ok((await getBalances(db, "a0")).pending > 0, "settlement remains unpublished");
     await quorum("threshold", [1, 1, 2], [1, 1, 1]);
     process.env.V1_CONFIDENCE_PERCENT = "80";
     try { assert.equal((await settle(db)).disputed_tasks, 1); }

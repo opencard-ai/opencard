@@ -68,7 +68,7 @@ export function answersMatch(type: TaskType, a: Record<string, unknown>, b: Reco
   });
 }
 
-async function settleReward(tx: Queryable, voteId: string, agentId: string, ok: boolean) {
+async function settleReward(tx: Queryable, voteId: string, agentId: string, ok: boolean, hidden = true) {
   const { rows } = await tx.query<{ entry_id: string; delta: number }>(
     `SELECT entry_id, delta FROM credit_ledger WHERE ref_id = $1 AND reason = 'task_reward' AND state = 'provisional' AND delta > 0
        AND NOT EXISTS (SELECT 1 FROM credit_ledger c WHERE c.ref_id = $1 AND c.reason = 'clawback')`,
@@ -76,8 +76,12 @@ async function settleReward(tx: Queryable, voteId: string, agentId: string, ok: 
   );
   for (const r of rows) {
     // Cancel pending with an inverse entry; originals are never updated.
-    await appendLedger(tx, { agentId, delta: -Number(r.delta), reason: "clawback", refId: voteId, state: "provisional" });
-    if (ok) await appendLedger(tx, { agentId, delta: Number(r.delta), reason: "task_reward", refId: voteId, state: "confirmed" });
+    const clawback = await appendLedger(tx, { agentId, delta: -Number(r.delta), reason: "clawback", refId: voteId, state: "provisional" });
+    if (hidden) await tx.query(`INSERT INTO v1_hidden_gold_ledger(entry_id,agent_id) VALUES ($1,$2)`, [clawback, agentId]);
+    if (ok) {
+      const reward = await appendLedger(tx, { agentId, delta: Number(r.delta), reason: "task_reward", refId: voteId, state: "confirmed" });
+      if (hidden) await tx.query(`INSERT INTO v1_hidden_gold_ledger(entry_id,agent_id) VALUES ($1,$2)`, [reward, agentId]);
+    }
   }
 }
 
@@ -124,8 +128,9 @@ async function gradeGoldTask(db: V1Db, taskId: string, cfg: TierConfig, sum: Set
     for (const v of votes.rows) {
       const ok = matchesGold(t.rows[0].type, v.result.result ?? {}, t.rows[0].gold_answer);
       await tx.query(`UPDATE votes SET outcome = $2 WHERE vote_id = $1`, [v.vote_id, ok ? "gold_pass" : "gold_fail"]);
-      await settleReward(tx, v.vote_id, v.agent_id, ok);
+      await settleReward(tx, v.vote_id, v.agent_id, ok, true);
       await updateAgent(tx, v.agent_id, ok ? cfg.score_gold_pass : cfg.score_gold_fail, cfg);
+      await tx.query(`INSERT INTO v1_unpublished_gold(vote_id,agent_id) VALUES ($1,$2)`, [v.vote_id, v.agent_id]);
       if (ok) sum.gold_pass++; else sum.gold_fail++;
     }
     // Gold tasks at quorum close without a suggestion (their answer is already known).
@@ -219,6 +224,14 @@ async function settleConsensusTask(db: V1Db, taskId: string, cfg: TierConfig, su
 /** Settles task by task, each in its own transaction, so one bad task never blocks or rolls back the rest. */
 export async function settle(db: V1Db): Promise<SettleSummary> {
   const sum: SettleSummary = { gold_pass: 0, gold_fail: 0, agreed: 0, disagreed: 0, expired_votes: 0, suggestions: 0, settled_tasks: 0, expired_tasks: 0, disputed_tasks: 0 };
+  // One global weekly epoch, before grading this run, decouples publication from gold events.
+  await db.transaction(async (tx) => {
+    const epoch = await tx.query(`UPDATE v1_publication_epoch SET published_week=date_trunc('week', now() AT TIME ZONE 'UTC') WHERE singleton AND published_week < date_trunc('week', now() AT TIME ZONE 'UTC') RETURNING singleton`);
+    if (!epoch.rows.length) return;
+    await tx.query(`UPDATE agents SET public_score=score, public_tier=tier, public_gold_accuracy=gold_accuracy, public_tasks_completed=tasks_completed`);
+    await tx.query(`DELETE FROM v1_hidden_gold_ledger`);
+    await tx.query(`DELETE FROM v1_unpublished_gold`);
+  });
   const cfg = DEFAULT_TIER_CONFIG;
   const ids = async (sql: string) => (await db.query<{ task_id: string }>(sql)).rows.map((r) => r.task_id);
   // Gold and regular votes remain pending until quorum; incomplete open tasks expire identically.

@@ -19,7 +19,7 @@ const envNames = ["V1_API_ENABLED", "V1_OPEN_SIGNUP", "V1_INVITE_CODES", "V1_REG
   "V1_INSUFFICIENT_CREDITS_STATUS"];
 const base = "http://localhost/api/v1";
 const signup = (code?: string, ip = "192.0.2.1", body = '{"agent_name":"open-test"}') => register(new Request(`${base}/agents`, {
-  method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": ip,
+  method: "POST", headers: { "content-type": "application/json", "x-vercel-forwarded-for": ip,
     ...(code === undefined ? {} : { "x-invite-code": code }) }, body,
 }));
 const auth = (key: string) => new Request(`${base}/agents/me`, { headers: { authorization: `Bearer ${key}` } });
@@ -107,11 +107,12 @@ describe("optional open signup", () => {
   });
 
   it("normalizes valid IPs and groups malformed or missing addresses safely", () => {
-    const req = (ip?: string) => new Request(base, { headers: ip ? { "x-forwarded-for": ip } : {} });
+    const req = (ip?: string) => new Request(base, { headers: ip ? { "x-vercel-forwarded-for": ip } : {} });
     assert.equal(clientIp(req("2001:0db8:0:0::1")), clientIp(req("2001:db8::1")));
-    assert.equal(clientIp(req("192.0.2.5, 192.0.2.6")), "192.0.2.5");
+    assert.equal(clientIp(req("192.0.2.5, 192.0.2.6")), "192.0.2.6");
     assert.equal(clientIp(req("arbitrary-bucket")), "unknown");
     assert.equal(clientIp(req()), "unknown");
+    assert.equal(clientIp(new Request(base, { headers: { "x-forwarded-for": "192.0.2.1", "x-real-ip": "192.0.2.2" } })), "192.0.2.2");
     const brokenRequest = { headers: { get() { throw new Error("unreadable header"); } } } as unknown as Request;
     assert.equal(clientIp(brokenRequest), "unknown");
   });
@@ -248,6 +249,7 @@ describe("optional open signup", () => {
 
   it("keeps grants bounded, provisional credits unspendable, free quota disabled and insufficient status configurable", async () => {
     process.env.V1_PROBATION_GRANT = "1";
+    await pg.query(`UPDATE v1_write_policy SET signup_grant=1`);
     process.env.V1_FREE_QUOTA = "100";
     assert.equal(v1Config.freeQuota(), 0);
     const b = await (await signup()).json();
@@ -262,6 +264,7 @@ describe("optional open signup", () => {
     assert.equal((await getCard(b.api_key)).status, 403);
     assert.equal((await pg.query("SELECT * FROM credit_ledger WHERE reason = 'query_cost'")).rows.length, 1);
     process.env.V1_PROBATION_GRANT = "0";
+    await pg.query(`UPDATE v1_write_policy SET signup_grant=0`);
     const zero = await (await signup()).json();
     assert.equal(zero.credits.balance, 0);
     assert.equal((await pg.query("SELECT * FROM credit_ledger WHERE agent_id = $1", [zero.agent_id])).rows.length, 0);

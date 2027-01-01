@@ -5,12 +5,12 @@ import { GET as cardsGet } from "../app/api/cards/route";
 import { POST as mcpPost } from "../app/api/mcp/route";
 import { publicApiLimit } from "../lib/public-api-rate-limit";
 
-test("public limiter pipelines counters and fails open", async () => {
+test("public limiter pipelines counters and falls back locally", async () => {
   const originalFetch = globalThis.fetch;
   const names = ["UPSTASH_KV_REST_API_URL", "UPSTASH_KV_REST_API_TOKEN", "KV_REST_API_URL", "KV_REST_API_TOKEN"] as const;
   const saved = names.map(name => process.env[name]);
   for (const name of names) delete process.env[name];
-  const request = new Request("http://localhost/api/cards", { headers: { "x-forwarded-for": "192.0.2.10, 192.0.2.11" } });
+  const request = new Request("http://localhost/api/cards", { headers: { "x-vercel-forwarded-for": "192.0.2.10" } });
   try {
     assert.equal(await publicApiLimit(request, "cards"), null);
     const cached = await cardsGet(request);

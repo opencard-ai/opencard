@@ -1,6 +1,5 @@
-import { v1Config } from "@/lib/v1/config";
 import { getV1Db } from "@/lib/v1/db";
-import { appendLedger, getBalances } from "@/lib/v1/credits";
+import { getBalances } from "@/lib/v1/credits";
 import { newId } from "@/lib/v1/keys";
 import { permittedSources, type SourceRule, type TaskType } from "@/lib/v1/tasks";
 import { evidenceConcerns, parseSubmission, urlMatchesWhitelist, validateResult } from "@/lib/v1/verify-validate";
@@ -34,7 +33,7 @@ export async function POST(req: Request) {
     const result = await db.transaction(async (tx) => {
       // Same code path for every task: nothing here may branch on whether a task is gold.
       const { rows } = await tx.query<{ type: TaskType; state: string; expires_at: Date | string; redundancy_target: number; field: string; allowed_sources: string[] }>(
-        `SELECT type, state, expires_at, redundancy_target, field, allowed_sources FROM tasks WHERE task_id = $1 FOR UPDATE`,
+        `SELECT * FROM public.v1_lock_task($1)`,
         [s.task_id],
       );
       const task = rows[0];
@@ -67,32 +66,19 @@ export async function POST(req: Request) {
       const dup = await tx.query(`SELECT 1 FROM votes WHERE task_id = $1 AND agent_id = $2`, [s.task_id, agent.agent_id]);
       if (dup.rows.length) return new Reject(409, "already_submitted");
 
-      const snapshot = await tx.query<{ score: string | number; tier: string }>(`SELECT score, tier FROM public.v1_lock_agent($1)`, [agent.agent_id]);
+      const snapshot = await tx.query<{ tier: string }>(`SELECT tier FROM public.v1_lock_agent($1)`, [agent.agent_id]);
       if (snapshot.rows[0].tier === "restricted") return new Reject(403, "agent_restricted");
       const voteId = newId("v");
       // Evidence keeps only url, retrieved_at, excerpt, content_hash (parseSubmission drops anything else).
       const stored = s.status === "verified"
         ? { status: s.status, result: s.result, evidence: s.evidence, evidence_concerns: evidenceConcerns(task.type, s.result, s.evidence.excerpt) }
         : { status: s.status, reason: s.reason, evidence: s.evidence };
-      await tx.query(
-        `INSERT INTO votes (vote_id, task_id, agent_id, result, weight, outcome) VALUES ($1, $2, $3, $4::jsonb, $5, $6)`,
-        [voteId, s.task_id, agent.agent_id, JSON.stringify(stored), Math.min(v1Config.reputationScoreCap, Math.max(0, Number(snapshot.rows[0].score))), s.status === "verified" ? "pending" : "unable"],
+      const submitted = await tx.query<{ received: string | number; target: number; reward: number }>(
+        `SELECT * FROM public.v1_submit_vote($1,$2,$3,$4::jsonb,$5,$6)`,
+        [voteId, s.task_id, agent.agent_id, JSON.stringify(stored), newId("cl"), agent.key],
       );
-
-      let provisional = 0;
-      if (s.status === "verified") {
-        provisional = v1Config.taskReward();
-        if (provisional > 0) await appendLedger(tx, { agentId: agent.agent_id, delta: provisional, reason: "task_reward", refId: voteId, state: "provisional" });
-      }
-      const cnt = await tx.query<{ n: string | number }>(
-        `SELECT COUNT(*) AS n FROM votes WHERE task_id = $1 AND outcome <> 'unable'`,
-        [s.task_id],
-      );
-      const received = Number(cnt.rows[0]?.n ?? 0);
-      const target = Number(task.redundancy_target);
-      // Privileged offline settlement processes quorum tasks; the API cannot read gold answers.
-      if (received >= target) await tx.query(`UPDATE tasks SET state = 'quorum' WHERE task_id = $1 AND state = 'open'`, [s.task_id]);
-      return { provisional, received, target };
+      const { received, target, reward: provisional } = submitted.rows[0];
+      return { provisional, received: Number(received), target };
     });
 
     if (result instanceof Reject) {

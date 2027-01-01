@@ -287,10 +287,10 @@ describe("/api/v1 verify-to-access (Phase 0-1)", () => {
   it("gates restricted agents and rate-limits by key, without spending credits", async () => {
     const reg = (await record(await register("agent-gates"))).body;
     const key = reg.api_key as string;
-    await pg.query(`UPDATE agents SET tier = 'restricted' WHERE agent_id = $1`, [reg.agent_id]);
+    await pg.query(`UPDATE agents SET tier = 'restricted', public_tier = 'restricted' WHERE agent_id = $1`, [reg.agent_id]);
     assert.equal((await record(await card(key, realCardId))).status, 403);
     assert.equal((await record(await verify(key, { task_id: "t_fake_fee_a", status: "unable_to_verify", reason: "blocked" }))).status, 403);
-    await pg.query(`UPDATE agents SET tier = 'standard' WHERE agent_id = $1`, [reg.agent_id]);
+    await pg.query(`UPDATE agents SET tier = 'standard', public_tier = 'standard' WHERE agent_id = $1`, [reg.agent_id]);
     process.env.V1_RATE_LIMIT_PER_MIN = "1";
     resetV1RateLimitForTesting();
     try {

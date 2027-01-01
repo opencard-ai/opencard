@@ -24,7 +24,7 @@ test('cron integrates Hilton-only email, copy dates, subscription gates, retries
   }
   class FixedDate extends Date {constructor(value?:string|number){super(value??'2026-09-20T16:00:00Z')}}
   const modules:Record<string,unknown>={
-    'next/server':{NextResponse:{json:(body:unknown)=>body}},'@upstash/redis':{Redis},
+    '@/lib/my-cards-unsubscribe':{unsubscribeSignature:()=> 'fixture-signature'},'next/server':{NextResponse:{json:(body:unknown)=>body}},'@upstash/redis':{Redis},
     '../../../../lib/reminder-logic':periods,'@/lib/hilton-anniversary':hilton,'@/lib/card-aliases':cardAliases,'@/lib/cron-auth':cronAuth,
     '@/lib/email':{sendEmail:async(x:{html:string;subject:string})=>{emails.push(x);return {ok:!fail}}},'node:crypto':crypto,
   };

@@ -1,11 +1,13 @@
+import { readBoundedBody } from "../bounded-body";
 import { isIP } from "node:net";
 import { v1Config } from "./config";
 import { DbUnavailableError, type Queryable } from "./db";
-import { hashesEqual, hashApiKey, isWellFormedKey, keyLookup } from "./keys";
+import { isWellFormedKey } from "./keys";
 import { ipv6Prefix } from "./network";
 import { v1RateLimit } from "./rate-limit";
 
 export interface AuthedAgent {
+  key: string;
   agent_id: string;
   agent_name: string;
   tier: string;
@@ -61,7 +63,7 @@ export function internalError(err: unknown): Response {
 export function clientIp(req: Request): string {
   try {
     // Trust forwarded headers only behind an ingress that overwrites client-supplied values.
-    const raw = (req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    const raw = (req.headers.get("x-vercel-forwarded-for")?.split(",").at(-1)?.trim() ||
       req.headers.get("x-real-ip")?.trim() || "unknown").split("%")[0];
     if (isIP(raw) === 4) return raw;
     if (isIP(raw) === 6) {
@@ -85,14 +87,13 @@ export async function authenticate(req: Request, q: Queryable): Promise<AuthedAg
   const m = /^Bearer\s+(\S+)$/i.exec(header);
   if (!m || !isWellFormedKey(m[1])) return null;
   const key = m[1];
-  const { rows } = await q.query<AuthedAgent & { api_key_hash: string }>(
-    `SELECT agent_id, agent_name, tier, score, gold_accuracy, tasks_completed, api_key_hash
-       FROM agents WHERE api_key_prefix = $1`,
-    [keyLookup(key)],
+  const { rows } = await q.query<Omit<AuthedAgent, "key">>(
+    `SELECT * FROM public.v1_authenticate($1)`, [key],
   );
   const row = rows[0];
-  if (!row || !hashesEqual(row.api_key_hash, hashApiKey(key))) return null;
+  if (!row) return null;
   return {
+    key,
     agent_id: row.agent_id,
     agent_name: row.agent_name,
     tier: row.tier,
@@ -107,13 +108,11 @@ export function agentRateLimit(agentId: string) {
 }
 
 export async function readJsonBody(req: Request): Promise<{ ok: true; body: unknown } | { ok: false; status: number; error: string }> {
-  const declared = Number(req.headers.get("content-length") || "0");
-  if (declared > v1Config.maxBodyBytes) return { ok: false, status: 413, error: "payload_too_large" };
-  const text = await req.text();
-  if (Buffer.byteLength(text, "utf8") > v1Config.maxBodyBytes) return { ok: false, status: 413, error: "payload_too_large" };
   try {
+    const text = await readBoundedBody(req, v1Config.maxBodyBytes);
     return { ok: true, body: JSON.parse(text) };
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === "size") return { ok: false, status: 413, error: "payload_too_large" };
     return { ok: false, status: 400, error: "invalid_json" };
   }
 }

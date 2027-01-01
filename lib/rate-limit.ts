@@ -29,7 +29,7 @@ export function normalizeIp(input: string): string {
   return groups.slice(0, 4).map(group => group.padStart(4, "0")).join(":") + "::/64";
 }
 export function getClientIp(req: Request): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip")?.trim() || "unknown";
+  return req.headers.get("x-vercel-forwarded-for")?.split(",").at(-1)?.trim() || req.headers.get("x-real-ip")?.trim() || "unknown";
 }
 function localLimit(key: string, now: number) {
   for (const [k, entry] of rateLimitMap) if (entry.resetAt <= now) rateLimitMap.delete(k);

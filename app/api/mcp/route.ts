@@ -1,3 +1,5 @@
+import { clientIp } from "@/lib/v1/http";
+import { readBoundedBody } from "@/lib/bounded-body";
 import { publicApiRejection } from "@/lib/public-api-rate-limit";
 import { handleRpc, MAX_BODY_BYTES } from "@/lib/mcp-server";
 import { CORS_HEADERS, preflight } from "@/lib/developer-api";
@@ -14,20 +16,15 @@ function json(body: unknown, status = 200) {
 export async function POST(request: Request) {
   const rejection = await publicApiRejection(request, "mcp", CORS_HEADERS);
   if (rejection) return rejection;
-  const text = await request.text();
-  if (Buffer.byteLength(text) > MAX_BODY_BYTES) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request too large" } }, 413);
   let body: unknown;
   try {
-    body = JSON.parse(text);
-  } catch {
+    body = JSON.parse(await readBoundedBody(request, MAX_BODY_BYTES));
+  } catch (error) {
+    if (error instanceof Error && error.message === "size") return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request too large" } }, 413);
     return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   }
   if (Array.isArray(body)) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Batch requests are not supported" } }, 400);
-  const clientIpHeaders: Record<string, string> = {};
-  for (const name of ["x-forwarded-for", "x-real-ip"]) {
-    const value = request.headers.get(name);
-    if (value) clientIpHeaders[name] = value;
-  }
+  const clientIpHeaders = { "x-real-ip": clientIp(request) };
   const res = await handleRpc(body, {
     authorization: request.headers.get("authorization") ?? undefined, clientIpHeaders,
   });

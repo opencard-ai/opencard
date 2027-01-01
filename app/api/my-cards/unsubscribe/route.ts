@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { validUnsubscribeLink } from "@/lib/my-cards-unsubscribe";
 import { sessionHash } from "@/lib/my-cards-session";
 
 const Redis = (await import("@upstash/redis")).Redis;
@@ -13,10 +14,12 @@ async function unsubscribe(hash: string): Promise<boolean> {
   return true;
 }
 
-// Legacy emails contain an unsigned hash. Accept it only for unsubscribe, including RFC 8058 POST.
+// Signed links and temporarily supported legacy links also work for RFC 8058 POST.
 export async function POST(req: NextRequest) {
-  const hash = new URL(req.url).searchParams.get("hash") || sessionHash(req);
-  if (!hash || !/^[a-f0-9]{64}$/.test(hash)) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+  const params = new URL(req.url).searchParams;
+  const session = sessionHash(req);
+  const hash = params.get("hash") || session;
+  if (!hash || !(hash === session || validUnsubscribeLink(hash, params.get("sig")))) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   try {
     await unsubscribe(hash);
     return NextResponse.json({ success: true });
@@ -24,10 +27,11 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const hash = new URL(req.url).searchParams.get("hash");
-  if (!hash || !/^[a-f0-9]{64}$/.test(hash)) return new Response("Invalid unsubscribe link.", { status: 400 });
+  const params = new URL(req.url).searchParams;
+  const hash = params.get("hash");
+  if (!hash || !validUnsubscribeLink(hash, params.get("sig"))) return new Response("Invalid unsubscribe link.", { status: 400 });
   try {
-    if (!await unsubscribe(hash)) return new Response("Subscription not found.", { status: 404 });
+    await unsubscribe(hash);
     return new Response("Unsubscribed from OpenCard reminders.", { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   } catch { return new Response("Failed to unsubscribe.", { status: 500 }); }
 }

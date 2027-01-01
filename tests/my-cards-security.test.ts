@@ -5,6 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import * as crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import * as unsubscribeSecurity from "../lib/my-cards-unsubscribe";
 import * as sessions from "../lib/my-cards-session";
 import * as limits from "../lib/my-cards-rate-limit";
 import * as cards from "../lib/card-instances";
@@ -36,7 +37,7 @@ class Redis {
 }
 const modules: Record<string, unknown> = {
   "next/server": { NextRequest, NextResponse }, "@upstash/redis": { Redis }, "node:crypto": crypto,
-  "@/lib/my-cards-session": sessions, "@/lib/my-cards-rate-limit": limits,
+  "@/lib/my-cards-session": sessions, "@/lib/my-cards-unsubscribe": unsubscribeSecurity, "@/lib/my-cards-rate-limit": limits,
   "@/lib/card-instances": cards, "@/lib/card-aliases": aliases,
   "@/lib/email": { sendEmail: async (msg: { to: string; html: string }) => { sent.push(msg); return { ok: true }; } },
 };
@@ -182,4 +183,21 @@ test("stale Aspire usage can be read, posted, and deleted without affecting curr
   assert.equal((await (await list.GET(req("credit-uses/", "GET", undefined, cookie))).json()).entries[0].used_amount, 120);
   assert.equal((await use.DELETE(req("credit-use/", "DELETE", body, cookie))).status, 200);
   assert.equal((await (await list.GET(req("credit-uses/", "GET", undefined, cookie))).json()).entries.length, 0);
+});
+
+test('unsubscribe routes enforce signed and legacy cutoff paths', async () => {
+  const h = hash('route-signature@example.invalid');
+  const routeHandler = await route('unsubscribe/');
+  values.set(`opencard:user:${h}`, { status: 'confirmed' });
+  const sig = unsubscribeSecurity.unsubscribeSignature(h);
+  process.env.MY_CARDS_LEGACY_UNSUBSCRIBE_CUTOFF = '2000-01-01T00:00:00Z';
+  try {
+    assert.equal((await routeHandler.GET(req(`unsubscribe/?hash=${h}&sig=${sig}`))).status, 200);
+    assert.equal((await routeHandler.GET(req(`unsubscribe/?hash=${h}&sig=${'0'.repeat(64)}`))).status, 400);
+    assert.equal((await routeHandler.GET(req(`unsubscribe/?hash=${h}`))).status, 400);
+    assert.equal((await routeHandler.POST(req(`unsubscribe/?hash=${h}&sig=${sig}`, 'POST'))).status, 200);
+    assert.equal((await routeHandler.POST(req(`unsubscribe/?hash=${h}&sig=${'0'.repeat(64)}`, 'POST'))).status, 401);
+    process.env.MY_CARDS_LEGACY_UNSUBSCRIBE_CUTOFF = '2999-01-01T00:00:00Z';
+    assert.equal((await routeHandler.GET(req(`unsubscribe/?hash=${h}`))).status, 200);
+  } finally { delete process.env.MY_CARDS_LEGACY_UNSUBSCRIBE_CUTOFF; }
 });
