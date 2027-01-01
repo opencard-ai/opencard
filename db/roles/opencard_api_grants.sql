@@ -6,7 +6,8 @@ REVOKE ALL ON ALL TABLES IN SCHEMA public FROM opencard_api;
 REVOKE CREATE ON SCHEMA public FROM opencard_api;
 GRANT USAGE ON SCHEMA public TO opencard_api;
 
-GRANT SELECT, INSERT          ON agents            TO opencard_api;
+GRANT SELECT ON agents TO opencard_api;
+GRANT INSERT (agent_id, api_key_prefix, api_key_hash, agent_name, contact_email, score, created_at) ON agents TO opencard_api;
 -- Table-level REVOKE ALL does not remove old column-level grants.
 REVOKE UPDATE (contact_email) ON agents            FROM opencard_api;
 GRANT EXECUTE ON FUNCTION public.v1_lock_agent(text) TO opencard_api;
@@ -14,7 +15,8 @@ GRANT SELECT, INSERT          ON credit_ledger     TO opencard_api;
 GRANT SELECT                  ON sources_whitelist TO opencard_api;
 GRANT SELECT                  ON tasks             TO opencard_api;
 GRANT UPDATE (state)          ON tasks             TO opencard_api; -- open -> quorum, and FOR UPDATE locks
-GRANT SELECT, INSERT          ON votes             TO opencard_api;
+GRANT SELECT ON votes TO opencard_api;
+GRANT INSERT (vote_id, task_id, agent_id, result, weight, outcome) ON votes TO opencard_api;
 GRANT SELECT, INSERT          ON task_assignments  TO opencard_api;
 GRANT UPDATE (expires_at, network_group)     ON task_assignments  TO opencard_api; -- re-assignment refreshes the window
 GRANT SELECT, INSERT          ON invite_codes      TO opencard_api;
