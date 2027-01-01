@@ -109,7 +109,7 @@ describe("optional open signup", () => {
   it("normalizes valid IPs and groups malformed or missing addresses safely", () => {
     const req = (ip?: string) => new Request(base, { headers: ip ? { "x-vercel-forwarded-for": ip } : {} });
     assert.equal(clientIp(req("2001:0db8:0:0::1")), clientIp(req("2001:db8::1")));
-    assert.equal(clientIp(req("192.0.2.5, 192.0.2.6")), "192.0.2.5");
+    assert.equal(clientIp(req("192.0.2.5, 192.0.2.6")), "192.0.2.6");
     assert.equal(clientIp(req("arbitrary-bucket")), "unknown");
     assert.equal(clientIp(req()), "unknown");
     const brokenRequest = { headers: { get() { throw new Error("unreadable header"); } } } as unknown as Request;

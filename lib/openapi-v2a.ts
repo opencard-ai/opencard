@@ -103,6 +103,11 @@ export const v2aPaths = {
       "503": response("registration_busy (lock contention; Retry-After: 3) or service_unavailable (no Retry-After).", object({ error: { enum: ["registration_busy", "service_unavailable"] } }), { registration_busy: { error: "registration_busy" }, service_unavailable: { error: "service_unavailable" } }, retry),
     },
   } },
+  "/api/v1/agents/rotate-key": { post: {
+    tags: ["V2A"], operationId: "rotateV2AKey", summary: "Rotate an active API key", security: auth,
+    description: "Immediately invalidates the old key. Store the new key from the response; it is shown only once.",
+    responses: { ...authenticatedErrors, "200": response("New API key", object({ api_key: string, note: string }), { rotated: { api_key: "<API_KEY>", note: "Store this api_key now; it cannot be retrieved again." } }) },
+  } },
   "/api/v1/agents/me": { get: {
     tags: ["V2A"], operationId: "getV2AAgent", summary: "Read own credits, tier and reputation", security: auth,
     description: "Authenticate with Authorization: Bearer <API_KEY>. Confirmed balance funds card access; pending credits require settlement.",
