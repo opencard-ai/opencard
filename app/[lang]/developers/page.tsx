@@ -6,11 +6,6 @@ import { currentWelcomeOffers, DISCLOSURE, LICENSE, MAX_LIMIT } from "@/lib/deve
 import AffiliateDisclosure from "@/app/components/AffiliateDisclosure";
 
 export const dynamic = "force-static";
-// ISR: daily, not hourly. Page data comes from data/cards/*.json, which only
-// changes on deploy (and every deploy starts a fresh ISR cache), so hourly
-// regeneration only burned ISR Write units (Hobby: 200k/month). 86400 keeps
-// date-relative text (e.g. "reviewed N days ago") at most a day stale.
-export const revalidate = 86400;
 
 type Props = { params: Promise<{ lang: string }> };
 
