@@ -87,7 +87,7 @@ export async function authenticate(req: Request, q: Queryable): Promise<AuthedAg
   if (!m || !isWellFormedKey(m[1])) return null;
   const key = m[1];
   const { rows } = await q.query<AuthedAgent & { api_key_hash: string }>(
-    `SELECT agent_id, agent_name, tier, score, gold_accuracy, tasks_completed, api_key_hash
+    `SELECT agent_id, agent_name, public_tier AS tier, public_score AS score, public_gold_accuracy AS gold_accuracy, public_tasks_completed AS tasks_completed, api_key_hash
        FROM agents WHERE api_key_prefix = $1 AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > now())`,
     [keyLookup(key)],
   );

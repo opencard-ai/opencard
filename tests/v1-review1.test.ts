@@ -31,7 +31,7 @@ describe("review 1 regression coverage", () => {
 
   const agent = async (score = 0.5) => {
     const id = newId("ag"), key = generateApiKey();
-    await pg.query(`INSERT INTO agents (agent_id,api_key_prefix,api_key_hash,agent_name,score) VALUES ($1,$2,$3,'Synthetic',$4)`, [id, key.lookup, key.hash, score]);
+    await pg.query(`INSERT INTO agents (agent_id,api_key_prefix,api_key_hash,agent_name,score,public_score) VALUES ($1,$2,$3,'Synthetic',$4,$4)`, [id, key.lookup, key.hash, score]);
     return { id, key: key.plaintext };
   };
   const taskPair = async (blind: boolean) => {
@@ -164,8 +164,8 @@ describe("review 1 regression coverage", () => {
     assert.equal(end === "quorum" ? sum.settled_tasks : sum.expired_tasks, 2);
     for (const a of [regular[0], gold[0]]) {
       const s = await status(a.key);
-      assert.deepEqual(s.credits, { balance: end === "quorum" ? 1 : 0, pending: 0 });
-      assert.equal(s.completed, end === "quorum" ? 1 : 0);
+      assert.deepEqual(s.credits, { balance: 0, pending: 1 });
+      assert.equal(s.completed, 0);
     }
     const ledger = (await pg.query(`SELECT * FROM credit_ledger ORDER BY entry_id`)).rows;
     await settle(db);
@@ -179,12 +179,12 @@ describe("review 1 regression coverage", () => {
     const weights = (await pg.query<{ weight: number | string }>(`SELECT weight FROM votes WHERE task_id = $1 ORDER BY submitted_at`, [pair.gold])).rows.map((r) => Number(r.weight));
     assert.deepEqual(weights, [0.99, v1Config.reputationScoreCap, 0]);
     await settle(db);
-    for (const a of agents.slice(0, 2)) assert.equal((await status(a.key)).score, v1Config.reputationScoreCap);
+    for (const a of agents.slice(0, 2)) assert.equal(Number((await pg.query<{score:string}>(`SELECT score FROM agents WHERE agent_id=$1`, [a.id])).rows[0].score), v1Config.reputationScoreCap);
     assert.deepEqual((await pg.query<{ weight: number | string }>(`SELECT weight FROM votes WHERE task_id = $1 ORDER BY submitted_at`, [pair.gold])).rows.map((r) => Number(r.weight)), weights);
     assert.equal((await status(agents[2].key)).score, 0, "gold penalties retain the floor");
     for (const a of agents) await submit(a.key, pair.regular, pair.source, a === agents[2] ? { ...answer, annual_fee: 1 } : answer);
     await settle(db);
-    for (const a of agents.slice(0, 2)) assert.equal((await status(a.key)).score, v1Config.reputationScoreCap);
+    for (const a of agents.slice(0, 2)) assert.equal(Number((await pg.query<{score:string}>(`SELECT score FROM agents WHERE agent_id=$1`, [a.id])).rows[0].score), v1Config.reputationScoreCap);
     assert.equal((await status(agents[2].key)).score, 0, "consensus penalties retain the floor");
   });
 

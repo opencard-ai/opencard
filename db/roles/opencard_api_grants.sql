@@ -11,6 +11,7 @@ GRANT INSERT (agent_id, api_key_prefix, api_key_hash, agent_name, contact_email,
 -- Table-level REVOKE ALL does not remove old column-level grants.
 REVOKE UPDATE (contact_email) ON agents            FROM opencard_api;
 GRANT EXECUTE ON FUNCTION public.v1_lock_agent(text) TO opencard_api;
+GRANT SELECT ON v1_hidden_gold_ledger TO opencard_api;
 GRANT SELECT, INSERT          ON credit_ledger     TO opencard_api;
 GRANT SELECT                  ON sources_whitelist TO opencard_api;
 GRANT SELECT                  ON tasks             TO opencard_api;

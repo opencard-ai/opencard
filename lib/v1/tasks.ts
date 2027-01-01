@@ -44,7 +44,7 @@ export function permittedSources(sources: string[], field: string, rules: Source
 export async function pickTasks(q: Queryable, agentId: string, limit: number, random = Math.random, network: string | null = null): Promise<PublicTask[]> {
   const tasks: PublicTask[] = [];
   if (limit <= 0) return tasks;
-  const agent = await q.query<{ tier: string }>(`SELECT tier FROM agents WHERE agent_id = $1`, [agentId]);
+  const agent = await q.query<{ tier: string }>(`SELECT public_tier AS tier FROM agents WHERE agent_id = $1`, [agentId]);
   const rules = (await q.query<SourceRule>(`SELECT pattern, fields, kind, dispatchable FROM sources_whitelist`)).rows;
   for (let i = 0; i < Math.min(limit, 2); i++) {
     const gold = random() * 100 < v1Config.honeypotPercent();
