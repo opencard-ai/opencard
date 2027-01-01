@@ -4,7 +4,7 @@ import { getV1Db } from "@/lib/v1/db";
 import { appendLedger } from "@/lib/v1/credits";
 import { generateApiKey, hashesEqual, newId } from "@/lib/v1/keys";
 import { clientIp, internalError, notEnabled, readJsonBody, v1Error, v1Json } from "@/lib/v1/http";
-import { v1RateLimit } from "@/lib/v1/rate-limit";
+import { sharedV1RateLimit } from "@/lib/v1/rate-limit";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -25,7 +25,7 @@ function inviteOk(code: string | null): boolean {
 export async function POST(req: Request) {
   const off = notEnabled();
   if (off) return off;
-  const rl = v1RateLimit(`register:${clientIp(req)}`, v1Config.registerRateLimitPerHour(), 3600_000);
+  const rl = await sharedV1RateLimit(`register:${clientIp(req)}`, v1Config.registerRateLimitPerHour(), 3600_000);
   if (!rl.allowed) {
     const res = v1Error(429, "rate_limited", { rateLimit: rl });
     res.headers.set("Retry-After", String(Math.max(1, Math.ceil((rl.resetAt - Date.now()) / 1000))));

@@ -25,3 +25,27 @@ export function v1RateLimit(key: string, max: number, windowMs: number, now = Da
 export function resetV1RateLimitForTesting(): void {
   buckets.clear();
 }
+
+/** Shared atomic fixed-window limit; falls back to the local instance on failure. */
+export async function sharedV1RateLimit(key: string, max: number, windowMs: number) {
+  const { createHash } = await import("node:crypto");
+  const url = process.env.UPSTASH_KV_REST_API_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN;
+  const now = Date.now();
+  if (url && token) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const { Redis } = await import("@upstash/redis");
+      const bucket = Math.floor(now / windowMs);
+      const resetAt = (bucket + 1) * windowMs;
+      const redisKey = `opencard:ratelimit:v1:${createHash("sha256").update(key).digest("hex")}:${bucket}`;
+      const redis = new Redis({ url, token, retry: false });
+      const script = "local n = redis.call('INCR', KEYS[1]); if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end; return n";
+      const count = Number(await Promise.race([redis.eval(script, [redisKey], [Math.ceil(windowMs / 1000) + 60]), new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("timeout")), 1000); })]));
+      if (!Number.isSafeInteger(count) || count < 1) throw new Error("invalid count");
+      return { allowed: count <= max, remaining: Math.max(0, max - count), resetAt };
+    } catch { /* Enforce a per-instance limit if Redis is unavailable. */ }
+    finally { if (timer) clearTimeout(timer); }
+  }
+  return v1RateLimit(key, max, windowMs, now);
+}

@@ -62,7 +62,7 @@ export function internalError(err: unknown): Response {
 export function clientIp(req: Request): string {
   try {
     // Trust forwarded headers only behind an ingress that overwrites client-supplied values.
-    const raw = (req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    const raw = (req.headers.get("x-vercel-forwarded-for")?.split(",").at(-1)?.trim() ||
       req.headers.get("x-real-ip")?.trim() || "unknown").split("%")[0];
     if (isIP(raw) === 4) return raw;
     if (isIP(raw) === 6) {
