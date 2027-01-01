@@ -112,6 +112,7 @@ describe("optional open signup", () => {
     assert.equal(clientIp(req("192.0.2.5, 192.0.2.6")), "192.0.2.6");
     assert.equal(clientIp(req("arbitrary-bucket")), "unknown");
     assert.equal(clientIp(req()), "unknown");
+    assert.equal(clientIp(new Request(base, { headers: { "x-forwarded-for": "192.0.2.1", "x-real-ip": "192.0.2.2" } })), "192.0.2.2");
     const brokenRequest = { headers: { get() { throw new Error("unreadable header"); } } } as unknown as Request;
     assert.equal(clientIp(brokenRequest), "unknown");
   });
