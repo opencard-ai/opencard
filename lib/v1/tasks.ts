@@ -65,18 +65,18 @@ export async function pickTasks(q: Queryable, agentId: string, limit: number, ra
              AND a.network_group = $5 AND (a.expires_at > now() OR EXISTS
                (SELECT 1 FROM votes v WHERE v.task_id = t.task_id AND v.agent_id = a.agent_id AND v.outcome <> 'unable'))) THEN 1 ELSE 0 END,
            CASE WHEN $4 AND t.type = 'link_check' THEN 0 ELSE 1 END, random()
-         FOR UPDATE OF t SKIP LOCKED`,
+        `,
       [agentId, gold, v1Config.statusCheckEnabled(), agent.rows[0]?.tier === "probation", network],
     );
     for (const r of rows) {
       const allowed = permittedSources(r.allowed_sources, r.field, rules);
       if (!allowed.length) continue;
       const expires = new Date(Math.min(new Date(r.expires_at).getTime(), Date.now() + v1Config.assignmentTtlMinutes() * 60_000)).toISOString();
-      await q.query(
-        `INSERT INTO task_assignments (assignment_id, task_id, agent_id, expires_at, network_group)
-         VALUES ($1,$2,$3,$4,$5) ON CONFLICT (task_id, agent_id) DO UPDATE SET expires_at = EXCLUDED.expires_at, network_group = EXCLUDED.network_group`,
+      const assigned = await q.query<{ assigned: boolean }>(
+        `SELECT public.v1_assign_task($1,$2,$3,$4,$5) AS assigned`,
         [newId("as"), r.task_id, agentId, expires, network],
       );
+      if (!assigned.rows[0].assigned) continue;
       tasks.push({ task_id: r.task_id, card_id: r.card_id, field: r.field, type: r.type,
         instructions_code: INSTRUCTIONS[r.type], allowed_sources: allowed, blind: r.blind,
         current_value: r.blind ? null : r.current_value, response_schema: RESPONSE_SCHEMAS[r.type],

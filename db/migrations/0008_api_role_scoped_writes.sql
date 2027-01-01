@@ -28,26 +28,27 @@ CREATE OR REPLACE FUNCTION public.v1_charge_query(p_entry text, p_agent text, p_
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public AS $$
 DECLARE balance bigint;
 BEGIN
-  PERFORM 1 FROM public.agents WHERE agent_id = p_agent AND tier <> 'restricted' FOR UPDATE;
+  PERFORM 1 FROM public.agents WHERE agent_id = p_agent AND public_tier <> 'restricted' FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'invalid agent'; END IF;
-  SELECT coalesce(sum(delta),0) INTO balance FROM public.credit_ledger WHERE agent_id = p_agent AND state = 'confirmed';
+  SELECT coalesce(sum(delta),0) INTO balance FROM public.credit_ledger l WHERE agent_id = p_agent AND state = 'confirmed' AND NOT EXISTS (SELECT 1 FROM public.v1_hidden_gold_ledger h WHERE h.entry_id=l.entry_id);
   IF balance < 1 THEN RAISE EXCEPTION 'insufficient credits'; END IF;
   INSERT INTO public.credit_ledger (entry_id,agent_id,delta,reason,ref_id,state) VALUES (p_entry,p_agent,-1,'query_cost',p_ref,'confirmed');
 END $$;
 REVOKE ALL ON FUNCTION public.v1_charge_query(text,text,text) FROM PUBLIC;
 
 CREATE OR REPLACE FUNCTION public.v1_assign_task(p_id text,p_task text,p_agent text,p_expires timestamptz,p_network text)
-RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public AS $$
+RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public AS $$
 DECLARE task_expiry timestamptz; seats integer;
 BEGIN
   SELECT expires_at INTO task_expiry FROM public.tasks WHERE task_id=p_task AND state='open' AND expires_at > now() FOR UPDATE;
-  IF NOT FOUND OR p_expires <= now() OR p_expires > task_expiry OR p_expires > now() + interval '7 days' THEN RAISE EXCEPTION 'invalid assignment'; END IF;
-  IF NOT EXISTS (SELECT 1 FROM public.agents WHERE agent_id=p_agent AND tier <> 'restricted') OR EXISTS (SELECT 1 FROM public.votes WHERE task_id=p_task AND agent_id=p_agent) THEN RAISE EXCEPTION 'invalid agent or duplicate'; END IF;
+  IF NOT FOUND OR p_expires <= now() OR p_expires > task_expiry OR p_expires > now() + interval '7 days' THEN RETURN false; END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.agents WHERE agent_id=p_agent AND public_tier <> 'restricted') OR EXISTS (SELECT 1 FROM public.votes WHERE task_id=p_task AND agent_id=p_agent) THEN RAISE EXCEPTION 'invalid agent or duplicate'; END IF;
   SELECT (SELECT count(*) FROM public.votes WHERE task_id=p_task AND outcome <> 'unable') +
     (SELECT count(*) FROM public.task_assignments a WHERE a.task_id=p_task AND a.expires_at > now() AND a.agent_id <> p_agent AND NOT EXISTS (SELECT 1 FROM public.votes v WHERE v.task_id=a.task_id AND v.agent_id=a.agent_id)) INTO seats;
-  IF seats >= 3 THEN RAISE EXCEPTION 'task full'; END IF;
+  IF seats >= 3 THEN RETURN false; END IF;
   INSERT INTO public.task_assignments (assignment_id,task_id,agent_id,expires_at,network_group) VALUES(p_id,p_task,p_agent,p_expires,p_network)
   ON CONFLICT (task_id,agent_id) DO UPDATE SET expires_at=EXCLUDED.expires_at, network_group=EXCLUDED.network_group;
+  RETURN true;
 END $$;
 REVOKE ALL ON FUNCTION public.v1_assign_task(text,text,text,timestamptz,text) FROM PUBLIC;
 
@@ -58,10 +59,10 @@ BEGIN
   SELECT * INTO task_row FROM public.tasks WHERE task_id=p_task FOR UPDATE;
   IF NOT FOUND OR task_row.state <> 'open' OR task_row.expires_at <= now() THEN RAISE EXCEPTION 'task unavailable'; END IF;
   IF NOT EXISTS (SELECT 1 FROM public.task_assignments WHERE task_id=p_task AND agent_id=p_agent AND expires_at > now()) THEN RAISE EXCEPTION 'assignment required'; END IF;
-  SELECT score INTO agent_score FROM public.agents WHERE agent_id=p_agent AND tier <> 'restricted' FOR UPDATE;
+  SELECT score INTO agent_score FROM public.agents WHERE agent_id=p_agent AND public_tier <> 'restricted' FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'invalid agent'; END IF;
   IF p_result->>'status' = 'verified' THEN vote_outcome := 'pending';
-  ELSIF p_result->>'status' = 'unable' THEN vote_outcome := 'unable';
+  ELSIF p_result->>'status' = 'unable_to_verify' THEN vote_outcome := 'unable';
   ELSE RAISE EXCEPTION 'invalid outcome'; END IF;
   INSERT INTO public.votes (vote_id,task_id,agent_id,result,weight,outcome) VALUES(p_vote,p_task,p_agent,p_result,least(1,greatest(0,agent_score)),vote_outcome);
   reward := 0;
@@ -75,3 +76,10 @@ BEGIN
   RETURN NEXT;
 END $$;
 REVOKE ALL ON FUNCTION public.v1_submit_vote(text,text,text,jsonb,text) FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION public.v1_lock_task(p_task text)
+RETURNS TABLE(type text, state text, expires_at timestamptz, redundancy_target integer, field text, allowed_sources jsonb)
+LANGUAGE sql SECURITY DEFINER SET search_path = pg_catalog, public AS $$
+  SELECT t.type,t.state,t.expires_at,t.redundancy_target,t.field,t.allowed_sources FROM public.tasks t WHERE t.task_id=p_task FOR UPDATE OF t;
+$$;
+REVOKE ALL ON FUNCTION public.v1_lock_task(text) FROM PUBLIC;

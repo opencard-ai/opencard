@@ -1,7 +1,7 @@
 import { getCardById } from "@/lib/cards";
 import { v1Config } from "@/lib/v1/config";
 import { getV1Db } from "@/lib/v1/db";
-import { appendLedger, getBalances } from "@/lib/v1/credits";
+import { getBalances } from "@/lib/v1/credits";
 import { newId } from "@/lib/v1/keys";
 import { v1CardView } from "@/lib/v1/card-view";
 import { networkGroup } from "@/lib/v1/network";
@@ -41,7 +41,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ card_id:
       const before = await getBalances(tx, agent.agent_id);
       const tasks = await pickTasks(tx, agent.agent_id, v1Config.maxTasksAttached(), Math.random, networkGroup(clientIp(req)));
       if (before.balance < cost) return { paid: false as const, before, tasks };
-      await appendLedger(tx, { agentId: agent.agent_id, delta: -cost, reason: "query_cost", refId: newId("req"), state: "confirmed" });
+      await tx.query(`SELECT public.v1_charge_query($1,$2,$3)`, [newId("cl"), agent.agent_id, newId("req")]);
       return { paid: true as const, after: { balance: before.balance - cost, pending: before.pending }, tasks };
     });
 

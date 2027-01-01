@@ -30,3 +30,7 @@ DO $$ BEGIN
   END IF;
 END $$;
 GRANT EXECUTE ON FUNCTION public.v1_rotate_key(text,text,text,text) TO opencard_api;
+GRANT EXECUTE ON FUNCTION public.v1_charge_query(text,text,text) TO opencard_api;
+GRANT EXECUTE ON FUNCTION public.v1_assign_task(text,text,text,timestamptz,text) TO opencard_api;
+GRANT EXECUTE ON FUNCTION public.v1_submit_vote(text,text,text,jsonb,text) TO opencard_api;
+GRANT EXECUTE ON FUNCTION public.v1_lock_task(text) TO opencard_api;
