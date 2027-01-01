@@ -1,3 +1,4 @@
+import { readBoundedBody } from "../bounded-body";
 import { isIP } from "node:net";
 import { v1Config } from "./config";
 import { DbUnavailableError, type Queryable } from "./db";
@@ -107,13 +108,11 @@ export function agentRateLimit(agentId: string) {
 }
 
 export async function readJsonBody(req: Request): Promise<{ ok: true; body: unknown } | { ok: false; status: number; error: string }> {
-  const declared = Number(req.headers.get("content-length") || "0");
-  if (declared > v1Config.maxBodyBytes) return { ok: false, status: 413, error: "payload_too_large" };
-  const text = await req.text();
-  if (Buffer.byteLength(text, "utf8") > v1Config.maxBodyBytes) return { ok: false, status: 413, error: "payload_too_large" };
   try {
+    const text = await readBoundedBody(req, v1Config.maxBodyBytes);
     return { ok: true, body: JSON.parse(text) };
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === "size") return { ok: false, status: 413, error: "payload_too_large" };
     return { ok: false, status: 400, error: "invalid_json" };
   }
 }
