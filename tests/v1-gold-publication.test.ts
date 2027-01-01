@@ -6,6 +6,7 @@ import { getBalances } from '../lib/v1/credits';
 import { generateApiKey } from '../lib/v1/keys';
 import { setV1DbForTesting } from '../lib/v1/db';
 import { GET as getMe } from '../app/api/v1/agents/me/route';
+import { pickTasks } from '../lib/v1/tasks';
 
 test('gold accounting publishes on a global epoch, including sparse agents', async () => {
   const { db, pg } = await makeTestDb();
@@ -41,8 +42,28 @@ test('gold accounting publishes on a global epoch, including sparse agents', asy
 
       }
     }
+    assert.deepEqual((await pg.query(`SELECT tier,public_tier FROM agents WHERE agent_id='a'`)).rows[0], { tier: 'standard', public_tier: 'probation' });
+    await pg.query(`INSERT INTO sources_whitelist(pattern,issuer,kind,dispatchable,fields) VALUES('https://example.com/*','example','official',true,'["f"]')`);
+    for (const [id, type] of [['link','link_check'],['fee','fee_check']]) {
+      await pg.query(`INSERT INTO tasks(task_id,card_id,field,type,instructions_code,origin,allowed_sources,expires_at) VALUES($1,'c','f',$2,'x','manual','["https://example.com/test"]',now()+interval '1 day')`, [id,type]);
+    }
+    let probationPreference: unknown;
+    const picked = await db.transaction(tx => pickTasks({
+      query: (sql, params) => {
+        if (sql.includes('ORDER BY CASE WHEN $5')) probationPreference = params?.[3];
+        return tx.query(sql, params);
+      },
+    }, 'a', 1, () => 1, null, key.plaintext));
+    assert.equal(probationPreference, true);
+    assert.equal(picked[0]?.type, 'link_check');
     await pg.query(`UPDATE agents SET tier='restricted' WHERE agent_id='a'`);
     assert.equal((await me()).tier, 'restricted');
+    assert.equal((await pg.query<{tier:string}>(`SELECT tier FROM v1_lock_agent('a')`)).rows[0].tier, 'restricted');
+    for (const sql of [
+      `SELECT v1_charge_query('charge','a','request',$1)`,
+      `SELECT v1_assign_task('as2','fee','a',now()+interval '1 hour',NULL,$1)`,
+      `SELECT * FROM v1_submit_vote('v','link','a','{}'::jsonb,'reward',$1)`,
+    ]) await assert.rejects(pg.query(sql, [key.plaintext]), /invalid agent/);
     await pg.query(`UPDATE v1_publication_epoch SET published_week = published_week - interval '1 week'`);
     await settle(db);
     const state = (await pg.query<{tier:string;public_tier:string}>(`SELECT tier,public_tier FROM agents WHERE agent_id='a'`)).rows[0];

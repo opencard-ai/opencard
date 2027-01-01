@@ -89,8 +89,10 @@ test('API role must prove agent ownership and cannot read key hashes', async () 
       ["SELECT * FROM v1_submit_vote($1,$2,$3,'{}'::jsonb,$4,$5)", ['v','t','a','e',b.plaintext]],
     ] as const) await assert.rejects(pg.query(sql, [...params]), /invalid agent/);
     await pg.exec('RESET ROLE');
-    const publicPrivileges = await pg.query<{allowed:boolean}>(`SELECT has_function_privilege('public','public.v1_authenticate(text)','execute') AS allowed`);
-    assert.equal(publicPrivileges.rows[0].allowed, false);
+    for (const signature of ['public.v1_authenticate(text)', 'public.v1_key_valid(text,text)', 'public.v1_register_agent(text,text,text,text,text,text,text)', 'public.v1_lock_task(text)', 'public.v1_rotate_key(text,text,text,text)']) {
+      const result = await pg.query<{allowed:boolean}>(`SELECT has_function_privilege('public',$1,'execute') AS allowed`, [signature]);
+      assert.equal(result.rows[0].allowed, false, signature);
+    }
   } finally { await pg.exec('RESET ROLE'); await pg.close(); }
 });
 
@@ -103,4 +105,24 @@ test('database constants track application policy', async () => {
   assert.match(sql, new RegExp(`p_email,${v1Config.initialScore},clock_timestamp`));
   assert.match(sql, new RegExp(`least\\(${v1Config.reputationScoreCap},greatest`));
   assert.match(sql, /seats >= 3/);
+});
+
+test('rotation migration preserves explicit grants and rejects null inputs', async () => {
+  const { pg } = await makeTestDb();
+  const key = generateApiKey();
+  try {
+    const { readFileSync } = await import('node:fs');
+    await pg.exec('CREATE ROLE rotation_test NOLOGIN');
+    await pg.exec('DROP FUNCTION public.v1_rotate_key(text,text,text,text)');
+    await pg.exec(readFileSync(new URL('../db/migrations/0007_api_key_lifecycle.sql', import.meta.url), 'utf8'));
+    await pg.exec('GRANT EXECUTE ON FUNCTION public.v1_rotate_key(text,text,text,text) TO rotation_test');
+    await pg.exec(readFileSync(new URL('../db/migrations/0010_rotate_key_parameter_names.sql', import.meta.url), 'utf8'));
+    assert.equal((await pg.query<{allowed:boolean}>(`SELECT has_function_privilege('rotation_test','public.v1_rotate_key(text,text,text,text)','execute') AS allowed`)).rows[0].allowed, true);
+    for (const args of [[null,key.lookup,key.plaintext], [key.plaintext,null,key.plaintext], [key.plaintext,key.lookup,null]]) {
+      await assert.rejects(pg.query('SELECT v1_rotate_key($1,$2,$3,$4)', ['a',...args]), /invalid key/);
+    }
+    for (const args of [[null,key.hash,'Agent'], [key.lookup,null,'Agent'], [key.lookup,key.hash,null]]) {
+      await assert.rejects(pg.query('SELECT * FROM v1_register_agent($1,$2,$3,$4,NULL,$5,NULL)', ['a',...args,'entry']), /invalid agent/);
+    }
+  } finally { await pg.close(); }
 });

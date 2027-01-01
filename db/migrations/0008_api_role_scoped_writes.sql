@@ -21,7 +21,7 @@ CREATE OR REPLACE FUNCTION public.v1_register_agent(p_id text, p_prefix text, p_
 RETURNS TABLE(status text, grant_amount integer, retry_after integer) LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $$
 DECLARE policy public.v1_write_policy%ROWTYPE; used_count bigint; current_time_utc timestamptz;
 BEGIN
-  IF (p_email IS NOT NULL AND (length(p_email)>254 OR p_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$')) OR p_name !~ '^[A-Za-z0-9 ._-]{1,80}$' OR p_prefix !~ '^ocv_live_[A-Za-z0-9_-]{12}$' OR p_hash !~ '^sha256:[a-f0-9]{64}$' THEN RAISE EXCEPTION 'invalid agent'; END IF;
+  IF p_name IS NULL OR p_prefix IS NULL OR p_hash IS NULL OR (p_email IS NOT NULL AND (length(p_email)>254 OR p_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$')) OR p_name !~ '^[A-Za-z0-9 ._-]{1,80}$' OR p_prefix !~ '^ocv_live_[A-Za-z0-9_-]{12}$' OR p_hash !~ '^sha256:[a-f0-9]{64}$' THEN RAISE EXCEPTION 'invalid agent'; END IF;
   SELECT * INTO STRICT policy FROM public.v1_write_policy WHERE singleton;
   IF p_invite IS NULL AND NOT policy.open_signup THEN status := 'invite_required'; RETURN NEXT; RETURN; END IF;
   IF p_invite IS NOT NULL THEN
