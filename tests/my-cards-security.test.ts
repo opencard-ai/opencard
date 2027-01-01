@@ -184,3 +184,20 @@ test("stale Aspire usage can be read, posted, and deleted without affecting curr
   assert.equal((await use.DELETE(req("credit-use/", "DELETE", body, cookie))).status, 200);
   assert.equal((await (await list.GET(req("credit-uses/", "GET", undefined, cookie))).json()).entries.length, 0);
 });
+
+test('unsubscribe routes enforce signed and legacy cutoff paths', async () => {
+  const h = hash('route-signature@example.invalid');
+  const routeHandler = await route('unsubscribe/');
+  values.set(`opencard:user:${h}`, { status: 'confirmed' });
+  const sig = unsubscribeSecurity.unsubscribeSignature(h);
+  process.env.MY_CARDS_LEGACY_UNSUBSCRIBE_CUTOFF = '2000-01-01T00:00:00Z';
+  try {
+    assert.equal((await routeHandler.GET(req(`unsubscribe/?hash=${h}&sig=${sig}`))).status, 200);
+    assert.equal((await routeHandler.GET(req(`unsubscribe/?hash=${h}&sig=${'0'.repeat(64)}`))).status, 400);
+    assert.equal((await routeHandler.GET(req(`unsubscribe/?hash=${h}`))).status, 400);
+    assert.equal((await routeHandler.POST(req(`unsubscribe/?hash=${h}&sig=${sig}`, 'POST'))).status, 200);
+    assert.equal((await routeHandler.POST(req(`unsubscribe/?hash=${h}&sig=${'0'.repeat(64)}`, 'POST'))).status, 401);
+    process.env.MY_CARDS_LEGACY_UNSUBSCRIBE_CUTOFF = '2999-01-01T00:00:00Z';
+    assert.equal((await routeHandler.GET(req(`unsubscribe/?hash=${h}`))).status, 200);
+  } finally { delete process.env.MY_CARDS_LEGACY_UNSUBSCRIBE_CUTOFF; }
+});

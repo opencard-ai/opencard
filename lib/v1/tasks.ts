@@ -41,10 +41,10 @@ export function permittedSources(sources: string[], field: string, rules: Source
  * Bernoulli sampling targets the configured gold fraction across dispatches, not each 0–2-task response.
  * Empty selected pools yield fewer tasks; no fallback that silently changes the gold fraction.
  */
-export async function pickTasks(q: Queryable, agentId: string, limit: number, random = Math.random, network: string | null = null): Promise<PublicTask[]> {
+export async function pickTasks(q: Queryable, agentId: string, limit: number, random = Math.random, network: string | null = null, key = ""): Promise<PublicTask[]> {
   const tasks: PublicTask[] = [];
   if (limit <= 0) return tasks;
-  const agent = await q.query<{ tier: string }>(`SELECT public_tier AS tier FROM agents WHERE agent_id = $1`, [agentId]);
+  const agent = await q.query<{ tier: string }>(`SELECT tier FROM agents WHERE agent_id = $1`, [agentId]);
   const rules = (await q.query<SourceRule>(`SELECT pattern, fields, kind, dispatchable FROM sources_whitelist`)).rows;
   for (let i = 0; i < Math.min(limit, 2); i++) {
     const gold = random() * 100 < v1Config.honeypotPercent();
@@ -73,8 +73,8 @@ export async function pickTasks(q: Queryable, agentId: string, limit: number, ra
       if (!allowed.length) continue;
       const expires = new Date(Math.min(new Date(r.expires_at).getTime(), Date.now() + v1Config.assignmentTtlMinutes() * 60_000)).toISOString();
       const assigned = await q.query<{ assigned: boolean }>(
-        `SELECT public.v1_assign_task($1,$2,$3,$4,$5) AS assigned`,
-        [newId("as"), r.task_id, agentId, expires, network],
+        `SELECT public.v1_assign_task($1,$2,$3,$4,$5,$6) AS assigned`,
+        [newId("as"), r.task_id, agentId, expires, network, key],
       );
       if (!assigned.rows[0].assigned) continue;
       tasks.push({ task_id: r.task_id, card_id: r.card_id, field: r.field, type: r.type,

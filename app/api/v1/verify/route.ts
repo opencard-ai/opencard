@@ -66,7 +66,7 @@ export async function POST(req: Request) {
       const dup = await tx.query(`SELECT 1 FROM votes WHERE task_id = $1 AND agent_id = $2`, [s.task_id, agent.agent_id]);
       if (dup.rows.length) return new Reject(409, "already_submitted");
 
-      const snapshot = await tx.query<{ score: string | number; tier: string }>(`SELECT score, tier FROM public.v1_lock_agent($1)`, [agent.agent_id]);
+      const snapshot = await tx.query<{ tier: string }>(`SELECT tier FROM public.v1_lock_agent($1)`, [agent.agent_id]);
       if (snapshot.rows[0].tier === "restricted") return new Reject(403, "agent_restricted");
       const voteId = newId("v");
       // Evidence keeps only url, retrieved_at, excerpt, content_hash (parseSubmission drops anything else).
@@ -74,8 +74,8 @@ export async function POST(req: Request) {
         ? { status: s.status, result: s.result, evidence: s.evidence, evidence_concerns: evidenceConcerns(task.type, s.result, s.evidence.excerpt) }
         : { status: s.status, reason: s.reason, evidence: s.evidence };
       const submitted = await tx.query<{ received: string | number; target: number; reward: number }>(
-        `SELECT * FROM public.v1_submit_vote($1,$2,$3,$4::jsonb,$5)`,
-        [voteId, s.task_id, agent.agent_id, JSON.stringify(stored), newId("cl")],
+        `SELECT * FROM public.v1_submit_vote($1,$2,$3,$4::jsonb,$5,$6)`,
+        [voteId, s.task_id, agent.agent_id, JSON.stringify(stored), newId("cl"), agent.key],
       );
       const { received, target, reward: provisional } = submitted.rows[0];
       return { provisional, received: Number(received), target };

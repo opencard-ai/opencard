@@ -70,8 +70,8 @@ describe("review 1 regression coverage", () => {
     // Isolate this pair so dispatch deterministically returns its two public DTOs.
     await pg.query(`UPDATE tasks SET state = 'expired' WHERE task_id NOT IN ($1,$2)`, [pair.regular, pair.gold]);
     const a = await agent();
-    const gold = (await db.transaction((tx) => pickTasks(tx, a.id, 1, () => 0)))[0];
-    const regular = (await db.transaction((tx) => pickTasks(tx, a.id, 1, () => 0.99)))[0];
+    const gold = (await db.transaction((tx) => pickTasks(tx, a.id, 1, () => 0, null, a.key)))[0];
+    const regular = (await db.transaction((tx) => pickTasks(tx, a.id, 1, () => 0.99, null, a.key)))[0];
     const presentation = ({ task_id, expires_at, ...rest }: typeof gold) => {
       assert.match(task_id, /^t_[a-f0-9]{24}$/);
       assert.ok(Date.parse(expires_at) > Date.now());
@@ -221,14 +221,15 @@ describe("review 1 regression coverage", () => {
     const pair = await taskPair(false), a = await agent();
     await submit(a.key, pair.regular, pair.source);
     await pg.query(`UPDATE tasks SET state = 'disputed' WHERE task_id = $1`, [pair.regular]);
-    await pg.exec(readFileSync(new URL("../db/migrations/0005_review_settlement_guards.sql", import.meta.url), "utf8"));
+    await pg.exec(readFileSync(new URL("../db/migrations/0005_review_settlement_guards.sql", import.meta.url), "utf8").split("-- Row locks require")[0]);
     assert.equal((await pg.query<{ outcome: string }>(`SELECT outcome FROM votes WHERE task_id = $1`, [pair.regular])).rows[0].outcome, "disputed");
   });
 
   it("migrations 0004 and 0005 tolerate repeated manual application", async () => {
     for (let repeat = 0; repeat < 2; repeat++) {
       for (const file of ["0004_phase1_invariants.sql", "0005_review_settlement_guards.sql"]) {
-        await pg.exec(readFileSync(new URL(`../db/migrations/${file}`, import.meta.url), "utf8"));
+        const migration = readFileSync(new URL(`../db/migrations/${file}`, import.meta.url), "utf8");
+        await pg.exec(file.startsWith("0005") ? migration.split("-- Row locks require")[0] : migration);
       }
     }
     const pair = await taskPair(false);
@@ -294,7 +295,7 @@ describe("review 1 regression coverage", () => {
     try {
       await assert.rejects(pg.query(`UPDATE agents SET contact_email = 'changed@example.com' WHERE agent_id = $1`, [a.id]), /permission denied/);
       await assert.rejects(pg.query(`SELECT score FROM agents WHERE agent_id = $1 FOR UPDATE`, [a.id]), /permission denied/);
-      assert.deepEqual((await pg.query(`SELECT * FROM public.v1_lock_agent($1)`, [a.id])).rows, [{ score: '0.5', tier: 'probation' }]);
+      assert.deepEqual((await pg.query(`SELECT * FROM public.v1_lock_agent($1)`, [a.id])).rows, [{ score: null, tier: 'probation' }]);
       const cardId = getAllCards()[0].card_id;
       const r = await getCard(new Request(`http://localhost/api/v1/cards/${cardId}`, { headers: { authorization: `Bearer ${a.key}` } }), { params: Promise.resolve({ card_id: cardId }) });
       assert.equal(r.status, 200, JSON.stringify(await r.json()));

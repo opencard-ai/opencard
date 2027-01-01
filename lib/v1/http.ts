@@ -2,11 +2,12 @@ import { readBoundedBody } from "../bounded-body";
 import { isIP } from "node:net";
 import { v1Config } from "./config";
 import { DbUnavailableError, type Queryable } from "./db";
-import { hashesEqual, hashApiKey, isWellFormedKey, keyLookup } from "./keys";
+import { isWellFormedKey } from "./keys";
 import { ipv6Prefix } from "./network";
 import { v1RateLimit } from "./rate-limit";
 
 export interface AuthedAgent {
+  key: string;
   agent_id: string;
   agent_name: string;
   tier: string;
@@ -86,14 +87,13 @@ export async function authenticate(req: Request, q: Queryable): Promise<AuthedAg
   const m = /^Bearer\s+(\S+)$/i.exec(header);
   if (!m || !isWellFormedKey(m[1])) return null;
   const key = m[1];
-  const { rows } = await q.query<AuthedAgent & { api_key_hash: string }>(
-    `SELECT agent_id, agent_name, public_tier AS tier, public_score AS score, public_gold_accuracy AS gold_accuracy, public_tasks_completed AS tasks_completed, api_key_hash
-       FROM agents WHERE api_key_prefix = $1 AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > now())`,
-    [keyLookup(key)],
+  const { rows } = await q.query<Omit<AuthedAgent, "key">>(
+    `SELECT * FROM public.v1_authenticate($1)`, [key],
   );
   const row = rows[0];
-  if (!row || !hashesEqual(row.api_key_hash, hashApiKey(key))) return null;
+  if (!row) return null;
   return {
+    key,
     agent_id: row.agent_id,
     agent_name: row.agent_name,
     tier: row.tier,

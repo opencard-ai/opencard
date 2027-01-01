@@ -1,3 +1,4 @@
+import { clientIp } from "@/lib/v1/http";
 import { readBoundedBody } from "@/lib/bounded-body";
 import { publicApiRejection } from "@/lib/public-api-rate-limit";
 import { handleRpc, MAX_BODY_BYTES } from "@/lib/mcp-server";
@@ -23,11 +24,7 @@ export async function POST(request: Request) {
     return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   }
   if (Array.isArray(body)) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Batch requests are not supported" } }, 400);
-  const clientIpHeaders: Record<string, string> = {};
-  for (const name of ["x-forwarded-for", "x-real-ip"]) {
-    const value = request.headers.get(name);
-    if (value) clientIpHeaders[name] = value;
-  }
+  const clientIpHeaders = { "x-real-ip": clientIp(request) };
   const res = await handleRpc(body, {
     authorization: request.headers.get("authorization") ?? undefined, clientIpHeaders,
   });

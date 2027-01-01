@@ -12,6 +12,6 @@ export function validUnsubscribeLink(hash: string | null, signature: string | nu
     if (!/^[a-f0-9]{64}$/.test(signature) || !process.env.MY_CARDS_SESSION_SECRET) return false;
     return timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(unsubscribeSignature(hash), "hex"));
   }
-  const cutoff = Date.parse(process.env.MY_CARDS_LEGACY_UNSUBSCRIBE_CUTOFF || "2027-07-01T00:00:00Z");
+  const cutoff = Date.parse(process.env.MY_CARDS_LEGACY_UNSUBSCRIBE_CUTOFF || "2027-02-15T00:00:00Z");
   return Number.isFinite(cutoff) && now < cutoff;
 }

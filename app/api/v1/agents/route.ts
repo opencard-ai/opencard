@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 class InviteUsed extends Error {}
+class InviteRequired extends Error {}
 class RegistrationCapped extends Error {
   constructor(readonly retryAfter: number) { super(); }
 }
@@ -80,6 +81,7 @@ export async function POST(req: Request) {
         `SELECT * FROM public.v1_register_agent($1,$2,$3,$4,$5,$6,$7)`,
         [agentId, key.lookup, key.hash, name, (email as string | undefined) ?? null, newId("cl"), inviteHash],
       );
+      if (result.rows[0].status === "invite_required") throw new InviteRequired();
       if (result.rows[0].status === "invite_used") throw new InviteUsed();
       if (result.rows[0].status === "registration_capped") throw new RegistrationCapped(result.rows[0].retry_after);
       if (result.rows[0].status !== "ok") throw new Error("database registration policy rejected request");
@@ -94,6 +96,10 @@ export async function POST(req: Request) {
       { balance: grant, pending: 0, tier: "probation", rateLimit: rl },
     );
   } catch (err) {
+    if (err instanceof InviteRequired) {
+      console.error("[api/v1] registration policy drift");
+      return v1Error(403, "invite_required", { rateLimit: rl });
+    }
     if (err instanceof RegistrationCapped) {
       const res = v1Error(429, "registration_capped", { rateLimit: rl });
       res.headers.set("Retry-After", String(err.retryAfter));

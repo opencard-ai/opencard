@@ -8,6 +8,6 @@ test("signed unsubscribe links and bounded legacy links", () => {
   const signature = unsubscribeSignature(hash);
   assert.equal(validUnsubscribeLink(hash, signature), true);
   assert.equal(validUnsubscribeLink("b".repeat(64), signature), false);
-  assert.equal(validUnsubscribeLink(hash, null, Date.parse("2027-06-30T23:59:59Z")), true);
-  assert.equal(validUnsubscribeLink(hash, null, Date.parse("2027-07-01T00:00:00Z")), false);
+  assert.equal(validUnsubscribeLink(hash, null, Date.parse("2027-02-14T23:59:59Z")), true);
+  assert.equal(validUnsubscribeLink(hash, null, Date.parse("2027-02-15T00:00:00Z")), false);
 });
