@@ -5,6 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import * as crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import * as unsubscribeSecurity from "../lib/my-cards-unsubscribe";
 import * as sessions from "../lib/my-cards-session";
 import * as limits from "../lib/my-cards-rate-limit";
 import * as cards from "../lib/card-instances";
@@ -36,7 +37,7 @@ class Redis {
 }
 const modules: Record<string, unknown> = {
   "next/server": { NextRequest, NextResponse }, "@upstash/redis": { Redis }, "node:crypto": crypto,
-  "@/lib/my-cards-session": sessions, "@/lib/my-cards-rate-limit": limits,
+  "@/lib/my-cards-session": sessions, "@/lib/my-cards-unsubscribe": unsubscribeSecurity, "@/lib/my-cards-rate-limit": limits,
   "@/lib/card-instances": cards, "@/lib/card-aliases": aliases,
   "@/lib/email": { sendEmail: async (msg: { to: string; html: string }) => { sent.push(msg); return { ok: true }; } },
 };
